@@ -889,7 +889,13 @@ LAB_00101252:
 
 // ==== ParseNumericLiteral @ 00101278  size 758  callers: TokenizeLine
 
-/* number vector literal → int/float/bool, push [high; B_objects] */
+/* Parse a numeric literal (text, len): blank-separated numbers, high minus, E exponent, into an
+   int, float or
+    byte-boolean vector (scalar for one number) via Dec2X; pushes it. BUGS: each token is copied
+   into a 30-byte
+    buffer with no length check ($10148E; a token over 29 characters overwrites the locals after
+   it); the
+    NewValue error is stored but not checked before *result is used ($101386). */
 
 APLError __consulair ParseNumericLiteral(byte *p0,int n1)
 

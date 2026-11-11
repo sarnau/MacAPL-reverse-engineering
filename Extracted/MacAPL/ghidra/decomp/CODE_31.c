@@ -1,7 +1,14 @@
 // ==== ScalarKernelMultiply @ 001f0000  size 2266  callers: ScalarKernelMultiply
 
 /* AxB, result always float (SelectScalarKernel): ints converted with L2X, then FOMUL (no overflow).
-   The integer-result branches are unreachable. */
+   The
+    integer-result branches are unreachable. BUG: the float branch's bits x bits fast path
+   (same-size bitmaps, all
+    indices 0, steps 1) is copied from the bit-result code: it skips a 14-byte BitMap header in the
+   float result
+    and ANDs raw bitmap words into it ($1F07C4-$1F0808). Its entry test reads A6-$24, which is never
+   written
+    ($1F0764), and checks only the left bitmap's size ($1F0740). */
 
 APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
 

@@ -75,7 +75,12 @@ APLError __consulair MonMagnitude(void)
 
 // ==== MonCeiling @ 00130250  size 688  callers: MonCeiling
 
-/* ⌈B with ⎕CT [high; C1_math] */
+/* ceiling B, result int of B's shape. ct = quad-CT. Ints copied; floats: x >= 0 -> TruncX(x + (1 -
+   ct)) (right);
+    BUG x < 0 -> TruncX(x + ct) ($1303AA-$1303FE): FOTTI truncates toward zero, so a negative
+   whole-number float comes
+    out one too high (ceiling -2.0 = -1, ceiling -1.0 = 0). Booleans, pictures and bitmaps are
+   returned unchanged (identity). */
 
 APLError __consulair MonCeiling(void)
 
@@ -215,7 +220,9 @@ APLError __consulair MonCeiling(void)
 
 // ==== MonNaturalLog @ 00130504  size 780  callers: MonNaturalLog
 
-/* ⍟B [high; C1_math] */
+/* natural log B, result float: LnX on every element (int via L2X, float, byte boolean) with no
+   domain check, so
+    log 0 gives -INF and log -1 gives NaN instead of DOMAIN ERROR ($13061C, $1306C0). */
 
 APLError __consulair MonNaturalLog(void)
 
@@ -522,7 +529,10 @@ LAB_00130d7e:
 
 // ==== MonFloor @ 00130d9a  size 690  callers: MonFloor
 
-/* ⌊B with ⎕CT [high; C1_math] */
+/* floor B, result int of B's shape. ct = quad-CT. Floats: x >= 0 -> TruncX(x + ct); x < 0 ->
+   TruncX(x - (1 - ct))
+    (both right, with tolerance). Booleans, pictures and bitmaps are returned unchanged (identity).
+    */
 
 APLError __consulair MonFloor(void)
 
@@ -1105,7 +1115,14 @@ APLError __consulair MonReciprocal(void)
 
 // ==== MonRoll @ 0013198c  size 352  callers: MonRoll
 
-/* ?B with SANE RandomX [high; C1_math] */
+/* roll B: work <- B, ObjToInteger(&work), ObjDeepCopy(&work) (temporaries are not copied); each
+   element n > 0
+    becomes quad-IO + (RandomX(quad-RL) mod n), 0 stays 0, negative -> errDomain.
+    BUGS: on a negative element DisposeValue(work) ($131A60) frees it while locked and, for a
+   temporary B, while it
+    is still on the value stack (disposed again later). The exit PopValue(&value)/PushValue(work)
+   ($131AD0) never
+    frees the original when ObjToInteger made a copy. */
 
 APLError __consulair MonRoll(void)
 

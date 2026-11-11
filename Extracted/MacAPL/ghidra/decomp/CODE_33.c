@@ -2,11 +2,16 @@
 
 /* A=B into the bit result args->dst (result type must be tBits/tPictureBits, else errDomain);
    SetBit per element.
-    char-char, int-int, bits-int: exact. Float involved, with ct = quad-CT (absolute): float-float
-   |a-b| < ct (FOSUB, AbsX,
-    FOCPX); int-float y-ct < x < y+ct. Strict '<': with quad-CT 0 equal floats compare unequal.
-   bits-bits has a
-    whole-bitmap fast path when both are full and unit-stepped. */
+    char-char, int-int, bits-int: exact. ct = quad-CT (absolute): float-float |a-b| < ct (FOSUB,
+   AbsX, FOCPX);
+    int-float y-ct < x < y+ct ($2101FE sgt, $21024C bcc). Strict '<': with quad-CT 0 equal floats
+   compare unequal.
+    BUG: float-int ($2103AE-$210422) tests x+ct < y (scs) and then x-ct > y (ble), which can't both
+   hold, so
+    (6 div 2)=3 and 1.0=1 give 0 (3=6 div 2 gives 1). float-bits and bits-float compare exactly
+   (FOCMP + seq,
+    $210592/$2106F4). bits-bits has a whole-bitmap fast path that checks only the left bitmap's size
+   ($210754). */
 
 APLError __consulair DyEqual(ScalarKernelArgs *args)
 
@@ -396,8 +401,12 @@ APLError __consulair DyEqualReturnOK(void)
 // ==== DyNotEqual @ 00210922  size 2334  callers: DyNotEqual
 
 /* A!=B. BUG: char-char tests '=' (seq, copied from DyEqual), so 'a'!='b' is 0 and 'a'!='a' is 1.
-   Floats: not (y-ct < x < y+ct) / |a-b| >= ct, i.e. the negation of DyEqual; bits against floats
-   exact. Bits against int/float/bits: exact. Result into args->dst with SetBit. */
+   Floats: the
+    negation of DyEqual's tests; BUG: float-int has the same reversed pair as DyEqual ($210CFE scs,
+   $210D4C ble)
+    and then inverts, so a float compared with an int on its right is always unequal. Bits against
+   floats exact.
+    Result into args->dst with SetBit. */
 
 APLError __consulair DyNotEqual(ScalarKernelArgs *args)
 

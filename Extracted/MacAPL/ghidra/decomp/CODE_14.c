@@ -726,7 +726,14 @@ LAB_000e0b80:
 
 // ==== CmdCopyObjects @ 000e0fba  size 1414  callers: CmdCopyObjects,DoMenuCommand
 
-/*  [high; E_ui] */
+/* Edit > Copy Objects...: SFGetFile for a workspace, then a dialog listing objects (checkbox 'skip
+   existing names').
+    BUG: copies nothing. The list is filled from the current workspace's own symbol table, not the
+   chosen file, so
+    'skip existing' hides every entry (each is found by LookupName); STR 340 '(empty list)' is drawn
+   over the list
+    every time; on OK the selection is read with LGetCell's data length 0, the checkbox is read, and
+   it returns. */
 
 void __consulair CmdCopyObjects(void)
 

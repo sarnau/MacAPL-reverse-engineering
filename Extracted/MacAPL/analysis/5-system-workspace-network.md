@@ -318,7 +318,13 @@ Pointers are fixed up by position (the stored old handle is only a consistency c
   - On a bad version word (≠6) or any read error after `PBOpen`, `JT325` returns without `PBClose`. The file stays open.
   - The new window/task slot from `JT74` is not torn down (the leak is inferred, because callers were not checked for cleanup).
   - The `JT74` error code is overwritten unchecked (CODE 44 $05E2).
-  - Type-6 (nested) children are not recursed in `WS_ReadValueTree`.
+  - Type-6 (nested) children are not recursed in `WS_ReadValueTree`. Rechecked: it has no tNested case at all, so a nested array's elements keep the saving session's handle values (dangling). It also ignores the first `WS_ReadRecord`'s error and the token-constant recursion's errors. Every error after `_Open` goes to the common exit at $2C0508 without `_Close`.
+- **`⎕NC`, `⎕NL`, `⎕STOP`/`⎕TRACE`, `⎕SI`, `⎕PORTS`** (found while naming locals; see `ANALYSIS.md` §9):
+  - ⎕NC returns only 0/2/3.
+  - ⎕NL leaks its result on errors.
+  - ⎕STOP and ⎕TRACE unlock the wrong handle.
+  - ⎕SI uses an uninitialized line number for a call with no line item before it.
+  - ⎕PORTS leaks its 1 KB buffer on a network error.
 - No copy protection or serial check was seen in these segments.
 
 ## 7. Open questions

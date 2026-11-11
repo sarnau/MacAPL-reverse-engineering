@@ -1,6 +1,12 @@
 // ==== PrimCompress @ 00270000  size 1192  callers: jt_PrimCompress
 
-/* / [high; C2_prims] */
+/* A compress B along the last axis: A booleans (ObjToByteBool), one per element of the axis; bits B
+   via byte
+    booleans. BUGS: DisposeIfTemp is applied to the new packed/picture result instead of the old
+   value
+    ($27043C/$270460), which is then pushed (freed while in use, or the old value leaks), and the
+   conversion's
+    error is ignored; a bits B's byte-boolean copy is never freed ($2700B0). */
 
 APLError __consulair PrimCompress(void)
 
@@ -164,7 +170,12 @@ LAB_00270480:
 
 // ==== PrimExpand @ 002704ac  size 1088  callers: jt_PrimExpand
 
-/* \ [high; C2_prims] */
+/* A expand B: A boolean vector, one 1 per element of B's last axis; 0s insert a fill element (blank
+   for char, 0).
+    BUG: the fill is BlockMove'd from A6-$58 with elemSize bytes ($270832), but the float zero is
+   stored at A6-$54
+    ($2707A6), so a float fill is 4 uninitialized bytes + 6 zero bytes: 1 0 1 expand 1.5 2.5 has a
+   garbage middle. */
 
 APLError __consulair PrimExpand(void)
 

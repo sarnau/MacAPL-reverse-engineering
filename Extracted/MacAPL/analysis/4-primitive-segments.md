@@ -64,7 +64,7 @@ JT96 calls JT298 when the operator character is '.' and f = 0xC6 (∘), and JT29
   - JT99 runs once for g (result type tg). It then runs twice for f, so that the type of f(acc, tg) reaches a fixpoint.
   - The result has dims (¯1↓⍴A),(1↓⍴B). A one-element temporary holds g's result.
   - The loop is i × j × k. For each k, the g kernel computes temp ← A[i;k] g B[k;j]. When k = 0, JT297 copies temp into the result cell (converting its type). For later k, the f kernel computes cell ← cell f temp.
-  - **[I]** This accumulates left to right: ((t0 f t1) f t2)…. APL defines the reduction right to left, so non-associative f (for example `-.×`) would differ from standard APL. This depends on which of the three parameter blocks is in D0 for each call; the call sites at $0400–$0440 pass no visible arguments.
+  - **Confirmed [V]:** this accumulates left to right, ((t0 f t1) f t2)…. f's parameter block has `dst = leftData =` the result cell and `rightData =` the g temporary ($0522), so the cell is f's left argument. APL reduces right to left, so `1 2 3-.×1 1 1` gives ¯4 instead of 2, and `÷.×` is wrong too. With an inner length of 0 the k loop never runs and the result cells are never written ($04E8).
 
 ### CODE 27: `+` (JT300). [V]
 Result type 2 (int) when neither argument is float, 3 otherwise (from JT99). The int+int path is `*r = *l + *r` with **no overflow check** ($001E…). Mixed paths:
@@ -96,7 +96,7 @@ Result type 2 (int) when neither argument is float, 3 otherwise (from JT99). The
 **JT302, drop. [V]**
 - The left must have rank ≤1, and its length must equal the right's rank (else 8). There is no scalar extension of the left.
 - Result dim = max(0, rdim − |l|).
-- **Suspected bug, [V] as code-reading:** at $0A08–$0A2E the start offset is Σ stride×(l<=0 ? l : 0), which is negative for negative drops and 0 for positive ones. The per-row source skip at $0A9A–$0AC2 is resultDim[r-2]×elsize, not |l[last]|×elsize. Read literally, `1↓⍳5` would copy elements 0–3, and `¯1↓` would read before the data. I did not run it. Treat this as either a real bug or a misreading of the LDIVS/LMULS register roles.
+- **Bug, confirmed [V]:** at $0A08–$0A34 the start offset is Σ stride×(l<=0 ? l : 0) (`ble` at $0A16). The counts are not negated anywhere earlier, so the offset is negative for negative drops and 0 for positive ones. The per-row source skip at $0A9A–$0AC2 is resultDim[r-2]×elsize, not |l[last]|×elsize. So `2↓1 2 3 4 5` gives `1 2 3`, `¯2↓1 2 3 4 5` starts copying two elements before the data, and only `0↓` is right. Not run.
 
 ### CODE 29: dyadic `○` (JT303 $0000, FUN_001d0800 $0800). [V]
 - The JT303 type matrix converts each pair to (selector:long, x:extended). An extended left argument goes through _X2L.
@@ -122,7 +122,7 @@ Result type 2 (int) when neither argument is float, 3 otherwise (from JT99). The
 
 ### CODE 31: `×` (JT305). [V]
 - JT99 forces result type 3 (float) for ×. So int×int is done in extended float, and the result-type-2 branch ($001E) is dead template code.
-- **Suspected bug, [V] as code-reading:** inside the float-result branch, the bool×bool path ($072C) has a word-wise fast path (`*r = *a & *b` over the BitMap words, $07F6 `and.w`). It runs when the left BitMap covers the whole count and all offsets are 0 and steps are 1. It writes bitmap words into a 10-byte-per-element float buffer.
+- **Bug, confirmed [V]:** inside the float-result branch, the bool×bool path ($072C) has a word-wise fast path (`*r = *a & *b` over the BitMap words, $07F6 `and.w`). It runs when the left BitMap covers the whole count and all offsets are 0 and steps are 1. It writes bitmap words into a 10-byte-per-element float buffer.
 
 ### CODE 32: `-` (JT306). [V]
 Same template as `+`. Computes left − right (item 0 − item 1). Int−int has no overflow check.
@@ -176,7 +176,7 @@ These three are essentially one source with a different comparison operator. Siz
 
 **Expand:**
 - The mask must have rank ≤1, and its sum must equal the right's last dim (else 9).
-- Fill is 0, blank, or 0.0 (the constant at $08FE).
+- Fill is 0, blank, or 0.0 (the constant at $08FE). **Bug [V]:** the float zero is stored at A6−$54 ($07A6) but the fill is copied from A6−$58 ($0832), so a float fill is 4 uninitialized bytes and 6 zero bytes: `1 0 1\1.5 2.5` has a garbage middle element.
 - Data must be type 1–4. Bit-booleans give 12.
 
 `$08F0` is an orphan stub, `link; moveq #$11,d0; unlk; rts`, with no references: a dead "not available" entry. **[V]** (no JT entry, no caller.)
@@ -359,7 +359,11 @@ JT178 (CODE 16) also returns 17 for type 6. That affects the compress/expand lef
 - `÷` lacks the int/bool and bool/int pairs, so they give DOMAIN ERROR. [V]
 - `×` bool·bool fast path writes bitmap words into a float result. [V, as code-reading]
 - `≥` `>` `<` on characters compare only the first element, and `≥` `>` test equality. [V]
-- `↓` offset/stride logic looks wrong (see §2). [suspected]
+- `↓` drops from the wrong end, and `¯n↓` reads before the data (see §2). [V]
+- `f.g` folds left to right (see CODE 26). [V]
+- `↑` over-take of bitmaps opens a GrafPort at A6−$100…−$95, below its `link -$94` frame, so the QuickDraw calls at $03BA–$03D0 push onto the port while it is in use. [V]
+- `\` fills floats with garbage (see Expand). [V]
+- More leaks and unchecked errors in these segments (compress, rotate, ⍳, grade, index) are listed in `ANALYSIS.md` §9 under "More from the locals pass".
 - `↑` multi-axis overtake looks wrong. [I]
 - `⍴` with an empty right argument loops forever, and the final chunk can overrun. [V / I]
 - Tolerant comparison is absolute (x ± ⎕CT), not relative. ∊ and dyadic ⍳ ignore ⎕CT completely. [V]

@@ -3115,7 +3115,16 @@ LAB_00143498:
 
 // ==== PrimMonadicNot @ 001436f2  size 1216  callers: PrimMonadicNot
 
-/* ~B [high; B_objects] */
+/* not B. Int: 0/1 else errDomain; byte booleans: any non-zero byte -> 0 (no domain check);
+   bits/pictures (pictures
+    via ObjToPackedBool): complement the bitmap as longs.
+    BUGS: the long count is rowBytes*rows >> 2 ($143A9A/$143B00) while rowBytes = 2*ceil(width/16)
+   and NewValue
+    doesn't clear the block: a one-row bitmap up to 16 wide gets nothing complemented (not (1 2 3=1
+   5 3) returns
+    uncleared memory), and when rowBytes*rows = 2 mod 4 the last word is left out. A failing
+   ObjToPackedBool
+    ($143A50 -> $143B4A) skips DisposeValue(result) and returns errDomain instead of the error. */
 
 APLError __consulair PrimMonadicNot(void)
 

@@ -1,6 +1,16 @@
 // ==== OpInnerProduct @ 001a0000  size 1508  callers: CallProduct,OpInnerProduct
 
-/* f.g [high; C2_prims] */
+/* A f.g B: SelectScalarKernel for g, then for f on g's result type; result shape (-1 drop rho A),(1
+   drop rho B).
+    Ranks above 2, or a scalar with a matrix -> errNotInThisVersion ($1A00C6/$1A00E2). For each
+   result element:
+    g on each pair, the first product copied (CopyScalarConvert), later ones combined with f.
+    BUG: f's left argument is the running result and its right argument the new product ($1A0522),
+   so it folds
+    left to right, ((p0 f p1) f p2)..., not APL's p0 f (p1 f (p2 ...)): 1 2 3 -.x 1 1 1 gives -4
+   (APL 2).
+    With an inner length of 0 the result elements are never written ($1A04E8). The kernels are not
+   UnloadSeg'd. */
 
 APLError __consulair OpInnerProduct(void)
 

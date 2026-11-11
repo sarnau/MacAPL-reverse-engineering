@@ -254,7 +254,10 @@ int __consulair NetClose(void)
 // ==== QuadPORTS_Get @ 002e038e  size 414  callers: jt_QuadPORTS_Get
 
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
-/* read ⎕PORTS: AppleTalk users (NBP lookup); assign does nothing [JT332; via CallSystemName] */
+/* read quad-PORTS: the AppleTalk users (NBP lookup into a 1 KB NewPtr buffer); assign does nothing.
+   BUG: NewPtr is
+    not checked, and a pbCall error returns errNetError without DisposePtr ($2E0410). [JT332; via
+   CallSystemName] */
 
 APLError __consulair QuadPORTS_Get(APLValueHandle value)
 

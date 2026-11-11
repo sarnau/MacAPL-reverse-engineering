@@ -1,8 +1,11 @@
 // ==== ScalarKernelDivide @ 001e0000  size 1420  callers: ScalarKernelDivide
 
 /* A/B, result float. No zero test: ints and floats via FODIV, so 1/0 = INF and 0/0 = NAN (SANE
-   defaults) instead of DOMAIN ERROR and 1; bits/bits via LDIVS, whose zero divisor gives
-   2147483647. */
+   defaults) instead
+    of DOMAIN ERROR and 1; bits/bits via LDIVS, whose zero divisor gives 2147483647.
+    Type pairs: int with int/float; float with int/float/bits; bits with float/bits. BUG: int with
+   bits (either
+    order) gives errDomain ($1E0192, $1E052A). */
 
 APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
 

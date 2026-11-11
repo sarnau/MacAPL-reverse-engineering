@@ -4,7 +4,12 @@
    ObjToInteger (negative
     floats rejected, see ObjToInteger); |count| per axis, a negative count takes from the end;
    over-take fills with
-    blanks (char) or 0; bits/pict handled as bitmaps. */
+    blanks (char) or 0; bits/pict handled as bitmaps.
+    BUG: for bitmaps the over-take fill uses a GrafPort at A6-$100..-$95, below the link -$94 frame,
+   so the
+    OpenPort/SetPortBits/EraseRect/ClosePort calls ($1C03BA-$1C03D0) push onto the port while
+   QuickDraw uses it.
+    The stride loop ($1C0470) reads B's shape[j] without a rank-0 guard. */
 
 APLError __consulair PrimDyadicTake(void)
 
@@ -305,7 +310,17 @@ LAB_001c06d0:
 
 // ==== PrimDyadicDrop @ 001c072c  size 1300  callers: jt_PrimDyadicDrop
 
-/* ↓ [high; C2_prims] */
+/* A drop B: A (depth 0) rank <= 1 with one count per axis of B (errRank); counts via ObjToInteger.
+    Result shape per axis max(0, shape - |count|), allocated with B's type. Copies rows with
+   BlockMove (GetBit/SetBit for bits).
+    BUG: the start offset is sum(stride * (count <= 0 ? count : 0)) ($1C0A08-$1C0A34; counts are not
+   negated), so a
+    positive count drops nothing from the front (2 drop 1 2 3 4 5 -> 1 2 3) and a negative count
+   starts copying |count|
+    elements before the data (header bytes). Only 0 drop is right. The between-rows skip ($1C0AB0)
+   uses the result's
+    shape[rank-2] instead of the difference of the last-axis lengths, so matrices are scrambled too.
+    */
 
 APLError __consulair PrimDyadicDrop(void)
 

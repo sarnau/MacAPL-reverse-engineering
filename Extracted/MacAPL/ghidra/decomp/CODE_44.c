@@ -89,7 +89,15 @@ APLError __consulair WS_ReadRecord(int n0,int n1,int *p2)
 
 // ==== WS_ReadValueTree @ 002c0158  size 808  callers: LoadWorkspaceFile,WS_ReadValueTree
 
-/* recursive object loader with relink [high; D_system] */
+/* Read one value and its children: WS_ReadRecord for the value, its name (checked against the saved
+   handle), then
+    by type: tTokens (each %handle% constant, recursively), tSymbolTable (every entry), tFunction
+   (header, locals,
+    lines), tWorkspace (its three handles), tPict (the picture). BUGS: no tNested case, so a nested
+   array's elements
+    keep the saving session's handle values (dangling); the first WS_ReadRecord's error is ignored
+   and the handle is
+    locked anyway; errors from the token-constant recursion are ignored. */
 
 APLError __consulair WS_ReadValueTree(int n0,int *p1)
 
@@ -207,7 +215,17 @@ LAB_002c0472:
 // ==== LoadWorkspaceFile @ 002c0484  size 1966  callers: InitApplication,LoadWorkspaceFile,MenuOpenWorkspace,QuadLoadCommon
 
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
-/* open file, check version 6, load graph, restore ⎕vars, run ⎕LX [high; D_system] */
+/* Load a workspace file (p0 = its file info, 74 bytes): GetFileInfo, Open, SetFPos 0,
+   NewWorkspaceTask, read the
+    26-byte header (version must be 6, else errBadFileFormat), WS_ReadValueTree, Close; then title,
+   file info and
+    flags, and quad-PW/RL/IO/CT/PP/SF/PICT read back from the loaded variables. File errors map
+   nsvErr/fnfErr to 2,
+    others to 30. BUGS: every error after Open (SetFPos, the header Read, a bad version, the tree
+   reader) goes to
+    the exit at $2C0508 without Close; the NewWorkspaceTask result is overwritten unchecked; a
+   failed load leaves the
+    half-built workspace in its slot. */
 
 APLError __consulair LoadWorkspaceFile(void *p0,int n1)
 

@@ -213,7 +213,10 @@ APLError __consulair QuadPP_Get(APLValueHandle value)
 
 // ==== QuadPP_Set @ 00170206  size 166  callers: jt_QuadPP_Set
 
-/* assign ⎕PP [JT279; via CallSystemName] */
+/* assign quad-PP: ObjToInteger; accepts 4..19 ($17024C, $170262; the manual says 3..19), else
+   errDomain; the
+    number stored is read from the original value, not the converted copy. [JT279; via
+   CallSystemName] */
 
 APLError __consulair QuadPP_Set(APLValueHandle value)
 
@@ -315,7 +318,12 @@ APLError __consulair QuadWA_Set(APLValueHandle value)
 
 // ==== QuadSI_Get @ 00170304  size 466  callers: UpdateSIWindow,jt_QuadSI_Get
 
-/* read ⎕SI: state indicator [JT259; via CallSystemName] */
+/* read quad-SI: the state indicator from the exec stack: an entry for quote-quad input, execute and
+   quad input, and
+    'name [line' for each pending call. BUG: for a call item with no
+    line item before it, lineNo and linePos are uninitialized ($1703F8); every AppendData error but
+   the last is
+    overwritten unchecked. [JT259; via CallSystemName] */
 
 APLError __consulair QuadSI_Get(APLValueHandle value)
 
@@ -789,7 +797,10 @@ APLError __consulair QuadPW_Get(APLValueHandle value)
 
 // ==== QuadPW_Set @ 001708e0  size 162  callers: jt_QuadPW_Set
 
-/* assign ⎕PW [JT284; via CallSystemName] */
+/* assign quad-PW: ObjToInteger; accepts 0..120 ($17092A, $170938; the manual says 12..255), else
+   errDomain; the
+    number stored is read from the original value, not the converted copy. [JT284; via
+   CallSystemName] */
 
 APLError __consulair QuadPW_Set(APLValueHandle value)
 

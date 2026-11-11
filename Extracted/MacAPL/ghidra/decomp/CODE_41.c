@@ -3,7 +3,8 @@
 /* A iota B: A must be a vector (errRank). For each element of B the first position in A, quad-IO +
    position, or
     quad-IO + count(A) when absent. Linear search; floats compared exactly (FOCMP, no quad-CT,
-   unlike '='). */
+   unlike '=').
+    The errDomain exit unlocks the result but never disposes it ($290818-$290834). */
 
 APLError __consulair PrimIndexOf(void)
 

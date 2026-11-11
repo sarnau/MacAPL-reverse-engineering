@@ -39,6 +39,7 @@ runs the scripts in tools/ghidra/ in this order:
   MacAPLDeclFix   declaration audit: parameters from the Consulair prologue, NetOpen, trap prototypes (last signature pass)
   MacAPLLocals*   stack locals named and typed: Math (CODE 18/19), Bool (CODE 20), Kernels (scalar dyadic kernels),
                   Struct (conversions, structural primitives), Misc (system names, operators, UI)
+  MacAPLBugComments comments for the 35 routines whose bugs the locals pass found (set in full)
   MacAPLPrims     primitives and conversions analysed one by one (PrimReshape, ObjToPackedBool, ObjToByteBool, ObjToInteger, ObjToFloatInPlace, CatenateAlongAxis, CatenateBitMatrices, PrimCatenate/PrimCatenateFirst, CallDyadicPrim, ScalarDyadic/SelectScalarKernel, DyEqual, ScalarKernelLess, circle, DyLogarithm, DyPower, MonFactorial, MonReciprocal, QuadQuad_Set)
 with auto-analysis in between ("Non-Returning Functions - Discovered" and
 "Shared Return Calls" are turned off).
@@ -107,4 +108,5 @@ script('MacAPLTypePass')
 script('MacAPLDeclFix')
 for g in ('Math', 'Bool', 'Kernels', 'Struct', 'Misc'):
     script('MacAPLLocals' + g)
+script('MacAPLBugComments')
 print(call('save_program', None, PROG))

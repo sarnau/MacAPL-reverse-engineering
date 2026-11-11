@@ -135,7 +135,14 @@ LAB_00190338:
 
 // ==== OpReduce @ 0019035e  size 766  callers: CallMonadicOperator,OpInnerProduct,OpReduce
 
-/* f/B [high; C1_math] */
+/* f/B along the last axis, right to left (correct order): the last two elements with f, then f of
+   each earlier
+    element with the running result. Result rank-1 lower; an axis of length 1 is copied
+   (CopyScalarConvert).
+    BUG: when B has no elements it forces rank 1 and 0 rows but copies shape[0] from B ($1903C2):
+   +/iota 0 gives an
+    empty vector (APL: 0), and +/3 0 rho 0 gives a vector whose header says 3 elements with no data.
+    */
 
 APLError __consulair OpReduce(void)
 

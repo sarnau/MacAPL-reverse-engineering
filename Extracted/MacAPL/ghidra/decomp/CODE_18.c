@@ -23,7 +23,10 @@ int __consulair IntFactorial(int n0)
 // ==== DyBinomialInt @ 0012003e  size 2512  callers: DyBinomialInt
 
 /* A!B = B! / (A! x (B-A)!) with IntFactorial (32-bit) and LMULS/LDIVS: wrong as soon as B > 12 (13!
-   overflows), e.g. 5!20. Non-integral floats -> errDomain. */
+   overflows),
+    e.g. 5!20. Non-integral floats -> errDomain. The integer test's tolerance is _X2L(quad-CT)
+   ($12005C), which
+    rounds to 0, so only exact integers pass ($1201A6/$1201C8). */
 
 APLError __consulair DyBinomialInt(ScalarKernelArgs *args)
 

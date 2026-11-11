@@ -436,9 +436,9 @@ List Manager (`_Pack0`) glue:
 - `JT164` **CmdCopyObjects** [V].
   - DLOG 346 is a prompt shown above `SFGetFile` (type `'APLw'`).
   - Then DLOG 345 with a list of objects that are not hidden and not system objects, and a "Protected" checkbox (item 3).
-  - When Protected is checked, names that already exist in the target are left out of the list.
+  - When Protected is checked, names that already exist in the target are left out of the list. **But the list is filled from the current workspace's own symbol table** (`gTasks[gCurTask].wsRoot`), not from the chosen file, so every name "already exists" and a checked box empties the list. STR 340 "(empty list)" is drawn over the list every time.
   - The filter is `FUN_000e1564`.
-  - The actual copy is done by code outside this segment (after the dialog returns). [I: the file loading is in JT28 or a caller]
+  - ~~The actual copy is done by code outside this segment.~~ Rechecked: nothing copies. On OK it reads the selection with `LGetCell` and a data length of 0, reads the checkbox, disposes the list and dialog and returns; the chosen file is never opened. **Copy Objects… does nothing.**
 - `JT162 $E1686` **FillObjectList(list, mode)** [V]. It adds a row per symbol-table entry with flags+5 bit 1 clear. Each cell holds a ∇ prefix for functions ("∇ " at `$E1E45`) and the name. Filters by mode:
   - 0 (print): not hidden, or +$E≠0; and flags+5 bit 0 clear.
   - 1: functions, not hidden, not locked, +$E==0.

@@ -176,7 +176,13 @@ APLError __consulair StubNotAvailable2(void)
 
 // ==== PrimDyadicRotate @ 00110326  size 1304  callers: PrimDyadicRotateFirst,jt_PrimDyadicRotate
 
-/* A⌽B [high; B_objects] */
+/* A rotate B along the last axis: A (depth 0) rank <= 1 (errRank), counts via ObjToInteger, B via
+   ObjDeepCopy;
+    byte booleans/pictures converted to and from bits. BUGS: with a bits/pict B, PopValue(&left)
+   ($1103E4/$110420)
+    replaces A's integer copy with the original (float counts read as ints; the copy leaks); the
+   ObjDeepCopy error
+    is not checked ($110492); the LENGTH ERROR exits ($1104D8, $11054A) leak the copy. */
 
 APLError __consulair PrimDyadicRotate(void)
 
@@ -370,7 +376,10 @@ LAB_0011081e:
 
 // ==== PrimDyadicRotateFirst @ 0011083e  size 66  callers: jt_PrimDyadicRotateFirst
 
-/* A⊖B (forwards to last-axis rotate) [high; B_objects] */
+/* A first-axis-rotate B: checks only that A (depth 0) has rank <= 1 (else errNotInThisVersion),
+   then calls
+    PrimDyadicRotate, the last-axis code. So 1 rotate-first M rotates each row; on a vector it is
+   right. */
 
 APLError __consulair PrimDyadicRotateFirst(void)
 
@@ -563,7 +572,15 @@ APLError __consulair PrimRavel(void)
 
 // ==== PrimReverse @ 00110cb8  size 712  callers: PrimReverse
 
-/* ⌽B [high; B_objects] */
+/* reverse B along the last axis: ObjDeepCopy, then swap elements in each row (bits: via byte
+   booleans and back).
+    BUG: no rank-0 case: the last-axis length is read from shape slot 0 ($110DFC), which for a
+   scalar is the data,
+    so reverse 5 swaps 5 elements in a 1-element block. The ObjDeepCopy error is not checked
+   ($110D98). A failing
+    ObjToPackedBool/ObjToPictureBitmap branches to PrimDyadicRotate's exit ($11081E), which returns
+   the original
+    type number as the error and leaks the copy. */
 
 APLError __consulair PrimReverse(void)
 
@@ -682,7 +699,11 @@ LAB_00110f5c:
 
 // ==== PrimReverseFirst @ 00110f80  size 764  callers: PrimReverseFirst
 
-/* ⊖B [high; B_objects] */
+/* reverse B along the first axis; the same code as PrimReverse with a different stride.
+    BUG: no rank-0 case (the scalar's data is read as its length, $1110EA); ObjDeepCopy error
+   unchecked ($111094);
+    conversion failures branch to PrimDyadicRotate's exit ($11081E): wrong error code, the copy
+   leaks. */
 
 APLError __consulair PrimReverseFirst(void)
 

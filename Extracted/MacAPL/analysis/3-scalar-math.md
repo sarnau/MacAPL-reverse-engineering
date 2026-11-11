@@ -431,12 +431,20 @@ Related routines outside the group, identified on the way:
 - **Random numbers:** SANE `RandomX` (Park–Miller 16807 / 2³¹−1) on an extended seed in the task record (+$154). ⎕RL is that seed. Roll is `((r−1) mod n)+⎕IO`. `?0` leaves 0 (no error).
 - **Watch cursor:** the slow path of boolean `=`/`≠` sets the watch cursor (JT28).
 - **Fast boolean comparison:** `=`/`≠` on whole bitmaps compare 16 bits at a time.
+- **Found while naming locals (rechecked in the asm unless marked):**
+  - **`float = int` is always 0.** With a float on the left and an int on the right, `DyEqual` tests `x+⎕CT < y` (`scs`, $2103D4) and then requires `x−⎕CT > y` (`ble`, $210422), which can't both hold. `(6÷2)=3` and `1.0=1` give 0, while `3=6÷2` gives 1. `DyNotEqual` has the same reversed pair and inverts it, so it always gives 1. Float against bitmap compares exactly (FOCMP + `seq`).
+  - **`⌈` of a negative whole-number float is one too high:** for x < 0 `MonCeiling` computes `TruncX(x + ⎕CT)` ($1303AA), and FOTTI truncates toward zero, so `⌈¯2.0` = ¯1. `⌊` is right.
+  - **`?B` frees its argument while it is on the value stack:** a negative element makes `MonRoll` dispose its working handle ($131A60), which for a temporary argument is the stack value, locked. The success exit never frees the original when `ObjToInteger` made a copy.
+  - **`~` on short bit vectors:** `PrimMonadicNot` complements `rowBytes×rows÷4` longs, which is 0 for a one-row bitmap up to 16 wide, so `~(1 2 3=1 5 3)` returns uncleared memory.
+  - **`×`'s bit fast path** tests A6−$24, which is never written ($1F0764).
+  - **`⍟`** calls `LnX` with no sign test on every element ($13061C).
+  - **Reduce of an empty array** (open question 4): the $03C2 branch forces rank 1 and 0 rows but copies shape[0] from the argument, so `+/⍳0` gives an empty vector (not 0), and `+/3 0⍴0` gives a vector whose header says 3 elements with no data. There is no identity-element table. [decompiled code]
 
 ## 7. Open questions
 
 1. What are element types 4 and $C exactly (unsigned byte? index or arithmetic-progression vector?) Where are they created? Look at CODE 16 JT174 and JT168.
 2. What are the initial ⎕CT and ⎕RL values written into task+$142 and task+$154? This is in init (CODE 14 / CODE 44, outside this group). The manual says ⎕RL is 0–65535, but the internal seed is a 31-bit extended value.
 3. Do CODE 27/31/32 (`+ − ×` kernels) promote int to float on overflow? (× is forced to float by JT99, which suggests that + and − do not overflow-check either.)
-4. Reduce of an empty vector: identity elements were not located in JT296. Check whether the empty-axis branch ($03C2) produces 0, an error, or uses a table elsewhere.
+4. ~~Reduce of an empty vector~~ settled: no identity elements; the $03C2 branch gives an empty or malformed result (see §6).
 5. The exact max/min boolean leaf ops (OR/AND) were inferred from the structure and not traced instruction by instruction.
 6. What is the purpose of A5-$1234 (set by scan)? It is possibly read by kernels or the formatter.

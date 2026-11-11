@@ -1,6 +1,7 @@
 // ==== PrimGradeDown @ 00250000  size 860  callers: PrimGradeDown
 
-/* ⍒ [high; C2_prims] */
+/* grade down B: as PrimGradeUp, in descending order. The errDomain path disposes the result but
+   leaves B locked ($250250). */
 
 APLError __consulair PrimGradeDown(void)
 
@@ -121,7 +122,11 @@ APLError __consulair PrimGradeDown(void)
 
 // ==== PrimGradeUp @ 00250360  size 860  callers: PrimGradeUp
 
-/* ⍋ [high; C2_prims] */
+/* grade up B: B must be a vector (else errRank); an int index vector from a bubble sort (passes
+   until no swap),
+    unsupported types errDomain; quad-IO added at the end.
+    The errDomain path disposes the result but leaves B locked ($250250 in PrimGradeDown, same
+   here). */
 
 APLError __consulair PrimGradeUp(void)
 

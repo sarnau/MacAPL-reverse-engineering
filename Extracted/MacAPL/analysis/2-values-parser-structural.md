@@ -86,8 +86,8 @@ Dispatch is verified in CODE 8: dyadic mixed functions go through JT93 (`$80520`
 | **JT192 $098E** | `⍳B` [V] | One element (else 12). Makes an integer vector ⎕IO…⎕IO+B−1. |
 | JT182 $0AD6 | `⌹B` | returns **17** |
 | **JT187 $0AE4** | `,B` ravel [V] | PICT → bitmap first. The result is rank 1. For a bitmap result it rebuilds the BitMap rect (1×N) and checks that rowBytes ≤ $7FFF (else 9). |
-| **JT186 $0CB8** | `⌽B` reverse [V] | Reverses within each row (last axis), with boolean repacking. |
-| **JT189 $0F80** | `⊖B` [V] | A rank-2 bitmap uses FUN_0011127c (row swap = vertical flip; the manual's `FLIPOWL←⊖OWL`). Otherwise rank ≥2 → **17**. A vector is reversed. |
+| **JT186 $0CB8** | `⌽B` reverse [V] | Reverses within each row (last axis), with boolean repacking. **Bug:** no rank-0 case: a scalar's data is read as its last-axis length ($0DFC), so `⌽5` swaps 5 elements in a 1-element block. A failed bitmap conversion exits through JT185's tail ($081E) with the type number as the error. |
+| **JT189 $0F80** | `⊖B` [V] | A rank-2 bitmap uses FUN_0011127c (row swap = vertical flip; the manual's `FLIPOWL←⊖OWL`). Otherwise rank ≥2 → **17**. A vector is reversed. A scalar has the same problem as `⌽5` ($10EA). |
 | FUN_0011127c $127C | bitmap flip [V] | Swaps BitMap rows using a temporary row buffer. |
 | **JT183 $13C6** | `⍎B` [V] | Tokenizes with JT170. Stores begin/end pointers of the token string in task+$194/$190. Pushes an SI item with code **0xFFF9 (−7)** = "execute frame". |
 | **JT194 $14F8** | `⍉B` [V] | Rank 0 → unchanged; rank 1 → N×1 matrix; rank 2 → transpose; **rank >2 → 17**. |
@@ -138,7 +138,7 @@ Results are written with JT85. Inputs may be int, float (tested against 0/1 usin
 | JT230 $1068 | ⎕MAC | **JSR to the first data byte of the argument** and returns D0 as an integer scalar [V]. |
 | JT234 $1146 | ⎕DL | Seconds (int/float/bool) ×60 + `Ticks` (`$016A`). Pushes an SI item with code **0xFFC4 (−60)** holding the wake-up tick, which the scheduler waits on. |
 | JT235 $12AA | ⎕RESET | Pops the whole operand stack and SI stack; task flag +$198 &= ~4. |
-| JT227 $12EC | `A ⎕STOP B` | B = function name. A locked function → **25**. Sets or clears line flag +5 bit 3 for each line in A. Returns a byte-bool vector of the lines that matched. |
+| JT227 $12EC | `A ⎕STOP B` | B = function name. A locked function → **25**. Sets or clears line flag +5 bit 3 for each line in A. Returns a byte-bool vector of the lines that matched. **Bug:** it locks the name (A6−$14, $145C) but unlocks A6−$10 ($14A2), so the name stays locked; a VALUE ERROR still pops and pushes. |
 | JT228 $1618 | `A ⎕TRACE B` | Same, using line flag +5 bit 5. |
 | JT237 $1944 | ⎕LOCK | Sets +4 bit 5 (0x20). Returns a 1/0 byte-bool. Rank ≥2 → **17**. |
 | JT241 $1A62 | ⎕HIDE | Sets +4 bit 4 (0x10). Returns 1/0. Rank ≥2 → **17**. |
@@ -440,13 +440,13 @@ JT83/JT76 call JT158 on task+$12E when code > −10 [V]. That is probably a ⎕S
 * **⎕DUMP [V]:** undocumented. It resolves its argument, then always returns 23; the dump body was removed.
 * **⎕DEF [V]:** shares system id 0x30 with ⎕VR (CODE 43 `$01C2` and `$14B4`), so it behaves exactly like ⎕VR.
 * **⎕CLIPBOARD←'text' [V]:** after setting `TEScrpHandle`/`TEScrpLength` it always returns 12 (`$0FDC`). This is probably a bug: assigning text to the clipboard would report DOMAIN ERROR.
-* **A⊖B [V]:** forwards to the last-axis rotate JT185, so for a matrix B it rotates columns instead of rows (likely a bug or shortcut).
+* **A⊖B [V]:** checks only that A has rank ≤1, then calls the last-axis rotate JT185, so `1⊖M` rotates each row instead of the columns (rechecked: $083E).
 * **≤ on characters [V]:** JT216's type-1 branch computes `==` for a single element with no loop, which looks like a copy-paste bug.
 * **Deviations from the manual [V]:**
   * ⎕PP accepts 4..19 (the manual says 3..19).
   * ⎕PW accepts 0..120 (the manual says 12..255).
   * ⎕RL has no range check.
-  * ⎕NC never returns 1 for labels.
+  * ⎕NC never returns 1 for labels: it returns only 0 (VALUE ERROR from the lookup, or an invalid name), 3 (function) or 2 (anything else), and leaks its result on other lookup errors.
   * Assigning to a locked object is silently ignored, not error 25.
 * **Orphan system id 0x1D/0x1E:** JT250/JT270 validate 0..120 but nothing uses the id.
 * **Picture support:** PICT/bitmap integration (types 12/13/14, the picture window and repainting after indexed assignment) runs through the conversion layer in CODE 16 and the assignment code in CODE 21.

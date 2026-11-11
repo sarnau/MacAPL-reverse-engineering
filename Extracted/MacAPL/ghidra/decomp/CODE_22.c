@@ -503,7 +503,13 @@ APLError __consulair SysFX(APLValueHandle value)
 
 // ==== SysNC @ 00160d2e  size 312  callers: jt_SysNC
 
-/* ⎕NC name class [JT242; via CallSystemName] */
+/* quad-NC B: B a character vector (else errNotInThisVersion; non-char errDomain). 0 if LookupName
+   gives
+    errValue, 3 for a function, 2 for anything else (so labels, which are locked integer variables,
+   give 2; the
+    manual's 1 never occurs; an invalid name gives 0). Another LookupName error returns without
+   disposing the
+    result (leak). [JT242; via CallSystemName] */
 
 APLError __consulair SysNC(APLValueHandle value)
 
@@ -828,7 +834,13 @@ APLError __consulair SysRESET(APLValueHandle value)
 
 // ==== SysSTOP @ 001612ec  size 812  callers: jt_SysSTOP
 
-/* ⎕STOP stop vector [JT227; via CallSystemName] */
+/* quad-STOP: A is the line numbers (ObjToInteger), B the function name; sets the stop flag ($08) on
+   those lines.
+    BUGS: locks the name at A6-$14 ($16145C) but unlocks A6-$10 ($1614A2), so the name stays locked;
+   a VALUE ERROR
+    from LookupName takes the normal exit ($1614A8: pops both arguments, pushes the result, still
+   returns the error);
+    other LookupName errors leak the integer copy ($1614C8). [JT227; via CallSystemName] */
 
 APLError __consulair SysSTOP(APLValueHandle value)
 
@@ -957,7 +969,9 @@ APLError __consulair SysSTOP(APLValueHandle value)
 
 // ==== SysTRACE @ 00161618  size 812  callers: jt_SysTRACE
 
-/* ⎕TRACE trace vector [JT228; via CallSystemName] */
+/* quad-TRACE: the same code as SysSTOP with the trace flag ($20); the same wrong unlock, error exit
+   and leak.
+    [JT228; via CallSystemName] */
 
 APLError __consulair SysTRACE(APLValueHandle value)
 
@@ -1461,7 +1475,11 @@ APLError __consulair SysVR(APLValueHandle value)
 
 // ==== SysNL @ 001621c4  size 628  callers: jt_SysNL
 
-/* ⎕NL name list [JT245; via CallSystemName] */
+/* quad-NL B: the names of the classes in B (empty B errLength) as a character matrix, from the
+   running function's
+    locals and the workspace (NLCollectFromSymtab, TextToCharMatrix). BUG: errors from those two
+   jump to the exit without
+    DisposeValue(result) ($16237A, $1623C2, $162408). [JT245; via CallSystemName] */
 
 APLError __consulair SysNL(APLValueHandle value)
 
