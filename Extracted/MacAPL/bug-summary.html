@@ -85,7 +85,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>127 findings</strong> in total: 61 confirmed instruction by instruction in the 68000 code, the rest read from the decompiled code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>148 findings</strong> in total: 89 confirmed instruction by instruction in the 68000 code, the rest read from the decompiled code or found in a single pass over the asm. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill code">code</span> read from the decompiled code</li>
@@ -94,16 +94,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </header>
 
   <nav class="strip" aria-label="Groups">
-    <a href="#memory" data-sev="crit"><span class="n">16</span><span class="l">Memory corruption, crashes, hangs</span></a>
-    <a href="#results" data-sev="high"><span class="n">22</span><span class="l">Wrong results without an error</span></a>
+    <a href="#memory" data-sev="crit"><span class="n">19</span><span class="l">Memory corruption, crashes, hangs</span></a>
+    <a href="#results" data-sev="high"><span class="n">29</span><span class="l">Wrong results without an error</span></a>
     <a href="#functions" data-sev="high"><span class="n">8</span><span class="l">User functions and the interpreter</span></a>
-    <a href="#features" data-sev="med"><span class="n">7</span><span class="l">Missing or refused features</span></a>
-    <a href="#leaks" data-sev="med"><span class="n">8</span><span class="l">Leaks, editor and workspace</span></a>
+    <a href="#features" data-sev="med"><span class="n">8</span><span class="l">Missing or refused features</span></a>
+    <a href="#leaks" data-sev="med"><span class="n">10</span><span class="l">Leaks, editor and workspace</span></a>
   </nav>
 
   <section id="memory">
     <div class="sec-head">
-      <h2>Memory corruption, crashes and hangs <span class="count">16 headline items</span></h2>
+      <h2>Memory corruption, crashes and hangs <span class="count">19 headline items</span></h2>
       <p>Bugs that write past a heap block, free memory still in use, or stop the program. On a 1987 Mac with no memory protection, any of these can take down the whole machine.</p>
     </div>
     <ol class="bugs">
@@ -155,12 +155,21 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="crit"><h3>Failed allocations write to low memory</h3>
         <p>Creating a workspace doesn’t check two <code>NewHandle</code> calls and clears 12 bytes through the result. On failure that zeroes low memory $4–$F, part of the 68000 exception vectors.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 NewWorkspaceTask $50700</span></div></li>
+      <li class="bug" data-sev="crit"><h3><code>⌽</code> of a scalar writes past its value</h3>
+        <p>Reverse has no rank-0 case: it takes the “last axis length” from the first shape slot, which for a scalar is the data itself. <span class="ex">⌽5</span> reverses 5 elements inside a 1-element block.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 17 PrimReverse $110DFC, PrimReverseFirst</span></div></li>
+      <li class="bug" data-sev="crit"><h3><code>↑</code> on bitmaps uses a GrafPort outside its stack frame</h3>
+        <p>The 108-byte port sits at A6−$100…−$95, but the frame is only $94 bytes. The QuickDraw calls that open, clear and close it push their arguments and stack frames on top of it while it is in use.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 28 PrimDyadicTake $1C03BA</span></div></li>
+      <li class="bug" data-sev="crit"><h3><code>?B</code> frees its argument while it is still on the stack</h3>
+        <p>For a negative element, roll disposes its working copy, which for a temporary argument (<span class="ex">?¯1+0</span>) is the value still on the value stack, locked, and later disposed again.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 19 MonRoll $131A60</span></div></li>
     </ol>
   </section>
 
   <section id="results">
     <div class="sec-head">
-      <h2>Wrong results without an error <span class="count">22 headline items</span></h2>
+      <h2>Wrong results without an error <span class="count">29 headline items</span></h2>
       <p>Expressions that quietly return the wrong answer. Several concern <code>⎕CT</code>, which MacAPL uses as an absolute tolerance (default ≈ 1.42×10⁻¹⁴), not the relative one APL defines.</p>
     </div>
     <ol class="bugs">
@@ -192,8 +201,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <p>The copy loop is only right for the last axis. Two 2×3 matrices give a 4×3 result whose data is interleaved; <span class="ex">M⍪V</span> reads <code>V</code>’s first element as a dimension.</p>
         <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 40 CatenateAlongAxis</span></div></li>
       <li class="bug" data-sev="high"><h3><code>⊖</code> rotates along the last axis</h3>
-        <p>First-axis rotate behaves like <code>⌽</code>.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 17 PrimDyadicRotateFirst</span></div></li>
+        <p>First-axis rotate only checks that <code>A</code> is a scalar or vector and then runs <code>⌽</code>’s code, so <span class="ex">1⊖M</span> rotates each row.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 17 PrimDyadicRotateFirst $11083E</span></div></li>
       <li class="bug" data-sev="high"><h3>Integer <code>+</code> and <code>-</code> wrap</h3>
         <p><span class="ex">2147483647+1</span> gives <span class="ex">¯2147483648</span>: there’s no overflow test and no switch to floating point.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 27 ScalarKernelAdd $1B0098, CODE 32 Subtract</span></div></li>
@@ -230,6 +239,27 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="high"><h3>Function text loses blanks and quotes when printed</h3>
         <p><span class="ex">1 F 2</span> can print as <span class="ex">1F 2</span>, embedded quotes aren’t doubled, and numeric constants lose precision to <code>⎕PP</code>.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 45 PrintFunctionLine</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>float = int</code> is always 0</h3>
+        <p>With a float on the left and an integer on the right, the two tolerance tests are reversed, so they can never both hold: <span class="ex">(6÷2)=3</span> and <span class="ex">1.0=1</span> give 0, and <code>≠</code> gives 1. <span class="ex">3=6÷2</span> works.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 33 DyEqual $2103D4/$210422, DyNotEqual</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>↓</code> drops from the wrong end</h3>
+        <p>The start offset counts only negative drop counts. <span class="ex">2↓1 2 3 4 5</span> gives <span class="ex">1 2 3</span>, and <span class="ex">¯2↓1 2 3 4 5</span> starts copying two elements before the data. Only <code>0↓</code> is right.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 28 PrimDyadicDrop $1C0A16</span></div></li>
+      <li class="bug" data-sev="high"><h3>Inner product folds left to right</h3>
+        <p><code>f.g</code> keeps the running result as <code>f</code>’s left argument, computing <code>((p₀ f p₁) f p₂)</code> instead of APL’s right-to-left fold. <span class="ex">1 2 3-.×1 1 1</span> gives ¯4 instead of 2.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 26 OpInnerProduct $1A0522</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⌈</code> of a negative whole number is one too high</h3>
+        <p>For negative floats ceiling truncates <code>x+⎕CT</code> toward zero, so <span class="ex">⌈¯2.0</span> gives ¯1 and <span class="ex">⌈¯1.0</span> gives 0.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 19 MonCeiling $1303AA</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>~</code> on short bit vectors returns garbage</h3>
+        <p>Not complements whole longs, but a one-row bitmap up to 16 wide has only one 16-bit word, so nothing is complemented and the uncleared result is returned: <span class="ex">~(1 2 3=1 5 3)</span>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 20 PrimMonadicNot $143A9A</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>\</code> with floats fills with garbage</h3>
+        <p>The fill element is copied from 4 bytes below where the zero was stored, so <span class="ex">1 0 1\1.5 2.5</span> has a garbage middle element.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 39 PrimExpand $270832</span></div></li>
+      <li class="bug" data-sev="high"><h3>Reducing an empty array</h3>
+        <p><span class="ex">+/⍳0</span> gives an empty vector instead of 0, and <span class="ex">+/3 0⍴0</span> gives a vector whose header claims 3 elements with no data.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 25 OpReduce $1903C2</span></div></li>
     </ol>
   </section>
 
@@ -268,7 +298,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="features">
     <div class="sec-head">
-      <h2>Missing or refused features <span class="count">7 headline items</span></h2>
+      <h2>Missing or refused features <span class="count">8 headline items</span></h2>
       <p>Things the parser or the documentation promise that the code doesn’t deliver, usually with a misleading error.</p>
     </div>
     <ol class="bugs">
@@ -293,12 +323,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="med"><h3>System-variable ranges differ from the manual</h3>
         <p><code>⎕PP</code> accepts 4–19 (manual 3–19), <code>⎕PW</code> 0–120 (manual 12–255), and <code>⎕NC</code> never returns 1 for labels.</p>
         <div class="meta"><span class="pill code">code</span><span class="where">CODE 23 set hooks</span></div></li>
+      <li class="bug" data-sev="med"><h3>Copy Objects… copies nothing</h3>
+        <p>The dialog lists the <em>current</em> workspace’s names instead of the chosen file’s, always draws “(empty list)”, and on OK returns without copying.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 14 CmdCopyObjects $E0FBA</span></div></li>
     </ol>
   </section>
 
   <section id="leaks">
     <div class="sec-head">
-      <h2>Leaks, the editor and workspaces <span class="count">8 headline items</span></h2>
+      <h2>Leaks, the editor and workspaces <span class="count">10 headline items</span></h2>
       <p>Memory that’s never returned, and object-editor and workspace bugs that show up with more than one workspace open.</p>
     </div>
     <ol class="bugs">
@@ -326,11 +359,17 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="med"><h3>A failed new workspace stays half built</h3>
         <p>An error while creating the 48 system names returns at once, leaving the slot and its window in use.</p>
         <div class="meta"><span class="pill code">code</span><span class="where">CODE 43 NewWorkspace</span></div></li>
+      <li class="bug" data-sev="med"><h3><code>⎕STOP</code> and <code>⎕TRACE</code> unlock the wrong handle</h3>
+        <p>They lock the name and unlock another handle, so the name stays locked; a VALUE ERROR still pops the arguments and pushes a result.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 SysSTOP $16145C/$1614A2, SysTRACE</span></div></li>
+      <li class="bug" data-sev="med"><h3>Loading a workspace</h3>
+        <p>Every error after the file is opened returns without closing it, and nested arrays come back with the saving session’s stale element handles (the loader has no nested case).</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 44 LoadWorkspaceFile $2C0508, WS_ReadValueTree</span></div></li>
     </ol>
   </section>
 
   <footer>
-    <p class="fine">This page lists the 61 items with the most user-visible impact. The full table of 127 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 74 items with the most user-visible impact. The full table of 148 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>
