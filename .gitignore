@@ -4,3 +4,6 @@
 # macOS / local tooling
 .DS_Store
 .claude/
+# Python build output
+__pycache__/
+*.pyc
