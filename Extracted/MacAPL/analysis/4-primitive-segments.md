@@ -376,5 +376,5 @@ JT178 (CODE 16) also returns 17 for type 6. That affects the compress/expand lef
 - Is the drop offset really inverted? This needs a run or emulation.
 - How much slack JT88 leaves, to judge the reshape overrun.
 - Byte 0xE9 is not in `aplmap.py`. From its behaviour it is dyadic ⍳ (and JT95 maps it to JT192, probably monadic ⍳). It is not clear why 0x5E is also listed as ⍳ in `aplmap.py`.
-- What exactly type 6 vs type 10 are; the "$W…" names suggest type 9 is a window object.
+- ~~Type 6 vs type 10~~: 6 is a nested array of handles, 10 the value stack; 9 is the workspace root, not a window.
 - The precise mapping of the negative circle selectors to the CODE 1 helpers JT3, JT21, JT30, JT36, JT37.

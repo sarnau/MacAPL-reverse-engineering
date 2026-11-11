@@ -799,7 +799,7 @@ The unnamed internal SANE entries are:
 **Interrupts (Cmd-.)** [V]:
 - Commands item 2 "Interrupt Execution" (key `.`) makes JT57 return 13 (CODE 4 $03F0). JT1 passes it through. InterpStep stores it, and the next step calls JT54, which unwinds, prints "Attention Signaled" and runs `⎕ALX` (or `⎕ELX`).
 - Interrupts are polled once per micro-step, so even a tight APL loop can be interrupted.
-- A `networkEvt` (9) also returns 13. That looks odd; perhaps it is a hook for the shared-variable network [I].
+- Event code **9** also returns 13 (jump table at `$1286C`). Code 9 is unused by the Event Manager; the real `networkEvt` is 10, and MacAPL ignores it. Nothing in MacAPL calls `PostEvent`, so event 9 is an interrupt hook for an outside program [V code].
 
 **Multitasking** [V]: up to 4 workspaces execute concurrently, round robin, one micro-step each. Input, `⎕DL` and edit waits all cooperate (see section 1).
 
@@ -829,10 +829,10 @@ The unnamed internal SANE entries are:
 
 1. Is 0xE9 really `⍳` (glyph check)? What are 0xE4 and 0xE7?
 2. The `⍝` case at $1710 skips back to a matching 0xC7, yet JT170 stops tokenizing at 0xC7. Which path produces an embedded pair? Similarly, the `@` (0x40) filler: who emits it?
-3. Dyadic `;` (JT225) is reachable from JT93, but the line scanner always turns 0x3B into an FFCC marker. When is JT225 used (mixed output `A;B` from another path)?
-4. Why does `networkEvt` raise Attention (13)?
-5. ~~Low-memory `$29E` and `$282`~~: `$29E` is `Key1Trans`; what byte +2 means is still open. `$282` is named `SwitcherGlobals` [inferred].
-6. Types 4, 7, 9, 10, 12 and 14 need confirming by the CODE 5 / CODE 16 groups.
+3. ~~Dyadic `;` (JT225)~~: unreachable; `CallDyadicPrim` never sees `;` (ANALYSIS.md §9, `BuildIndexList_Dead`).
+4. ~~Why does `networkEvt` raise Attention?~~ It doesn't: event code 9 (unused by the system) does, and `networkEvt` (10) is ignored.
+5. ~~Low-memory `$29E` and `$282`~~: `$29E` is `Key1Trans`; what byte +2 means is still open. `$282` (`SwitcherGlobals`) is read only by `SetSwitcherBackground` (`$10A26`), which has no callers.
+6. ~~Types 4, 7, 9, 10, 12 and 14~~: confirmed (tByteBool, symbol table, workspace root, value stack, PICT, picture bits; see the `APLType` enum).
 7. The `JT94` index → `⎕`-name mapping. Only 17–20 (`⎕`/`⍞`) and 31 (`⎕DL`) are tied down here.
 8. What is the end-of-line switch for codes FFCD, FFCE, FFD7 and FFE2 ($2176) defending against? It looks unreachable, because the tokenizer checks bracket balance.
 9. Frame byte A for code −1 frames: JT54 sets it to 0. InterpStep sets it to the value depth. Is it used?

@@ -425,7 +425,37 @@ APLError __consulair QuadQuad_Get(APLValueHandle value)
 
 
 // ==== QuadQuad_Set @ 0017055a  size 76  callers: jt_QuadQuad_Set
-// decompile failed: Low-level Error: Could not finish collapsing block structure
+
+/* assign quad (quad <- X): push X, DisplayValueLine (print it and end the line), PopValue it back
+    into the parameter's frame slot (result ignored), return the display error. The caller
+   (CallSystemName) still
+    owns X. [JT253] The bra at $1705A4 carries a RETURN flow override so that the decompiler can
+   structure it. */
+
+APLError __consulair QuadQuad_Set(APLValueHandle value)
+
+{
+  APLError AVar1;
+  APLError err;
+  APLValueHandle valueSlot;
+  undefined *savedA5;
+  undefined *frameMarker;
+  
+  frameMarker = (undefined *)((int)register_SP + -4);
+  savedA5 = &A5;
+  valueSlot = value;
+  AVar1 = PushValue(value);
+  if (AVar1 == errNone) {
+    AVar1 = DisplayValueLine();
+    PopValue(&valueSlot);
+    if (AVar1 == errNone) {
+      return errNone;
+    }
+  }
+  return AVar1;
+}
+
+
 // ==== QuadQuoteQuad_Get @ 001705a6  size 92  callers: jt_QuadQuoteQuad_Get
 
 /* read ⍞: character input / output [JT282; via CallSystemName] */

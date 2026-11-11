@@ -788,7 +788,7 @@ Low memory used: `$944` PrintErr, `$946` PrintVars (bDocLoop), `$100` MonkeyLive
 
 ## 7. Open questions
 - Exactly what CODE 47 contains: it must implement `JT333`/`JT334` and is presumably shipped inside the "MacAPL Key" file. Confirming this needs a full copy.
-- `JT55`: the meaning of low-memory `$29E` + 2.
+- `JT55`: the meaning of the byte at `Key1Trans+2` (`$29E` holds the translator's address). Nothing in the release installs a translator, so it is probably a flag of a separately supplied APL keyboard translator.
 - The precise meaning of value flags +4 bits $08/$04/$02/$01, +5 bits, and the +$E short. +$E looks like a "suspended/shadowed" count.
 - Task fields +$D4..+$DD (probably file info: vRefNum, version), and the user-rect layout at +$11E.
 - Who performs the actual object copy after the `JT164` dialog. The CODE 14 tail after `ModalDialog` uses `LGetCell` and the Protected state, but the copy call itself was not traced.

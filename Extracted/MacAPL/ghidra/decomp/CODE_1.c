@@ -26,6 +26,16 @@ void __consulair START(void)
 // ==== __GetGlobals @ 00010034  size 218  callers: START
 
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* Consulair start-up: build the A5 world from CODE 255 (the global-initialisation resource; none ->
+   return).
+    Header words: flags (low 7 bits), size above A5, size below A5. Flags & $E: the globals get
+   their own NewPtr block
+    (A5 then points into it) instead of the Segment Loader's A5 world. The globals are zeroed, then
+   8-byte records
+    are applied: kind (bits 2..7 of byte 0: 0 absolute value, 1 an A5-relative address, else an
+   address in CODE 1),
+    width (bits 0..1: byte, word, long), A5 offset (word), value (long). Releases CODE 255; returns
+   A5 in A1..A4. */
 
 void __consulair __GetGlobals(void)
 
@@ -152,6 +162,12 @@ void __consulair_sig Signal(int code)
 
 
 // ==== localSignal @ 00010120  size 16  callers: 
+
+/* Part of Signal (longjmp): a normal frame holds its own A6 at -4(A6) (every prologue does move.l
+   A6,-4(A6)),
+    so keep unwinding; a CatchSignal frame holds the resume address there: restore SP from -8(A6)
+   and jump to it
+    with the code in A0/D0. */
 
 void __consulair localSignal(void)
 
@@ -594,6 +610,8 @@ int __consulair_fp _CP2I(longlong *x)
 
 // ==== X2CM @ 000102de  size 8  callers: 
 
+/* SANE: extended -> char: X2L_COMMON with limit $7F (out of range gives $80). */
+
 void __consulair X2CM(void)
 
 {
@@ -631,6 +649,8 @@ void __consulair X2CM(void)
 
 
 // ==== X2IM @ 000102e6  size 8  callers: 
+
+/* SANE: extended -> short: X2L_COMMON with limit $7FFF (out of range gives $8000). */
 
 void __consulair X2IM(void)
 
@@ -711,6 +731,12 @@ int __consulair_fp _CP2L(longlong *x)
 
 
 // ==== X2LM @ 000102f2  size 80  callers: 
+
+/* SANE: extended -> long (X2L_COMMON, limit 0 = none): convert the source with opword D7, FOTTI
+   (truncate),
+    FX2L. With a limit, a result outside -limit-1..limit becomes limit+1 ($80/$8000) and 'invalid'
+   is signalled
+    through Pack4 opword 1 (SetEnvironment, not SetException: it also resets rounding and halts). */
 
 void __consulair X2LM(void)
 
@@ -1165,6 +1191,11 @@ uint __consulair_fp _CP2U(longlong *x)
 
 // ==== X2U_X @ 00010394  size 52  callers: 
 
+/* SANE: extended -> unsigned long: FOTTI, then FOREM by FLOAT232 (2^32), which leaves -2^31..2^31;
+   +2^31
+    (exponent $401E) gets its sign bit set so that FX2L gives $80000000. Then FX2L: the bits are the
+   value mod 2^32. */
+
 undefined4 __consulair X2U_X(void)
 
 {
@@ -1299,6 +1330,9 @@ uint __consulair_fp _X2U(extended80 *x)
 
 // ==== _CP2B @ 000103ee  size 4  callers: 
 
+/* SANE: compare a comp with 0 (opword $3008, falls into X2B_COMMON); result only in the condition
+   codes. */
+
 void __consulair _CP2B(void)
 
 {
@@ -1308,6 +1342,9 @@ void __consulair _CP2B(void)
 
 
 // ==== X2B_COMMON @ 000103f2  size 12  callers: 
+
+/* SANE: FOCMP *A0 with 0.0 using opword D7; the result is only in the condition codes (used by
+   _F2B/_D2B/_X2B). */
 
 void __consulair X2B_COMMON(void)
 
@@ -1319,6 +1356,8 @@ void __consulair X2B_COMMON(void)
 
 // ==== _F2B @ 000103fe  size 6  callers: 
 
+/* SANE: compare a float with 0 (opword $1008); result only in the condition codes. */
+
 void __consulair _F2B(void)
 
 {
@@ -1328,6 +1367,8 @@ void __consulair _F2B(void)
 
 
 // ==== _D2B @ 00010404  size 6  callers: 
+
+/* SANE: compare a double with 0 (opword $0808); result only in the condition codes. */
 
 void __consulair _D2B(void)
 
@@ -1637,6 +1678,9 @@ void __consulair_fp _NEGCP(longlong *src,longlong *dst)
 
 // ==== _NEG_COMMON @ 00010466  size 14  callers: 
 
+/* SANE: *A1 = -*A0: convert/copy with opword D7, then flip the sign bit of the destination (used by
+   _NEGD/_NEGF/_NEGX). */
+
 void __consulair _NEG_COMMON(void)
 
 {
@@ -1694,6 +1738,10 @@ void __consulair_fp _NEGX(extended80 *src,extended80 *dst)
 
 
 // ==== str2dec @ 00010486  size 24  callers: ParseNumericLiteral,str2dec
+
+/* SANE str2dec glue (s, &index, &decimal, &validPrefix in D0..D3): calls str2decScan, then widens
+   the decimal
+    record's sign byte to the C short. */
 
 void __consulair str2dec(void)
 
@@ -2853,6 +2901,10 @@ void __consulair SetSwitcherBackground(int inBackground)
 
 // ==== main @ 00010a66  size 72  callers: START
 
+/* main: ApplLimit -= $3000 (12 KB more stack); MoreMasters 15 times (gMasterCount used as the loop
+   counter,
+    64 to 960 step 64); InitApplication; gLastError = 0, gCurItem = 0; then InterpStep forever. */
+
 void __consulair main(void)
 
 {
@@ -3884,7 +3936,15 @@ APLError __consulair CollectIndexList(void)
 
 // ==== DoOneEvent @ 00012624  size 602  callers: DisplayValue,DoOneEvent,DumpSymbolTable,InterpStep
 
-/* Cursor/idle, GetNextEvent, dispatch; returns an error (13 = interrupt) [high; A_core] */
+/* One event: SystemTask, idle the front window's TextEdit and set the cursor, then
+   GetNextEvent(everyEvent).
+    Dispatch (table at $1286C): mouseDown, keyDown, autoKey (not with Cmd), updateEvt, diskEvt,
+   activateEvt, driverEvt,
+    app4Evt (suspend/resume). Event code 9, unused by the Event Manager, returns errAttention (13):
+   an interrupt hook
+    for an outside program (nothing here calls PostEvent). networkEvt (10) and the app events are
+   ignored.
+    Returns the handler's error; restores the port, gCurTask and gCurEdit. */
 
 APLError __consulair DoOneEvent(void)
 
@@ -4637,8 +4697,13 @@ void __consulair QuitApp(void)
 
 // ==== SetKey1TransFlag @ 00013684  size 24  callers: CmdQuit,QuitApp,SetKey1TransFlag
 
-/* byte (Key1Trans)+2 := $FF; called by QuitApp before ExitToShell. Purpose unknown: probably a flag
-   in an installed (APL) keyboard translator, which a ROM translator would ignore [inferred] */
+/* byte (Key1Trans)+2 := $FF; called by QuitApp/CmdQuit before ExitToShell. ClearKey1TransFlag
+   clears it on
+    start-up, activate and every event. Key1Trans ($29E) is the keyboard translator: in ROM the
+   write is ignored,
+    with the System file's RAM translator it patches that code. Nothing in the release installs a
+   translator, so it is
+    presumably a flag of a separately supplied APL keyboard translator [open]. */
 
 void __consulair SetKey1TransFlag(void)
 

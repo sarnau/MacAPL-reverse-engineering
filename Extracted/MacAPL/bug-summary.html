@@ -85,7 +85,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>154 findings</strong> in total, every one checked instruction by instruction in the 68000 code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>155 findings</strong> in total, every one checked instruction by instruction in the 68000 code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
@@ -261,7 +261,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="functions">
     <div class="sec-head">
-      <h2>User functions and the interpreter <span class="count">8 headline items</span></h2>
+      <h2>User functions and the interpreter <span class="count">9 headline items</span></h2>
       <p>Defined functions don’t behave the way APL specifies once they get longer, recursive or suspended.</p>
     </div>
     <ol class="bugs">
@@ -283,6 +283,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="high"><h3>A stop on line 1 skips argument binding</h3>
         <p>With <code>⎕STOP</code> on line 1, the function is suspended before its arguments are bound.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $11500</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>→N</code> checks the wrong line’s stop, and reads past the function</h3>
+        <p>After a branch, the <code>⎕STOP</code> test looks at line N−1, so a stop on line N is missed. N isn’t range-checked, so the usual exit <span class="ex">→100</span> reads a handle from beyond the function: a crash or a spurious STOP POINT.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 21 PrimBranch $151BAA</span></div></li>
       <li class="bug" data-sev="high"><h3>Header and matrix quirks in the function compiler</h3>
         <p>A fourth header name silently drops the first. In a <code>⎕FX</code> matrix, an all-blank row merges every later row into one line.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 CompileFunctionText</span></div></li>
@@ -365,7 +368,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </section>
 
   <footer>
-    <p class="fine">This page lists the 73 items with the most user-visible impact. The full table of 154 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 74 items with the most user-visible impact. The full table of 155 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>

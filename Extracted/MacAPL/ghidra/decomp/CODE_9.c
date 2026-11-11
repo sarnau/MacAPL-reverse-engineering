@@ -298,9 +298,13 @@ void __consulair LDisposeGlue(void)
 }
 
 
-// ==== FUN_0009019a @ 0009019a  size 18  callers: 
+// ==== LAddColumnGlue @ 0009019a  size 18  callers: 
 
-undefined2 FUN_0009019a(void)
+/* List Manager glue: LAddColumn(count D0, colNum D1, lHandle D2) via Pack0 selector 4; returns the
+   column.
+    Unreferenced. */
+
+undefined2 LAddColumnGlue(void)
 
 {
   __m68k_trap(0xa9e7);

@@ -944,7 +944,22 @@ APLError __consulair BuildIndexList_Dead(void)
 
 // ==== PrimBranch @ 00151a24  size 438  callers: PrimBranch
 
-/* →B [high; B_objects] */
+/* branch B (JT224): an empty B is a no-op. Otherwise N = the first element (ObjToInteger); from
+   immediate
+    execution it resumes the suspended function below; it stores N as the frame's line (code = low
+   word of N),
+    sets a = 1 (entered by branch) and TF_NO_RESULT_DISPLAY, and returns errStopPoint when that
+   line's stop bit is set.
+    BUG: function elements are [0] locals, [1] header, [k+1] line k (SysSTOP uses (k+2)*4+$10,
+   InterpStep code+1),
+    but this reads element N ((N+1)*4+$10, $151BAA-$151BC0) = line N-1. InterpStep skips its own
+   stop test for
+    branched lines (a == 1), so after ->N a stop on line N is missed and one on line N-1 fires.
+    BUG: N is not range-checked: N above the line count + 1 (the usual ->100 exit) or negative reads
+   a long past the
+    element array and dereferences it as a handle: an address error on an odd value, else a random
+   STOP POINT.
+    B and its integer copy are never disposed. */
 
 APLError __consulair PrimBranch(void)
 

@@ -42,6 +42,9 @@ runs the scripts in tools/ghidra/ in this order:
   MacAPLBugComments comments for the 41 routines whose bugs the locals pass found (set in full)
   MacAPLLocals2*  the remaining stack locals: Runtime (C/SANE glue), UI, Values (value stack, conversions,
                   primitives), System (system names, workspaces, network)
+  MacAPLRuntimeComments comments for the last uncommented routines (C start-up, SANE glue, LAddColumnGlue)
+  MacAPLOpenQuestions comments for the settled open questions (→N stop bit, event 9, task flags, Key1Trans)
+                  and the flow override that lets QuadQuad_Set decompile
   MacAPLPrims     primitives and conversions analysed one by one (PrimReshape, ObjToPackedBool, ObjToByteBool, ObjToInteger, ObjToFloatInPlace, CatenateAlongAxis, CatenateBitMatrices, PrimCatenate/PrimCatenateFirst, CallDyadicPrim, ScalarDyadic/SelectScalarKernel, DyEqual, ScalarKernelLess, circle, DyLogarithm, DyPower, MonFactorial, MonReciprocal, QuadQuad_Set)
 with auto-analysis in between ("Non-Returning Functions - Discovered" and
 "Shared Return Calls" are turned off).
@@ -113,4 +116,6 @@ for g in ('Math', 'Bool', 'Kernels', 'Struct', 'Misc'):
 script('MacAPLBugComments')
 for g in ('Runtime', 'UI', 'Values', 'System'):
     script('MacAPLLocals2' + g)
+script('MacAPLRuntimeComments')
+script('MacAPLOpenQuestions')
 print(call('save_program', None, PROG))

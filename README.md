@@ -7,7 +7,7 @@ The repository holds:
 - every resource extracted from it;
 - an annotated disassembly;
 - a fully typed and commented Ghidra project, with the scripts that rebuild it;
-- a written analysis of how the interpreter works and of 154 bugs found along the way.
+- a written analysis of how the interpreter works and of 155 bugs found along the way.
 
 ## Start here
 
@@ -66,7 +66,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-154 findings, every one checked instruction by instruction in the 68000 code. A few examples:
+155 findings, every one checked instruction by instruction in the 68000 code. A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.
@@ -82,7 +82,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
   - `V=0` builds a broken bitmap.
   - Assigning a nested value frees its elements.
   - `⌽5` writes past its value, and `↑` on bitmaps uses a GrafPort outside its stack frame.
-- **The interpreter.** Functions of 128+ lines return after line 1, recursion doesn't work, and errors discard the operands of suspended lines.
+- **The interpreter.** Functions of 128+ lines return after line 1, recursion doesn't work, errors discard the operands of suspended lines, and `→N` tests line N−1's stop bit and reads past the function when N is large (`→100`).
 
 None of this has been run in an emulator yet. Entries marked *inferred* have their mechanism confirmed in the code, but the visible effect has not been observed.
 

@@ -122,7 +122,7 @@ Results are written with JT85. Inputs may be int, float (tested against 0/1 usin
 | **JT222 $0774** `name←V` [V] | Args: name pointer and length. A one-char name ⍞ (0xB2) goes to JT329 output; ⎕ (0xC2) goes to JT327. Lookup uses JT65 (10 = not found). If found: a **locked object (0x20) is silently ignored (returns 0)**; a function (type 8) → 6; a system id → JT94 hook. Assigning to the variable shown in the picture window (A5-$462) invalidates that window, or closes it if the new value is not a bitmap. If not found: the name length must be 1..255 (else **23**); it creates a type-0 object (JT78) and inserts it into the symbol table (JT84). Finally JT179 copies the value in and task flag +$198 |= 0x40 is set. |
 | **JT221 $0A56** `name[I]←V` [V] | ⎕/⍞ → 7. It looks the name up and runs the JT94 hook. It unifies the value and target types using the CODE 16 converters (int↔float↔byte-bool↔bitmap; else 12). It checks the index like JT223 and that the value is a scalar or has a matching count (9). It writes with BlockMove, or with JT79/JT85 for bitmaps. It then refreshes the picture window if this variable is the one displayed, and calls the system-variable hook. |
 | **JT225 $1882** `;` [V] | Builds or extends the index list. If item 1 is already a temporary type-6 vector, a deep copy of item 0 is appended to it. Otherwise a new 2-element type-6 vector (item 0, item 1) is created. |
-| **JT224 $1A24** `→B` [V] | An empty B is a no-op. Otherwise it takes the first integer as the target line, writes it into the current SI item (A5-$1258, code word at A5-$1254) and sets task flag 0x80 (branch). If the target line object has +5 bit 3 set (⎕STOP), it returns **32** (⎕STOP point reached). |
+| **JT224 $1A24** `→B` [V] | An empty B is a no-op. Otherwise it takes the first integer as the target line, writes it into the current SI item (A5-$1258, code word at A5-$1254) and sets task flag 0x80 (branch). If the target line object has +5 bit 3 set (⎕STOP), it returns **32** (⎕STOP point reached). **Bug:** it reads element N, which is line N−1, and doesn't range-check N. |
 | **JT220 $1BDA** naked `→` [V] | Called from CODE 1 when the line is just `→`. It unwinds SI items and operand-stack entries back to the last suspended function frame. |
 | FUN_00151cf4 / FUN_00151d02 | return 17. Unreferenced. |
 
@@ -457,8 +457,8 @@ JT83/JT76 call JT158 on task+$12E when code > −10 [V]. That is probably a ⎕S
 
 1. The exact layout of function element [1] (header names), and the second long of the 8-byte symbol-table entry (hash, link or value?). Needs CODE 5 JT65/JT84/JT77.
 2. The meaning of object flag 0x08: it is set on locals, labels and system names. Is it "not saved / not expungeable"?
-3. JT224 tests element `[N]` where JT227 uses `[N+1]` for line N. It is unclear whether the →N bookkeeping in JT75 compensates, or whether this is an off-by-one in the ⎕STOP check.
-4. The meaning of task flags +$198 bit 0x40 and bit 0x04.
+3. ~~JT224 tests element `[N]` where JT227 uses `[N+1]`~~: an off-by-one. InterpStep's own stop test (element `code+1`, `$1225A`) is skipped for branched-to lines, so `→N` checks line N−1's stop bit, and N is not range-checked first (ANALYSIS.md §9).
+4. Task flags +$198: 0x40 is `TF_MODIFIED`, 0x04 `TF_LINE_PENDING`; 0x01 and 0x02 are never used, and 0x08 is only cleared (`NewWorkspaceTask` `$50A9E`).
 5. SI codes −0x16, −0x17, −0x1E (used in CODE 1) and the scheduler's handling of 0xFFC4.
 6. Whether a user-visible path leads to type 12 objects (workspace load?), since clipboard reads produce type 14.
 7. The ⎕CT range constants at `$17124A`: the lower bound is 0, but whether the test is `0≤ct<1` was not fully decoded from the SANE compare sequence.

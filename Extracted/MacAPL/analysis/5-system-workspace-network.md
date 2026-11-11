@@ -328,7 +328,7 @@ Pointers are fixed up by position (the stored old handle is only a consistency c
 - No copy protection or serial check was seen in these segments.
 
 ## 7. Open questions
-- Meaning of value flag bits +4 0x08/0x10/0x40 and +5 0x01/0x02. Type 9 and type 11 (12-byte elements, possibly the token/stack item from JT66).
+- Meaning of value flag bits +4 0x08/0x10/0x40 and +5 0x01/0x02. (Types 9 and 11 are settled: the workspace root and the 12-byte control stack.)
 - Whether the root object (task+0) is type 7 or type 8. JT64 uses root+0x1C as the operand stack, and JT65 falls back to `*(root+0x14)`.
 - The remaining 24 bytes of the 26-byte file header (written by the missing saver).
 - ⎕PICT words 5/6 (defaults 0, 2): possibly the movie frame delay.
