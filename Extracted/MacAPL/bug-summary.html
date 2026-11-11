@@ -85,16 +85,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>154 findings</strong> in total: 91 confirmed instruction by instruction in the 68000 code, the rest read from the decompiled code or found in a single pass over the asm. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>154 findings</strong> in total, every one checked instruction by instruction in the 68000 code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
-      <li><span class="pill code">code</span> read from the decompiled code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
     </ul>
   </header>
 
   <nav class="strip" aria-label="Groups">
-    <a href="#memory" data-sev="crit"><span class="n">19</span><span class="l">Memory corruption, crashes, hangs</span></a>
+    <a href="#memory" data-sev="crit"><span class="n">18</span><span class="l">Memory corruption, crashes, hangs</span></a>
     <a href="#results" data-sev="high"><span class="n">29</span><span class="l">Wrong results without an error</span></a>
     <a href="#functions" data-sev="high"><span class="n">8</span><span class="l">User functions and the interpreter</span></a>
     <a href="#features" data-sev="med"><span class="n">8</span><span class="l">Missing or refused features</span></a>
@@ -103,7 +102,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="memory">
     <div class="sec-head">
-      <h2>Memory corruption, crashes and hangs <span class="count">19 headline items</span></h2>
+      <h2>Memory corruption, crashes and hangs <span class="count">18 headline items</span></h2>
       <p>Bugs that write past a heap block, free memory still in use, or stop the program. On a 1987 Mac with no memory protection, any of these can take down the whole machine.</p>
     </div>
     <ol class="bugs">
@@ -137,9 +136,6 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="crit"><h3>Converting a picture leaves QuickDraw pointing at a dead port</h3>
         <p>Picture-to-bitmap conversion and bitmap catenation open a private port in a stack frame and close it without restoring the previous one. The next drawing call uses freed stack memory.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 ObjToPackedBool $10200E, CODE 40 CatenateBitMatrices</span></div></li>
-      <li class="bug" data-sev="crit"><h3>File &gt; New with four workspaces open</h3>
-        <p>The slot search leaves the task index at 4, and the menu code shows <code>gTasks[4].window</code>, which lies past the end of the array, without checking the error.</p>
-        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 43 NewWorkspace $2B000C, CODE 4 DoMenuCommand $40160</span></div></li>
       <li class="bug" data-sev="crit"><h3>Ranks of 64 or more overflow the value header</h3>
         <p>Header sizes are computed as <code>(byte)(rank&lt;&lt;2)</code>. A shape vector of 64+ elements given to <code>⍴</code> wraps the header size, and zeroing the shape writes past the block.</p>
         <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 5 NewValue, CODE 42 PrimReshape</span></div></li>
@@ -151,7 +147,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 23 QuadCLIPBOARD_Set / _Get</span></div></li>
       <li class="bug" data-sev="crit"><h3>Long function names hang the error report</h3>
         <p>The caret indent is kept in a Pascal length byte and read back sign-extended. With a name of about 124+ characters it goes negative and the blank loop runs about 2³² times.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 4 ReportAPLError</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 4 ReportAPLError</span></div></li>
       <li class="bug" data-sev="crit"><h3>Failed allocations write to low memory</h3>
         <p>Creating a workspace doesn’t check two <code>NewHandle</code> calls and clears 12 bytes through the result. On failure that zeroes low memory $4–$F, part of the 68000 exception vectors.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 NewWorkspaceTask $50700</span></div></li>
@@ -217,7 +213,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyBinomialInt, IntFactorial</span></div></li>
       <li class="bug" data-sev="high"><h3><code>A*B</code> uses only the low 16 bits of an integer exponent</h3>
         <p>Large integer powers are computed with the exponent truncated.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 18 DyPower</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyPower</span></div></li>
       <li class="bug" data-sev="high"><h3>Strings with doubled quotes are stored wrongly</h3>
         <p><span class="ex">'IT''S'</span> becomes <span class="ex">IT''</span>: the length counts <code>''</code> once, but the raw source bytes are copied.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 TokenizeLine $1010D6</span></div></li>
@@ -259,7 +255,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 39 PrimExpand $270832</span></div></li>
       <li class="bug" data-sev="high"><h3>Reducing an empty array</h3>
         <p><span class="ex">+/⍳0</span> gives an empty vector instead of 0, and <span class="ex">+/3 0⍴0</span> gives a vector whose header claims 3 elements with no data.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 25 OpReduce $1903C2</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 25 OpReduce $1903C2</span></div></li>
     </ol>
   </section>
 
@@ -286,10 +282,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 5 PopValue, CODE 4 ReportAPLError</span></div></li>
       <li class="bug" data-sev="high"><h3>A stop on line 1 skips argument binding</h3>
         <p>With <code>⎕STOP</code> on line 1, the function is suspended before its arguments are bound.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 1 InterpStep $11500</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $11500</span></div></li>
       <li class="bug" data-sev="high"><h3>Header and matrix quirks in the function compiler</h3>
         <p>A fourth header name silently drops the first. In a <code>⎕FX</code> matrix, an all-blank row merges every later row into one line.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 22 CompileFunctionText</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 CompileFunctionText</span></div></li>
       <li class="bug" data-sev="high"><h3>The tokenizer accepts unbalanced brackets</h3>
         <p>Only <code>parens + brackets = 0</code> is checked, so <span class="ex">(1]</span> and <span class="ex">)(</span> pass. A second <code>⍝</code> ends a comment, and <span class="ex">2 E</span> is read as part of a number.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 TokenizeLine $10122A</span></div></li>
@@ -316,16 +312,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 42 PrimReshape</span></div></li>
       <li class="bug" data-sev="med"><h3>Mixed-rank catenation is limited</h3>
         <p>Ranks may differ by one only, and the smaller operand must be a vector.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 40 CatenateAlongAxis</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 40 CatenateAlongAxis</span></div></li>
       <li class="bug" data-sev="med"><h3>Unreadable disks are ignored</h3>
         <p>Disk-inserted events go to an empty handler, so there’s no offer to initialize a disk.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 3 DoDiskEvent $30270</span></div></li>
       <li class="bug" data-sev="med"><h3>System-variable ranges differ from the manual</h3>
         <p><code>⎕PP</code> accepts 4–19 (manual 3–19), <code>⎕PW</code> 0–120 (manual 12–255), and <code>⎕NC</code> never returns 1 for labels.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 23 set hooks</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 23 set hooks</span></div></li>
       <li class="bug" data-sev="med"><h3>Copy Objects… copies nothing</h3>
         <p>The dialog lists the <em>current</em> workspace’s names instead of the chosen file’s, always draws “(empty list)”, and on OK returns without copying.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 14 CmdCopyObjects $E0FBA</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 14 CmdCopyObjects $E0FBA</span></div></li>
     </ol>
   </section>
 
@@ -340,7 +336,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 DisposeValue $50D30</span></div></li>
       <li class="bug" data-sev="med"><h3>Every call with a computed argument leaks it</h3>
         <p>Argument values are copied into the locals but never disposed.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 1 InterpStep $11530</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $11530</span></div></li>
       <li class="bug" data-sev="med"><h3>Failed <code>⎕FX</code> and editor commits leak the function</h3>
         <p>The half-built function value is never disposed on a definition error.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 CompileFunctionText $160B1C</span></div></li>
@@ -349,16 +345,16 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 8 ScalarDyadic $806CC, CODE 21 PrimIndex</span></div></li>
       <li class="bug" data-sev="med"><h3>Closing an editor can commit into another workspace</h3>
         <p>The commit uses whichever workspace the scheduler ran last, not the window’s owner. It either fails or writes the text into another workspace’s variable.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 6 CloseEditWindow, CloseFrontWindow</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 6 CloseEditWindow, CloseFrontWindow</span></div></li>
       <li class="bug" data-sev="med"><h3>Edit Object checks the wrong workspace</h3>
         <p>The one-editor-per-workspace test runs before switching to the front workspace, so a second editor can open or the command beeps.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 14 CmdEditObject $E02D8</span></div></li>
       <li class="bug" data-sev="med"><h3>The editor defines functions in the current scope</h3>
         <p>Unlike <code>⎕FX</code>, it uses dynamic lookup: a name shadowed by a suspended function’s local replaces that local. A failed define closes the window and loses the edit.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 6 CloseEditWindow</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 6 CloseEditWindow</span></div></li>
       <li class="bug" data-sev="med"><h3>A failed new workspace stays half built</h3>
         <p>An error while creating the 48 system names returns at once, leaving the slot and its window in use.</p>
-        <div class="meta"><span class="pill code">code</span><span class="where">CODE 43 NewWorkspace</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 43 NewWorkspace</span></div></li>
       <li class="bug" data-sev="med"><h3><code>⎕STOP</code> and <code>⎕TRACE</code> unlock the wrong handle</h3>
         <p>They lock the name and unlock another handle, so the name stays locked; a VALUE ERROR still pops the arguments and pushes a result.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 SysSTOP $16145C/$1614A2, SysTRACE</span></div></li>
@@ -369,7 +365,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </section>
 
   <footer>
-    <p class="fine">This page lists the 74 items with the most user-visible impact. The full table of 154 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 73 items with the most user-visible impact. The full table of 154 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>

@@ -66,7 +66,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-154 findings. 91 are confirmed instruction by instruction in the 68000 code; the rest were read from the decompiled code or found by a single pass over the asm. A few examples:
+154 findings, every one checked instruction by instruction in the 68000 code. A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.
