@@ -62,18 +62,21 @@ public class MacAPLDeclFix extends GhidraScript {
         // functions where the decompiler infers the wrong argument count: declared from the prologue and the callers
         CategoryPath MACp = new CategoryPath("/MacOS"); DataTypeManager dm = currentProgram.getDataTypeManager();
         DataType ptr = new PointerDataType(ByteDataType.dataType, dm);
+        // the NBP/ATP helpers return the pbCall result / ioResult in D0 (NetOpen tests it); NBP_RegisterName's D0/D1
+        // are the MPP retry interval and count (pb+$1C/$1D), D2 the names-table entry
+        DataType osErr = dm.getDataType(MACp, "OSErr"); if (osErr == null) osErr = ShortDataType.dataType;
         Object[][] manual = {
             {"ReturnZero", new Object[][] {{"unused", IntegerDataType.dataType}}},
             {"RectMinusScrollBars", new Object[][] {{"w", dm.getDataType(MACp, "WindowPtr")}, {"r", new PointerDataType(dm.getDataType(MACp, "Rect"), dm)}}},
             {"ListHasSelection", new Object[][] {{"list", dm.getDataType(MACp, "ListHandle")}}},
-            {"NBP_RegisterName", new Object[][] {{"socket", IntegerDataType.dataType}, {"interval", IntegerDataType.dataType}, {"entry", ptr}}},
-            {"NBP_RemoveName", new Object[][] {{"entityName", ptr}}},
-            {"ATP_OpenSocket", new Object[][] {{"socketOut", ptr}}},
-            {"ATP_CloseSocket", new Object[][] {{"socket", IntegerDataType.dataType}}}};
+            {"NBP_RegisterName", new Object[][] {{"interval", IntegerDataType.dataType}, {"count", IntegerDataType.dataType}, {"nte", ptr}}, osErr},
+            {"NBP_RemoveName", new Object[][] {{"entityName", ptr}}, osErr},
+            {"ATP_OpenSocket", new Object[][] {{"socketOut", ptr}}, osErr},
+            {"ATP_CloseSocket", new Object[][] {{"socket", IntegerDataType.dataType}}, osErr}};
         for (Object[] m : manual) for (Function f : getGlobalFunctions((String) m[0])) {
             List<Variable> ps = new ArrayList<>();
             for (Object[] p : (Object[][]) m[1]) ps.add(new ParameterImpl((String) p[0], (DataType) p[1], currentProgram));
-            DataType rt = f.getReturnType();
+            DataType rt = m.length > 2 ? (DataType) m[2] : f.getReturnType();
             f.updateFunction("__consulair", new ReturnParameterImpl(rt, currentProgram), ps,
                 Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.USER_DEFINED);
         }

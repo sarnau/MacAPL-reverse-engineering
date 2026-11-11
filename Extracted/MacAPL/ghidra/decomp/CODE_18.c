@@ -5,18 +5,18 @@
 int __consulair IntFactorial(int n0)
 
 {
-  int local_14;
-  int local_10;
+  int product;
+  int n;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_14 = 1;
-  local_10 = n0;
-  while (1 < local_10) {
-    local_14 = LMULS(local_10,local_14);
-    local_10 = local_10 + -1;
+  product = 1;
+  n = n0;
+  while (1 < n) {
+    product = LMULS(n,product);
+    n = n + -1;
   }
-  return local_14;
+  return product;
 }
 
 

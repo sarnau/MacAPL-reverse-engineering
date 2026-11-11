@@ -84,38 +84,36 @@ APLError __consulair CloseWorkspace(int n0)
   APLError AVar3;
   int iVar4;
   INTEGER IVar5;
-  Byte aBStack_110 [256];
-  int local_10;
+  APLError err;
+  Str255 title;
+  int taskIndex;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = aBStack_110 + 0x10c;
-  savedA5 = &A5;
-  local_10 = n0;
   iVar4 = LMULS(n0,0x19a);
   if (*(int *)(gTasks[0].windowRecord.port.bkPat.pat + iVar4 + -0x24) == 0) {
     return errNone;
   }
-  iVar4 = LMULS(local_10,0x19a);
+  iVar4 = LMULS(n0,0x19a);
   if (-1 < *(int *)(gTasks[0].wsName + iVar4 + 0x4c)) {
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     CloseEditWindow(*(int *)(gTasks[0].wsName + iVar4 + 0x4c));
   }
-  iVar4 = LMULS(local_10,0x19a);
+  iVar4 = LMULS(n0,0x19a);
   if (*(int *)(gTasks[0].wsName + iVar4 + 0x50) != 0) {
     HideSIWindow();
   }
-  if ((gNoKeyFile == 0) &&
-     (iVar4 = LMULS(local_10,0x19a), (gTasks[0].wsName[iVar4 + 0xba] & 0x40) != 0)) {
+  if ((gNoKeyFile == 0) && (iVar4 = LMULS(n0,0x19a), (gTasks[0].wsName[iVar4 + 0xba] & 0x40) != 0))
+  {
     bVar2 = true;
   }
   else {
     bVar2 = false;
   }
   if (bVar2) {
-    iVar4 = LMULS(local_10,0x19a);
-    _GetWTitle(*(WindowPtr *)(gTasks[0].windowRecord.port.bkPat.pat + iVar4 + -0x24),aBStack_110);
-    _ParamText(aBStack_110,&strEmptyP_6074A,&strEmptyP_6074A,&strEmptyP_6074A);
+    iVar4 = LMULS(n0,0x19a);
+    _GetWTitle(*(WindowPtr *)(gTasks[0].windowRecord.port.bkPat.pat + iVar4 + -0x24),title);
+    _ParamText(title,&strEmptyP_6074A,&strEmptyP_6074A,&strEmptyP_6074A);
     _InitCursor();
     IVar5 = _Alert(0x146,(ModalFilterUPP)0x0);
     if (IVar5 == 1) {
@@ -130,32 +128,32 @@ APLError __consulair CloseWorkspace(int n0)
     }
   }
   SetWatchCursor();
-  iVar4 = LMULS(local_10,0x19a);
+  iVar4 = LMULS(n0,0x19a);
   AVar3 = DisposeValue(*(APLValueHandle *)((int)(&gTasks[0].windowRecord.port.bkPat + -5) + iVar4));
   if (AVar3 == errNone) {
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     _TEDispose(*(TEHandle *)(gTasks[0].wsName + iVar4 + -0x3a));
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     _DisposeControl(*(ControlHandle *)(gTasks[0].wsName + iVar4 + 0x58));
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     _DisposeControl(*(ControlHandle *)(gTasks[0].wsName + iVar4 + 0x5c));
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     _CloseWindow(*(WindowPtr *)(gTasks[0].windowRecord.port.bkPat.pat + iVar4 + -0x24));
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     _DisposeHandle(*(Handle *)(gTasks[0].wsName + iVar4 + -0x26));
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     pBVar1 = gTasks[0].wsName + iVar4 + -0x26;
     pBVar1[0] = 0;
     pBVar1[1] = 0;
     pBVar1[2] = 0;
     pBVar1[3] = 0;
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     pBVar1 = gTasks[0].windowRecord.port.bkPat.pat + iVar4 + -0x24;
     pBVar1[0] = 0;
     pBVar1[1] = 0;
     pBVar1[2] = 0;
     pBVar1[3] = 0;
-    iVar4 = LMULS(local_10,0x19a);
+    iVar4 = LMULS(n0,0x19a);
     *(undefined4 *)((int)(&gTasks[0].windowRecord.port.bkPat + -5) + iVar4) = 0;
     gOpenWSCount = gOpenWSCount + -1;
     _DisableItem(gMenus[3],0);

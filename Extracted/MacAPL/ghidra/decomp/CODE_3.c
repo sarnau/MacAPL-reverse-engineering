@@ -6,26 +6,28 @@ void __consulair DoUpdate(void)
 
 {
   APLValue *pAVar1;
-  byte bVar2;
-  int iVar3;
+  Size SVar2;
+  byte bVar3;
+  int iVar4;
   BitMap *src_bitmap;
-  Handle ppcVar4;
-  Rect *pRVar5;
-  StringHandle ppBVar6;
-  Rect RStack_18;
-  undefined4 uStack_10;
+  Handle ppcVar5;
+  LONGINT a;
+  Rect *pRVar6;
+  StringHandle ppBVar7;
+  BitMap *pictBits;
+  Rect iconRect;
+  int refCon_or_len;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
   gEventWindow = (WindowPtr)gEvent.message;
   _SetPort((GrafPtr)gEvent.message);
   _BeginUpdate(gEventWindow);
-  uStack_10 = _GetWRefCon(gEventWindow);
+  a = _GetWRefCon(gEventWindow);
   switch(gEventWindow->windowKind) {
   case kMacAPLSession:
-    pRVar5 = &(gEventWindow->port).portRect;
-    iVar3 = LMULS(uStack_10,0x19a);
-    _TEUpdate(pRVar5,*(TEHandle *)(gTasks[0].wsName + iVar3 + -0x3a));
+    pRVar6 = &(gEventWindow->port).portRect;
+    iVar4 = LMULS(a,0x19a);
+    _TEUpdate(pRVar6,*(TEHandle *)(gTasks[0].wsName + iVar4 + -0x3a));
     _DrawGrowIcon(gEventWindow);
     _DrawControls(gEventWindow);
     break;
@@ -35,14 +37,14 @@ void __consulair DoUpdate(void)
     _DrawControls(gEventWindow);
     break;
   case kMacAPLStateIndicator:
-    _SetRect(&RStack_18,2,4,0x22,0x24);
-    pRVar5 = &RStack_18;
-    ppcVar4 = _GetIcon(0x83);
-    _PlotIcon(pRVar5,ppcVar4);
-    _OffsetRect(&RStack_18,0x78,0);
-    pRVar5 = &RStack_18;
-    ppcVar4 = _GetIcon(0x82);
-    _PlotIcon(pRVar5,ppcVar4);
+    _SetRect(&iconRect,2,4,0x22,0x24);
+    pRVar6 = &iconRect;
+    ppcVar5 = _GetIcon(0x83);
+    _PlotIcon(pRVar6,ppcVar5);
+    _OffsetRect(&iconRect,0x78,0);
+    pRVar6 = &iconRect;
+    ppcVar5 = _GetIcon(0x82);
+    _PlotIcon(pRVar6,ppcVar5);
     _MoveTo(0,0xe);
     _Line(600,0);
     UpdateSIWindow(gEventWindow);
@@ -55,34 +57,35 @@ void __consulair DoUpdate(void)
     _DrawGrowIcon(gEventWindow);
     _MoveTo(4,(gEventWindow->port).portRect.bottom + -3);
     _TextFont(0);
-    ppBVar6 = _GetString(0x153);
-    _DrawString(*ppBVar6);
+    ppBVar7 = _GetString(0x153);
+    _DrawString(*ppBVar7);
     _TextFont(0xf2);
-    if ((gRefFindStr != (Handle)0x0) && (uStack_10 = _GetHandleSize(gRefFindStr), uStack_10 != 0)) {
+    if ((gRefFindStr != (Handle)0x0) && (SVar2 = _GetHandleSize(gRefFindStr), SVar2 != 0)) {
       _HLock(gRefFindStr);
-      _DrawText(*gRefFindStr,0,uStack_10._2_2_);
+      refCon_or_len._2_2_ = (INTEGER)SVar2;
+      _DrawText(*gRefFindStr,0,refCon_or_len._2_2_);
       _HUnlock(gRefFindStr);
     }
     _DrawControls(gEventWindow);
     break;
   case kMacAPLFunctionEditor:
-    iVar3 = LMULS(uStack_10,0xd2);
-    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar3));
+    iVar4 = LMULS(a,0xd2);
+    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar4));
   case kMacAPLVariableEditor:
-    pRVar5 = &(gEventWindow->port).portRect;
-    iVar3 = LMULS(uStack_10,0xd2);
-    _TEUpdate(pRVar5,*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar3));
+    pRVar6 = &(gEventWindow->port).portRect;
+    iVar4 = LMULS(a,0xd2);
+    _TEUpdate(pRVar6,*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
     _DrawGrowIcon(gEventWindow);
     _DrawControls(gEventWindow);
     break;
   case kMacAPLPicture:
     _HLock((Handle)gPictBitmap);
     pAVar1 = *gPictBitmap;
-    bVar2 = (*gPictBitmap)->rank << 2;
-    src_bitmap = (BitMap *)((int)&pAVar1[1].size + (uint)bVar2);
-    src_bitmap->baseAddr = (Ptr)((int)&pAVar1[1].sysId + (uint)bVar2);
+    bVar3 = (*gPictBitmap)->rank << 2;
+    src_bitmap = (BitMap *)((int)&pAVar1[1].size + (uint)bVar3);
+    src_bitmap->baseAddr = (Ptr)((int)&pAVar1[1].sysId + (uint)bVar3);
     _CopyBits(src_bitmap,&(gEventWindow->port).portBits,
-              (Rect *)((int)&pAVar1[1].reserved + (uint)bVar2),&(gEventWindow->port).portRect,0,
+              (Rect *)((int)&pAVar1[1].reserved + (uint)bVar3),&(gEventWindow->port).portRect,0,
               (RgnHandle)0x0);
     _HUnlock((Handle)gPictBitmap);
   }

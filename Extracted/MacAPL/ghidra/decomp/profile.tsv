@@ -201,6 +201,7 @@ CODE_9	0009014e	IUDateStringGlue	14	FormatDateTime,IUDateStringGlue		_Pack6
 CODE_9	0009015c	IUTimeStringGlue	14	FormatDateTime,IUTimeStringGlue		_Pack6
 CODE_9	0009016a	LNewGlue	38	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LNewGlue,ObjectListCommand		_Pack0
 CODE_9	00090190	LDisposeGlue	10	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LDisposeGlue,ObjectListCommand		_Pack0
+CODE_9	0009019a	FUN_0009019a	18			
 CODE_9	000901ac	LAddRowGlue	18	CmdCopyObjects,FillObjectList,LAddRowGlue		_Pack0
 CODE_9	000901be	LDelColumnGlue	14			
 CODE_9	000901cc	LDelRowGlue	14	CmdCopyObjects,CmdEditObject,CmdPrintObjects,FillObjectList,LDelRowGlue,ObjectListCommand		_Pack0

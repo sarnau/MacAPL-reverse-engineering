@@ -385,13 +385,14 @@ APLError __consulair PrimDyadicRotateFirst(void)
 
 {
   APLError AVar1;
-  APLValueHandle local_10 [2];
+  APLError err;
+  APLValueHandle a;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar1 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar1 = PeekValue(&a,0);
   if (AVar1 == errNone) {
-    if ((*local_10[0])->rank < 2) {
+    if ((*a)->rank < 2) {
       AVar1 = PrimDyadicRotate();
     }
     else {
@@ -404,7 +405,11 @@ APLError __consulair PrimDyadicRotateFirst(void)
 
 // ==== PrimMonadicFormat @ 00110880  size 270  callers: PrimMonadicFormat
 
-/* ⍕B [high; B_objects] */
+/* format B: outputMode 6 with captureHandle = a new char value, DisplayValue, then the captured
+   text becomes a
+    character matrix (TextToCharMatrix). BUG: when DisplayValue fails ($110910 -> $110914) the text
+   is disposed but
+    outputMode and captureHandle are not restored, so later output goes into the freed handle. */
 
 APLError __consulair PrimMonadicFormat(void)
 
@@ -413,30 +418,33 @@ APLError __consulair PrimMonadicFormat(void)
   Handle ppcVar2;
   APLError AVar3;
   Size SVar4;
-  APLValueHandle local_14 [3];
+  Handle savedCapture;
+  int savedOutputMode;
+  APLError err;
+  APLValueHandle text;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_14 + 4);
-  AVar3 = NewValue(local_14,(char *)0x0,tChar,1,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar3 = NewValue(&text,(char *)0x0,tChar,1,0);
   if (AVar3 == errNone) {
     iVar1 = gTasks[gCurTask].outputMode;
     ppcVar2 = gTasks[gCurTask].captureHandle;
     gTasks[gCurTask].outputMode = 6;
-    gTasks[gCurTask].captureHandle = (Handle)local_14[0];
+    gTasks[gCurTask].captureHandle = (Handle)text;
     AVar3 = DisplayValue();
     PopAndDispose();
     if (AVar3 == errNone) {
-      SVar4 = _GetHandleSize((Handle)local_14[0]);
-      (*local_14[0])->size = SVar4;
-      SVar4 = _GetHandleSize((Handle)local_14[0]);
-      (*local_14[0])[1].size = SVar4 + -0x14;
+      SVar4 = _GetHandleSize((Handle)text);
+      (*text)->size = SVar4;
+      SVar4 = _GetHandleSize((Handle)text);
+      (*text)[1].size = SVar4 + -0x14;
       gTasks[gCurTask].outputMode = iVar1;
       gTasks[gCurTask].captureHandle = ppcVar2;
-      TextToCharMatrix(local_14[0]);
-      AVar3 = PushValue(local_14[0]);
+      TextToCharMatrix(text);
+      AVar3 = PushValue(text);
     }
     else {
-      DisposeValue(local_14[0]);
+      DisposeValue(text);
     }
   }
   return AVar3;
@@ -452,37 +460,39 @@ APLError __consulair PrimMonadicIota(void)
 {
   APLError AVar1;
   int iVar2;
-  int local_20;
-  uint local_1c;
-  int *local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  APLError err;
+  int v;
+  uint n;
+  int *dst;
+  APLValueHandle bInt_or_result;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar1 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar1 = PeekValue(&b,0);
   if (AVar1 == errNone) {
-    iVar2 = ValueCount(local_10[0]);
+    iVar2 = ValueCount(b);
     if (iVar2 == 1) {
-      local_14 = local_10[0];
-      AVar1 = ObjToInteger(&local_14);
+      bInt_or_result = b;
+      AVar1 = ObjToInteger(&bInt_or_result);
       if (AVar1 == errNone) {
-        local_1c = *(uint *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-        if (local_14 != local_10[0]) {
-          DisposeValue(local_14);
+        n = *(uint *)((int)&(*bInt_or_result)[1].size + (uint)(byte)((*bInt_or_result)->rank << 2));
+        if (bInt_or_result != b) {
+          DisposeValue(bInt_or_result);
         }
-        AVar1 = NewValue(&local_14,(char *)0x0,tInt,1,local_1c);
+        AVar1 = NewValue(&bInt_or_result,(char *)0x0,tInt,1,n);
         if (AVar1 == errNone) {
-          (*local_14)[1].size = local_1c;
-          local_20 = gTasks[gCurTask].quadIO;
-          local_18 = (int *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-          while (local_1c = local_1c - 1, local_1c != 0xffffffff) {
-            *local_18 = local_20;
-            local_20 = local_20 + 1;
-            local_18 = local_18 + 1;
+          (*bInt_or_result)[1].size = n;
+          v = gTasks[gCurTask].quadIO;
+          dst = (int *)((int)&(*bInt_or_result)[1].size + (uint)(byte)((*bInt_or_result)->rank << 2)
+                       );
+          while (n = n - 1, n != 0xffffffff) {
+            *dst = v;
+            v = v + 1;
+            dst = dst + 1;
           }
           PopAndDispose();
-          PushValue(local_14);
+          PushValue(bInt_or_result);
         }
       }
     }
@@ -509,7 +519,12 @@ APLError __consulair PrimDomino_NA(void)
 
 // ==== PrimRavel @ 00110ae4  size 468  callers: PrimRavel
 
-/* ,B [high; B_objects] */
+/* ravel B: a rank-1 copy (pictures via ObjToPictureBitmap, bitmaps get a 1 x N BitMap, rowBytes <=
+   $7FFF).
+    BUGS: the type is read ($110B1C) before the picture conversion, so ravel of a picture is a tPict
+   holding bitmap
+    data and skips the bitmap fix-up; a bit matrix is copied with its rowBytes padding and then read
+   as one row. */
 
 APLError __consulair PrimRavel(void)
 
@@ -520,30 +535,35 @@ APLError __consulair PrimRavel(void)
   APLError AVar3;
   uint uVar4;
   byte bVar5;
-  undefined2 uStack_22;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  BitMap *bmHdr;
+  int srcType;
+  int count_or_rowBytes;
+  APLError err;
+  APLValue *dstObj;
+  APLValue *srcObj;
+  APLValueHandle bOrig_or_result;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar3 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar3 = PeekValue(&b,0);
   if (AVar3 == errNone) {
-    type = (*local_10[0])->type;
+    type = (*b)->type;
     if (type == tPict) {
-      local_14 = local_10[0];
-      AVar3 = ObjToPictureBitmap(local_10);
+      bOrig_or_result = b;
+      AVar3 = ObjToPictureBitmap(&b);
       if (AVar3 != errNone) {
         return AVar3;
       }
       PopAndDispose();
-      PushValue(local_10[0]);
+      PushValue(b);
     }
-    uVar4 = ValueCount(local_10[0]);
+    uVar4 = ValueCount(b);
     gScalarExtent = uVar4;
-    AVar3 = NewValue(&local_14,(char *)0x0,type,1,uVar4);
+    AVar3 = NewValue(&bOrig_or_result,(char *)0x0,type,1,uVar4);
     if (AVar3 == errNone) {
-      pAVar1 = *local_10[0];
-      pAVar2 = *local_14;
+      pAVar1 = *b;
+      pAVar2 = *bOrig_or_result;
       pAVar2[1].size = uVar4;
       _BlockMove((void *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2)),
                  (void *)((int)&pAVar2[1].size + (uint)(byte)(pAVar2->rank << 2)),
@@ -551,18 +571,18 @@ APLError __consulair PrimRavel(void)
       if ((type == tBits) || (type == tPictureBits)) {
         bVar5 = pAVar2->rank << 2;
         *(undefined2 *)((int)&pAVar2[1].name + bVar5 + 2) = 1;
-        uStack_22 = (undefined2)uVar4;
-        *(undefined2 *)(&pAVar2[1].type + bVar5) = uStack_22;
+        count_or_rowBytes._2_2_ = (undefined2)uVar4;
+        *(undefined2 *)(&pAVar2[1].type + bVar5) = count_or_rowBytes._2_2_;
         uVar4 = ((int)(short)((gScalarExtent & 0xfU) != 0) + ((uint)gScalarExtent >> 4)) * 2;
         if (0x7fff < uVar4) {
-          DisposeValue(local_14);
+          DisposeValue(bOrig_or_result);
           return errLength;
         }
-        uStack_22 = (undefined2)uVar4;
-        *(undefined2 *)(&pAVar2[1].flags + bVar5) = uStack_22;
+        count_or_rowBytes._2_2_ = (undefined2)uVar4;
+        *(undefined2 *)(&pAVar2[1].flags + bVar5) = count_or_rowBytes._2_2_;
       }
       PopAndDispose();
-      PushValue(local_14);
+      PushValue(bOrig_or_result);
       AVar3 = errNone;
     }
   }
@@ -836,51 +856,56 @@ APLError __consulair BitmapFlipVertical(Handle h0)
 {
   APLValue *pAVar1;
   APLError AVar2;
-  byte bVar3;
+  byte bVar4;
   int b;
-  int iVar4;
+  int iVar3;
+  int iVar5;
   Ptr p;
-  void *local_30;
-  void *local_2c;
-  int local_24;
-  APLError local_1c;
-  APLValueHandle local_10;
+  Ptr bottomRow;
+  Ptr topRow;
+  Ptr rowBuf;
+  int rows_or_half;
+  int rowBytes;
+  APLError err;
+  APLValue *obj;
+  APLValueHandle orig;
+  APLValueHandle value;
   undefined *savedA5;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  local_10 = (APLValueHandle)h0;
-  AVar2 = ObjDeepCopy(&local_10);
+  value = (APLValueHandle)h0;
+  AVar2 = ObjDeepCopy(&value);
   if (AVar2 == errNone) {
-    _HLock((Handle)local_10);
-    pAVar1 = *local_10;
-    bVar3 = (*local_10)->rank << 2;
-    local_2c = (void *)((int)&pAVar1[1].sysId + (uint)bVar3);
-    b = (int)*(short *)(&pAVar1[1].flags + bVar3);
-    local_24 = (int)(short)(*(short *)((int)&pAVar1[1].name + bVar3 + 2) -
-                           *(short *)((int)&pAVar1[1].reserved + (uint)bVar3));
-    iVar4 = LMULS(local_24 + -1,b);
-    local_30 = (void *)((int)local_2c + iVar4);
+    _HLock((Handle)value);
+    pAVar1 = *value;
+    bVar4 = (*value)->rank << 2;
+    topRow = (Ptr)((int)&pAVar1[1].sysId + (uint)bVar4);
+    b = (int)*(short *)(&pAVar1[1].flags + bVar4);
+    iVar3 = (int)(short)(*(short *)((int)&pAVar1[1].name + bVar4 + 2) -
+                        *(short *)((int)&pAVar1[1].reserved + (uint)bVar4));
+    iVar5 = LMULS(iVar3 + -1,b);
+    bottomRow = topRow + iVar5;
     p = _NewPtr(b);
     if (p == (Ptr)0x0) {
-      _HUnlock((Handle)local_10);
+      _HUnlock((Handle)value);
       AVar2 = errWSFull;
     }
     else {
-      local_24 = local_24 >> 1;
-      while (local_24 = local_24 + -1, local_24 != -1) {
-        _BlockMove(local_2c,p,b);
-        _BlockMove(local_30,local_2c,b);
-        _BlockMove(p,local_30,b);
-        local_2c = (void *)((int)local_2c + b);
-        local_30 = (void *)((int)local_30 - b);
+      rows_or_half = iVar3 >> 1;
+      while (rows_or_half = rows_or_half + -1, rows_or_half != -1) {
+        _BlockMove(topRow,p,b);
+        _BlockMove(bottomRow,topRow,b);
+        _BlockMove(p,bottomRow,b);
+        topRow = topRow + b;
+        bottomRow = bottomRow + -b;
       }
-      _HUnlock((Handle)local_10);
+      _HUnlock((Handle)value);
       _DisposePtr(p);
-      if ((APLValueHandle)h0 != local_10) {
+      if ((APLValueHandle)h0 != value) {
         PopAndDispose();
-        AVar2 = PushValue(local_10);
+        AVar2 = PushValue(value);
       }
     }
   }
@@ -896,44 +921,45 @@ APLError __consulair PrimExecute(void)
 
 {
   int iVar1;
-  ExecItem local_20;
-  APLError local_14;
-  APLValueHandle local_10 [2];
+  APLError AVar2;
+  ExecItem item;
+  APLError err;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_14 = PeekValue(local_10,0);
-  if ((local_14 == errNone) && (local_14 = TokenizeLine(local_10), local_14 == errNone)) {
-    local_14 = PopAndDispose();
-    local_20.code = ecExecute;
-    local_20.handle = local_10[0];
-    (*local_10[0])->flags =
-         (*local_10[0])->flags &
-         (vfHasChildren|vfLocked|vfHidden|vfSystem|vfFnResult|vfFnRightArg|vfFnLeftArg);
-    _HLock((Handle)local_10[0]);
-    iVar1 = (*local_10[0])[1].size;
-    local_20.pos.w.hi = (short)((uint)iVar1 >> 0x10);
-    local_20.pos.w.lo = (short)iVar1;
-    gTasks[gCurTask].lineCur =
-         (byte *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar2 = PeekValue(&b,0);
+  if ((AVar2 == errNone) && (AVar2 = TokenizeLine(&b), AVar2 == errNone)) {
+    PopAndDispose();
+    item.code = ecExecute;
+    item.handle = b;
+    (*b)->flags = (*b)->flags &
+                  (vfHasChildren|vfLocked|vfHidden|vfSystem|vfFnResult|vfFnRightArg|vfFnLeftArg);
+    _HLock((Handle)b);
+    iVar1 = (*b)[1].size;
+    item.pos.w.hi = (short)((uint)iVar1 >> 0x10);
+    item.pos.w.lo = (short)iVar1;
+    gTasks[gCurTask].lineCur = (byte *)((int)&(*b)[1].size + (uint)(byte)((*b)->rank << 2));
     gTasks[gCurTask].lineEnd = gTasks[gCurTask].lineCur + iVar1 + -1;
-    local_20.a = (byte)gTasks[gCurTask].valueDepth;
-    PushExec(&local_20);
+    item.a = (byte)gTasks[gCurTask].valueDepth;
+    PushExec(&item);
     gTasks[gCurTask].flags = gTasks[gCurTask].flags & ~TF_NO_RESULT_DISPLAY;
     iVar1 = (int)gCurTask;
-    gTasks[iVar1].latentItem.handle = local_20.handle;
-    *(uint *)&gTasks[iVar1].latentItem.code = CONCAT22(local_20.code,local_20.pos.w.hi);
-    *(uint *)&gTasks[iVar1].latentItem.pos.w.lo =
-         CONCAT31(CONCAT21(local_20.pos.w.lo,local_20.a),local_20.b);
-    local_14 = errNone;
+    gTasks[iVar1].latentItem.handle = item.handle;
+    *(uint *)&gTasks[iVar1].latentItem.code = CONCAT22(item.code,item.pos.w.hi);
+    *(uint *)&gTasks[iVar1].latentItem.pos.w.lo = CONCAT31(CONCAT21(item.pos.w.lo,item.a),item.b);
+    AVar2 = errNone;
   }
-  return local_14;
+  return AVar2;
 }
 
 
 // ==== PrimMonadicTranspose @ 001114f8  size 848  callers: PrimDyadicTranspose,PrimMonadicTranspose
 
-/* ⍉B [high; B_objects] */
+/* transpose B: rank 0 returned as is, rank > 2 errNotInThisVersion; bits/pictures via byte
+   booleans.
+    BUG: a vector becomes an n x 1 matrix (shape (n,1), data copied); APL's transpose of a vector is
+   the vector. */
 
 APLError __consulair PrimMonadicTranspose(void)
 
@@ -941,140 +967,146 @@ APLError __consulair PrimMonadicTranspose(void)
   APLValue *pAVar1;
   APLValue *pAVar2;
   int a;
-  APLType AVar3;
-  byte bVar4;
-  undefined1 uVar5;
-  undefined2 uVar6;
+  byte bVar3;
+  undefined1 uVar4;
+  undefined2 uVar5;
   APLValueHandle value;
-  APLError AVar7;
+  APLError AVar6;
+  int iVar7;
   int iVar8;
-  int iVar9;
   Ptr dst;
-  int iStack_44;
-  int iStack_3c;
-  APLError local_34;
-  uint local_30;
-  Ptr pcStack_20;
-  void *pvStack_1c;
-  APLValueHandle ppAStack_14;
-  APLValueHandle local_10 [2];
+  int origType;
+  int row;
+  int srcRows;
+  int col;
+  int srcCols;
+  int elemSize;
+  int count;
+  int rankB;
+  APLError err;
+  Ptr dstBase;
+  Ptr dstCur;
+  Ptr src;
+  APLValueHandle unpackedResult;
+  APLValueHandle result;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar7 = PeekValue(local_10,0);
-  if (AVar7 != errNone) {
-    return AVar7;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar6 = PeekValue(&b,0);
+  if (AVar6 != errNone) {
+    return AVar6;
   }
-  AVar3 = (*local_10[0])->type;
-  if (AVar3 != tByteBool) {
-    if (AVar3 == tPict) {
-      AVar7 = ObjToPackedBool(local_10);
-      if (AVar7 != errNone) {
-        return AVar7;
+  origType = (int)(*b)->type;
+  if (origType != 4) {
+    if (origType == 0xc) {
+      AVar6 = ObjToPackedBool(&b);
+      if (AVar6 != errNone) {
+        return AVar6;
       }
     }
-    else if ((AVar3 != tBits) && (AVar3 != tPictureBits)) {
-      AVar3 = tNone;
+    else if ((origType != 0xd) && (origType != 0xe)) {
+      origType = 0;
       goto LAB_001115a6;
     }
-    AVar7 = ObjToByteBool(local_10);
-    if (AVar7 != errNone) {
-      return AVar7;
+    AVar6 = ObjToByteBool(&b);
+    if (AVar6 != errNone) {
+      return AVar6;
     }
     PopAndDispose();
-    PushValue(local_10[0]);
+    PushValue(b);
   }
 LAB_001115a6:
-  bVar4 = (*local_10[0])->rank;
-  if (bVar4 == 0) {
+  bVar3 = (*b)->rank;
+  if (bVar3 == 0) {
     return errNone;
   }
-  if (2 < bVar4) {
+  if (2 < bVar3) {
     return errNotInThisVersion;
   }
-  local_30 = ValueCount(local_10[0]);
-  local_34 = (APLError)(short)(char)gElemSize[(*local_10[0])->type];
-  if (bVar4 == 1) {
+  count = ValueCount(b);
+  elemSize = (int)(short)(char)gElemSize[(*b)->type];
+  if (bVar3 == 1) {
     gScalarExtent = 1;
   }
   else {
-    gScalarExtent = (*local_10[0])[1].size;
+    gScalarExtent = (*b)[1].size;
   }
-  AVar7 = NewValue(&ppAStack_14,(char *)0x0,(*local_10[0])->type,2,local_30);
-  if (AVar7 != errNone) {
-    return AVar7;
+  AVar6 = NewValue(&result,(char *)0x0,(*b)->type,2,count);
+  if (AVar6 != errNone) {
+    return AVar6;
   }
-  _HLock((Handle)local_10[0]);
-  _HLock((Handle)ppAStack_14);
-  pvStack_1c = (void *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-  dst = (Ptr)((int)&(*ppAStack_14)[1].size + (uint)(byte)((*ppAStack_14)->rank << 2));
-  if (bVar4 == 1) {
-    (*ppAStack_14)[1].size = (*local_10[0])[1].size;
-    pAVar1 = *ppAStack_14;
+  _HLock((Handle)b);
+  _HLock((Handle)result);
+  src = (Ptr)((int)&(*b)[1].size + (uint)(byte)((*b)->rank << 2));
+  dst = (Ptr)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+  if (bVar3 == 1) {
+    (*result)[1].size = (*b)[1].size;
+    pAVar1 = *result;
     pAVar1[1].flags = vfNone;
     pAVar1[1].flags2 = vf2None;
     pAVar1[1].reserved = 1;
-    iVar8 = LMULS(local_34,local_30);
-    _BlockMove(pvStack_1c,dst,iVar8);
+    iVar7 = LMULS(elemSize,count);
+    _BlockMove(src,dst,iVar7);
     goto LAB_00111824;
   }
-  pAVar1 = *local_10[0];
-  (*ppAStack_14)[1].size = *(int *)&pAVar1[1].flags;
-  iVar8._0_1_ = pAVar1[1].flags;
-  iVar8._1_1_ = pAVar1[1].flags2;
-  iVar8._2_2_ = pAVar1[1].reserved;
-  pAVar1 = *local_10[0];
-  pAVar2 = *ppAStack_14;
-  uVar5 = *(undefined1 *)((int)&pAVar1[1].size + 1);
-  uVar6 = *(undefined2 *)((int)&pAVar1[1].size + 2);
+  pAVar1 = *b;
+  (*result)[1].size = *(int *)&pAVar1[1].flags;
+  iVar7._0_1_ = pAVar1[1].flags;
+  iVar7._1_1_ = pAVar1[1].flags2;
+  iVar7._2_2_ = pAVar1[1].reserved;
+  pAVar1 = *b;
+  pAVar2 = *result;
+  uVar4 = *(undefined1 *)((int)&pAVar1[1].size + 1);
+  uVar5 = *(undefined2 *)((int)&pAVar1[1].size + 2);
   pAVar2[1].flags = *(undefined1 *)&pAVar1[1].size;
-  pAVar2[1].flags2 = uVar5;
-  pAVar2[1].reserved = uVar6;
+  pAVar2[1].flags2 = uVar4;
+  pAVar2[1].reserved = uVar5;
   a = pAVar1[1].size;
-  iStack_44 = 0;
-  iStack_3c = 0;
-  pcStack_20 = dst;
-  while (value = ppAStack_14, local_30 = local_30 - 1, local_30 != 0xffffffff) {
-    _BlockMove(pvStack_1c,pcStack_20,local_34);
-    pvStack_1c = (void *)(local_34 + (int)pvStack_1c);
-    iStack_3c = iStack_3c + 1;
-    if (iVar8 <= iStack_3c) {
-      iStack_3c = 0;
-      iStack_44 = iStack_44 + 1;
+  row = 0;
+  col = 0;
+  dstCur = dst;
+  while (value = result, count = count + -1, count != -1) {
+    _BlockMove(src,dstCur,elemSize);
+    src = src + elemSize;
+    col = col + 1;
+    if (iVar7 <= col) {
+      col = 0;
+      row = row + 1;
     }
-    iVar9 = LMULS(a,iStack_3c);
-    iVar9 = LMULS(local_34,iStack_44 + iVar9);
-    pcStack_20 = dst + iVar9;
+    iVar8 = LMULS(a,col);
+    iVar8 = LMULS(elemSize,row + iVar8);
+    dstCur = dst + iVar8;
   }
-  if (AVar3 == tByteBool) {
+  if (origType == 4) {
 LAB_001117b8:
-    _HUnlock((Handle)ppAStack_14);
-    AVar7 = ObjToPackedBool(&ppAStack_14);
-    if (AVar7 != errNone) goto LAB_0011081e;
+    _HUnlock((Handle)result);
+    AVar6 = ObjToPackedBool(&result);
+    if (AVar6 != errNone) goto LAB_0011081e;
     DisposeValue(value);
   }
   else {
-    if (AVar3 != tPict) {
-      if (AVar3 == tBits) goto LAB_001117b8;
-      if (AVar3 != tPictureBits) goto LAB_00111824;
+    if (origType != 0xc) {
+      if (origType == 0xd) goto LAB_001117b8;
+      if (origType != 0xe) goto LAB_00111824;
     }
-    _HUnlock((Handle)ppAStack_14);
-    AVar7 = ObjToPictureBitmap(&ppAStack_14);
-    if (AVar7 != errNone) {
+    _HUnlock((Handle)result);
+    AVar6 = ObjToPictureBitmap(&result);
+    if (AVar6 != errNone) {
 LAB_0011081e:
-      if (local_10[0] != value) {
-        local_34 = DisposeValue(local_10[0]);
+      if (b != value) {
+        elemSize = DisposeValue(b);
       }
-      return local_34;
+      return elemSize;
     }
     DisposeValue(value);
   }
 LAB_00111824:
-  _HUnlock((Handle)local_10[0]);
-  _HUnlock((Handle)ppAStack_14);
+  _HUnlock((Handle)b);
+  _HUnlock((Handle)result);
   PopAndDispose();
-  AVar7 = PushValue(ppAStack_14);
-  return AVar7;
+  AVar6 = PushValue(result);
+  return AVar6;
 }
 
 
@@ -1090,80 +1122,82 @@ APLError __consulair PrimDyadicTranspose(void)
   int iVar3;
   uint uVar4;
   bool bVar5;
-  APLError local_1c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  int io;
+  int n;
+  APLError err;
+  APLValueHandle b;
+  APLValueHandle aOrig;
+  APLValueHandle a;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_1c = PeekValue(local_10,0);
-  if (local_1c == errNone) {
-    if ((*local_10[0])->rank == 1) {
-      uVar4 = ValueCount(local_10[0]);
-      local_1c = PeekValue(&local_18,1);
-      if (local_1c == errNone) {
-        if ((*local_18)->rank == uVar4) {
+  frameMarker = (undefined *)((int)register_SP + -4);
+  err = PeekValue(&a,0);
+  if (err == errNone) {
+    if ((*a)->rank == 1) {
+      uVar4 = ValueCount(a);
+      err = PeekValue(&b,1);
+      if (err == errNone) {
+        if ((*b)->rank == uVar4) {
           if ((int)uVar4 < 3) {
-            local_14 = local_10[0];
-            local_1c = ObjToInteger(local_10);
-            if (local_1c == errNone) {
-              local_1c = PopAndDispose();
-              if (local_1c == errNone) {
+            aOrig = a;
+            err = ObjToInteger(&a);
+            if (err == errNone) {
+              err = PopAndDispose();
+              if (err == errNone) {
                 ppcVar2 = (Handle)gTasks[gCurTask].quadIO;
                 if (uVar4 == 2) {
                   bVar5 = false;
-                  if (*(Handle *)&(*local_10[0])[1].flags == ppcVar2) {
-                    bVar5 = (Handle)((int)ppcVar2 + 1) == (*local_10[0])[1].name;
+                  if (*(Handle *)&(*a)[1].flags == ppcVar2) {
+                    bVar5 = (Handle)((int)ppcVar2 + 1) == (*a)[1].name;
                   }
                   if (bVar5) {
-                    local_1c = errNone;
+                    err = errNone;
                   }
                   else {
-                    pAVar1 = *local_10[0];
+                    pAVar1 = *a;
                     iVar3._0_1_ = pAVar1[1].flags;
                     iVar3._1_1_ = pAVar1[1].flags2;
                     iVar3._2_2_ = pAVar1[1].reserved;
                     bVar5 = false;
                     if ((int)ppcVar2 + 1 == iVar3) {
-                      bVar5 = (*local_10[0])[1].name == ppcVar2;
+                      bVar5 = (*a)[1].name == ppcVar2;
                     }
                     if (bVar5) {
-                      local_1c = PrimMonadicTranspose();
+                      err = PrimMonadicTranspose();
                     }
                     else {
-                      local_1c = errDomain;
+                      err = errDomain;
                     }
                   }
                 }
                 else if (uVar4 == 1) {
-                  if (*(Handle *)&(*local_10[0])[1].flags == ppcVar2) {
-                    local_1c = PrimMonadicTranspose();
+                  if (*(Handle *)&(*a)[1].flags == ppcVar2) {
+                    err = PrimMonadicTranspose();
                   }
                   else {
-                    local_1c = errDomain;
+                    err = errDomain;
                   }
                 }
               }
-              if (local_14 != local_10[0]) {
-                DisposeValue(local_10[0]);
+              if (aOrig != a) {
+                DisposeValue(a);
               }
             }
           }
           else {
-            local_1c = errNotInThisVersion;
+            err = errNotInThisVersion;
           }
         }
         else {
-          local_1c = errLength;
+          err = errLength;
         }
       }
     }
     else {
-      local_1c = errRank;
+      err = errRank;
     }
   }
-  return local_1c;
+  return err;
 }
 
 
@@ -1176,22 +1210,24 @@ APLError __consulair PrimToPicture(void)
 {
   APLType AVar1;
   APLError AVar2;
-  APLValueHandle local_10 [2];
+  APLError err;
+  APLValueHandle bOrig;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar2 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar2 = PeekValue(&b,0);
   if (AVar2 == errNone) {
-    AVar1 = (*local_10[0])->type;
+    AVar1 = (*b)->type;
     if (AVar1 != tPict) {
       if (AVar1 == tBits) {
-        (*local_10[0])->type = tPictureBits;
+        (*b)->type = tPictureBits;
       }
       else if (AVar1 != tPictureBits) {
-        AVar2 = ObjToPictureBitmap(local_10);
+        AVar2 = ObjToPictureBitmap(&b);
         if (AVar2 == errNone) {
           PopAndDispose();
-          AVar2 = PushValue(local_10[0]);
+          AVar2 = PushValue(b);
           return AVar2;
         }
         return AVar2;

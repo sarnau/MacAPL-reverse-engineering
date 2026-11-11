@@ -9,49 +9,50 @@ APLError __consulair ObjDeepCopy(APLValueHandle *value)
 
 {
   APLValue *pAVar1;
-  undefined4 *puStack_2c;
-  int iStack_28;
-  APLError AStack_20;
-  APLValueHandle ppAStack_18;
-  APLValueHandle local_14;
-  APLValueHandle *local_10;
+  APLValueHandle *elemPtr;
+  int count;
+  APLError err;
+  APLValue *obj;
+  APLValueHandle copy_or_elem;
+  APLValueHandle h;
+  APLValueHandle *valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  local_14 = *value;
-  if (((*local_14)->flags & vfTemporary) == vfNone) {
-    local_10 = value;
-    _HLock((Handle)local_14);
-    pAVar1 = *local_14;
-    ppAStack_18 = (APLValueHandle)_NewHandle(pAVar1->size);
-    if (ppAStack_18 == (APLValueHandle)0x0) {
-      _HUnlock((Handle)local_14);
-      AStack_20 = errWSFull;
+  h = *value;
+  if (((*h)->flags & vfTemporary) == vfNone) {
+    valueArg = value;
+    _HLock((Handle)h);
+    pAVar1 = *h;
+    copy_or_elem = (APLValueHandle)_NewHandle(pAVar1->size);
+    if (copy_or_elem == (APLValueHandle)0x0) {
+      _HUnlock((Handle)h);
+      err = errWSFull;
     }
     else {
-      _HLock((Handle)ppAStack_18);
-      _BlockMove(pAVar1,*ppAStack_18,pAVar1->size);
-      *local_10 = ppAStack_18;
-      _HUnlock((Handle)local_14);
-      local_14 = ppAStack_18;
-      pAVar1 = *ppAStack_18;
+      _HLock((Handle)copy_or_elem);
+      _BlockMove(pAVar1,*copy_or_elem,pAVar1->size);
+      *valueArg = copy_or_elem;
+      _HUnlock((Handle)h);
+      h = copy_or_elem;
+      pAVar1 = *copy_or_elem;
       pAVar1->name = (Handle)0x0;
       pAVar1->flags = pAVar1->flags | vfTemporary;
       switch(pAVar1->type) {
       case tNested:
-        iStack_28 = ValueCount(ppAStack_18);
-        puStack_2c = (undefined4 *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2));
-        while (iStack_28 = iStack_28 + -1, iStack_28 != -1) {
-          ppAStack_18 = (APLValueHandle)*puStack_2c;
-          AStack_20 = ObjDeepCopy(&ppAStack_18);
-          (*ppAStack_18)->flags =
-               (*ppAStack_18)->flags &
+        count = ValueCount(copy_or_elem);
+        elemPtr = (APLValueHandle *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2));
+        while (count = count + -1, count != -1) {
+          copy_or_elem = *elemPtr;
+          err = ObjDeepCopy(&copy_or_elem);
+          (*copy_or_elem)->flags =
+               (*copy_or_elem)->flags &
                (vfHasChildren|vfLocked|vfHidden|vfSystem|vfFnResult|vfFnRightArg|vfFnLeftArg);
-          if (AStack_20 != errNone) break;
-          *puStack_2c = ppAStack_18;
-          puStack_2c = puStack_2c + 1;
+          if (err != errNone) break;
+          *elemPtr = copy_or_elem;
+          elemPtr = elemPtr + 1;
         }
         break;
       case tSymbolTable:
@@ -60,18 +61,18 @@ APLError __consulair ObjDeepCopy(APLValueHandle *value)
       case tValueStack:
       case tExecStack:
       case tPict:
-        AStack_20 = errNotInThisVersion;
+        err = errNotInThisVersion;
         break;
       default:
-        AStack_20 = errNone;
+        err = errNone;
       }
-      _HUnlock((Handle)local_14);
+      _HUnlock((Handle)h);
     }
   }
   else {
-    AStack_20 = errNone;
+    err = errNone;
   }
-  return AStack_20;
+  return err;
 }
 
 
@@ -381,16 +382,17 @@ APLError __consulair ObjToFloatInPlace(APLValueHandle *value)
 {
   APLType AVar1;
   APLError AVar2;
-  APLError local_14;
+  APLError err;
+  APLValueHandle *valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   AVar1 = (**value)->type;
   if (AVar1 == tInt) {
-    local_14 = IntToFloatInPlace(*value);
+    err = IntToFloatInPlace(*value);
   }
   else if (AVar1 == tFloat) {
-    local_14 = errNone;
+    err = errNone;
   }
   else {
     if (AVar1 != tByteBool) {
@@ -402,9 +404,9 @@ APLError __consulair ObjToFloatInPlace(APLValueHandle *value)
         return AVar2;
       }
     }
-    local_14 = ByteBoolToFloatInPlace(*value);
+    err = ByteBoolToFloatInPlace(*value);
   }
-  return local_14;
+  return err;
 }
 
 
@@ -1202,15 +1204,18 @@ APLError __consulair ByteBoolToIntInPlace(Handle h0)
   OSErr OVar3;
   Size SVar4;
   APLError AVar5;
-  int *local_20;
-  char *local_1c;
-  int local_14;
+  APLValue *obj;
+  int *dst;
+  char *src;
+  int newSize;
+  int count;
+  Handle hArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_14 = ValueCount((APLValueHandle)h0);
+  count = ValueCount((APLValueHandle)h0);
   SVar4 = _GetHandleSize(h0);
-  iVar2 = local_14 * 3 + SVar4;
+  iVar2 = count * 3 + SVar4;
   _SetHandleSize(h0,iVar2);
   OVar3 = ResErr;
   if (OVar3 == noErr) {
@@ -1219,12 +1224,12 @@ APLError __consulair ByteBoolToIntInPlace(Handle h0)
     *piVar1 = iVar2;
     *(undefined1 *)(piVar1 + 3) = 2;
     iVar2 = (byte)(*(char *)((int)piVar1 + 0xd) << 2) + 0x10;
-    local_20 = (int *)((int)piVar1 + (local_14 + -1) * 4 + iVar2);
-    local_1c = (char *)((int)piVar1 + local_14 + -1 + iVar2);
-    while (local_14 = local_14 + -1, local_14 != -1) {
-      *local_20 = (int)(short)*local_1c;
-      local_20 = local_20 + -1;
-      local_1c = local_1c + -1;
+    dst = (int *)((int)piVar1 + (count + -1) * 4 + iVar2);
+    src = (char *)((int)piVar1 + count + -1 + iVar2);
+    while (count = count + -1, count != -1) {
+      *dst = (int)(short)*src;
+      dst = dst + -1;
+      src = src + -1;
     }
     _HUnlock(h0);
     AVar5 = errNone;
@@ -1254,16 +1259,19 @@ APLError __consulair ByteBoolToFloatInPlace(APLValueHandle value)
   Size SVar4;
   APLError AVar5;
   int iVar6;
-  extended80 *peStack_20;
-  char *pcStack_1c;
-  int local_14;
+  APLValue *obj;
+  extended80 *dst;
+  char *src;
+  int newSize;
+  int count;
+  APLValueHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_14 = ValueCount(value);
+  count = ValueCount(value);
   SVar4 = _GetHandleSize((Handle)value);
-  iVar6 = LMULS(10,local_14);
-  iVar6 = (iVar6 - local_14) + SVar4;
+  iVar6 = LMULS(10,count);
+  iVar6 = (iVar6 - count) + SVar4;
   _SetHandleSize((Handle)value,iVar6);
   OVar2 = ResErr;
   if (OVar2 == noErr) {
@@ -1272,13 +1280,13 @@ APLError __consulair ByteBoolToFloatInPlace(APLValueHandle value)
     pAVar1->size = iVar6;
     pAVar1->type = tFloat;
     uVar3 = (uint)(byte)(pAVar1->rank << 2);
-    iVar6 = LMULS(local_14 + -1,10);
-    peStack_20 = (extended80 *)((int)&pAVar1[1].size + iVar6 + uVar3);
-    pcStack_1c = (char *)((int)&pAVar1->sysId + local_14 + uVar3 + 1);
-    while (local_14 = local_14 + -1, local_14 != -1) {
-      _C2X(*pcStack_1c,peStack_20);
-      peStack_20 = peStack_20 + -1;
-      pcStack_1c = pcStack_1c + -1;
+    iVar6 = LMULS(count + -1,10);
+    dst = (extended80 *)((int)&pAVar1[1].size + iVar6 + uVar3);
+    src = (char *)((int)&pAVar1->sysId + count + uVar3 + 1);
+    while (count = count + -1, count != -1) {
+      _C2X(*src,dst);
+      dst = dst + -1;
+      src = src + -1;
     }
     _HUnlock((Handle)value);
     AVar5 = errNone;
@@ -1308,16 +1316,19 @@ APLError __consulair IntToFloatInPlace(APLValueHandle value)
   Size SVar4;
   APLError AVar5;
   int iVar6;
-  extended80 *peStack_20;
-  Handle *pppcStack_1c;
-  int local_14;
+  APLValue *obj;
+  extended80 *dst;
+  int *src;
+  int newSize;
+  int count;
+  APLValueHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_14 = ValueCount(value);
+  count = ValueCount(value);
   SVar4 = _GetHandleSize((Handle)value);
-  iVar6 = LMULS(10,local_14);
-  iVar6 = iVar6 + local_14 * -4 + SVar4;
+  iVar6 = LMULS(10,count);
+  iVar6 = iVar6 + count * -4 + SVar4;
   _SetHandleSize((Handle)value,iVar6);
   OVar2 = ResErr;
   if (OVar2 == noErr) {
@@ -1326,13 +1337,13 @@ APLError __consulair IntToFloatInPlace(APLValueHandle value)
     pAVar1->size = iVar6;
     pAVar1->type = tFloat;
     uVar3 = (uint)(byte)(pAVar1->rank << 2);
-    iVar6 = LMULS(local_14 + -1,10);
-    peStack_20 = (extended80 *)((int)&pAVar1[1].size + iVar6 + uVar3);
-    pppcStack_1c = (Handle *)(&pAVar1->type + local_14 * 4 + uVar3);
-    while (local_14 = local_14 + -1, local_14 != -1) {
-      _L2X((int)*pppcStack_1c,peStack_20);
-      peStack_20 = peStack_20 + -1;
-      pppcStack_1c = pppcStack_1c + -1;
+    iVar6 = LMULS(count + -1,10);
+    dst = (extended80 *)((int)&pAVar1[1].size + iVar6 + uVar3);
+    src = (int *)(&pAVar1->type + count * 4 + uVar3);
+    while (count = count + -1, count != -1) {
+      _L2X(*src,dst);
+      dst = dst + -1;
+      src = src + -1;
     }
     _HUnlock((Handle)value);
     AVar5 = errNone;
@@ -1359,42 +1370,45 @@ APLError __consulair TextToCharMatrix(APLValueHandle aPLValue0)
   Size SVar5;
   int iVar6;
   char *pcVar7;
-  char *pcStack_2c;
-  char *pcStack_28;
-  int iStack_24;
-  int iStack_20;
-  int iStack_1c;
-  int iStack_18;
+  char *dataStart;
+  char *dst;
+  char *src;
+  int i;
+  int width;
+  int lineLen;
+  int rows;
+  int count;
+  APLValueHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   _HLock((Handle)aPLValue0);
   iVar3 = ValueCount(aPLValue0);
-  iStack_18 = 1;
-  iStack_20 = 0;
-  iStack_1c = 0;
-  pcStack_28 = (char *)((int)&(*aPLValue0)[1].size + (uint)(byte)((*aPLValue0)->rank << 2));
-  for (iStack_24 = 0; iStack_24 < iVar3; iStack_24 = iStack_24 + 1) {
-    if (*pcStack_28 == '\r') {
-      if (iStack_20 < iStack_1c) {
-        iStack_20 = iStack_1c;
+  rows = 1;
+  width = 0;
+  lineLen = 0;
+  src = (char *)((int)&(*aPLValue0)[1].size + (uint)(byte)((*aPLValue0)->rank << 2));
+  for (i = 0; i < iVar3; i = i + 1) {
+    if (*src == '\r') {
+      if (width < lineLen) {
+        width = lineLen;
       }
-      iStack_1c = 0;
-      iStack_18 = iStack_18 + 1;
+      lineLen = 0;
+      rows = rows + 1;
     }
     else {
-      iStack_1c = iStack_1c + 1;
+      lineLen = lineLen + 1;
     }
-    pcStack_28 = pcStack_28 + 1;
+    src = src + 1;
   }
-  if (iStack_20 < iStack_1c) {
-    iStack_20 = iStack_1c;
+  if (width < lineLen) {
+    width = lineLen;
   }
   if (iVar3 == 0) {
-    iStack_18 = 0;
+    rows = 0;
   }
   _HUnlock((Handle)aPLValue0);
-  iVar6 = LMULS(iStack_18,iStack_20);
+  iVar6 = LMULS(rows,width);
   _SetHandleSize((Handle)aPLValue0,iVar6 + 0x18);
   OVar2 = ResErr;
   if (OVar2 == noErr) {
@@ -1402,30 +1416,30 @@ APLError __consulair TextToCharMatrix(APLValueHandle aPLValue0)
     (*aPLValue0)->size = SVar5;
     _HLock((Handle)aPLValue0);
     pcVar7 = (char *)((int)&(*aPLValue0)[1].size + (uint)(byte)((*aPLValue0)->rank << 2));
-    iVar6 = LMULS(iStack_20,iStack_18);
-    pcStack_2c = pcVar7 + iVar6 + 4;
-    pcStack_28 = pcVar7 + iVar3 + -1;
-    for (iStack_24 = iStack_18; iStack_24 != 0; iStack_24 = iStack_24 + -1) {
-      iStack_1c = 0;
-      for (; (*pcStack_28 != '\r' && (pcVar7 <= pcStack_28)); pcStack_28 = pcStack_28 + -1) {
-        iStack_1c = iStack_1c + 1;
+    iVar6 = LMULS(width,rows);
+    dst = pcVar7 + iVar6 + 4;
+    src = pcVar7 + iVar3 + -1;
+    for (i = rows; i != 0; i = i + -1) {
+      lineLen = 0;
+      for (; (*src != '\r' && (pcVar7 <= src)); src = src + -1) {
+        lineLen = lineLen + 1;
       }
-      _BlockMove(pcStack_28 + 1,pcStack_2c + -iStack_20,iStack_1c);
-      pcStack_2c = pcStack_2c + -iStack_20 + iStack_1c;
-      iStack_1c = iStack_20 - iStack_1c;
-      while (iStack_1c = iStack_1c + -1, iStack_1c != -1) {
-        *pcStack_2c = ' ';
-        pcStack_2c = pcStack_2c + 1;
+      _BlockMove(src + 1,dst + -width,lineLen);
+      dst = dst + -width + lineLen;
+      lineLen = width - lineLen;
+      while (lineLen = lineLen + -1, lineLen != -1) {
+        *dst = ' ';
+        dst = dst + 1;
       }
-      pcStack_2c = pcStack_2c + -iStack_20;
-      pcStack_28 = pcStack_28 + -1;
+      dst = dst + -width;
+      src = src + -1;
     }
     (*aPLValue0)->rank = 2;
-    (*aPLValue0)[1].size = iStack_18;
+    (*aPLValue0)[1].size = rows;
     pAVar1 = *aPLValue0;
-    pAVar1[1].flags = iStack_20._0_1_;
-    pAVar1[1].flags2 = iStack_20._1_1_;
-    pAVar1[1].reserved = iStack_20._2_2_;
+    pAVar1[1].flags = width._0_1_;
+    pAVar1[1].flags2 = width._1_1_;
+    pAVar1[1].reserved = width._2_2_;
     _HUnlock((Handle)aPLValue0);
     AVar4 = errNone;
   }
@@ -1717,127 +1731,123 @@ LAB_00101f9a:
 // ==== PackedBoolToIntInPlace @ 00102088  size 302  callers: AssignIndexed,PackedBoolToIntInPlace
 
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
-/*  [high; B_objects] */
+/* Convert a packed-boolean value to int in place (AssignIndexed only): grow the handle, then expand
+   the bits
+    backwards. BUG: the BitMap header is copied to a stack local ($1020CA) and that copy is passed
+   to GetBit, which
+    ignores baseAddr and reads at bitmap+14+row*rowBytes: bits 0..15 come from the copied first data
+   word, every
+    later bit from this function's locals and saved registers. The baseAddr stores are dead. */
 
 APLError __consulair PackedBoolToIntInPlace(Handle h0)
 
 {
-  OSErr OVar1;
-  uint uVar2;
-  APLError AVar3;
-  int iVar4;
-  BitMap local_30;
-  char acStack_22 [2];
-  Ptr local_20;
-  int *piStack_1c;
-  int local_18;
-  uint local_14;
-  Handle local_10;
+  Ptr pcVar1;
+  char cVar2;
+  OSErr OVar3;
+  APLError AVar4;
+  int iVar5;
+  BitMap bitsCopy;
+  char headBits [2];
+  Ptr bitsHdr;
+  int *dst;
+  int newSize;
+  int count_or_i;
+  Handle hArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = acStack_22 + 0x1e;
-  savedA5 = &A5;
-  local_10 = h0;
-  local_14 = ValueCount((APLValueHandle)h0);
-  local_20 = *local_10 + (byte)((*local_10)[0xd] << 2) + 0x10;
-  _BlockMove(local_20,&local_30,0x10);
-  local_30.baseAddr = local_20 + 0xe;
-  local_18 = local_14 * 4 + (uint)(byte)((*local_10)[0xd] * '\x04' + 0x10);
-  _SetHandleSize(local_10,local_18);
-  OVar1 = ResErr;
-  if (OVar1 == noErr) {
-    *(int *)*local_10 = local_18;
-    _HLock(local_10);
-    piStack_1c = (int *)(*local_10 + local_18);
-    local_14 = local_14 - 1;
-    while (uVar2 = local_14, piStack_1c = piStack_1c + -1, 7 < (int)local_14) {
-      local_14 = local_14 - 1;
-      iVar4 = GetBit(&local_30,uVar2);
-      *piStack_1c = iVar4;
+  count_or_i = ValueCount((APLValueHandle)h0);
+  pcVar1 = *h0;
+  cVar2 = (*h0)[0xd];
+  _BlockMove(pcVar1 + (byte)(cVar2 << 2) + 0x10,&bitsCopy,0x10);
+  bitsCopy.baseAddr = pcVar1 + (byte)(cVar2 << 2) + 0x1e;
+  iVar5 = count_or_i * 4 + (uint)(byte)((*h0)[0xd] * '\x04' + 0x10);
+  _SetHandleSize(h0,iVar5);
+  OVar3 = ResErr;
+  if (OVar3 == noErr) {
+    *(int *)*h0 = iVar5;
+    _HLock(h0);
+    dst = (int *)(*h0 + iVar5);
+    while (count_or_i = count_or_i + -1, dst = dst + -1, 7 < count_or_i) {
+      iVar5 = GetBit(&bitsCopy,count_or_i);
+      *dst = iVar5;
     }
-    local_30.baseAddr = acStack_22;
-    while (uVar2 = local_14, -1 < (int)local_14) {
-      local_14 = local_14 - 1;
-      iVar4 = GetBit(&local_30,uVar2);
-      *piStack_1c = iVar4;
-      piStack_1c = piStack_1c + -1;
+    bitsCopy.baseAddr = headBits;
+    while (-1 < count_or_i) {
+      iVar5 = GetBit(&bitsCopy,count_or_i);
+      *dst = iVar5;
+      dst = dst + -1;
+      count_or_i = count_or_i + -1;
     }
-    _HUnlock(local_10);
-    (*local_10)[0xc] = '\x02';
-    AVar3 = errNone;
+    _HUnlock(h0);
+    (*h0)[0xc] = '\x02';
+    AVar4 = errNone;
   }
   else {
-    AVar3 = errWSFull;
+    AVar4 = errWSFull;
   }
-  return AVar3;
+  return AVar4;
 }
 
 
 // ==== PackedBoolToFloatInPlace @ 001021b6  size 336  callers: AssignIndexed,PackedBoolToFloatInPlace
 
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
-/*  [high; B_objects] */
+/* Convert a packed-boolean value to float in place (AssignIndexed only); the same stack-copy BUG as
+    PackedBoolToIntInPlace: bits 16 and up are read from the stack. */
 
 APLError __consulair PackedBoolToFloatInPlace(Handle h0)
 
 {
-  char cVar1;
-  OSErr OVar2;
-  extended80 *peVar3;
-  uint uVar4;
-  APLError AVar5;
-  int iVar6;
-  BitMap local_30;
-  char acStack_22 [2];
-  Ptr local_20;
-  extended80 *peStack_1c;
-  int local_18;
-  uint local_14;
-  Handle local_10;
+  Ptr pcVar1;
+  char cVar2;
+  OSErr OVar3;
+  APLError AVar4;
+  int iVar5;
+  BitMap bitsCopy;
+  char headBits [2];
+  Ptr bitsHdr;
+  extended80 *dst;
+  int newSize;
+  int count_or_i;
+  Handle hArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = acStack_22 + 0x1e;
-  savedA5 = &A5;
-  local_10 = h0;
-  local_14 = ValueCount((APLValueHandle)h0);
-  local_20 = *local_10 + (byte)((*local_10)[0xd] << 2) + 0x10;
-  _BlockMove(local_20,&local_30,0x10);
-  local_30.baseAddr = local_20 + 0xe;
-  cVar1 = (*local_10)[0xd];
-  local_18 = LMULS(local_14,10);
-  local_18 = local_18 + (uint)(byte)(cVar1 * '\x04' + 0x10);
-  _SetHandleSize(local_10,local_18);
-  OVar2 = ResErr;
-  if (OVar2 == noErr) {
-    *(int *)*local_10 = local_18;
-    _HLock(local_10);
-    peStack_1c = (extended80 *)(*local_10 + local_18 + -10);
-    local_14 = local_14 - 1;
-    while (uVar4 = local_14, 7 < (int)local_14) {
-      local_14 = local_14 - 1;
-      iVar6 = GetBit(&local_30,uVar4);
-      peVar3 = peStack_1c;
-      peStack_1c = peStack_1c + -1;
-      _L2X(iVar6,peVar3);
+  count_or_i = ValueCount((APLValueHandle)h0);
+  pcVar1 = *h0;
+  cVar2 = (*h0)[0xd];
+  _BlockMove(pcVar1 + (byte)(cVar2 << 2) + 0x10,&bitsCopy,0x10);
+  bitsCopy.baseAddr = pcVar1 + (byte)(cVar2 << 2) + 0x1e;
+  cVar2 = (*h0)[0xd];
+  iVar5 = LMULS(count_or_i,10);
+  iVar5 = iVar5 + (uint)(byte)(cVar2 * '\x04' + 0x10);
+  _SetHandleSize(h0,iVar5);
+  OVar3 = ResErr;
+  if (OVar3 == noErr) {
+    *(int *)*h0 = iVar5;
+    _HLock(h0);
+    dst = (extended80 *)(*h0 + iVar5);
+    while (count_or_i = count_or_i + -1, dst = dst + -1, 7 < count_or_i) {
+      iVar5 = GetBit(&bitsCopy,count_or_i);
+      _L2X(iVar5,dst);
     }
-    local_30.baseAddr = acStack_22;
-    while (uVar4 = local_14, -1 < (int)local_14) {
-      local_14 = local_14 - 1;
-      iVar6 = GetBit(&local_30,uVar4);
-      peVar3 = peStack_1c;
-      peStack_1c = peStack_1c + -1;
-      _L2X(iVar6,peVar3);
+    bitsCopy.baseAddr = headBits;
+    while (-1 < count_or_i) {
+      iVar5 = GetBit(&bitsCopy,count_or_i);
+      _L2X(iVar5,dst);
+      dst = dst + -1;
+      count_or_i = count_or_i + -1;
     }
-    _HUnlock(local_10);
-    (*local_10)[0xc] = '\x03';
-    AVar5 = errNone;
+    _HUnlock(h0);
+    (*h0)[0xc] = '\x03';
+    AVar4 = errNone;
   }
   else {
-    AVar5 = errWSFull;
+    AVar4 = errWSFull;
   }
-  return AVar5;
+  return AVar4;
 }
 
 

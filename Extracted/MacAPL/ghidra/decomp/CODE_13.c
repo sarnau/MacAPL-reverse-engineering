@@ -131,8 +131,11 @@ void __consulair EditPaste(void)
   int iVar4;
   WindowPtr w;
   LONGINT a;
-  char *pcStack_22;
-  short sStack_16;
+  char *src;
+  Handle charQueue;
+  short remaining;
+  int refCon;
+  WindowPtr front;
   undefined *frameMarker;
   
   if (gClipboardState == csUnknown) {
@@ -149,16 +152,16 @@ void __consulair EditPaste(void)
   if (WVar2 == kMacAPLSession) {
     iVar4 = LMULS(a,0x19a);
     if (*(int *)(gTasks[0].wsName + iVar4 + -0x36) == 1) {
-      sStack_16 = TEScrpLength;
+      remaining = TEScrpLength;
       ppcVar1 = TEScrpHandle;
       _HLock(ppcVar1);
       ppcVar1 = TEScrpHandle;
-      pcStack_22 = *ppcVar1;
+      src = *ppcVar1;
       iVar4 = LMULS(a,0x19a);
       ppcVar1 = *(Handle *)(gTasks[0].wsName + iVar4 + -0x2e);
-      while (sStack_16 = sStack_16 + -1, sStack_16 != -1) {
-        CharQueueAppend(ppcVar1,*pcStack_22);
-        pcStack_22 = pcStack_22 + 1;
+      while (remaining = remaining + -1, remaining != -1) {
+        CharQueueAppend(ppcVar1,*src);
+        src = src + 1;
       }
       ppcVar1 = TEScrpHandle;
       _HUnlock(ppcVar1);

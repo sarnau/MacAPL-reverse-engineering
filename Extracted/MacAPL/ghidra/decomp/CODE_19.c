@@ -9,66 +9,69 @@ APLError __consulair MonMagnitude(void)
   APLType AVar1;
   APLError AVar2;
   int iVar3;
-  extended80 *local_2c;
-  extended80 *local_28;
-  uint local_1c;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  extended80 *dst;
+  extended80 *src;
+  int rankB;
+  int elem;
+  int count_or_i;
+  APLError err;
+  APLValueHandle result;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar2 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar2 = PeekValue(&b,0);
   if (AVar2 != errNone) {
     return AVar2;
   }
-  _HLock((Handle)local_10[0]);
-  local_1c = ValueCount(local_10[0]);
-  local_28 = (extended80 *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-  rank = (*local_10[0])->rank;
-  AVar1 = (*local_10[0])->type;
+  _HLock((Handle)b);
+  count_or_i = ValueCount(b);
+  src = (extended80 *)((int)&(*b)[1].size + (uint)(byte)((*b)->rank << 2));
+  rank = (*b)->rank;
+  AVar1 = (*b)->type;
   if (AVar1 == tInt) {
-    AVar2 = NewValue(&local_14,(char *)0x0,tInt,rank,local_1c);
+    AVar2 = NewValue(&result,(char *)0x0,tInt,rank,count_or_i);
     if (AVar2 != errNone) {
       return AVar2;
     }
-    local_2c = (extended80 *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-    while (local_1c = local_1c - 1, local_1c != 0xffffffff) {
-      iVar3 = *(int *)local_28;
+    dst = (extended80 *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+    while (count_or_i = count_or_i + -1, count_or_i != -1) {
+      iVar3 = *(int *)src;
       if (iVar3 < 0) {
         iVar3 = -iVar3;
       }
-      *(int *)local_2c = iVar3;
-      local_2c = (extended80 *)((int)local_2c + 4);
-      local_28 = (extended80 *)((int)&local_28->mantissa + 2);
+      *(int *)dst = iVar3;
+      dst = (extended80 *)((int)&dst->mantissa + 2);
+      src = (extended80 *)((int)&src->mantissa + 2);
     }
   }
   else {
     if (AVar1 != tFloat) {
       if ((((AVar1 == tByteBool) || (AVar1 == tPict)) || (AVar1 == tBits)) ||
          (AVar1 == tPictureBits)) {
-        _HUnlock((Handle)local_10[0]);
+        _HUnlock((Handle)b);
         return errNone;
       }
-      _HUnlock((Handle)local_10[0]);
+      _HUnlock((Handle)b);
       return errDomain;
     }
-    AVar2 = NewValue(&local_14,(char *)0x0,tFloat,rank,local_1c);
+    AVar2 = NewValue(&result,(char *)0x0,tFloat,rank,count_or_i);
     if (AVar2 != errNone) {
       return AVar2;
     }
-    local_2c = (extended80 *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-    while (local_1c = local_1c - 1, local_1c != 0xffffffff) {
-      AbsX(*local_28,local_2c);
-      local_2c = local_2c + 1;
-      local_28 = local_28 + 1;
+    dst = (extended80 *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+    while (count_or_i = count_or_i + -1, count_or_i != -1) {
+      AbsX(*src,dst);
+      dst = dst + 1;
+      src = src + 1;
     }
   }
-  for (local_1c = 0; (int)local_1c < (int)(uint)rank; local_1c = local_1c + 1) {
-    (&(*local_14)[1].size)[local_1c] = (&(*local_10[0])[1].size)[local_1c];
+  for (count_or_i = 0; count_or_i < (int)(uint)rank; count_or_i = count_or_i + 1) {
+    (&(*result)[1].size)[count_or_i] = (&(*b)[1].size)[count_or_i];
   }
-  _HUnlock((Handle)local_10[0]);
+  _HUnlock((Handle)b);
   PopAndDispose();
-  AVar2 = PushValue(local_14);
+  AVar2 = PushValue(result);
   return AVar2;
 }
 
@@ -681,24 +684,24 @@ APLError __consulair MonConjugateIdentity(void)
   APLValueHandle ppAVar2;
   APLError AVar3;
   APLError AVar4;
-  APLError local_18;
-  APLValueHandle local_10 [2];
+  APLError err;
+  APLValueHandle bOrig;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar3 = PeekValue(local_10,0);
-  ppAVar2 = local_10[0];
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar3 = PeekValue(&b,0);
+  ppAVar2 = b;
   if ((AVar3 == errNone) &&
-     (((AVar1 = (*local_10[0])->type, AVar1 == tByteBool || (AVar1 == tPict)) ||
-      (AVar1 == tPictureBits)))) {
-    AVar4 = ObjToPackedBool(local_10);
+     (((AVar1 = (*b)->type, AVar1 == tByteBool || (AVar1 == tPict)) || (AVar1 == tPictureBits)))) {
+    AVar4 = ObjToPackedBool(&b);
     if (AVar4 != errNone) {
       return AVar4;
     }
     AVar3 = errNone;
-    if (ppAVar2 != local_10[0]) {
+    if (ppAVar2 != b) {
       PopAndDispose();
-      AVar3 = PushValue(local_10[0]);
+      AVar3 = PushValue(b);
     }
   }
   return AVar3;

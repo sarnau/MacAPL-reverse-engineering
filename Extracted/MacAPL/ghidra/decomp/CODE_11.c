@@ -5,25 +5,21 @@
 void __consulair FormatDateTime(undefined4 n0,byte *p1)
 
 {
-  byte *dst;
-  char local_64;
-  undefined1 auStack_63 [79];
-  undefined4 local_14;
-  byte *local_10;
+  byte bVar1;
+  byte *tail;
+  Byte timeStr [80];
+  uint secsArg;
+  byte *dstArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_63 + 0x5f;
-  savedA5 = &A5;
-  local_14 = n0;
-  local_10 = p1;
   IUDateStringGlue();
-  dst = local_10 + *local_10 + 2;
-  local_10[*local_10 + 1] = 0x20;
-  *local_10 = *local_10 + 1;
+  bVar1 = *p1;
+  p1[bVar1 + 1] = 0x20;
+  *p1 = *p1 + 1;
   IUTimeStringGlue();
-  _BlockMove(auStack_63,dst,(int)(short)local_64);
-  *local_10 = local_64 + *local_10;
+  _BlockMove(timeStr + 1,p1 + bVar1 + 2,(int)(short)(char)timeStr[0]);
+  *p1 = timeStr[0] + *p1;
   return;
 }
 
@@ -90,89 +86,89 @@ int __consulair CmdPageSetup(void)
 int __consulair CmdPageFormat(void)
 
 {
-  ushort auStack_178 [15];
-  ControlHandle appCStack_15a [2];
-  Handle ppcStack_152;
-  ControlHandle ppCStack_14e;
-  ControlHandle ppCStack_14a;
-  ControlHandle ppCStack_146;
-  ControlHandle ppCStack_142;
-  ControlHandle appCStack_13e [6];
-  Rect RStack_126;
-  Byte aBStack_11e [266];
-  INTEGER IStack_14;
-  INTEGER IStack_12;
-  DialogPtr pDStack_10;
+  ushort newFlags;
+  ControlHandle wsNameBox;
+  Handle headerItem;
+  ControlHandle valuesBox;
+  ControlHandle shapeBox;
+  ControlHandle newPageBox;
+  ControlHandle dateBox;
+  ControlHandle pageNumBox;
+  Rect itemRect;
+  Str255 header;
+  short itemType;
+  short itemHit;
+  DialogPtr dlg;
   undefined *frameMarker;
   
-  frameMarker = aBStack_11e + 0x11a;
-  pDStack_10 = _GetNewDialog(0x156,(void *)0x0,(WindowPtr)0xffffffff);
-  _GetDialogItem(pDStack_10,3,&IStack_14,(Handle *)&ppCStack_14a,&RStack_126);
-  _GetDialogItem(pDStack_10,4,&IStack_14,(Handle *)&ppCStack_14e,&RStack_126);
-  _GetDialogItem(pDStack_10,5,&IStack_14,(Handle *)appCStack_13e,&RStack_126);
-  _GetDialogItem(pDStack_10,6,&IStack_14,(Handle *)&ppCStack_142,&RStack_126);
-  _GetDialogItem(pDStack_10,7,&IStack_14,(Handle *)&ppCStack_146,&RStack_126);
-  _GetDialogItem(pDStack_10,8,&IStack_14,(Handle *)appCStack_15a,&RStack_126);
-  _GetDialogItem(pDStack_10,9,&IStack_14,&ppcStack_152,&RStack_126);
-  auStack_178[0] = gPrintFlags;
-  _SetControlValue(appCStack_13e[0],(short)((gPrintFlags & 0x8000) != 0));
-  _SetControlValue(ppCStack_142,(short)((auStack_178[0] & 0x1000) != 0));
-  _SetControlValue(ppCStack_14a,(short)((auStack_178[0] & 0x2000) != 0));
-  _SetControlValue(ppCStack_14e,(short)((auStack_178[0] & 0x4000) != 0));
-  _SetControlValue(ppCStack_146,(short)((auStack_178[0] & 0x800) != 0));
-  _SetControlValue(appCStack_15a[0],(short)((auStack_178[0] & 0x400) != 0));
+  frameMarker = header + 0x11a;
+  dlg = _GetNewDialog(0x156,(void *)0x0,(WindowPtr)0xffffffff);
+  _GetDialogItem(dlg,3,&itemType,(Handle *)&shapeBox,&itemRect);
+  _GetDialogItem(dlg,4,&itemType,(Handle *)&valuesBox,&itemRect);
+  _GetDialogItem(dlg,5,&itemType,(Handle *)&pageNumBox,&itemRect);
+  _GetDialogItem(dlg,6,&itemType,(Handle *)&dateBox,&itemRect);
+  _GetDialogItem(dlg,7,&itemType,(Handle *)&newPageBox,&itemRect);
+  _GetDialogItem(dlg,8,&itemType,(Handle *)&wsNameBox,&itemRect);
+  _GetDialogItem(dlg,9,&itemType,&headerItem,&itemRect);
+  newFlags = gPrintFlags;
+  _SetControlValue(pageNumBox,(short)((gPrintFlags & 0x8000) != 0));
+  _SetControlValue(dateBox,(short)((newFlags & 0x1000) != 0));
+  _SetControlValue(shapeBox,(short)((newFlags & 0x2000) != 0));
+  _SetControlValue(valuesBox,(short)((newFlags & 0x4000) != 0));
+  _SetControlValue(newPageBox,(short)((newFlags & 0x800) != 0));
+  _SetControlValue(wsNameBox,(short)((newFlags & 0x400) != 0));
   _HLock((Handle)gListingHeader);
-  _SetDialogItemText(ppcStack_152,*gListingHeader);
+  _SetDialogItemText(headerItem,*gListingHeader);
   _HUnlock((Handle)gListingHeader);
-  _SelectDialogItemText(pDStack_10,9,0,9999);
+  _SelectDialogItemText(dlg,9,0,9999);
   _InitCursor();
   do {
-    _ModalDialog((ModalFilterUPP)0x0,&IStack_12);
-    switch(IStack_12) {
+    _ModalDialog((ModalFilterUPP)0x0,&itemHit);
+    switch(itemHit) {
     case 1:
       break;
     case 2:
-      _DisposeDialog(pDStack_10);
+      _DisposeDialog(dlg);
       return 0;
     case 3:
-      _SETBITS(auStack_178,0x201,(auStack_178[0] & 0x2000) == 0);
-      _SetControlValue(ppCStack_14a,(short)((auStack_178[0] & 0x2000) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,0x201,(newFlags & 0x2000) == 0);
+      _SetControlValue(shapeBox,(short)((newFlags & 0x2000) != 0));
+      itemHit = 0;
       break;
     case 4:
-      _SETBITS(auStack_178,0x101,(auStack_178[0] & 0x4000) == 0);
-      _SetControlValue(ppCStack_14e,(short)((auStack_178[0] & 0x4000) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,0x101,(newFlags & 0x4000) == 0);
+      _SetControlValue(valuesBox,(short)((newFlags & 0x4000) != 0));
+      itemHit = 0;
       break;
     case 5:
-      _SETBITS(auStack_178,1,(auStack_178[0] & 0x8000) == 0);
-      _SetControlValue(appCStack_13e[0],(short)((auStack_178[0] & 0x8000) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,1,(newFlags & 0x8000) == 0);
+      _SetControlValue(pageNumBox,(short)((newFlags & 0x8000) != 0));
+      itemHit = 0;
       break;
     case 6:
-      _SETBITS(auStack_178,0x301,(auStack_178[0] & 0x1000) == 0);
-      _SetControlValue(ppCStack_142,(short)((auStack_178[0] & 0x1000) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,0x301,(newFlags & 0x1000) == 0);
+      _SetControlValue(dateBox,(short)((newFlags & 0x1000) != 0));
+      itemHit = 0;
       break;
     case 7:
-      _SETBITS(auStack_178,0x401,(auStack_178[0] & 0x800) == 0);
-      _SetControlValue(ppCStack_146,(short)((auStack_178[0] & 0x800) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,0x401,(newFlags & 0x800) == 0);
+      _SetControlValue(newPageBox,(short)((newFlags & 0x800) != 0));
+      itemHit = 0;
       break;
     case 8:
-      _SETBITS(auStack_178,0x501,(auStack_178[0] & 0x400) == 0);
-      _SetControlValue(appCStack_15a[0],(short)((auStack_178[0] & 0x400) != 0));
-      IStack_12 = 0;
+      _SETBITS(&newFlags,0x501,(newFlags & 0x400) == 0);
+      _SetControlValue(wsNameBox,(short)((newFlags & 0x400) != 0));
+      itemHit = 0;
       break;
     default:
-      IStack_12 = 0;
+      itemHit = 0;
     }
-  } while (IStack_12 == 0);
-  _GetDialogItemText(ppcStack_152,aBStack_11e);
-  _DisposeDialog(pDStack_10);
-  if (IStack_12 != 2) {
-    gPrintFlags = auStack_178[0];
-    _PtrToXHand(aBStack_11e,(Handle)gListingHeader,(int)(short)(char)(aBStack_11e[0] + 1));
+  } while (itemHit == 0);
+  _GetDialogItemText(headerItem,header);
+  _DisposeDialog(dlg);
+  if (itemHit != 2) {
+    gPrintFlags = newFlags;
+    _PtrToXHand(header,(Handle)gListingHeader,(int)(short)(char)(header[0] + 1));
   }
   return 0;
 }
@@ -188,15 +184,15 @@ int __consulair CmdQuit(void)
   short sVar1;
   Size len;
   WindowPtr local_3c;
-  WindowPtr local_10;
+  WindowPtr prevFront;
   undefined *frameMarker;
   
   sVar1 = MonkeyLives;
   if (sVar1 < 0) {
-    local_10 = (WindowPtr)0xffffffff;
+    prevFront = (WindowPtr)0xffffffff;
     do {
       local_3c = _FrontWindow();
-      if ((local_3c == (WindowPtr)0x0) || (local_3c = _FrontWindow(), local_3c == local_10)) {
+      if ((local_3c == (WindowPtr)0x0) || (local_3c = _FrontWindow(), local_3c == prevFront)) {
         SetWatchCursor();
         if (gClipboardState == csText) {
           _ZeroScrap();
@@ -214,7 +210,7 @@ int __consulair CmdQuit(void)
         _ExitToShell();
       }
       local_3c = _FrontWindow();
-      local_10 = local_3c;
+      prevFront = local_3c;
       CloseFrontWindow();
     } while (gErrorJustReported == 0);
   }

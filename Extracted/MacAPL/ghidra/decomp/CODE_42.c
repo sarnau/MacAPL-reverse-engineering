@@ -178,25 +178,29 @@ APLError __consulair PrimShape(void)
   APLValue *pAVar2;
   uint count;
   APLError AVar3;
-  int local_28;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  int i;
+  int nAxes;
+  APLError err;
+  APLValue *dstObj;
+  APLValue *srcObj;
+  APLValueHandle result;
+  APLValueHandle b;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar3 = PeekValue(local_10,0);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar3 = PeekValue(&b,0);
   if (AVar3 == errNone) {
-    count = (uint)(*local_10[0])->rank;
-    AVar3 = NewValue(&local_14,(char *)0x0,tInt,1,count);
+    count = (uint)(*b)->rank;
+    AVar3 = NewValue(&result,(char *)0x0,tInt,1,count);
     if (AVar3 == errNone) {
-      pAVar1 = *local_10[0];
-      pAVar2 = *local_14;
-      for (local_28 = 0; local_28 < (int)count; local_28 = local_28 + 1) {
-        *(int *)(&pAVar2[1].flags + local_28 * 4) = (&pAVar1[1].size)[local_28];
+      pAVar1 = *b;
+      pAVar2 = *result;
+      for (i = 0; i < (int)count; i = i + 1) {
+        *(int *)(&pAVar2[1].flags + i * 4) = (&pAVar1[1].size)[i];
       }
       pAVar2[1].size = count;
       PopAndDispose();
-      PushValue(local_14);
+      PushValue(result);
     }
   }
   return AVar3;

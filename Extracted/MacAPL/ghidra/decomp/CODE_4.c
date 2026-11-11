@@ -18,11 +18,14 @@ APLError __consulair DoMenuCommand(LONGINT lONGINT0)
   Boolean BVar2;
   INTEGER IVar3;
   WindowPtr pWVar1;
-  APLError local_18;
+  APLError err;
+  short menuItem;
+  short menuId;
+  int menuChoiceArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_18 = errNone;
+  err = errNone;
   item = (short)lONGINT0;
   IVar3 = _HiWord(lONGINT0);
   if (lONGINT0 == 0) {
@@ -59,54 +62,54 @@ APLError __consulair DoMenuCommand(LONGINT lONGINT0)
   else if (IVar3 == 0x13e) {
     switch(item) {
     case 1:
-      local_18 = NewWorkspace();
+      err = NewWorkspace();
       _ShowWindow(gTasks[gCurTask].window);
       _UnloadSeg(NewWorkspace);
       break;
     case 2:
-      local_18 = MenuOpenWorkspace();
+      err = MenuOpenWorkspace();
       _UnloadSeg(MenuOpenWorkspace);
       break;
     case 3:
-      local_18 = CloseFrontWindow();
+      err = CloseFrontWindow();
       _UnloadSeg(CloseFrontWindow);
       break;
     case 4:
       if (gNoKeyFile == 0) {
-        local_18 = (*_jt_JT334)();
+        err = (*_jt_JT334)();
         _UnloadSeg(&jt_JT334);
       }
       else {
-        local_18 = errNotInRuntime;
+        err = errNotInRuntime;
       }
       break;
     case 5:
       if (gNoKeyFile == 0) {
-        local_18 = (*_jt_JT333)();
+        err = (*_jt_JT333)();
         _UnloadSeg(&jt_JT333);
       }
       else {
-        local_18 = errNotInRuntime;
+        err = errNotInRuntime;
       }
       break;
     case 7:
-      local_18 = CmdPageSetup();
+      err = CmdPageSetup();
       _UnloadSeg(CmdPageSetup);
       break;
     case 8:
-      local_18 = CmdPageFormat();
+      err = CmdPageFormat();
       _UnloadSeg(CmdPageFormat);
       break;
     case 9:
-      local_18 = CmdPrintText();
+      err = CmdPrintText();
       _UnloadSeg(CmdPrintText);
       break;
     case 10:
-      local_18 = CmdPrintObjects();
+      err = CmdPrintObjects();
       _UnloadSeg(CmdPrintObjects);
       break;
     case 0xc:
-      local_18 = CmdQuit();
+      err = CmdQuit();
       _UnloadSeg(CmdQuit);
     }
   }
@@ -185,7 +188,7 @@ APLError __consulair DoMenuCommand(LONGINT lONGINT0)
       }
       break;
     case 2:
-      local_18 = errAttention;
+      err = errAttention;
       break;
     case 4:
       CmdEditObject();
@@ -210,7 +213,7 @@ APLError __consulair DoMenuCommand(LONGINT lONGINT0)
   }
 LAB_0004048e:
   _HiliteMenu(0);
-  return local_18;
+  return err;
 }
 
 
@@ -221,89 +224,86 @@ LAB_0004048e:
 void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
 
 {
-  INTEGER IVar1;
+  short sVar1;
   INTEGER IVar2;
-  undefined2 uVar3;
-  undefined2 uVar5;
+  INTEGER IVar3;
+  WindowPtr w;
   LONGINT LVar4;
-  Rect RStack_20;
-  short sStack_18;
-  short sStack_16;
-  WindowPtr local_14;
-  int iStack_10;
+  int dv;
+  int dh;
+  Rect portRect;
+  short editIndex;
+  short taskIndex;
+  WindowPtr windowArg;
+  int sizeArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
-  local_14 = windowPtr0;
-  iStack_10 = n1;
   _SetPort(&windowPtr0->port);
-  RStack_20.top = (local_14->port).portRect.top;
-  RStack_20.left = (local_14->port).portRect.left;
-  RStack_20.bottom = (local_14->port).portRect.bottom;
-  RStack_20.right = (local_14->port).portRect.right;
-  _EraseRect(&RStack_20);
-  _InvalRect(&RStack_20);
-  if (iStack_10 != 0) {
-    uVar3 = (undefined2)((uint)local_14 >> 0x10);
-    uVar5 = SUB42(local_14,0);
-    IVar2 = _LoWord(iStack_10);
-    IVar1 = _HiWord(iStack_10);
-    _SizeWindow((WindowPtr)CONCAT22(uVar3,uVar5),IVar2,IVar1,-1);
+  portRect.top = (windowPtr0->port).portRect.top;
+  portRect.left = (windowPtr0->port).portRect.left;
+  portRect.bottom = (windowPtr0->port).portRect.bottom;
+  portRect.right = (windowPtr0->port).portRect.right;
+  _EraseRect(&portRect);
+  _InvalRect(&portRect);
+  if (n1 != 0) {
+    w = windowPtr0;
+    IVar3 = _LoWord(n1);
+    IVar2 = _HiWord(n1);
+    _SizeWindow(w,IVar3,IVar2,-1);
   }
-  RStack_20.top = (local_14->port).portRect.top;
-  RStack_20.left = (local_14->port).portRect.left;
-  RStack_20.bottom = (local_14->port).portRect.bottom;
-  RStack_20.right = (local_14->port).portRect.right;
-  switch(local_14->windowKind) {
+  portRect.top = (windowPtr0->port).portRect.top;
+  portRect.left = (windowPtr0->port).portRect.left;
+  portRect.bottom = (windowPtr0->port).portRect.bottom;
+  portRect.right = (windowPtr0->port).portRect.right;
+  switch(windowPtr0->windowKind) {
   case kMacAPLSession:
-    LVar4 = _GetWRefCon(local_14);
-    sStack_16 = (short)LVar4;
-    gTasks[sStack_16].flags = gTasks[sStack_16].flags & ~TF_ZOOMED;
-    PlaceVScrollBar((int)local_14,gTasks[sStack_16].vScroll);
-    PlaceHScrollBar((int)local_14,gTasks[sStack_16].hScroll);
-    ResizeTE((int)local_14,gTasks[sStack_16].te);
-    IVar1 = _GetControlValue(gTasks[sStack_16].hScroll);
-    IVar2 = _GetControlValue(gTasks[sStack_16].vScroll);
-    if (-IVar1 != 0 || -IVar2 != 0) {
-      _TEScroll(-IVar1,-IVar2,gTasks[sStack_16].te);
+    LVar4 = _GetWRefCon(windowPtr0);
+    sVar1 = (short)LVar4;
+    gTasks[sVar1].flags = gTasks[sVar1].flags & ~TF_ZOOMED;
+    PlaceVScrollBar((int)windowPtr0,gTasks[sVar1].vScroll);
+    PlaceHScrollBar((int)windowPtr0,gTasks[sVar1].hScroll);
+    ResizeTE((int)windowPtr0,gTasks[sVar1].te);
+    IVar2 = _GetControlValue(gTasks[sVar1].hScroll);
+    IVar3 = _GetControlValue(gTasks[sVar1].vScroll);
+    if (-IVar2 != 0 || -IVar3 != 0) {
+      _TEScroll(-IVar2,-IVar3,gTasks[sVar1].te);
     }
     break;
   case kMacAPLClipboard:
     gClipFlag = 0;
-    PlaceVScrollBar((int)local_14,gClipVScroll);
-    PlaceHScrollBar((int)local_14,gClipHScroll);
-    ResizeTE((int)local_14,gClipTE);
-    IVar1 = _GetControlValue(gClipHScroll);
-    IVar2 = _GetControlValue(gClipVScroll);
-    if (-IVar1 != 0 || -IVar2 != 0) {
-      _TEScroll(-IVar1,-IVar2,gClipTE);
+    PlaceVScrollBar((int)windowPtr0,gClipVScroll);
+    PlaceHScrollBar((int)windowPtr0,gClipHScroll);
+    ResizeTE((int)windowPtr0,gClipTE);
+    IVar2 = _GetControlValue(gClipHScroll);
+    IVar3 = _GetControlValue(gClipVScroll);
+    if (-IVar2 != 0 || -IVar3 != 0) {
+      _TEScroll(-IVar2,-IVar3,gClipTE);
     }
     break;
   case kMacAPLReference:
-    PlaceVScrollBar((int)local_14,gRefScroll);
-    ResizeTE((int)local_14,gRefTE);
-    IVar1 = _GetControlValue(gRefScroll);
-    if (-IVar1 != 0) {
-      _TEScroll(0,-IVar1,gRefTE);
+    PlaceVScrollBar((int)windowPtr0,gRefScroll);
+    ResizeTE((int)windowPtr0,gRefTE);
+    IVar2 = _GetControlValue(gRefScroll);
+    if (-IVar2 != 0) {
+      _TEScroll(0,-IVar2,gRefTE);
     }
     break;
   case kMacAPLFunctionEditor:
   case kMacAPLVariableEditor:
-    LVar4 = _GetWRefCon(local_14);
-    sStack_18 = (short)LVar4;
-    gEdits[sStack_18].flags = gEdits[sStack_18].flags & 0xbf;
-    PlaceVScrollBar((int)local_14,gEdits[sStack_18].vScroll);
-    PlaceHScrollBar((int)local_14,gEdits[sStack_18].hScroll);
-    ResizeTE((int)local_14,gEdits[sStack_18].te);
-    IVar1 = _GetControlValue(gEdits[sStack_18].hScroll);
-    IVar2 = _GetControlValue(gEdits[sStack_18].vScroll);
-    if (-IVar1 != 0 || -IVar2 != 0) {
-      _TEScroll(-IVar1,-IVar2,gEdits[sStack_18].te);
+    LVar4 = _GetWRefCon(windowPtr0);
+    sVar1 = (short)LVar4;
+    gEdits[sVar1].flags = gEdits[sVar1].flags & 0xbf;
+    PlaceVScrollBar((int)windowPtr0,gEdits[sVar1].vScroll);
+    PlaceHScrollBar((int)windowPtr0,gEdits[sVar1].hScroll);
+    ResizeTE((int)windowPtr0,gEdits[sVar1].te);
+    IVar2 = _GetControlValue(gEdits[sVar1].hScroll);
+    IVar3 = _GetControlValue(gEdits[sVar1].vScroll);
+    if (-IVar2 != 0 || -IVar3 != 0) {
+      _TEScroll(-IVar2,-IVar3,gEdits[sVar1].te);
     }
   }
-  _DrawGrowIcon(local_14);
+  _DrawGrowIcon(windowPtr0);
   return;
 }
 
@@ -317,20 +317,20 @@ void __consulair PlaceVScrollBar(int n0,ControlHandle control1)
 {
   undefined4 uVar1;
   undefined4 uVar2;
-  short local_1c;
-  short local_18;
-  short sStack_16;
+  Rect portRect;
+  WindowPtr windowArg;
+  ControlHandle controlArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   uVar1 = *(undefined4 *)(n0 + 0x10);
   uVar2 = *(undefined4 *)(n0 + 0x14);
   _HideControl(control1);
-  sStack_16 = (short)uVar2;
-  local_1c = (short)((uint)uVar1 >> 0x10);
-  _MoveControl(control1,sStack_16 + -0xf,local_1c + -1);
-  local_18 = (short)((uint)uVar2 >> 0x10);
-  _SizeControl(control1,0x10,(local_18 - local_1c) + -0xd);
+  portRect.right = (INTEGER)uVar2;
+  portRect.top = (INTEGER)((uint)uVar1 >> 0x10);
+  _MoveControl(control1,portRect.right + -0xf,portRect.top + -1);
+  portRect.bottom = (INTEGER)((uint)uVar2 >> 0x10);
+  _SizeControl(control1,0x10,(portRect.bottom - portRect.top) + -0xd);
   _ShowControl(control1);
   return;
 }
@@ -343,24 +343,17 @@ void __consulair PlaceVScrollBar(int n0,ControlHandle control1)
 void __consulair PlaceHScrollBar(int n0,ControlHandle control1)
 
 {
-  undefined1 auStack_1c [2];
-  short local_1a;
-  short local_18;
-  short local_16;
-  int local_14;
-  ControlHandle local_10;
+  Rect portRect;
+  WindowPtr windowArg;
+  ControlHandle controlArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_1c + 0x18;
-  savedA5 = &A5;
-  local_14 = n0;
-  local_10 = control1;
-  _BlockMove((void *)(n0 + 0x10),auStack_1c,8);
-  _HideControl(local_10);
-  _MoveControl(local_10,local_1a + -1,local_18 + -0xf);
-  _SizeControl(local_10,(local_16 - local_1a) + -0xd,0x10);
-  _ShowControl(local_10);
+  _BlockMove((void *)(n0 + 0x10),&portRect,8);
+  _HideControl(control1);
+  _MoveControl(control1,portRect.left + -1,portRect.bottom + -0xf);
+  _SizeControl(control1,(portRect.right - portRect.left) + -0xd,0x10);
+  _ShowControl(control1);
   return;
 }
 
@@ -376,87 +369,90 @@ int __consulair ToggleZoom(void)
   short sVar2;
   INTEGER IVar3;
   INTEGER IVar4;
-  short sStack_10;
-  short sStack_e;
+  Rect portRect;
+  int height_or_dv;
+  int width_or_dh;
+  short editIndex;
+  short taskIndex;
   undefined *frameMarker;
   
   _SetPort(&gEventWindow->port);
-  sStack_e = 0;
+  taskIndex = 0;
   while( true ) {
-    if (3 < sStack_e) {
-      sStack_10 = 0;
+    if (3 < taskIndex) {
+      editIndex = 0;
       while( true ) {
-        if (3 < sStack_10) {
+        if (3 < editIndex) {
           return 0;
         }
-        if ((gEdits[sStack_10].value != (Handle)0x0) && (gEdits[sStack_10].window == gEventWindow))
+        if ((gEdits[editIndex].value != (Handle)0x0) && (gEdits[editIndex].window == gEventWindow))
         break;
-        sStack_10 = sStack_10 + 1;
+        editIndex = editIndex + 1;
       }
       _ShowHide(gEventWindow,0);
-      if ((gEdits[sStack_10].flags & 0x40) == 0) {
-        gEdits[sStack_10].zoomLeft = (gEventWindow->port).portRect.left;
-        gEdits[sStack_10].zoomTop = (gEventWindow->port).portRect.top;
-        _LocalToGlobal((Point *)&gEdits[sStack_10].zoomTop);
-        gEdits[sStack_10].zoomHeight =
+      if ((gEdits[editIndex].flags & 0x40) == 0) {
+        gEdits[editIndex].zoomLeft = (gEventWindow->port).portRect.left;
+        gEdits[editIndex].zoomTop = (gEventWindow->port).portRect.top;
+        _LocalToGlobal((Point *)&gEdits[editIndex].zoomTop);
+        gEdits[editIndex].zoomHeight =
              (int)(short)((gEventWindow->port).portRect.right - (gEventWindow->port).portRect.left);
-        gEdits[sStack_10].zoomWidth =
+        gEdits[editIndex].zoomWidth =
              (int)(short)((gEventWindow->port).portRect.bottom - (gEventWindow->port).portRect.top);
         sVar1 = gZoomRect.right - gZoomRect.left;
         sVar2 = gZoomRect.bottom - gZoomRect.top;
         _MoveWindow(gEventWindow,gZoomRect.left,gZoomRect.top,0);
         _SizeWindow(gEventWindow,sVar1,sVar2,-1);
-        gEdits[sStack_10].flags = gEdits[sStack_10].flags | 0x40;
+        gEdits[editIndex].flags = gEdits[editIndex].flags | 0x40;
       }
       else {
-        _MoveWindow(gEventWindow,gEdits[sStack_10].zoomLeft,gEdits[sStack_10].zoomTop,0);
-        _SizeWindow(gEventWindow,(INTEGER)gEdits[sStack_10].zoomHeight,
-                    (INTEGER)gEdits[sStack_10].zoomWidth,-1);
-        gEdits[sStack_10].flags = gEdits[sStack_10].flags & 0xbf;
+        _MoveWindow(gEventWindow,gEdits[editIndex].zoomLeft,gEdits[editIndex].zoomTop,0);
+        _SizeWindow(gEventWindow,(INTEGER)gEdits[editIndex].zoomHeight,
+                    (INTEGER)gEdits[editIndex].zoomWidth,-1);
+        gEdits[editIndex].flags = gEdits[editIndex].flags & 0xbf;
       }
-      PlaceHScrollBar((int)gEventWindow,gEdits[sStack_10].hScroll);
-      PlaceVScrollBar((int)gEventWindow,gEdits[sStack_10].vScroll);
-      ResizeTE((int)gEventWindow,gEdits[sStack_10].te);
-      IVar3 = _GetControlValue(gEdits[sStack_10].hScroll);
-      IVar4 = _GetControlValue(gEdits[sStack_10].vScroll);
+      PlaceHScrollBar((int)gEventWindow,gEdits[editIndex].hScroll);
+      PlaceVScrollBar((int)gEventWindow,gEdits[editIndex].vScroll);
+      ResizeTE((int)gEventWindow,gEdits[editIndex].te);
+      IVar3 = _GetControlValue(gEdits[editIndex].hScroll);
+      IVar4 = _GetControlValue(gEdits[editIndex].vScroll);
       if (-IVar3 != 0 || -IVar4 != 0) {
-        _TEScroll(-IVar3,-IVar4,gEdits[sStack_10].te);
+        _TEScroll(-IVar3,-IVar4,gEdits[editIndex].te);
       }
       _ShowHide(gEventWindow,-1);
       return -1;
     }
-    if ((gTasks[sStack_e].wsRoot != (WorkspaceHandle)0x0) &&
-       (gTasks[sStack_e].window == gEventWindow)) break;
-    sStack_e = sStack_e + 1;
+    if ((gTasks[taskIndex].wsRoot != (WorkspaceHandle)0x0) &&
+       (gTasks[taskIndex].window == gEventWindow)) break;
+    taskIndex = taskIndex + 1;
   }
   _ShowHide(gEventWindow,0);
-  if ((gTasks[sStack_e].flags & TF_ZOOMED) == 0) {
-    gTasks[sStack_e].zoomLeft = (gEventWindow->port).portRect.left;
-    gTasks[sStack_e].zoomTop = (gEventWindow->port).portRect.top;
-    _LocalToGlobal((Point *)&gTasks[sStack_e].zoomTop);
-    gTasks[sStack_e].zoomHeight =
+  if ((gTasks[taskIndex].flags & TF_ZOOMED) == 0) {
+    gTasks[taskIndex].zoomLeft = (gEventWindow->port).portRect.left;
+    gTasks[taskIndex].zoomTop = (gEventWindow->port).portRect.top;
+    _LocalToGlobal((Point *)&gTasks[taskIndex].zoomTop);
+    gTasks[taskIndex].zoomHeight =
          (int)(short)((gEventWindow->port).portRect.right - (gEventWindow->port).portRect.left);
-    gTasks[sStack_e].zoomWidth =
+    gTasks[taskIndex].zoomWidth =
          (int)(short)((gEventWindow->port).portRect.bottom - (gEventWindow->port).portRect.top);
     sVar1 = gZoomRect.right - gZoomRect.left;
     sVar2 = gZoomRect.bottom - gZoomRect.top;
     _MoveWindow(gEventWindow,gZoomRect.left,gZoomRect.top,0);
     _SizeWindow(gEventWindow,sVar1,sVar2,-1);
-    gTasks[sStack_e].flags = gTasks[sStack_e].flags | TF_ZOOMED;
+    gTasks[taskIndex].flags = gTasks[taskIndex].flags | TF_ZOOMED;
   }
   else {
-    _MoveWindow(gEventWindow,gTasks[sStack_e].zoomLeft,gTasks[sStack_e].zoomTop,0);
-    _SizeWindow(gEventWindow,(INTEGER)gTasks[sStack_e].zoomHeight,
-                (INTEGER)gTasks[sStack_e].zoomWidth,-1);
-    gTasks[sStack_e].flags = gTasks[sStack_e].flags & ~TF_ZOOMED;
+    _MoveWindow(gEventWindow,gTasks[taskIndex].zoomLeft,gTasks[taskIndex].zoomTop,0);
+    _SizeWindow(gEventWindow,(INTEGER)gTasks[taskIndex].zoomHeight,
+                (INTEGER)gTasks[taskIndex].zoomWidth,-1);
+    gTasks[taskIndex].flags = gTasks[taskIndex].flags & ~TF_ZOOMED;
   }
-  PlaceHScrollBar((int)gEventWindow,gTasks[sStack_e].hScroll);
-  PlaceVScrollBar((int)gEventWindow,gTasks[sStack_e].vScroll);
-  ResizeTE((int)gEventWindow,gTasks[sStack_e].te);
-  IVar3 = _GetControlValue(gTasks[sStack_e].hScroll);
-  IVar4 = _GetControlValue(gTasks[sStack_e].vScroll);
+  PlaceHScrollBar((int)gEventWindow,gTasks[taskIndex].hScroll);
+  PlaceVScrollBar((int)gEventWindow,gTasks[taskIndex].vScroll);
+  ResizeTE((int)gEventWindow,gTasks[taskIndex].te);
+  IVar3 = _GetControlValue(gTasks[taskIndex].hScroll);
+  IVar4 = _GetControlValue(gTasks[taskIndex].vScroll);
   if (-IVar3 != 0 || -IVar4 != 0) {
-    _TEScroll(-IVar3,-IVar4,gTasks[sStack_e].te);
+    _TEScroll(-IVar3,-IVar4,gTasks[taskIndex].te);
   }
   _ShowHide(gEventWindow,-1);
   return -1;
@@ -551,19 +547,16 @@ void __consulair RectMinusScrollBars(WindowPtr w,Rect *r)
 void __consulair NewWindowTE(WindowPtr n0)
 
 {
-  Rect RStack_20;
-  Rect RStack_18;
-  WindowPtr local_10;
+  Rect viewRect;
+  Rect destRect;
+  WindowPtr windowArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
-  local_10 = n0;
-  RectMinusScrollBars(n0,&RStack_20);
-  RectMinusScrollBars(local_10,&RStack_18);
-  RStack_18.left = RStack_18.left + 4;
-  _TENew(&RStack_18,&RStack_20);
+  RectMinusScrollBars(n0,&viewRect);
+  RectMinusScrollBars(n0,&destRect);
+  destRect.left = destRect.left + 4;
+  _TENew(&destRect,&viewRect);
   return;
 }
 
@@ -577,30 +570,30 @@ void __consulair ResizeTE(int n0,TEHandle tE1)
 {
   TEPtr pTVar1;
   INTEGER *pIVar2;
-  undefined4 local_1c;
-  undefined4 local_18;
+  Rect rect;
+  WindowPtr windowArg;
+  TEHandle teArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_1c = *(undefined4 *)(n0 + 0x10);
-  local_18._2_2_ = (short)*(undefined4 *)(n0 + 0x14);
-  local_18._0_2_ = (short)((uint)*(undefined4 *)(n0 + 0x14) >> 0x10);
+  rect._0_4_ = *(undefined4 *)(n0 + 0x10);
+  rect.right = (INTEGER)*(undefined4 *)(n0 + 0x14);
+  rect.bottom = (INTEGER)((uint)*(undefined4 *)(n0 + 0x14) >> 0x10);
   pTVar1 = *tE1;
-  (pTVar1->viewRect).top = (short)((uint)local_1c >> 0x10);
-  (pTVar1->viewRect).left = (short)local_1c;
-  (pTVar1->viewRect).bottom = local_18._0_2_ + -0xf;
-  (pTVar1->viewRect).right = local_18._2_2_ + -0xf;
+  (pTVar1->viewRect).top = rect.top;
+  (pTVar1->viewRect).left = rect.left;
+  (pTVar1->viewRect).bottom = rect.bottom + -0xf;
+  (pTVar1->viewRect).right = rect.right + -0xf;
   if (*(short *)(n0 + 0x6c) == 0x84) {
     pIVar2 = &((*tE1)->viewRect).left;
     *pIVar2 = *pIVar2 + 0x20;
-    local_1c._0_2_ = (undefined2)((uint)local_1c >> 0x10);
-    local_1c = CONCAT22(local_1c._0_2_,local_1c._2_2_ + 0x20);
+    rect.left = rect.left + 0x20;
   }
   pTVar1 = *tE1;
-  (pTVar1->destRect).top = local_1c._0_2_;
-  (pTVar1->destRect).left = local_1c._2_2_ + 4;
-  (pTVar1->destRect).bottom = local_18._0_2_ + -0xf;
-  (pTVar1->destRect).right = local_18._2_2_ + -0xf;
+  (pTVar1->destRect).top = rect.top;
+  (pTVar1->destRect).left = rect.left + 4;
+  (pTVar1->destRect).bottom = rect.bottom + -0xf;
+  (pTVar1->destRect).right = rect.right + -0xf;
   _TECalText(tE1);
   return;
 }
@@ -880,24 +873,20 @@ void __consulair ShowErrorAlert(char *message)
 
 {
   int iVar1;
-  GrafPtr local_114;
-  uint8_t local_110;
-  undefined1 auStack_10f [255];
-  char *local_10;
+  GrafPtr savedPort;
+  Str255 msgP;
+  char *messageArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_10f + 0x10b;
-  savedA5 = &A5;
-  local_10 = message;
-  _GetPort(&local_114);
+  _GetPort(&savedPort);
   _InitCursor();
-  iVar1 = CStrLen(local_10);
-  local_110 = (uint8_t)iVar1;
-  _BlockMove(local_10,auStack_10f,(int)(short)(char)local_110);
-  _ParamText(&local_110,strEmptyP,strEmptyP,strEmptyP);
+  iVar1 = CStrLen(message);
+  msgP[0] = (Byte)iVar1;
+  _BlockMove(message,msgP + 1,(int)(short)(char)msgP[0]);
+  _ParamText(msgP,strEmptyP,strEmptyP,strEmptyP);
   _Alert(0x151,(ModalFilterUPP)0x0);
-  _SetPort(local_114);
+  _SetPort(savedPort);
   return;
 }
 
@@ -932,11 +921,11 @@ void __consulair ActivateWindow(void)
   undefined1 *puVar4;
   undefined1 auStack_44 [2];
   undefined1 auStack_42 [36];
-  StringHandle ppBStack_1e;
-  INTEGER IStack_1a;
-  ControlHandle ppCStack_18;
-  ControlHandle ppCStack_14;
-  TEHandle ppTStack_10;
+  StringHandle itemStr;
+  short strId;
+  ControlHandle vScroll;
+  ControlHandle hScroll;
+  TEHandle te;
   undefined *frameMarker;
   
   frameMarker = auStack_42 + 0x3e;
@@ -944,36 +933,36 @@ void __consulair ActivateWindow(void)
   _SetPort((GrafPtr)gEvent.message);
   ClearKey1TransFlag();
   puVar4 = auStack_44 + -2;
-  ppCStack_18 = (ControlHandle)0x0;
-  ppCStack_14 = (ControlHandle)0x0;
-  ppTStack_10 = (TEHandle)0x0;
+  vScroll = (ControlHandle)0x0;
+  hScroll = (ControlHandle)0x0;
+  te = (TEHandle)0x0;
   WVar1 = gEventWindow->windowKind;
   if (WVar1 != dialogKind) {
     if (WVar1 == kMacAPLSession) {
       LVar2 = _GetWRefCon(gEventWindow);
       gCurTask = (short)LVar2;
-      ppCStack_14 = gTasks[gCurTask].hScroll;
-      ppCStack_18 = gTasks[gCurTask].vScroll;
-      ppTStack_10 = gTasks[gCurTask].te;
+      hScroll = gTasks[gCurTask].hScroll;
+      vScroll = gTasks[gCurTask].vScroll;
+      te = gTasks[gCurTask].te;
       _EnableItem((MenuHandle)((uint)gMenus[3] >> 0x10),(short)gMenus[3]);
       if (gTasks[gCurTask].siWindow == (WindowPtr)0x0) {
-        IStack_1a = 0x148;
+        strId = 0x148;
       }
       else {
-        IStack_1a = 0x149;
+        strId = 0x149;
       }
-      ppBStack_1e = _GetString(IStack_1a);
-      _HLock((Handle)ppBStack_1e);
-      _SetMenuItemText(gMenus[3],1,*ppBStack_1e);
-      _HUnlock((Handle)ppBStack_1e);
-      _ReleaseResource((Handle)ppBStack_1e);
+      itemStr = _GetString(strId);
+      _HLock((Handle)itemStr);
+      _SetMenuItemText(gMenus[3],1,*itemStr);
+      _HUnlock((Handle)itemStr);
+      _ReleaseResource((Handle)itemStr);
       _DrawMenuBar();
       _DrawGrowIcon(gEventWindow);
       puVar4 = auStack_44;
     }
     else if (WVar1 == kMacAPLClipboard) {
-      ppCStack_14 = gClipHScroll;
-      ppCStack_18 = gClipVScroll;
+      hScroll = gClipHScroll;
+      vScroll = gClipVScroll;
       _DisableItem(gMenus[3],0);
       _DrawMenuBar();
       _DrawGrowIcon(gEventWindow);
@@ -982,27 +971,27 @@ void __consulair ActivateWindow(void)
     else if (WVar1 == kMacAPLStateIndicator) {
       LVar2 = _GetWRefCon(gEventWindow);
       iVar3 = LMULS(LVar2,0x19a);
-      ppCStack_14 = *(ControlHandle *)(gTasks[0].wsName + iVar3 + 0x54);
+      hScroll = *(ControlHandle *)(gTasks[0].wsName + iVar3 + 0x54);
       _EnableItem((MenuHandle)((uint)gMenus[3] >> 0x10),(short)gMenus[3]);
-      ppBStack_1e = _GetString(0x149);
-      _HLock((Handle)ppBStack_1e);
-      _SetMenuItemText(gMenus[3],1,*ppBStack_1e);
-      _HUnlock((Handle)ppBStack_1e);
-      _ReleaseResource((Handle)ppBStack_1e);
+      itemStr = _GetString(0x149);
+      _HLock((Handle)itemStr);
+      _SetMenuItemText(gMenus[3],1,*itemStr);
+      _HUnlock((Handle)itemStr);
+      _ReleaseResource((Handle)itemStr);
       _DrawMenuBar();
       puVar4 = auStack_44;
     }
     else if (WVar1 == kMacAPLReference) {
-      ppCStack_18 = gRefScroll;
+      vScroll = gRefScroll;
       _DisableItem(gMenus[3],0);
       _DrawMenuBar();
       _DrawGrowIcon(gEventWindow);
       puVar4 = auStack_44 + -2;
     }
     else if ((WVar1 == kMacAPLFunctionEditor) || (WVar1 == kMacAPLVariableEditor)) {
-      ppCStack_14 = gEdits[gCurEdit].hScroll;
-      ppCStack_18 = gEdits[gCurEdit].vScroll;
-      ppTStack_10 = gEdits[gCurEdit].te;
+      hScroll = gEdits[gCurEdit].hScroll;
+      vScroll = gEdits[gCurEdit].vScroll;
+      te = gEdits[gCurEdit].te;
       _DisableItem(gMenus[3],0);
       _DrawMenuBar();
       _DrawGrowIcon(gEventWindow);
@@ -1014,19 +1003,19 @@ void __consulair ActivateWindow(void)
       puVar4 = auStack_44 + -2;
     }
   }
-  if (ppTStack_10 != (TEHandle)0x0) {
-    *(TEHandle *)(puVar4 + -4) = ppTStack_10;
+  if (te != (TEHandle)0x0) {
+    *(TEHandle *)(puVar4 + -4) = te;
     *(undefined4 *)(puVar4 + -8) = 0x418dc;
     _TEActivate(*(TEHandle *)(puVar4 + -4));
   }
-  if (ppCStack_18 != (ControlHandle)0x0) {
-    *(ControlHandle *)(puVar4 + -4) = ppCStack_18;
+  if (vScroll != (ControlHandle)0x0) {
+    *(ControlHandle *)(puVar4 + -4) = vScroll;
     *(undefined2 *)(puVar4 + -6) = 0;
     *(undefined4 *)(puVar4 + -10) = 0x418ec;
     _HiliteControl(*(ControlHandle *)(puVar4 + -4),*(INTEGER *)(puVar4 + -6));
   }
-  if (ppCStack_14 != (ControlHandle)0x0) {
-    *(ControlHandle *)(puVar4 + -4) = ppCStack_14;
+  if (hScroll != (ControlHandle)0x0) {
+    *(ControlHandle *)(puVar4 + -4) = hScroll;
     *(undefined2 *)(puVar4 + -6) = 0;
     *(undefined4 *)(puVar4 + -10) = 0x418fc;
     _HiliteControl(*(ControlHandle *)(puVar4 + -4),*(INTEGER *)(puVar4 + -6));
@@ -1120,18 +1109,18 @@ void __consulair DeactivateWindow(void)
 int __consulair CStrLen(char *str0)
 
 {
-  int local_14;
-  char *local_10;
+  int len;
+  char *cursor;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_14 = 0;
-  local_10 = str0;
-  while (*local_10 != '\0') {
-    local_14 = local_14 + 1;
-    local_10 = local_10 + 1;
+  len = 0;
+  cursor = str0;
+  while (*cursor != '\0') {
+    len = len + 1;
+    cursor = cursor + 1;
   }
-  return local_14;
+  return len;
 }
 
 

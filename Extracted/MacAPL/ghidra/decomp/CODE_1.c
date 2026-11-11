@@ -368,7 +368,7 @@ void __consulair_setbits _SETBITS(void *base,ushort desc,uchar value)
   uVar1 = CONCAT31(unaff_00000000,value);
   uVar4 = (ushort)(char)desc;
   sVar3 = uVar4 + (desc >> 8);
-  uVar2 = (uint)(byte)MASKTB1[(short)(uVar4 & 7)];
+  uVar2 = (uint)MASKTB1[(short)(uVar4 & 7)];
   while ((ushort)(uVar4 - 8) != 0 && 7 < (short)uVar4) {
     uVar2 = CONCAT31((int3)uVar2,0xff);
     uVar4 = uVar4 - 8;
@@ -521,8 +521,8 @@ int __consulair_fp _CP2C(longlong *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -531,20 +531,20 @@ int __consulair_fp _CP2C(longlong *x)
   sStack_2 = 0x7f;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x300e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -563,8 +563,8 @@ int __consulair_fp _CP2I(longlong *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -573,20 +573,20 @@ int __consulair_fp _CP2I(longlong *x)
   sStack_2 = 0x7fff;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x300e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -602,8 +602,8 @@ void __consulair X2CM(void)
   undefined4 unaff_A6;
   undefined1 auStack_20 [2];
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -612,19 +612,19 @@ void __consulair X2CM(void)
   sStack_2 = 0x7f;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   _Pack4();
   _Pack4(0x16,auStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
     return;
   }
   uVar2 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   _Pack4(uVar2);
   return;
 }
@@ -640,8 +640,8 @@ void __consulair X2IM(void)
   undefined4 unaff_A6;
   undefined1 auStack_20 [2];
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -650,19 +650,19 @@ void __consulair X2IM(void)
   sStack_2 = 0x7fff;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   _Pack4();
   _Pack4(0x16,auStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
     return;
   }
   uVar2 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   _Pack4(uVar2);
   return;
 }
@@ -681,8 +681,8 @@ int __consulair_fp _CP2L(longlong *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -691,20 +691,20 @@ int __consulair_fp _CP2L(longlong *x)
   sStack_2 = 0;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x300e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -720,8 +720,8 @@ void __consulair X2LM(void)
   undefined4 unaff_A6;
   undefined1 local_20 [2];
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -730,19 +730,19 @@ void __consulair X2LM(void)
   sStack_2 = 0;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   _Pack4();
   _Pack4(0x16,local_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
     return;
   }
   uVar2 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   _Pack4(uVar2);
   return;
 }
@@ -761,8 +761,8 @@ int __consulair_fp _F2C(float4 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -771,20 +771,20 @@ int __consulair_fp _F2C(float4 *x)
   sStack_2 = 0x7f;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x100e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -803,8 +803,8 @@ int __consulair_fp _F2I(float4 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -813,20 +813,20 @@ int __consulair_fp _F2I(float4 *x)
   sStack_2 = 0x7fff;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x100e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -845,8 +845,8 @@ int __consulair_fp _F2L(float4 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -855,20 +855,20 @@ int __consulair_fp _F2L(float4 *x)
   sStack_2 = 0;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x100e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -887,8 +887,8 @@ int __consulair_fp _D2C(float8 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -897,20 +897,20 @@ int __consulair_fp _D2C(float8 *x)
   sStack_2 = 0x7f;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x80e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -929,8 +929,8 @@ int __consulair_fp _D2I(float8 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -939,20 +939,20 @@ int __consulair_fp _D2I(float8 *x)
   sStack_2 = 0x7fff;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x80e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -971,8 +971,8 @@ int __consulair_fp _D2L(float8 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -981,20 +981,20 @@ int __consulair_fp _D2L(float8 *x)
   sStack_2 = 0;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0x80e;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -1013,8 +1013,8 @@ int __consulair_fp _X2C(extended80 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -1023,20 +1023,20 @@ int __consulair_fp _X2C(extended80 *x)
   sStack_2 = 0x7f;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0xe;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -1055,8 +1055,8 @@ int __consulair_fp _X2I(extended80 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -1065,20 +1065,20 @@ int __consulair_fp _X2I(extended80 *x)
   sStack_2 = 0x7fff;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0xe;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -1097,8 +1097,8 @@ int __consulair_fp _X2L(extended80 *x)
   undefined4 unaff_A6;
   undefined2 uStack_20;
   undefined1 *puStack_1e;
-  undefined1 auStack_16 [10];
-  int iStack_c;
+  extended80 xCopy;
+  int result;
   undefined2 uStack_8;
   undefined4 uStack_6;
   short sStack_2;
@@ -1107,20 +1107,20 @@ int __consulair_fp _X2L(extended80 *x)
   sStack_2 = 0;
   uStack_8 = (undefined2)((uint)unaff_A6 >> 0x10);
   uStack_6._0_2_ = (undefined2)unaff_A6;
-  puStack_1e = auStack_16;
+  puStack_1e = (undefined1 *)&xCopy;
   uStack_20 = 0xe;
   _Pack4();
   _Pack4(0x16,&uStack_20);
-  _Pack4(0x2810,&iStack_c);
+  _Pack4(0x2810,&result);
   uVar1 = CONCAT22(uStack_6._2_2_,sStack_2);
-  if ((uVar1 == 0) || ((iStack_c <= (int)uVar1 && ((int)~uVar1 <= iStack_c)))) {
-    return iStack_c;
+  if ((uVar1 == 0) || ((result <= (int)uVar1 && ((int)~uVar1 <= result)))) {
+    return result;
   }
   uVar3 = CONCAT22(uStack_6._2_2_,sStack_2 + 1);
   uStack_6 = &sStack_2;
   sStack_2 = 0x100;
   uStack_8 = 1;
-  iStack_c = 0x1033e;
+  result = 0x1033e;
   iVar2 = _Pack4(uVar3);
   return iVar2;
 }
@@ -1140,10 +1140,10 @@ uint __consulair_fp _CP2U(longlong *x)
   code *pcStack_20;
   undefined2 local_1c;
   undefined1 *puStack_1a;
-  undefined1 auStack_12 [10];
-  uint uStack_8;
+  extended80 xCopy;
+  uint result;
   
-  puStack_1a = auStack_12;
+  puStack_1a = (undefined1 *)&xCopy;
   local_1c = 0x300e;
   pcStack_20 = X2U_X;
   _Pack4();
@@ -1158,8 +1158,8 @@ uint __consulair_fp _CP2U(longlong *x)
   if (sStack_2c == 0x401e) {
     sStack_2c = -0x3fe2;
   }
-  _Pack4(0x2810,&uStack_8,&sStack_2c);
-  return uStack_8;
+  _Pack4(0x2810,&result,&sStack_2c);
+  return result;
 }
 
 
@@ -1203,10 +1203,10 @@ uint __consulair_fp _F2U(float4 *x)
   code *pcStack_20;
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
-  undefined1 auStack_12 [10];
-  uint uStack_8;
+  extended80 xCopy;
+  uint result;
   
-  puStack_1a = auStack_12;
+  puStack_1a = (undefined1 *)&xCopy;
   uStack_1c = 0x100e;
   pcStack_20 = X2U_X;
   _Pack4();
@@ -1221,8 +1221,8 @@ uint __consulair_fp _F2U(float4 *x)
   if (sStack_2c == 0x401e) {
     sStack_2c = -0x3fe2;
   }
-  _Pack4(0x2810,&uStack_8,&sStack_2c);
-  return uStack_8;
+  _Pack4(0x2810,&result,&sStack_2c);
+  return result;
 }
 
 
@@ -1240,10 +1240,10 @@ uint __consulair_fp _D2U(float8 *x)
   code *pcStack_20;
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
-  undefined1 auStack_12 [10];
-  uint uStack_8;
+  extended80 xCopy;
+  uint result;
   
-  puStack_1a = auStack_12;
+  puStack_1a = (undefined1 *)&xCopy;
   uStack_1c = 0x80e;
   pcStack_20 = X2U_X;
   _Pack4();
@@ -1258,8 +1258,8 @@ uint __consulair_fp _D2U(float8 *x)
   if (sStack_2c == 0x401e) {
     sStack_2c = -0x3fe2;
   }
-  _Pack4(0x2810,&uStack_8,&sStack_2c);
-  return uStack_8;
+  _Pack4(0x2810,&result,&sStack_2c);
+  return result;
 }
 
 
@@ -1362,12 +1362,12 @@ void __consulair_fp _C2CP(char value,longlong *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)(short)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)(short)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1387,12 +1387,12 @@ void __consulair_fp _I2CP(short value,longlong *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1412,13 +1412,13 @@ void __consulair_fp _L2CP(int value,longlong *dst)
   undefined2 local_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int local_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  puStack_1a = auStack_12;
-  piStack_16 = &local_8;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   local_1c = 0x280e;
-  local_8 = value;
+  valueCopy = value;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&local_1c);
   return;
@@ -1437,12 +1437,12 @@ void __consulair_fp _C2F(char value,float4 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)(short)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)(short)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1462,12 +1462,12 @@ void __consulair_fp _I2F(short value,float4 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1487,13 +1487,13 @@ void __consulair_fp _L2F(int value,float4 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
-  iStack_8 = value;
+  valueCopy = value;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
   return;
@@ -1512,12 +1512,12 @@ void __consulair_fp _C2D(char value,float8 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)(short)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)(short)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1537,12 +1537,12 @@ void __consulair_fp _I2D(short value,float8 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  iStack_8 = (int)value;
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  valueCopy = (int)value;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
@@ -1562,13 +1562,13 @@ void __consulair_fp _L2D(int value,float8 *dst)
   undefined2 uStack_1c;
   undefined1 *puStack_1a;
   int *piStack_16;
-  undefined1 auStack_12 [10];
-  int iStack_8;
+  extended80 valueExt;
+  int valueCopy;
   
-  puStack_1a = auStack_12;
-  piStack_16 = &iStack_8;
+  puStack_1a = (undefined1 *)&valueExt;
+  piStack_16 = &valueCopy;
   uStack_1c = 0x280e;
-  iStack_8 = value;
+  valueCopy = value;
   uVar1 = _Pack4();
   _Pack4(extraout_D7w,uVar1,&uStack_1c);
   return;
@@ -3749,20 +3749,21 @@ int __consulair HasLeftOperand(TokenByte *p)
   TokenByte *name;
   int iVar2;
   APLError AVar3;
-  APLValueHandle local_1c [2];
-  int local_14;
-  TokenByte *local_10;
+  APLValueHandle fnValue;
+  APLError err;
+  int nameLen;
+  TokenByte *cursor;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_1c + 6);
+  frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   if (*p == tokAssign) {
     iVar2 = 0;
   }
   else {
-    local_10 = p + -1;
-    TVar1 = *local_10;
+    cursor = p + -1;
+    TVar1 = *cursor;
     if (TVar1 == tokConst) {
       iVar2 = 1;
     }
@@ -3773,15 +3774,15 @@ int __consulair HasLeftOperand(TokenByte *p)
       iVar2 = 3;
     }
     else if (TVar1 == tokName) {
-      local_14 = 0;
-      while (name = local_10, local_10 = local_10 + -1, *local_10 != tokName) {
-        local_14 = local_14 + 1;
+      nameLen = 0;
+      while (name = cursor, cursor = cursor + -1, *cursor != tokName) {
+        nameLen = nameLen + 1;
       }
-      AVar3 = LookupName((HandleVectorHandle)0x0,(char *)name,local_14,local_1c,
+      AVar3 = LookupName((HandleVectorHandle)0x0,(char *)name,nameLen,&fnValue,
                          (SymbolTableHandle *)0x0,(int *)0x0);
       if (AVar3 == errNone) {
-        if ((*local_1c[0])->type == tFunction) {
-          if (((*local_1c[0])->flags & vfFnResult) == vfNone) {
+        if ((*fnValue)->type == tFunction) {
+          if (((*fnValue)->flags & vfFnResult) == vfNone) {
             iVar2 = 0;
           }
           else {
@@ -3890,30 +3891,32 @@ APLError __consulair DoOneEvent(void)
 {
   undefined2 uVar1;
   undefined2 uVar2;
-  int iVar3;
-  Boolean BVar6;
-  LONGINT LVar4;
-  CursHandle ppCVar5;
-  Point PStack_2e;
-  Rect RStack_2a;
-  undefined4 uStack_22;
-  undefined4 uStack_1e;
-  APLError local_1a;
-  GrafPtr pGStack_16;
-  WindowKind WStack_12;
-  WindowPtr pWStack_10;
+  short sVar3;
+  short sVar4;
+  int iVar5;
+  Boolean BVar8;
+  LONGINT LVar6;
+  CursHandle ppCVar7;
+  Point mouse;
+  Rect contentRect;
+  int savedEdit;
+  int savedTask;
+  APLError err;
+  GrafPtr savedPort;
+  WindowKind kind;
+  WindowPtr front;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   ClearKey1TransFlag();
-  local_1a = errNone;
-  _GetPort(&pGStack_16);
-  uStack_1e = (int)gCurTask;
-  uStack_22 = (int)gCurEdit;
+  err = errNone;
+  _GetPort(&savedPort);
+  sVar4 = gCurEdit;
+  sVar3 = gCurTask;
   _SystemTask();
-  pWStack_10 = _FrontWindow();
-  WStack_12 = pWStack_10->windowKind;
-  if ((short)WStack_12 < 0) {
+  front = _FrontWindow();
+  kind = front->windowKind;
+  if ((short)kind < 0) {
     if (gDAMenuState == 0) {
       gDAMenuState = 0xff;
       _DisableItem(gMenus[3],0);
@@ -3921,55 +3924,55 @@ APLError __consulair DoOneEvent(void)
       ExportScrap();
     }
   }
-  else if (WStack_12 == dialogKind) {
+  else if (kind == dialogKind) {
 LAB_000126dc:
     _InitCursor();
   }
   else {
-    if (WStack_12 == kMacAPLSession) {
-      LVar4 = _GetWRefCon(pWStack_10);
-      iVar3 = LMULS(LVar4,0x19a);
-      _TEIdle(*(TEHandle *)(gTasks[0].wsName + iVar3 + -0x3a));
+    if (kind == kMacAPLSession) {
+      LVar6 = _GetWRefCon(front);
+      iVar5 = LMULS(LVar6,0x19a);
+      _TEIdle(*(TEHandle *)(gTasks[0].wsName + iVar5 + -0x3a));
     }
     else {
-      if (((WStack_12 == kMacAPLClipboard) || (WStack_12 == kMacAPLStateIndicator)) ||
-         (WStack_12 == kMacAPLReference)) goto LAB_000126dc;
-      if ((WStack_12 == kMacAPLFunctionEditor) || (WStack_12 == kMacAPLVariableEditor)) {
-        LVar4 = _GetWRefCon(pWStack_10);
-        iVar3 = LMULS(LVar4,0xd2);
-        _TEIdle(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar3));
+      if (((kind == kMacAPLClipboard) || (kind == kMacAPLStateIndicator)) ||
+         (kind == kMacAPLReference)) goto LAB_000126dc;
+      if ((kind == kMacAPLFunctionEditor) || (kind == kMacAPLVariableEditor)) {
+        LVar6 = _GetWRefCon(front);
+        iVar5 = LMULS(LVar6,0xd2);
+        _TEIdle(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar5));
       }
-      else if (WStack_12 == kMacAPLPicture) goto LAB_000126dc;
+      else if (kind == kMacAPLPicture) goto LAB_000126dc;
     }
-    _SetPort(&pWStack_10->port);
-    RStack_2a.top = (pWStack_10->port).portRect.top;
-    RStack_2a.left = (pWStack_10->port).portRect.left;
-    uVar1 = (pWStack_10->port).portRect.bottom;
-    uVar2 = (pWStack_10->port).portRect.right;
-    RStack_2a.bottom = uVar1 + -0xf;
-    RStack_2a.right = uVar2 + -0xf;
-    _GetMouse(&PStack_2e);
-    BVar6 = _PtInRect(PStack_2e,&RStack_2a);
-    if (BVar6 == 0) {
+    _SetPort(&front->port);
+    contentRect.top = (front->port).portRect.top;
+    contentRect.left = (front->port).portRect.left;
+    uVar1 = (front->port).portRect.bottom;
+    uVar2 = (front->port).portRect.right;
+    contentRect.bottom = uVar1 + -0xf;
+    contentRect.right = uVar2 + -0xf;
+    _GetMouse(&mouse);
+    BVar8 = _PtInRect(mouse,&contentRect);
+    if (BVar8 == 0) {
       _InitCursor();
     }
     else {
-      ppCVar5 = _GetCursor(1);
-      _SetCursor(*ppCVar5);
+      ppCVar7 = _GetCursor(1);
+      _SetCursor(*ppCVar7);
     }
   }
   do {
-    BVar6 = _GetNextEvent(-1,&gEvent);
-    if (BVar6 != 0) break;
+    BVar8 = _GetNextEvent(-1,&gEvent);
+    if (BVar8 != 0) break;
   } while (gEvent.what != nullEvent);
   switch(gEvent.what) {
   case mouseDown:
-    local_1a = DoMouseDown();
+    err = DoMouseDown();
     break;
   case autoKey:
     if ((gEvent.modifiers & cmdKey) != 0) break;
   case keyDown:
-    local_1a = DoKeyDown();
+    err = DoKeyDown();
     break;
   case updateEvt:
     DoUpdate();
@@ -3989,7 +3992,7 @@ LAB_000126dc:
     _UnloadSeg(ActivateWindow);
     break;
   case activateEvt|mouseDown:
-    local_1a = errAttention;
+    err = errAttention;
     break;
   case driverEvt:
     DoDriverEvent();
@@ -4010,10 +4013,10 @@ LAB_000126dc:
       gInBackground = 0;
     }
   }
-  _SetPort(pGStack_16);
-  gCurTask = uStack_1e._2_2_;
-  gCurEdit = uStack_22._2_2_;
-  return local_1a;
+  _SetPort(savedPort);
+  gCurTask = sVar3;
+  gCurEdit = sVar4;
+  return err;
 }
 
 
@@ -4033,10 +4036,10 @@ APLError __consulair DoMouseDown(void)
   INTEGER IVar8;
   WindowPtr pWVar5;
   undefined1 uVar9;
-  APLError local_10;
+  APLError err;
   undefined *frameMarker;
   
-  local_10 = errNone;
+  err = errNone;
   IVar8 = _FindWindow(gEvent.where,&gEventWindow);
   switch(IVar8) {
   case 1:
@@ -4045,7 +4048,7 @@ APLError __consulair DoMouseDown(void)
     gMenuChoice = _MenuSelect(gEvent.where);
     IVar8 = _HiWord(gMenuChoice);
     if (IVar8 != 0) {
-      local_10 = DoMenuCommand(gMenuChoice);
+      err = DoMenuCommand(gMenuChoice);
       _UnloadSeg(DoMenuCommand);
     }
     break;
@@ -4251,7 +4254,7 @@ APLError __consulair DoMouseDown(void)
     }
   }
   _BlockMove(&gEvent,&gPrevEvent,0x10);
-  return local_10;
+  return err;
 }
 
 
@@ -4264,49 +4267,52 @@ void __consulair HScrollAction(ControlHandle control0,short w1)
 {
   INTEGER IVar1;
   short sVar2;
-  undefined4 uStack_20;
-  undefined4 local_18;
+  int newValue;
+  int upFlag;
+  int delta;
+  ControlHandle controlArg;
+  short partArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   if (w1 == 0x14) {
-    local_18 = 7;
+    delta = 7;
   }
   else if (w1 == 0x15) {
-    local_18 = -7;
+    delta = -7;
   }
   else if (w1 == 0x16) {
-    local_18 = 0x8c;
+    delta = 0x8c;
   }
   else if (w1 == 0x17) {
-    local_18 = -0x8c;
+    delta = -0x8c;
   }
   else {
-    local_18 = 0;
+    delta = 0;
   }
   IVar1 = _GetControlValue(control0);
-  uStack_20 = IVar1 - local_18;
+  newValue = IVar1 - delta;
   IVar1 = _GetControlMaximum(control0);
-  if (IVar1 < uStack_20) {
+  if (IVar1 < newValue) {
     sVar2 = _GetControlMaximum(control0);
     IVar1 = _GetControlValue(control0);
-    local_18 = (int)(short)(IVar1 - sVar2);
+    delta = (int)(short)(IVar1 - sVar2);
     IVar1 = _GetControlMaximum(control0);
-    uStack_20 = (int)IVar1;
+    newValue = (int)IVar1;
   }
   else {
     IVar1 = _GetControlMinimum(control0);
-    if (uStack_20 < IVar1) {
+    if (newValue < IVar1) {
       sVar2 = _GetControlMinimum(control0);
       IVar1 = _GetControlValue(control0);
-      local_18 = (int)(short)(IVar1 - sVar2);
+      delta = (int)(short)(IVar1 - sVar2);
       IVar1 = _GetControlMinimum(control0);
-      uStack_20 = (int)IVar1;
+      newValue = (int)IVar1;
     }
   }
-  if (local_18 != 0) {
-    _TEScroll(local_18._2_2_,0,gScrollTE);
-    _SetControlValue(control0,uStack_20._2_2_);
+  if (delta != 0) {
+    _TEScroll(delta._2_2_,0,gScrollTE);
+    _SetControlValue(control0,newValue._2_2_);
     if (gEventWindow == gClipWindow) {
       UpdateClipboardWindow();
     }
@@ -4324,52 +4330,54 @@ void __consulair VScrollAction(ControlHandle control0,short w1)
 {
   INTEGER IVar1;
   short sVar2;
-  undefined4 uStack_20;
-  undefined4 local_18;
+  int newValue;
+  int delta;
+  ControlHandle controlArg;
+  short partArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   if (w1 == 0x14) {
-    local_18 = 0xc;
+    delta = 0xc;
   }
   else if (w1 == 0x15) {
-    local_18 = -0xc;
+    delta = -0xc;
   }
   else if (w1 == 0x16) {
-    local_18 = 0x78;
+    delta = 0x78;
   }
   else if (w1 == 0x17) {
-    local_18 = -0x78;
+    delta = -0x78;
   }
   else {
-    local_18 = 0;
+    delta = 0;
   }
   IVar1 = _GetControlValue(control0);
-  uStack_20 = IVar1 - local_18;
+  newValue = IVar1 - delta;
   IVar1 = _GetControlMaximum(control0);
-  if (IVar1 < uStack_20) {
+  if (IVar1 < newValue) {
     sVar2 = _GetControlMaximum(control0);
     IVar1 = _GetControlValue(control0);
-    local_18 = (int)(short)(IVar1 - sVar2);
+    delta = (int)(short)(IVar1 - sVar2);
     IVar1 = _GetControlMaximum(control0);
-    uStack_20 = (int)IVar1;
+    newValue = (int)IVar1;
   }
   else {
     IVar1 = _GetControlMinimum(control0);
-    if (uStack_20 < IVar1) {
+    if (newValue < IVar1) {
       sVar2 = _GetControlMinimum(control0);
       IVar1 = _GetControlValue(control0);
-      local_18 = (int)(short)(IVar1 - sVar2);
+      delta = (int)(short)(IVar1 - sVar2);
       IVar1 = _GetControlMinimum(control0);
-      uStack_20 = (int)IVar1;
+      newValue = (int)IVar1;
     }
   }
-  if (local_18 != 0) {
-    _TEScroll(0,local_18._2_2_,gScrollTE);
+  if (delta != 0) {
+    _TEScroll(0,delta._2_2_,gScrollTE);
     if (gEventWindow->windowKind == kMacAPLFunctionEditor) {
       DrawFnLineNumbers((int *)gScrollTE);
     }
-    _SetControlValue(control0,uStack_20._2_2_);
+    _SetControlValue(control0,newValue._2_2_);
     if (gEventWindow == gClipWindow) {
       UpdateClipboardWindow();
     }
@@ -4387,45 +4395,47 @@ void __consulair ScrollStepAction(ControlHandle control0,short w1)
 
 {
   INTEGER IVar1;
-  undefined4 uStack_20;
-  int local_18;
+  int newValue;
+  int delta;
+  ControlHandle controlArg;
+  short partArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   if (w1 == 0x14) {
-    local_18 = 1;
+    delta = 1;
   }
   else if (w1 == 0x15) {
-    local_18 = -1;
+    delta = -1;
   }
   else if (w1 == 0x16) {
-    local_18 = 10;
+    delta = 10;
   }
   else if (w1 == 0x17) {
-    local_18 = -10;
+    delta = -10;
   }
   else {
-    local_18 = 0;
+    delta = 0;
   }
   IVar1 = _GetControlValue(control0);
-  uStack_20 = IVar1 - local_18;
+  newValue = IVar1 - delta;
   IVar1 = _GetControlMaximum(control0);
-  if (IVar1 < uStack_20) {
+  if (IVar1 < newValue) {
     _GetControlMaximum(control0);
     _GetControlValue(control0);
     IVar1 = _GetControlMaximum(control0);
-    uStack_20 = (int)IVar1;
+    newValue = (int)IVar1;
   }
   else {
     IVar1 = _GetControlMinimum(control0);
-    if (uStack_20 < IVar1) {
+    if (newValue < IVar1) {
       _GetControlMinimum(control0);
       _GetControlValue(control0);
       IVar1 = _GetControlMinimum(control0);
-      uStack_20 = (int)IVar1;
+      newValue = (int)IVar1;
     }
   }
-  _SetControlValue(control0,uStack_20._2_2_);
+  _SetControlValue(control0,newValue._2_2_);
   return;
 }
 
@@ -4496,21 +4506,24 @@ int __consulair DoKeyDown(void)
   WindowPtr w;
   LONGINT LVar5;
   ushort uVar7;
-  APLError local_18;
+  byte ch;
+  APLError err;
+  int refCon;
+  WindowPtr front;
   undefined *frameMarker;
   
   LVar5 = gEvent.message;
-  local_18 = errNone;
+  err = errNone;
   if ((gEvent.modifiers & cmdKey) != 0) {
     AdjustMenus();
     _UnloadSeg(AdjustMenus);
     gMenuChoice = _MenuKey((ushort)LVar5 & 0xff);
     IVar6 = _HiWord(gMenuChoice);
     if (IVar6 != 0) {
-      local_18 = DoMenuCommand(gMenuChoice);
+      err = DoMenuCommand(gMenuChoice);
       _UnloadSeg(DoMenuCommand);
     }
-    return local_18;
+    return err;
   }
   c1 = gKeyMap[gEvent.message & 0xff];
   w = _FrontWindow();

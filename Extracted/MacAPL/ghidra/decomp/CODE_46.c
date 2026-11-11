@@ -1,53 +1,57 @@
 // ==== NBP_RegisterName @ 002e0000  size 68  callers: NetOpen
 
+/* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /* .MPP csCode 253 [high; D_system] */
 
-void __consulair NBP_RegisterName(int socket,int interval,byte *entry)
+OSErr __consulair NBP_RegisterName(int interval,int count,byte *nte)
 
 {
+  OSErr OVar1;
   short in_D3w;
-  undefined1 auStack_48 [60];
+  byte pb [48];
+  int intervalArg;
+  int countArg;
+  byte *nteArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_48 + 0x44;
-  savedA5 = &A5;
-  auStack_48._24_2_ = -10;
-  auStack_48._26_2_ = 0xfd;
-  auStack_48[0x33] = (undefined1)socket;
-  auStack_48[0x1c] = auStack_48[0x33];
-  auStack_48[0x37] = (undefined1)interval;
-  auStack_48[0x1d] = auStack_48[0x37];
-  auStack_48[0x22] = 1;
-  auStack_48._30_4_ = entry;
-  auStack_48._48_4_ = socket;
-  auStack_48._52_4_ = interval;
-  auStack_48._56_4_ = entry;
-  pbCall((ParmBlkPtr)auStack_48,0,0xa004,in_D3w);
-  return;
+  pb[0x18] = 0xff;
+  pb[0x19] = 0xf6;
+  pb[0x1a] = 0;
+  pb[0x1b] = 0xfd;
+  intervalArg._3_1_ = (byte)interval;
+  pb[0x1c] = (byte)intervalArg;
+  countArg._3_1_ = (byte)count;
+  pb[0x1d] = (byte)countArg;
+  pb[0x22] = 1;
+  pb._30_4_ = nte;
+  OVar1 = pbCall((ParmBlkPtr)pb,0,0xa004,in_D3w);
+  return OVar1;
 }
 
 
 // ==== NBP_RemoveName @ 002e0044  size 50  callers: NetClose
 
+/* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /* .MPP csCode 252 [high; D_system] */
 
-void __consulair NBP_RemoveName(byte *entityName)
+OSErr __consulair NBP_RemoveName(byte *entityName)
 
 {
+  OSErr OVar1;
   short in_D3w;
-  undefined1 auStack_40 [52];
+  byte pb [48];
+  byte *entityArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_40 + 0x3c;
-  savedA5 = &A5;
-  auStack_40._24_2_ = -10;
-  auStack_40._26_2_ = 0xfc;
-  auStack_40._30_4_ = entityName;
-  auStack_40._48_4_ = entityName;
-  pbCall((ParmBlkPtr)auStack_40,0,0xa004,in_D3w);
-  return;
+  pb[0x18] = 0xff;
+  pb[0x19] = 0xf6;
+  pb[0x1a] = 0;
+  pb[0x1b] = 0xfc;
+  pb._30_4_ = entityName;
+  OVar1 = pbCall((ParmBlkPtr)pb,0,0xa004,in_D3w);
+  return OVar1;
 }
 
 
@@ -56,54 +60,59 @@ void __consulair NBP_RemoveName(byte *entityName)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /* .ATP csCode 254 [high; D_system] */
 
-void __consulair ATP_OpenSocket(byte *socketOut)
+OSErr __consulair ATP_OpenSocket(byte *socketOut)
 
 {
   OSErr OVar1;
   short in_D3w;
-  undefined1 auStack_40 [52];
+  byte pb [48];
+  byte *socketOutArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_40 + 0x3c;
-  savedA5 = &A5;
-  auStack_40._24_2_ = -0xb;
-  auStack_40._26_2_ = 0xfe;
-  auStack_40[0x1c] = 0;
-  auStack_40._30_2_ = 0;
-  auStack_40[0x20] = 0;
-  auStack_40[0x21] = 0;
-  auStack_40._48_4_ = socketOut;
-  OVar1 = pbCall((ParmBlkPtr)auStack_40,0,0xa004,in_D3w);
+  pb[0x18] = 0xff;
+  pb[0x19] = 0xf5;
+  pb[0x1a] = 0;
+  pb[0x1b] = 0xfe;
+  pb[0x1c] = 0;
+  pb[0x1e] = 0;
+  pb[0x1f] = 0;
+  pb[0x20] = 0;
+  pb[0x21] = 0;
+  OVar1 = pbCall((ParmBlkPtr)pb,0,0xa004,in_D3w);
   if (OVar1 != noErr) {
-    auStack_40[0x1c] = 0;
+    pb[0x1c] = 0;
   }
-  *(undefined1 *)auStack_40._48_4_ = auStack_40[0x1c];
-  return;
+  *socketOut = pb[0x1c];
+  OVar1._0_1_ = pb[0x10];
+  OVar1._1_1_ = pb[0x11];
+  return OVar1;
 }
 
 
 // ==== ATP_CloseSocket @ 002e00c8  size 50  callers: NetClose
 
+/* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /* .ATP csCode 250 [high; D_system] */
 
-void __consulair ATP_CloseSocket(int socket)
+OSErr __consulair ATP_CloseSocket(int socket)
 
 {
+  OSErr OVar1;
   short in_D3w;
-  undefined1 auStack_40 [52];
+  byte pb [48];
+  int socketArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_40 + 0x3c;
-  savedA5 = &A5;
-  auStack_40._24_2_ = -0xb;
-  auStack_40._26_2_ = 0xfa;
-  auStack_40[0x33] = (undefined1)socket;
-  auStack_40[0x1c] = auStack_40[0x33];
-  auStack_40._48_4_ = socket;
-  pbCall((ParmBlkPtr)auStack_40,0,0xa004,in_D3w);
-  return;
+  pb[0x18] = 0xff;
+  pb[0x19] = 0xf5;
+  pb[0x1a] = 0;
+  pb[0x1b] = 0xfa;
+  socketArg._3_1_ = (byte)socket;
+  pb[0x1c] = (byte)socketArg;
+  OVar1 = pbCall((ParmBlkPtr)pb,0,0xa004,in_D3w);
+  return OVar1;
 }
 
 
@@ -120,8 +129,6 @@ APLError __consulair NetOpen(int port)
   byte bVar2;
   APLError AVar3;
   OSErr OVar4;
-  short extraout_D0w;
-  short extraout_D0w_00;
   short in_D3w;
   short extraout_D3w;
   bool bVar5;
@@ -132,15 +139,16 @@ APLError __consulair NetOpen(int port)
   undefined2 uStackY_50;
   undefined4 res;
   undefined4 uStack_44;
-  int local_10;
+  APLError err;
+  int kind;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_10 = port;
+  kind = port;
   if (port == 0) {
-    local_10 = 1;
+    kind = 1;
   }
-  if (gNetKind == local_10) {
+  if (gNetKind == kind) {
     AVar3 = errNone;
   }
   else {
@@ -149,7 +157,7 @@ APLError __consulair NetOpen(int port)
       in_D3w = extraout_D3w;
       if (AVar3 != errNone) goto LAB_002e0122;
     }
-    if (local_10 == 1) {
+    if (kind == 1) {
       bVar2 = PortBUse;
       if ((char)bVar2 < '\0') {
         bVar2 = SPConfig;
@@ -172,8 +180,8 @@ APLError __consulair NetOpen(int port)
         if (OVar4 == noErr) {
           gNBPEntry.nteAddress.aNet = 0;
           gNBPEntry.nteAddress.aNode = 0;
-          ATP_OpenSocket(&gNBPEntry.nteAddress.aSocket);
-          if (extraout_D0w == 0) {
+          OVar4 = ATP_OpenSocket(&gNBPEntry.nteAddress.aSocket);
+          if (OVar4 == noErr) {
             uStackY_52 = 0x2e;
             uStackY_50 = 0x232;
             uStack_44 = _GetString(-0x3ee0);
@@ -200,9 +208,9 @@ APLError __consulair NetOpen(int port)
             _ReleaseResource((Handle)res);
             dst[(byte)(BVar1 + 1)] = '\x01';
             (dst + (byte)(BVar1 + 1))[1] = '*';
-            NBP_RegisterName(2,8,(byte *)&gNBPEntry);
-            if (extraout_D0w_00 == 0) {
-              gNetKind = local_10;
+            OVar4 = NBP_RegisterName(2,8,(byte *)&gNBPEntry);
+            if (OVar4 == noErr) {
+              gNetKind = kind;
               AVar3 = errNone;
             }
             else {
@@ -221,7 +229,7 @@ APLError __consulair NetOpen(int port)
         AVar3 = errNetError;
       }
     }
-    else if (((local_10 == 2) || (local_10 == 3)) || (local_10 == 4)) {
+    else if (((kind == 2) || (kind == 3)) || (kind == 4)) {
       AVar3 = errNotInThisVersion;
     }
     else {

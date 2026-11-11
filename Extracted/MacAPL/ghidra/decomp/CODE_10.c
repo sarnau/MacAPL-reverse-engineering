@@ -8,31 +8,29 @@ void __consulair InitApplication(void)
   Byte *pBVar1;
   short sVar2;
   Handle ppcVar3;
-  undefined3 uVar4;
+  APLError AVar4;
+  undefined3 uVar5;
   int extraout_D1;
   int n1;
   undefined4 extraout_D1_00;
-  uint uVar5;
+  uint uVar6;
   int extraout_D1_01;
   int extraout_D1_02;
-  INTEGER IVar6;
-  undefined1 auStack_6a [6];
-  undefined2 uStack_64;
-  undefined1 auStack_60 [64];
-  Ptr pcStack_20;
-  int iStack_1c;
-  int iStack_18;
-  APLError AStack_14;
-  StringHandle ppBStack_10;
+  INTEGER IVar8;
+  StringHandle ppBVar7;
+  SFReply reply;
+  Ptr fileEntry;
+  int opened;
+  int filesLeft;
+  int i_or_err;
+  StringHandle menuStr;
   undefined *frameMarker;
   
-  frameMarker = auStack_60 + 0x5c;
   sVar2 = ROM85;
   if (sVar2 < 1) {
     _NewHandle(0x7fffffff);
   }
   else {
-    frameMarker = auStack_60 + 0x5c;
     _MaxApplZone();
   }
   SetWatchCursor();
@@ -47,8 +45,8 @@ void __consulair InitApplication(void)
   gClipboardState = csUnknown;
   gPrivScrap = (PicHandle)_NewHandle(0);
   _InitPack(0);
-  IVar6 = _OpenResFile((ConstStringPtr)0xa03c4);
-  if (IVar6 == -1) {
+  IVar8 = _OpenResFile((ConstStringPtr)0xa03c4);
+  if (IVar8 == -1) {
     gNoKeyFile = -1;
   }
   else {
@@ -73,16 +71,16 @@ void __consulair InitApplication(void)
   gListingHeader = _GetString(0x150);
   _DetachResource((Handle)gListingHeader);
   gPrintPortOrVRFlag = (GrafPtr)0x0;
-  ppBStack_10 = _GetString(0x141);
-  _HLock((Handle)ppBStack_10);
-  _SetMenuItemText(gMenus[2],8,*ppBStack_10);
-  _HUnlock((Handle)ppBStack_10);
-  _ReleaseResource((Handle)ppBStack_10);
-  ppBStack_10 = _GetString(0x148);
-  _HLock((Handle)ppBStack_10);
-  _SetMenuItemText(gMenus[3],1,*ppBStack_10);
-  _HUnlock((Handle)ppBStack_10);
-  _ReleaseResource((Handle)ppBStack_10);
+  ppBVar7 = _GetString(0x141);
+  _HLock((Handle)ppBVar7);
+  _SetMenuItemText(gMenus[2],8,*ppBVar7);
+  _HUnlock((Handle)ppBVar7);
+  _ReleaseResource((Handle)ppBVar7);
+  ppBVar7 = _GetString(0x148);
+  _HLock((Handle)ppBVar7);
+  _SetMenuItemText(gMenus[3],1,*ppBVar7);
+  _HUnlock((Handle)ppBVar7);
+  _ReleaseResource((Handle)ppBVar7);
   gDragRect.top = (gQD->screenBits).bounds.top;
   gDragRect.left = (gQD->screenBits).bounds.left;
   gDragRect.bottom = (gQD->screenBits).bounds.bottom;
@@ -95,12 +93,12 @@ void __consulair InitApplication(void)
   gGrowLimits.bottom = gDragRect.bottom;
   n1 = extraout_D1;
   gZoomRect._4_4_ = gDragRect._4_4_;
-  for (AStack_14 = 0; (int)AStack_14 < 4; AStack_14 = AStack_14 + 1) {
-    n1 = LMULS(AStack_14,0x19a);
+  for (i_or_err = 0; i_or_err < 4; i_or_err = i_or_err + 1) {
+    n1 = LMULS(i_or_err,0x19a);
     *(undefined4 *)((int)(&gTasks[0].windowRecord.port.bkPat + -5) + n1) = 0;
   }
-  for (AStack_14 = errNone; (int)AStack_14 < 4; AStack_14 = AStack_14 + errUnexpected) {
-    n1 = LMULS(AStack_14,0xd2);
+  for (i_or_err = 0; i_or_err < 4; i_or_err = i_or_err + 1) {
+    n1 = LMULS(i_or_err,0xd2);
     pBVar1 = gEdits[0].windowRecord.port.bkPat.pat + n1 + -0x24;
     pBVar1[0] = 0;
     pBVar1[1] = 0;
@@ -111,14 +109,14 @@ void __consulair InitApplication(void)
   ppcVar3 = AppParmHandle;
   _HLock(ppcVar3);
   ppcVar3 = AppParmHandle;
-  pcStack_20 = *ppcVar3 + 4;
-  iStack_1c = 0;
+  fileEntry = *ppcVar3 + 4;
+  opened = 0;
   ppcVar3 = AppParmHandle;
-  iStack_18 = (int)*(short *)(*ppcVar3 + 2);
+  filesLeft = (int)*(short *)(*ppcVar3 + 2);
 LAB_000a0268:
   do {
-    iStack_18 = iStack_18 + -1;
-    if (iStack_18 == -1) {
+    filesLeft = filesLeft + -1;
+    if (filesLeft == -1) {
       ppcVar3 = AppParmHandle;
       _HUnlock(ppcVar3);
       ppcVar3 = AppParmHandle;
@@ -126,10 +124,10 @@ LAB_000a0268:
         CmdQuit();
       }
       _UnloadSeg(LoadWorkspaceFile);
-      if (iStack_1c == 0) {
-        AStack_14 = NewWorkspace();
+      if (opened == 0) {
+        AVar4 = NewWorkspace();
         _UnloadSeg(NewWorkspace);
-        if (AStack_14 != errNone) {
+        if (AVar4 != errNone) {
                     /* WARNING: Subroutine does not return */
           _ExitToShell();
         }
@@ -139,27 +137,27 @@ LAB_000a0268:
       }
       return;
     }
-    if (*(int *)(pcStack_20 + 2) == 0x41504c77) {
-      uStack_64 = *(undefined2 *)pcStack_20;
-      _BlockMove(pcStack_20 + 8,auStack_60,0x40);
-      AStack_14 = LoadWorkspaceFile(auStack_6a,n1);
-      if (AStack_14 != errNone) {
-        uVar5 = CONCAT31((int3)((uint)extraout_D1_00 >> 8),pcStack_20[8]) & 0xffffff01;
-        uVar4 = (undefined3)(uVar5 >> 8);
-        if ((char)uVar5 == '\0') {
-          n1 = CONCAT31(uVar4,2);
+    if (*(int *)(fileEntry + 2) == 0x41504c77) {
+      reply.vRefNum = *(INTEGER *)fileEntry;
+      _BlockMove(fileEntry + 8,reply.fName,0x40);
+      AVar4 = LoadWorkspaceFile(&reply,n1);
+      if (AVar4 != errNone) {
+        uVar6 = CONCAT31((int3)((uint)extraout_D1_00 >> 8),fileEntry[8]) & 0xffffff01;
+        uVar5 = (undefined3)(uVar6 >> 8);
+        if ((char)uVar6 == '\0') {
+          n1 = CONCAT31(uVar5,2);
         }
         else {
-          n1 = CONCAT31(uVar4,1);
+          n1 = CONCAT31(uVar5,1);
         }
-        pcStack_20 = pcStack_20 + (byte)((char)n1 + pcStack_20[8] + '\b');
+        fileEntry = fileEntry + (byte)((char)n1 + fileEntry[8] + '\b');
         goto LAB_000a0268;
       }
-      iStack_1c = iStack_1c + 1;
-      pcStack_20[2] = '\0';
-      pcStack_20[3] = '\0';
-      pcStack_20[4] = '\0';
-      pcStack_20[5] = '\0';
+      opened = opened + 1;
+      fileEntry[2] = '\0';
+      fileEntry[3] = '\0';
+      fileEntry[4] = '\0';
+      fileEntry[5] = '\0';
       gEventWindow = gTasks[gCurTask].window;
       _ShowWindow(gEventWindow);
       _SelectWindow(gEventWindow);
@@ -171,15 +169,15 @@ LAB_000a0268:
         n1 = extraout_D1_02;
       }
     }
-    uVar5 = CONCAT31((int3)((uint)n1 >> 8),pcStack_20[8]) & 0xffffff01;
-    uVar4 = (undefined3)(uVar5 >> 8);
-    if ((char)uVar5 == '\0') {
-      n1 = CONCAT31(uVar4,2);
+    uVar6 = CONCAT31((int3)((uint)n1 >> 8),fileEntry[8]) & 0xffffff01;
+    uVar5 = (undefined3)(uVar6 >> 8);
+    if ((char)uVar6 == '\0') {
+      n1 = CONCAT31(uVar5,2);
     }
     else {
-      n1 = CONCAT31(uVar4,1);
+      n1 = CONCAT31(uVar5,1);
     }
-    pcStack_20 = pcStack_20 + (byte)((char)n1 + pcStack_20[8] + '\b');
+    fileEntry = fileEntry + (byte)((char)n1 + fileEntry[8] + '\b');
   } while( true );
 }
 

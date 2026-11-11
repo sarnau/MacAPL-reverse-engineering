@@ -140,6 +140,24 @@ public class MacAPLBugComments extends GhidraScript {
                 + " number stored is read from the original value, not the converted copy. [JT279; via CallSystemName]"},
             {0x1708E0L, "assign quad-PW: ObjToInteger; accepts 0..120 ($17092A, $170938; the manual says 12..255), else errDomain; the\n"
                 + " number stored is read from the original value, not the converted copy. [JT284; via CallSystemName]"},
+            // found in the second locals pass (MacAPLLocals2*)
+            {0x102088L, "Convert a packed-boolean value to int in place (AssignIndexed only): grow the handle, then expand the bits\n"
+                + " backwards. BUG: the BitMap header is copied to a stack local ($1020CA) and that copy is passed to GetBit, which\n"
+                + " ignores baseAddr and reads at bitmap+14+row*rowBytes: bits 0..15 come from the copied first data word, every\n"
+                + " later bit from this function's locals and saved registers. The baseAddr stores are dead."},
+            {0x1021B6L, "Convert a packed-boolean value to float in place (AssignIndexed only); the same stack-copy BUG as\n"
+                + " PackedBoolToIntInPlace: bits 16 and up are read from the stack."},
+            {0xE08C2L, "Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the name item and enables OK.\n"
+                + " BUG: GetDialogItemText writes a Str255 into a 54-byte buffer at A6-$5C ($E0910, $E0AB0), the bottom of the frame:\n"
+                + " a name over 53 characters overwrites the locals and saved argument registers, ~90 reach the saved A6/return."},
+            {0x1114F8L, "transpose B: rank 0 returned as is, rank > 2 errNotInThisVersion; bits/pictures via byte booleans.\n"
+                + " BUG: a vector becomes an n x 1 matrix (shape (n,1), data copied); APL's transpose of a vector is the vector."},
+            {0x110880L, "format B: outputMode 6 with captureHandle = a new char value, DisplayValue, then the captured text becomes a\n"
+                + " character matrix (TextToCharMatrix). BUG: when DisplayValue fails ($110910 -> $110914) the text is disposed but\n"
+                + " outputMode and captureHandle are not restored, so later output goes into the freed handle."},
+            {0x110AE4L, "ravel B: a rank-1 copy (pictures via ObjToPictureBitmap, bitmaps get a 1 x N BitMap, rowBytes <= $7FFF).\n"
+                + " BUGS: the type is read ($110B1C) before the picture conversion, so ravel of a picture is a tPict holding bitmap\n"
+                + " data and skips the bitmap fix-up; a bit matrix is copied with its rowBytes padding and then read as one row."},
         };
         for (Object[] x : c) {
             Function f = getFunctionAt(toAddr((Long) x[0]));

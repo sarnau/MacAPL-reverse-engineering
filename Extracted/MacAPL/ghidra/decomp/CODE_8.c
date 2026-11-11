@@ -15,18 +15,22 @@ SelectScalarKernel(ScalarKernelArgs *args,void **kernelOut,int *elemSizeOut,Toke
 {
   bool bVar1;
   bool bVar2;
-  int local_24;
-  int local_20;
+  int rightType;
+  int leftType;
+  ScalarKernelArgs *argsArg;
+  void **kernelOutArg;
+  int *elemSizeOutArg;
+  TokenByte primArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_20 = args->leftType;
-  if (local_20 == 0xe) {
-    local_20 = 0xd;
+  leftType = args->leftType;
+  if (leftType == 0xe) {
+    leftType = 0xd;
   }
-  local_24 = args->rightType;
-  if (local_24 == 0xe) {
-    local_24 = 0xd;
+  rightType = args->rightType;
+  if (rightType == 0xe) {
+    rightType = 0xd;
   }
   if (prim == 0x21) {
     *kernelOut = DyBinomialInt;
@@ -113,17 +117,17 @@ SelectScalarKernel(ScalarKernelArgs *args,void **kernelOut,int *elemSizeOut,Toke
             }
 LAB_00080106:
             bVar1 = args->leftType == 0xe;
-            bVar2 = bVar1 && local_24 == 0xd;
-            if ((!bVar1 || local_24 != 0xd) && (bVar2 = false, args->rightType == 0xe)) {
-              bVar2 = local_20 == 0xd;
+            bVar2 = bVar1 && rightType == 0xd;
+            if ((!bVar1 || rightType != 0xd) && (bVar2 = false, args->rightType == 0xe)) {
+              bVar2 = leftType == 0xd;
             }
             if (bVar2) {
               args->resultType = 0xe;
             }
-            else if (local_20 == 0xd && local_24 == 0xd) {
+            else if (leftType == 0xd && rightType == 0xd) {
               args->resultType = 0xd;
             }
-            else if (local_20 == 3 || local_24 == 3) {
+            else if (leftType == 3 || rightType == 3) {
               args->resultType = 3;
             }
             else {
@@ -149,7 +153,7 @@ LAB_0008026c:
     }
     *kernelOut = ScalarKernelSubtract;
   }
-  if (local_20 == 3 || local_24 == 3) {
+  if (leftType == 3 || rightType == 3) {
     args->resultType = 3;
   }
   else {
@@ -610,21 +614,21 @@ LAB_00080af8:
 APLError __consulair CallMonadicOperator(void)
 
 {
-  APLError local_10;
+  APLError err;
   undefined *frameMarker;
   
   if (gCurItem.a == 0x2f) {
-    local_10 = OpReduce();
+    err = OpReduce();
     _UnloadSeg(OpReduce);
   }
   else if (gCurItem.a == 0x5c) {
-    local_10 = OpScan();
+    err = OpScan();
     _UnloadSeg(OpScan);
   }
   else {
-    local_10 = errSyntax;
+    err = errSyntax;
   }
-  return local_10;
+  return err;
 }
 
 
@@ -635,23 +639,23 @@ APLError __consulair CallMonadicOperator(void)
 APLError __consulair CallProduct(void)
 
 {
-  APLError local_10;
+  APLError err;
   undefined *frameMarker;
   
   if (gCurItem.a == 0x2e) {
     if ((gCurItem.pos.n & 0xffU) == 0xc6) {
-      local_10 = OpOuterProduct();
+      err = OpOuterProduct();
       _UnloadSeg(OpOuterProduct);
     }
     else {
-      local_10 = OpInnerProduct();
+      err = OpInnerProduct();
       _UnloadSeg(OpInnerProduct);
     }
   }
   else {
-    local_10 = errSyntax;
+    err = errSyntax;
   }
-  return local_10;
+  return err;
 }
 
 

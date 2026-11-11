@@ -12,65 +12,68 @@ APLError __consulair OpenReferenceWindow(void)
   undefined2 uVar4;
   undefined2 uVar5;
   APLError AVar6;
-  char cVar7;
+  char cVar8;
+  OSErr OVar7;
+  int newsize;
   undefined4 in_D3;
   short selector;
   undefined4 extraout_D3;
+  Handle h;
+  StringHandle h_00;
   DialogPtr dp;
-  char cStack_c4;
-  undefined2 uStack_be;
-  byte abStack_ba [64];
-  StringHandle ppBStack_7a;
-  undefined4 uStack_76;
-  OSErr OStack_72;
-  ParamBlockRec PStack_70;
-  Rect RStack_20;
-  Rect aRStack_18 [2];
+  DialogPtr waitDlg;
+  Point where;
+  SFReply reply;
+  StringHandle refPath;
+  int len_or_tmp;
+  OSErr err;
+  ParamBlockRec pb;
+  Rect destRect;
+  Rect viewRect;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)&aRStack_18[2].bottom;
   if (gRefWindow == (WindowPtr)0x0) {
-    ppBStack_7a = _GetString(0x152);
-    if (ppBStack_7a == (StringHandle)0x0) {
+    h_00 = _GetString(0x152);
+    if (h_00 == (StringHandle)0x0) {
       AVar6 = errWSFull;
     }
     else {
       while( true ) {
-        _HLock((Handle)ppBStack_7a);
-        PStack_70.ioParam.ioNamePtr = *ppBStack_7a;
-        uStack_76 = *ppBStack_7a + (short)(char)(**ppBStack_7a + 1) +
-                    ((uint)(*ppBStack_7a + (short)(char)(**ppBStack_7a + 1)) & 1);
-        PStack_70.ioParam.ioVRefNum = *(INTEGER *)uStack_76;
-        PStack_70.ioParam.ioVersNum = 0;
-        PStack_70.ioParam.ioMisc = (IOMiscType)((uint)PStack_70.ioParam.ioMisc & 0xffff);
+        _HLock((Handle)h_00);
+        pb.ioParam.ioNamePtr = *h_00;
+        pb.ioParam.ioVRefNum =
+             *(INTEGER *)
+              (*h_00 + (short)(char)(**h_00 + 1) + ((uint)(*h_00 + (short)(char)(**h_00 + 1)) & 1));
+        pb.ioParam.ioVersNum = 0;
+        pb.ioParam.ioMisc = (IOMiscType)((uint)pb.ioParam.ioMisc & 0xffff);
         selector = (short)in_D3;
         if ((gEvent.modifiers & optionKey) == 0) {
-          OStack_72 = pbCall(&PStack_70,0,0xa00c,selector);
+          err = pbCall(&pb,0,0xa00c,selector);
         }
         else {
           gEvent.modifiers = gEvent.modifiers & ~optionKey;
-          OStack_72 = ~vTypErr;
+          err = ~vTypErr;
         }
-        if (OStack_72 == noErr) {
-          _HUnlock((Handle)ppBStack_7a);
-          uStack_76 = (StringPtr)PStack_70.fileParam.ioFlLgLen;
-          if (32000 < PStack_70.fileParam.ioFlLgLen) {
-            uStack_76 = (StringPtr)0x7d00;
+        if (err == noErr) {
+          _HUnlock((Handle)h_00);
+          len_or_tmp = pb.fileParam.ioFlLgLen;
+          if (32000 < pb.fileParam.ioFlLgLen) {
+            len_or_tmp = 32000;
           }
-          ppBStack_7a = (StringHandle)_NewHandle((Size)uStack_76);
-          if (ppBStack_7a == (StringHandle)0x0) {
+          h = _NewHandle(len_or_tmp);
+          if (h == (Handle)0x0) {
             return errWSFull;
           }
-          PStack_70.ioParam.ioPermssn = 1;
-          PStack_70.ioParam.ioMisc = (IOMiscType)0x0;
-          OStack_72 = pbCall(&PStack_70,0,0xa000,selector);
-          if (OStack_72 != noErr) {
-            return (int)OStack_72;
+          pb.ioParam.ioPermssn = 1;
+          pb.ioParam.ioMisc = (IOMiscType)0x0;
+          OVar7 = pbCall(&pb,0,0xa000,selector);
+          if (OVar7 != noErr) {
+            return (int)OVar7;
           }
-          PStack_70.ioParam.ioPosMode = 1;
-          PStack_70.ioParam.ioPosOffset = 0;
-          OStack_72 = pbCall(&PStack_70,0,0xa044,selector);
-          if (OStack_72 == noErr) {
+          pb.ioParam.ioPosMode = 1;
+          pb.ioParam.ioPosOffset = 0;
+          err = pbCall(&pb,0,0xa044,selector);
+          if (err == noErr) {
             gRefWindow = _GetNewWindow(0x147,(void *)0x0,(WindowPtr)0xffffffff);
             gRefWindow->windowKind = kMacAPLReference;
             _SetPort(&gRefWindow->port);
@@ -78,70 +81,68 @@ APLError __consulair OpenReferenceWindow(void)
             uVar1 = (gRefWindow->port).portRect.top;
             uVar2 = (gRefWindow->port).portRect.bottom;
             uVar4 = (gRefWindow->port).portRect.right;
-            aRStack_18[0].bottom = uVar2 + -0xe;
-            aRStack_18[0].right = uVar4 + 1;
-            aRStack_18[0].top = uVar1 + -1;
-            aRStack_18[0].left = uVar4 + -0xf;
-            gRefScroll = _NewControl(gRefWindow,aRStack_18,&strEmptyP_1805EE,-1,0,0,0x240,0x10,0);
-            aRStack_18[0].top = (gRefWindow->port).portRect.top;
-            aRStack_18[0].left = (gRefWindow->port).portRect.left;
+            viewRect.bottom = uVar2 + -0xe;
+            viewRect.right = uVar4 + 1;
+            viewRect.top = uVar1 + -1;
+            viewRect.left = uVar4 + -0xf;
+            gRefScroll = _NewControl(gRefWindow,&viewRect,&strEmptyP_1805EE,-1,0,0,0x240,0x10,0);
+            viewRect.top = (gRefWindow->port).portRect.top;
+            viewRect.left = (gRefWindow->port).portRect.left;
             uVar3 = (gRefWindow->port).portRect.bottom;
             uVar5 = (gRefWindow->port).portRect.right;
-            aRStack_18[0].bottom = uVar3 + -0x10;
-            aRStack_18[0].right = uVar5 + -0x10;
-            RStack_20.bottom = uVar3 + -0x10;
-            RStack_20.right = uVar5 + -0x10;
-            RStack_20.top = aRStack_18[0].top;
-            RStack_20.left = aRStack_18[0].left + 4;
-            gRefTE = _TENew(&RStack_20,aRStack_18);
+            viewRect.bottom = uVar3 + -0x10;
+            viewRect.right = uVar5 + -0x10;
+            destRect.bottom = uVar3 + -0x10;
+            destRect.right = uVar5 + -0x10;
+            destRect.top = viewRect.top;
+            destRect.left = viewRect.left + 4;
+            gRefTE = _TENew(&destRect,&viewRect);
             (*gRefTE)->crOnly = -1;
-            _HLock((Handle)ppBStack_7a);
-            PStack_70.ioParam.ioBuffer = (Ptr)*ppBStack_7a;
-            PStack_70.ioParam.ioReqCount = (LONGINT)uStack_76;
-            OStack_72 = pbCall(&PStack_70,0,0xa002,selector);
-            _HUnlock((Handle)ppBStack_7a);
-            if (OStack_72 == noErr) {
+            _HLock(h);
+            pb.ioParam.ioBuffer = *h;
+            pb.ioParam.ioReqCount = len_or_tmp;
+            err = pbCall(&pb,0,0xa002,selector);
+            _HUnlock(h);
+            if (err == noErr) {
               _DisposeHandle((*gRefTE)->hText);
-              (*gRefTE)->hText = (Handle)ppBStack_7a;
-              (*gRefTE)->teLength = uStack_76._2_2_;
+              (*gRefTE)->hText = h;
+              (*gRefTE)->teLength = len_or_tmp._2_2_;
               _TECalText(gRefTE);
-              uStack_76 = (StringPtr)
-                          ((int)(*gRefTE)->lineHeight * (int)(short)((*gRefTE)->nLines + -1));
-              _SetControlMaximum(gRefScroll,uStack_76._2_2_);
-              OStack_72 = noErr;
+              len_or_tmp._2_2_ = (*gRefTE)->lineHeight * ((*gRefTE)->nLines + -1);
+              _SetControlMaximum(gRefScroll,len_or_tmp._2_2_);
+              err = noErr;
             }
           }
-          pbCall(&PStack_70,0,0xa001,selector);
-          return (int)OStack_72;
+          pbCall(&pb,0,0xa001,selector);
+          return (int)err;
         }
-        uStack_76 = (StringPtr)0x54455854;
         dp = _GetNewDialog(0x157,(void *)0x0,(WindowPtr)0xffffffff);
         _DrawDialog(dp);
         SFGetFile();
         _DisposeDialog(dp);
-        if (cStack_c4 == '\0') break;
-        PStack_70.ioParam.ioNamePtr = abStack_ba;
-        if ((abStack_ba[0] & 1) == 0) {
-          cVar7 = '\x04';
+        if (reply.good == 0) break;
+        pb.ioParam.ioNamePtr = reply.fName;
+        pb.ioParam.ioVRefNum = reply.vRefNum;
+        if ((reply.fName[0] & 1) == 0) {
+          cVar8 = '\x04';
         }
         else {
-          cVar7 = '\x03';
+          cVar8 = '\x03';
         }
-        uStack_76 = (StringPtr)(int)(short)(char)(cVar7 + abStack_ba[0]);
-        _HUnlock((Handle)ppBStack_7a);
-        _SetHandleSize((Handle)ppBStack_7a,(Size)uStack_76);
-        _HLock((Handle)ppBStack_7a);
-        _BlockMove(abStack_ba,*ppBStack_7a,(Size)uStack_76);
-        *(undefined2 *)(*ppBStack_7a + (int)uStack_76 + -2) = uStack_be;
-        _ChangedResource((Handle)ppBStack_7a);
-        _WriteResource((Handle)ppBStack_7a);
+        newsize = (int)(short)(char)(cVar8 + reply.fName[0]);
+        _HUnlock((Handle)h_00);
+        _SetHandleSize((Handle)h_00,newsize);
+        _HLock((Handle)h_00);
+        _BlockMove(reply.fName,*h_00,newsize);
+        *(INTEGER *)(*h_00 + newsize + -2) = reply.vRefNum;
+        _ChangedResource((Handle)h_00);
+        _WriteResource((Handle)h_00);
         in_D3 = extraout_D3;
       }
       AVar6 = errNone;
     }
   }
   else {
-    frameMarker = (undefined *)&aRStack_18[2].bottom;
     _SelectWindow(gRefWindow);
     AVar6 = errNone;
   }
@@ -182,17 +183,17 @@ void __consulair ReferenceFindKey(uint n0)
   Size SVar7;
   int iVar8;
   INTEGER IVar9;
-  int local_24;
-  INTEGER IStack_1e;
-  INTEGER IStack_1a;
-  Rect RStack_18;
-  undefined4 local_10;
+  int line;
+  int nLines_or_delta;
+  int size_or_target;
+  Rect findRect;
+  int keyArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  local_10 = n0;
+  keyArg = n0;
   puVar6 = (undefined *)((int)register_SP + -4);
   if (gRefFindStr == (Handle)0x0) {
     gRefFindStr = _NewHandle(0);
@@ -200,8 +201,8 @@ void __consulair ReferenceFindKey(uint n0)
     puVar6 = frameMarker;
   }
   frameMarker = puVar6;
-  uVar5 = gKeyMap[local_10 & 0xff];
-  local_10 = CONCAT31(local_10._0_3_,uVar5);
+  uVar5 = gKeyMap[keyArg & 0xff];
+  keyArg = CONCAT31(keyArg._0_3_,uVar5);
   if (uVar5 != '\x03') {
     if (uVar5 == '\b') {
       SVar7 = _GetHandleSize(gRefFindStr);
@@ -214,44 +215,43 @@ void __consulair ReferenceFindKey(uint n0)
     }
     else {
       _SetHandleSize(gRefFindStr,0);
-      _PtrAndHand((void *)((int)&local_10 + 3),gRefFindStr,1);
+      _PtrAndHand((void *)((int)&keyArg + 3),gRefFindStr,1);
     }
   }
   _SetPort(&gRefWindow->port);
   uVar2 = (gRefWindow->port).portRect.left;
   uVar1 = (gRefWindow->port).portRect.bottom;
   uVar3 = (gRefWindow->port).portRect.right;
-  RStack_18.top = uVar1 + -0xe;
-  RStack_18.left = uVar2;
-  RStack_18.bottom = uVar1;
-  RStack_18.right = uVar3 + -0x10;
-  _InvalRect(&RStack_18);
+  findRect.top = uVar1 + -0xe;
+  findRect.left = uVar2;
+  findRect.bottom = uVar1;
+  findRect.right = uVar3 + -0x10;
+  _InvalRect(&findRect);
   SVar7 = _GetHandleSize(gRefFindStr);
   if (SVar7 != 0) {
     _HLock((Handle)gRefTE);
     _HLock((*gRefTE)->hText);
     _HLock(gRefFindStr);
     sVar4 = (*gRefTE)->nLines;
-    local_24 = 0;
-    while ((local_24 < sVar4 &&
-           (**gRefFindStr != (*(*gRefTE)->hText)[(*gRefTE)->lineStarts[local_24]]))) {
-      local_24 = local_24 + 1;
+    line = 0;
+    while ((line < sVar4 && (**gRefFindStr != (*(*gRefTE)->hText)[(*gRefTE)->lineStarts[line]]))) {
+      line = line + 1;
     }
     _HUnlock((Handle)gRefTE);
     _HUnlock((*gRefTE)->hText);
     _HUnlock(gRefFindStr);
-    if (sVar4 == local_24) {
+    if (sVar4 == line) {
       _SysBeep(1);
-      local_24 = 0;
+      line = 0;
     }
-    iVar8 = LMULS((int)(*gRefTE)->lineHeight,local_24);
+    iVar8 = LMULS((int)(*gRefTE)->lineHeight,line);
     IVar9 = _GetControlValue(gRefScroll);
     if (IVar9 - iVar8 != 0) {
-      IStack_1e = (INTEGER)(IVar9 - iVar8);
-      _TEScroll(0,IStack_1e,gRefTE);
+      nLines_or_delta._2_2_ = (INTEGER)(IVar9 - iVar8);
+      _TEScroll(0,nLines_or_delta._2_2_,gRefTE);
       _TECalText(gRefTE);
-      IStack_1a = (INTEGER)iVar8;
-      _SetControlValue(gRefScroll,IStack_1a);
+      size_or_target._2_2_ = (INTEGER)iVar8;
+      _SetControlValue(gRefScroll,size_or_target._2_2_);
     }
   }
   return;
@@ -267,24 +267,24 @@ int __consulair MemEqual(char *str0,char *str1,int n2)
 {
   char cVar1;
   char cVar2;
-  char *local_18;
-  char *local_14;
-  int local_10;
+  char *a;
+  char *b;
+  int remaining;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_18 = str0;
-  local_14 = str1;
-  local_10 = n2;
+  a = str0;
+  b = str1;
+  remaining = n2;
   do {
-    local_10 = local_10 + -1;
-    if (local_10 == -1) {
+    remaining = remaining + -1;
+    if (remaining == -1) {
       return -1;
     }
-    cVar1 = *local_18;
-    cVar2 = *local_14;
-    local_18 = local_18 + 1;
-    local_14 = local_14 + 1;
+    cVar1 = *a;
+    cVar2 = *b;
+    a = a + 1;
+    b = b + 1;
   } while (cVar1 == cVar2);
   return 0;
 }

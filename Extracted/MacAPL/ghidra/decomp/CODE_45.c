@@ -865,31 +865,35 @@ APLError __consulair DumpSymbolTable(SymbolTableHandle table)
   APLValue *pAVar1;
   Size len;
   APLError AVar2;
-  SymEntry *pSStack_20;
-  int iStack_18;
+  APLValue *v;
+  SymEntry *entry;
+  APLError err;
+  int count;
+  SymbolTable *tbl;
+  SymbolTableHandle tableArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   PutChars((TokenByte *)"[Symbol table]\r",0xf);
   _HLock((Handle)table);
-  iStack_18 = (*table)->count;
-  pSStack_20 = (*table)->entries;
+  count = (*table)->count;
+  entry = (*table)->entries;
   do {
-    iStack_18 = iStack_18 + -1;
-    if (iStack_18 == -1) {
+    count = count + -1;
+    if (count == -1) {
       PutChars((TokenByte *)"[End of table]",0xe);
       _HUnlock((Handle)table);
       return errNone;
     }
-    _HLock((Handle)pSStack_20->value);
-    pAVar1 = *pSStack_20->value;
+    _HLock((Handle)entry->value);
+    pAVar1 = *entry->value;
     _HLock(pAVar1->name);
     len = _GetHandleSize(pAVar1->name);
     PutChars((TokenByte *)*pAVar1->name,len);
     PutChar(tokCR);
     _HUnlock(pAVar1->name);
-    _HUnlock((Handle)pSStack_20->value);
-    pSStack_20 = pSStack_20 + 1;
+    _HUnlock((Handle)entry->value);
+    entry = entry + 1;
     AVar2 = DoOneEvent();
   } while (AVar2 == errNone);
   _HUnlock((Handle)table);

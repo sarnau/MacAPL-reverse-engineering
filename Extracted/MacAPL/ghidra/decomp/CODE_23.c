@@ -20,7 +20,7 @@ APLError __consulair QuadIO_Set(APLValueHandle value)
 
 {
   APLError AVar1;
-  APLError local_18;
+  APLError err;
   APLScalarHandle conv;
   APLScalarHandle orig;
   undefined *savedA5;
@@ -62,20 +62,16 @@ APLError __consulair QuadTS_Get(APLValueHandle value)
 
 {
   ULONGINT mactime;
-  DateTimeRec DStack_22;
-  int iStack_14;
+  DateTimeRec dt;
+  int i;
   APLVectorHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
   mactime = Time;
-  valueArg = (APLVectorHandle)value;
-  _SecondsToDate(mactime,&DStack_22);
-  for (iStack_14 = 1; iStack_14 < 8; iStack_14 = iStack_14 + 1) {
-    *(int *)((int)&(*valueArg)->data + iStack_14 * 4 + -4) =
-         (int)*(short *)((int)&DStack_22 + (iStack_14 + -1) * 2);
+  _SecondsToDate(mactime,&dt);
+  for (i = 1; i < 8; i = i + 1) {
+    (&(*value)[1].size)[i] = (int)*(short *)((int)&dt + (i + -1) * 2);
   }
   return errNone;
 }
@@ -122,7 +118,7 @@ APLError __consulair QuadCT_Set(APLValueHandle value)
   char cVar4;
   char cVar5;
   bool bVar6;
-  extended80 aeStack_46 [4];
+  extended80 oneX;
   extended80 ct;
   APLScalar *valuePtr;
   APLScalarHandle valueArg;
@@ -144,10 +140,10 @@ APLError __consulair QuadCT_Set(APLValueHandle value)
   bVar6 = false;
   _Pack4(10,&ct,&kZeroX_17124A);
   if (!bVar6) {
-    _L2X(1,aeStack_46);
+    _L2X(1,&oneX);
     cVar4 = '\0';
     cVar5 = '\0';
-    _Pack4(10,&ct,aeStack_46);
+    _Pack4(10,&ct,&oneX);
     if (cVar5 != cVar4) {
       bVar6 = false;
       goto LAB_001701a6;
@@ -222,7 +218,7 @@ APLError __consulair QuadPP_Set(APLValueHandle value)
 
 {
   APLError AVar1;
-  APLError local_18;
+  APLError err;
   APLScalarHandle conv;
   APLScalarHandle orig;
   undefined *savedA5;
@@ -649,7 +645,7 @@ APLError __consulair QuadUnnamed1D_Set(APLValueHandle value)
 
 {
   APLError AVar1;
-  APLError local_18;
+  APLError err;
   APLScalarHandle conv;
   APLScalarHandle orig;
   undefined *savedA5;
@@ -690,10 +686,10 @@ APLError __consulair QuadLC_Get(APLValueHandle value)
 
 {
   int depth;
-  ExecItem EStack_30;
-  int local_1c;
-  int local_18;
-  APLError local_14;
+  ExecItem item;
+  int code;
+  int level;
+  APLError err;
   APLVectorHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
@@ -701,29 +697,29 @@ APLError __consulair QuadLC_Get(APLValueHandle value)
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   valueArg = (APLVectorHandle)value;
-  local_14 = SetValueCount(value,0);
-  if (local_14 == errNone) {
+  err = SetValueCount(value,0);
+  if (err == errNone) {
     (*valueArg)->len = 0;
-    local_18 = 0;
-    local_14 = errNone;
+    level = 0;
+    err = errNone;
     do {
-      depth = local_18;
-      local_18 = local_18 + 1;
-      local_14 = PeekExec(&EStack_30,depth);
-      if (local_14 != errNone) break;
-      if (ecCallPending < EStack_30.code) {
-        local_1c = (int)EStack_30.code;
-        local_14 = AppendData((APLValueHandle)valueArg,&local_1c,4);
-        if (local_14 != errNone) {
-          return local_14;
+      depth = level;
+      level = level + 1;
+      err = PeekExec(&item,depth);
+      if (err != errNone) break;
+      if (ecCallPending < item.code) {
+        code = (int)item.code;
+        err = AppendData((APLValueHandle)valueArg,&code,4);
+        if (err != errNone) {
+          return err;
         }
       }
-    } while (local_14 == errNone);
-    if (local_14 == errInternalStack) {
-      local_14 = errNone;
+    } while (err == errNone);
+    if (err == errInternalStack) {
+      err = errNone;
     }
   }
-  return local_14;
+  return err;
 }
 
 
@@ -806,7 +802,7 @@ APLError __consulair QuadPW_Set(APLValueHandle value)
 
 {
   APLError AVar1;
-  APLError local_18;
+  APLError err;
   APLScalarHandle conv;
   APLScalarHandle orig;
   undefined *savedA5;
@@ -848,20 +844,18 @@ APLError __consulair QuadRL_Get(APLValueHandle value)
 
 {
   int iVar1;
-  extended80 eStack_1e;
+  extended80 rlX;
+  int rl;
   APLScalarHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
   iVar1 = (int)gCurTask;
-  eStack_1e._0_4_ = *(undefined4 *)&gTasks[iVar1].quadRL;
-  eStack_1e.mantissa._2_4_ = *(undefined4 *)((int)&gTasks[iVar1].quadRL.mantissa + 2);
-  eStack_1e.mantissa._6_2_ = (undefined2)gTasks[iVar1].quadRL.mantissa;
-  valueArg = (APLScalarHandle)value;
-  iVar1 = _X2L(&eStack_1e);
-  ((*valueArg)->v).i = iVar1;
+  rlX._0_4_ = *(undefined4 *)&gTasks[iVar1].quadRL;
+  rlX.mantissa._2_4_ = *(undefined4 *)((int)&gTasks[iVar1].quadRL.mantissa + 2);
+  rlX.mantissa._6_2_ = (undefined2)gTasks[iVar1].quadRL.mantissa;
+  iVar1 = _X2L(&rlX);
+  (*value)[1].size = iVar1;
   return errNone;
 }
 
@@ -874,9 +868,10 @@ APLError __consulair QuadRL_Set(APLValueHandle value)
 
 {
   int iVar1;
-  extended80 local_26;
-  int local_1c;
-  APLError local_18;
+  APLError AVar2;
+  extended80 seedX;
+  int seed;
+  APLError err;
   APLScalarHandle conv;
   APLScalarHandle orig;
   undefined *savedA5;
@@ -888,23 +883,22 @@ APLError __consulair QuadRL_Set(APLValueHandle value)
   iVar1 = ValueCount(value);
   if (iVar1 == 1) {
     conv = orig;
-    local_18 = ObjToInteger((APLValueHandle *)&conv);
-    if (local_18 == errNone) {
-      local_1c = ((*orig)->v).i;
-      _L2X(local_1c,&local_26);
+    AVar2 = ObjToInteger((APLValueHandle *)&conv);
+    if (AVar2 == errNone) {
+      _L2X(((*orig)->v).i,&seedX);
       iVar1 = (int)gCurTask;
-      *(undefined4 *)&gTasks[iVar1].quadRL = local_26._0_4_;
-      *(undefined4 *)((int)&gTasks[iVar1].quadRL.mantissa + 2) = local_26.mantissa._2_4_;
-      *(undefined2 *)((int)&gTasks[iVar1].quadRL.mantissa + 6) = local_26.mantissa._6_2_;
+      *(undefined4 *)&gTasks[iVar1].quadRL = seedX._0_4_;
+      *(undefined4 *)((int)&gTasks[iVar1].quadRL.mantissa + 2) = seedX.mantissa._2_4_;
+      *(undefined2 *)((int)&gTasks[iVar1].quadRL.mantissa + 6) = seedX.mantissa._6_2_;
       if (conv != orig) {
-        local_18 = DisposeIfTemp((APLValueHandle)conv);
+        AVar2 = DisposeIfTemp((APLValueHandle)conv);
       }
     }
   }
   else {
-    local_18 = errDomain;
+    AVar2 = errDomain;
   }
-  return local_18;
+  return AVar2;
 }
 
 

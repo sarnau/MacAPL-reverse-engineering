@@ -884,16 +884,19 @@ APLError __consulair BuildIndexList_Dead(void)
   byte bVar6;
   APLError AVar5;
   undefined4 *src;
-  APLError local_24;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  int count;
+  APLError err;
+  APLValueHandle *elems;
+  APLValue *obj;
+  APLValueHandle result;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar3 = PeekValue(local_10,0);
-  if ((AVar3 == errNone) && (AVar3 = PeekValue(&local_14,1), AVar3 == errNone)) {
-    pAVar1 = *local_14;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar3 = PeekValue(&left,0);
+  if ((AVar3 == errNone) && (AVar3 = PeekValue(&right,1), AVar3 == errNone)) {
+    pAVar1 = *right;
     if (((pAVar1->flags & vfTemporary) == vfNone) || (pAVar1->type != tNested)) {
       bVar2 = false;
     }
@@ -907,32 +910,32 @@ APLError __consulair BuildIndexList_Dead(void)
       bVar2 = true;
     }
     if (bVar2) {
-      local_18 = local_14;
-      iVar4 = ValueCount(local_14);
-      SetValueCount(local_14,iVar4 + 1);
-      pAVar1 = *local_14;
+      result = right;
+      iVar4 = ValueCount(right);
+      SetValueCount(right,iVar4 + 1);
+      pAVar1 = *right;
       bVar6 = pAVar1->rank << 2;
       src = (undefined4 *)((int)&pAVar1[1].size + (uint)bVar6);
       _BlockMove(src,&pAVar1[1].flags + bVar6,iVar4 << 2);
       pAVar1[1].size = iVar4 + 1;
-      ObjDeepCopy(local_10);
-      *src = local_10[0];
-      PopValue(local_10);
+      ObjDeepCopy(&left);
+      *src = left;
+      PopValue(&left);
     }
     else {
-      AVar5 = NewValue(&local_18,(char *)0x0,tNested,1,2);
+      AVar5 = NewValue(&result,(char *)0x0,tNested,1,2);
       if (AVar5 != errNone) {
         return AVar5;
       }
-      pAVar1 = *local_18;
+      pAVar1 = *result;
       pAVar1[1].size = 2;
-      ObjDeepCopy(local_10);
-      ObjDeepCopy(&local_14);
-      *(APLValueHandle *)&pAVar1[1].flags = local_10[0];
-      pAVar1[1].name = (Handle)local_14;
-      PopValue(local_10);
-      PopValue(&local_14);
-      AVar3 = PushValue(local_18);
+      ObjDeepCopy(&left);
+      ObjDeepCopy(&right);
+      *(APLValueHandle *)&pAVar1[1].flags = left;
+      pAVar1[1].name = (Handle)right;
+      PopValue(&left);
+      PopValue(&right);
+      AVar3 = PushValue(result);
     }
   }
   return AVar3;
@@ -948,24 +951,24 @@ APLError __consulair PrimBranch(void)
 {
   int iVar1;
   byte bVar2;
-  APLValueHandle local_18;
-  int local_14;
-  APLError local_10;
+  APLValueHandle target;
+  int lineNo;
+  APLError err;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
-  local_10 = PopValue(&local_18);
-  if ((local_10 == errNone) && (iVar1 = ValueCount(local_18), iVar1 != 0)) {
-    local_10 = PeekExec(&gCurItem,0);
-    local_10 = ObjToInteger(&local_18);
-    if (local_10 == errNone) {
+  err = PopValue(&target);
+  if ((err == errNone) && (iVar1 = ValueCount(target), iVar1 != 0)) {
+    err = PeekExec(&gCurItem,0);
+    err = ObjToInteger(&target);
+    if (err == errNone) {
       if (gCurItem.code == ecImmediate) {
-        local_10 = PeekExec(&gCurItem,1);
-        if (local_10 == errInternalStack) {
+        err = PeekExec(&gCurItem,1);
+        if (err == errInternalStack) {
           return errNone;
         }
-        if (local_10 != errNone) {
-          return local_10;
+        if (err != errNone) {
+          return err;
         }
         if (gCurItem.code < ecFirstLine) {
           return errNone;
@@ -973,33 +976,33 @@ APLError __consulair PrimBranch(void)
         if (-1 < gCurItem.pos.n) {
           return errNone;
         }
-        local_10 = PopExec(&gCurItem);
-        local_10 = PeekExec(&gCurItem,0);
+        err = PopExec(&gCurItem);
+        err = PeekExec(&gCurItem,0);
         gCurItem.pos.n = 0;
       }
       else {
-        local_10 = errNone;
+        err = errNone;
         if (gCurItem.code < ecCallPending) {
           return errNone;
         }
       }
-      _HLock((Handle)local_18);
-      bVar2 = (*local_18)->rank << 2;
-      local_14 = *(int *)((int)&(*local_18)[1].size + (uint)bVar2);
-      gCurItem.code = *(ExecCode *)((int)&(*local_18)[1].size + bVar2 + 2);
-      _HUnlock((Handle)local_18);
+      _HLock((Handle)target);
+      bVar2 = (*target)->rank << 2;
+      lineNo = *(int *)((int)&(*target)[1].size + (uint)bVar2);
+      gCurItem.code = *(ExecCode *)((int)&(*target)[1].size + bVar2 + 2);
+      _HUnlock((Handle)target);
       gCurItem.a = 1;
-      local_10 = PokeExec(&gCurItem,0);
-      if (local_10 == errNone) {
+      err = PokeExec(&gCurItem,0);
+      if (err == errNone) {
         gTasks[gCurTask].flags = gTasks[gCurTask].flags | TF_NO_RESULT_DISPLAY;
-        local_10 = PeekExec(&gCurItem,1);
-        if ((*(byte *)(**(int **)(&(*gCurItem.handle)[1].flags + local_14 * 4) + 5) & 8) != 0) {
-          local_10 = errStopPoint;
+        err = PeekExec(&gCurItem,1);
+        if ((*(byte *)(**(int **)(&(*gCurItem.handle)[1].flags + lineNo * 4) + 5) & 8) != 0) {
+          err = errStopPoint;
         }
       }
     }
   }
-  return local_10;
+  return err;
 }
 
 
@@ -1012,7 +1015,7 @@ APLError __consulair NakedBranchUnwind(void)
 {
   APLError AVar1;
   APLError AVar2;
-  APLError local_10;
+  APLError err;
   undefined *frameMarker;
   
   gTasks[gCurTask].flags = gTasks[gCurTask].flags & ~TF_LINE_PENDING;
@@ -1027,17 +1030,17 @@ APLError __consulair NakedBranchUnwind(void)
     }
     else {
       if (gCurItem.pos.n < 0) {
-        local_10 = PeekExec(&gCurItem,1);
-        if (local_10 != errNone) {
-          return local_10;
+        err = PeekExec(&gCurItem,1);
+        if (err != errNone) {
+          return err;
         }
         do {
           if (gTasks[gCurTask].valueDepth <= (short)(char)gCurItem.a) {
-            return local_10;
+            return err;
           }
-          local_10 = PopAndDispose();
-        } while (local_10 == errNone);
-        return local_10;
+          err = PopAndDispose();
+        } while (err == errNone);
+        return err;
       }
       PopExec(&gCurItem);
     }

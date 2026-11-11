@@ -7,7 +7,7 @@ The repository holds:
 - every resource extracted from it;
 - an annotated disassembly;
 - a fully typed and commented Ghidra project, with the scripts that rebuild it;
-- a written analysis of how the interpreter works and of 148 bugs found along the way.
+- a written analysis of how the interpreter works and of 154 bugs found along the way.
 
 ## Start here
 
@@ -66,7 +66,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-148 findings. 89 are confirmed instruction by instruction in the 68000 code; the rest were read from the decompiled code or found by a single pass over the asm. A few examples:
+154 findings. 91 are confirmed instruction by instruction in the 68000 code; the rest were read from the decompiled code or found by a single pass over the asm. A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.

@@ -5,12 +5,11 @@
 short __consulair FontLineHeight(void)
 
 {
-  FontInfo local_14;
+  FontInfo fontInfo;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  _GetFontInfo(&local_14);
-  return local_14.leading + local_14.descent + local_14.ascent;
+  _GetFontInfo(&fontInfo);
+  return fontInfo.leading + fontInfo.descent + fontInfo.ascent;
 }
 
 
@@ -156,10 +155,10 @@ void __consulair PrintStartPage(void)
   OSErr OVar1;
   short sVar2;
   INTEGER IVar3;
-  uint8_t auStack_10c [260];
+  OSErr prErr;
+  Str255 pageNumStr;
   undefined *frameMarker;
   
-  frameMarker = auStack_10c + 0x108;
   PrOpenPageGlue();
   OVar1 = PrintErr;
   if (OVar1 == noErr) {
@@ -193,7 +192,7 @@ void __consulair PrintStartPage(void)
       sVar2 = FontCharWidth();
       _Move(sVar2,0);
       NumToString();
-      _DrawString(auStack_10c);
+      _DrawString(pageNumStr);
     }
     _MoveTo(0,0);
     IVar3 = 0;
@@ -225,10 +224,10 @@ void __consulair PrintEndPage(void)
   OSErr OVar1;
   short sVar2;
   INTEGER dh;
-  byte abStack_10c [260];
+  OSErr prErr;
+  Str255 dateStr;
   undefined *frameMarker;
   
-  frameMarker = abStack_10c + 0x108;
   _MoveTo(0,(gPrintPortOrVRFlag->portRect).bottom + -10);
   dh = 0;
   sVar2 = FontLineHeight();
@@ -238,8 +237,8 @@ void __consulair PrintEndPage(void)
     sVar2 = FontCharWidth();
     _MoveTo((gPrintPortOrVRFlag->portRect).right + sVar2 * -0x14,
             (gPrintPortOrVRFlag->portRect).bottom + -10);
-    FormatDateTime(gPrintTime,abStack_10c);
-    _DrawString(abStack_10c);
+    FormatDateTime(gPrintTime,dateStr);
+    _DrawString(dateStr);
   }
   if ((gPrintFlags._0_1_ & 4) != 0) {
     _MoveTo(0,(gPrintPortOrVRFlag->portRect).bottom + -10);
@@ -331,20 +330,23 @@ short __consulair PrintBuffer(int n0,int n1,int n2)
 
 {
   short sVar1;
-  byte *local_1c;
-  int local_10;
+  short err;
+  byte *cursor;
+  char *bufArg;
+  int offsetArg;
+  int remaining;
   undefined *savedA5;
   undefined *frameMarker;
   
-  local_1c = (byte *)(n1 + n0);
-  local_10 = n2;
+  cursor = (byte *)(n1 + n0);
+  remaining = n2;
   do {
-    local_10 = local_10 + -1;
-    if (local_10 == -1) {
+    remaining = remaining + -1;
+    if (remaining == -1) {
       return 0;
     }
-    sVar1 = PrintChar(*local_1c);
-    local_1c = local_1c + 1;
+    sVar1 = PrintChar(*cursor);
+    cursor = cursor + 1;
   } while (sVar1 == 0);
   return sVar1;
 }
@@ -363,19 +365,17 @@ int __consulair PrintPicture(Handle h0)
   ushort uVar3;
   byte bVar4;
   UDivResult UVar5;
-  Rect local_20;
-  int local_18;
-  Handle local_10;
+  Ptr pictPtr;
+  Rect dstRect;
+  int lines;
+  Handle pictArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
-  local_10 = h0;
   uVar3 = FontLineHeight();
-  UVar5 = LDIVU((uint)uVar3,*(uint *)(*local_10 + 0x10));
-  local_18 = UVar5.quot + 1;
-  if ((int)gLinesPerPage < local_18 + gPrintLine) {
+  UVar5 = LDIVU((uint)uVar3,*(uint *)(*h0 + 0x10));
+  lines = UVar5.quot + 1;
+  if ((int)gLinesPerPage < lines + gPrintLine) {
     PrintEndPage();
     OVar2 = PrintErr;
     if (OVar2 != noErr) {
@@ -389,18 +389,17 @@ int __consulair PrintPicture(Handle h0)
       return (int)OVar2;
     }
   }
-  _HLock(local_10);
-  pcVar1 = *local_10;
-  bVar4 = (*local_10)[0xd] << 2;
+  _HLock(h0);
+  pcVar1 = *h0;
+  bVar4 = (*h0)[0xd] << 2;
   ((BitMap *)(pcVar1 + bVar4 + 0x10))->baseAddr = pcVar1 + bVar4 + 0x1e;
-  local_20._0_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x16);
-  local_20._4_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x1a);
-  _OffsetRect(&local_20,8,(gPrintPortOrVRFlag->pnLoc).v + (gPrintPortOrVRFlag->portBits).bounds.top)
-  ;
+  dstRect._0_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x16);
+  dstRect._4_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x1a);
+  _OffsetRect(&dstRect,8,(gPrintPortOrVRFlag->pnLoc).v + (gPrintPortOrVRFlag->portBits).bounds.top);
   _CopyBits((BitMap *)(pcVar1 + bVar4 + 0x10),&gPrintPortOrVRFlag->portBits,
-            (Rect *)(pcVar1 + bVar4 + 0x16),&local_20,0,(RgnHandle)0x0);
-  _HUnlock(local_10);
-  while (local_18 = local_18 + -1, local_18 != -1) {
+            (Rect *)(pcVar1 + bVar4 + 0x16),&dstRect,0,(RgnHandle)0x0);
+  _HUnlock(h0);
+  while (lines = lines + -1, lines != -1) {
     PrintNewLine();
   }
   return 0;
@@ -419,8 +418,10 @@ int __consulair CmdPrintText(void)
   int iVar2;
   WindowPtr pWVar3;
   LONGINT LVar4;
-  int iStack_14;
-  int iStack_10;
+  short err;
+  Handle hText;
+  int selLen;
+  int selStart;
   undefined *frameMarker;
   
   sVar1 = MonkeyLives;
@@ -451,17 +452,17 @@ int __consulair CmdPrintText(void)
     }
     h = (*gScrollTE)->hText;
     if ((*gScrollTE)->selStart == (*gScrollTE)->selEnd) {
-      iStack_10 = 0;
-      iStack_14 = (int)(*gScrollTE)->teLength;
+      selStart = 0;
+      selLen = (int)(*gScrollTE)->teLength;
     }
     else {
-      iStack_10 = (int)(*gScrollTE)->selStart;
-      iStack_14 = (*gScrollTE)->selEnd - iStack_10;
+      selStart = (int)(*gScrollTE)->selStart;
+      selLen = (*gScrollTE)->selEnd - selStart;
     }
     iVar2 = PrintBegin();
     if ((short)iVar2 == 0) {
       _HLock(h);
-      PrintBuffer((int)*h,iStack_10,iStack_14);
+      PrintBuffer((int)*h,selStart,selLen);
       _HUnlock(h);
       PrintEnd();
     }
@@ -483,18 +484,21 @@ int __consulair CmdPrintObjects(void)
   WindowPtr pWVar3;
   LONGINT LVar4;
   StringHandle h;
-  int iStack_16a;
-  ControlHandle appCStack_15a [7];
-  uint uStack_13e;
-  Handle ppcStack_136;
-  APLValueHandle ppAStack_132;
-  Rect RStack_12e;
-  Rect RStack_126;
+  int objCount;
+  int savedOutputMode;
+  Cell cellSize_or_cell;
+  ControlHandle okButton;
+  uint dim;
+  int item_or_err;
+  APLValueHandle value;
+  Rect bounds_or_textRect;
+  Rect itemRect;
   Str255 objName;
-  Handle ppcStack_1e;
-  short sStack_14;
-  INTEGER IStack_12;
-  DialogPtr pDStack_10;
+  Handle savedCapture;
+  StringHandle emptyMsg;
+  short itemType_or_cellLen;
+  short itemHit_or_cellOffset;
+  DialogPtr dlg;
   undefined *frameMarker;
   
   frameMarker = objName + 0x11a;
@@ -506,64 +510,64 @@ int __consulair CmdPrintObjects(void)
     _GetWTitle(gTasks[gCurTask].window,objName);
     _ParamText(objName,(ConstStringPtr)"",(ConstStringPtr)"",(ConstStringPtr)"");
     SetWatchCursor();
-    pDStack_10 = _GetNewDialog(0x153,(void *)0x0,(WindowPtr)0xffffffff);
-    _GetDialogItem(pDStack_10,1,&sStack_14,(Handle *)appCStack_15a,&RStack_126);
-    _HiliteControl(appCStack_15a[0],0xff);
-    _SetPort((GrafPtr)pDStack_10);
-    _GetDialogItem(pDStack_10,3,&sStack_14,&ppcStack_136,&RStack_126);
-    RStack_126.right = RStack_126.right + -0xf;
-    _SetRect(&RStack_12e,0,0,1,0);
+    dlg = _GetNewDialog(0x153,(void *)0x0,(WindowPtr)0xffffffff);
+    _GetDialogItem(dlg,1,&itemType_or_cellLen,(Handle *)&okButton,&itemRect);
+    _HiliteControl(okButton,0xff);
+    _SetPort((GrafPtr)dlg);
+    _GetDialogItem(dlg,3,&itemType_or_cellLen,(Handle *)&item_or_err,&itemRect);
+    itemRect.right = itemRect.right + -0xf;
+    _SetRect(&bounds_or_textRect,0,0,1,0);
     LNewGlue();
     gDlgList = extraout_A0;
     (*extraout_A0)->selFlags = (*extraout_A0)->selFlags | 0x54;
-    _GetDialogItem(pDStack_10,3,&sStack_14,&ppcStack_136,&RStack_126);
-    _InsetRect(&RStack_126,-1,-1);
-    _FrameRect(&RStack_126);
-    _GetDialogItem(pDStack_10,1,&sStack_14,&ppcStack_136,&RStack_126);
-    _InsetRect(&RStack_126,-4,-4);
+    _GetDialogItem(dlg,3,&itemType_or_cellLen,(Handle *)&item_or_err,&itemRect);
+    _InsetRect(&itemRect,-1,-1);
+    _FrameRect(&itemRect);
+    _GetDialogItem(dlg,1,&itemType_or_cellLen,(Handle *)&item_or_err,&itemRect);
+    _InsetRect(&itemRect,-4,-4);
     _PenSize(3,3);
-    _FrameRoundRect(&RStack_126,0x10,0x10);
+    _FrameRoundRect(&itemRect,0x10,0x10);
     _PenNormal();
-    _GetDialogItem(pDStack_10,3,&sStack_14,&ppcStack_136,&RStack_126);
+    _GetDialogItem(dlg,3,&itemType_or_cellLen,(Handle *)&item_or_err,&itemRect);
     SetWatchCursor();
     LDelRowGlue();
     LDoDrawGlue();
     iVar1 = FillObjectList(gDlgList,0);
     _UnloadSeg(FillObjectList);
     LDoDrawGlue();
-    _InvalRect(&RStack_126);
+    _InvalRect(&itemRect);
     LDrawGlue();
     LUpdateGlue();
     if (iVar1 == 0) {
-      RStack_12e.top = RStack_126.top;
-      RStack_12e.left = RStack_126.left;
-      RStack_12e.bottom = RStack_126.bottom;
-      RStack_12e.right = RStack_126.right;
-      _InsetRect(&RStack_12e,4,4);
+      bounds_or_textRect.top = itemRect.top;
+      bounds_or_textRect.left = itemRect.left;
+      bounds_or_textRect.bottom = itemRect.bottom;
+      bounds_or_textRect.right = itemRect.right;
+      _InsetRect(&bounds_or_textRect,4,4);
       h = _GetString(0x154);
       _HLock((Handle)h);
-      _TETextBox((Ptr)(*h + 1),(LONGINT)*h,&RStack_12e,0);
+      _TETextBox((Ptr)(*h + 1),(LONGINT)*h,&bounds_or_textRect,0);
       _HUnlock((Handle)h);
       _HPurge((Handle)h);
     }
     _InitCursor();
     do {
-      _ModalDialog((ModalFilterUPP)&LAB_00070ccc,&IStack_12);
-      if (IStack_12 != 1) {
-        if (IStack_12 == 2) {
+      _ModalDialog((ModalFilterUPP)&LAB_00070ccc,&itemHit_or_cellOffset);
+      if (itemHit_or_cellOffset != 1) {
+        if (itemHit_or_cellOffset == 2) {
           LDisposeGlue();
-          _DisposeDialog(pDStack_10);
+          _DisposeDialog(dlg);
           return 0;
         }
-        IStack_12 = 0;
+        itemHit_or_cellOffset = 0;
       }
-    } while (IStack_12 == 0);
-    _HideWindow(&pDStack_10->window);
-    ppcStack_136 = (Handle)0x0;
-    ppcStack_136 = (Handle)PrintBegin();
-    if (ppcStack_136 == (Handle)0x0) {
-      iStack_16a = gTasks[gCurTask].outputMode;
-      ppcStack_1e = gTasks[gCurTask].captureHandle;
+    } while (itemHit_or_cellOffset == 0);
+    _HideWindow(&dlg->window);
+    item_or_err = 0;
+    item_or_err = PrintBegin();
+    if (item_or_err == 0) {
+      savedOutputMode = gTasks[gCurTask].outputMode;
+      savedCapture = gTasks[gCurTask].captureHandle;
       gTasks[gCurTask].outputMode = 7;
       gTasks[gCurTask].captureHandle = (Handle)gPrintPortOrVRFlag;
       sVar2 = LGetSelectGlue();
@@ -573,39 +577,39 @@ int __consulair CmdPrintObjects(void)
       while( true ) {
         LFindGlue();
         _HLock((Handle)(*gDlgList)->cells);
-        ppcStack_136 = (Handle)LookupName((HandleVectorHandle)0x0,
-                                          (char *)(**(*gDlgList)->cells + IStack_12 + 1),
-                                          (int)(short)(sStack_14 + -1),&ppAStack_132,
-                                          (SymbolTableHandle *)0x0,(int *)0x0);
-        if (ppcStack_136 != (Handle)0x0) break;
-        if ((*ppAStack_132)->sysId != sidNone) {
-          CallSystemName(ppAStack_132,0);
+        item_or_err = LookupName((HandleVectorHandle)0x0,
+                                 (char *)(**(*gDlgList)->cells + itemHit_or_cellOffset + 1),
+                                 (int)(short)(itemType_or_cellLen + -1),&value,
+                                 (SymbolTableHandle *)0x0,(int *)0x0);
+        if (item_or_err != errNone) break;
+        if ((*value)->sysId != sidNone) {
+          CallSystemName(value,0);
         }
-        if ((*ppAStack_132)->type != tFunction) {
+        if ((*value)->type != tFunction) {
           PutChars(strCRSixBlanks,7);
           if ((gPrintFlags._0_1_ & 0x20) != 0) {
             PutChar(tokRho);
-            PutChars(**(*gDlgList)->cells + IStack_12,(int)sStack_14);
+            PutChars(**(*gDlgList)->cells + itemHit_or_cellOffset,(int)itemType_or_cellLen);
             PutChar(tokCR);
-            for (uStack_13e = 0; uStack_13e < (*ppAStack_132)->rank; uStack_13e = uStack_13e + 1) {
+            for (dim = 0; dim < (*value)->rank; dim = dim + 1) {
               NumToString();
               PutChars(objName + 1,(int)(short)(char)objName[0]);
               PutChar(tokSpace);
             }
             PutChars(strCRSixBlanks,7);
           }
-          PutChars(**(*gDlgList)->cells + IStack_12,(int)sStack_14);
+          PutChars(**(*gDlgList)->cells + itemHit_or_cellOffset,(int)itemType_or_cellLen);
         }
         _HUnlock((Handle)(*gDlgList)->cells);
         PutChar(tokCR);
         if ((gPrintFlags._0_1_ & 0x40) != 0) {
-          if (((*ppAStack_132)->type == tPict) || ((*ppAStack_132)->type == tPictureBits)) {
-            ppcStack_136 = (Handle)PrintPicture((Handle)ppAStack_132);
+          if (((*value)->type == tPict) || ((*value)->type == tPictureBits)) {
+            item_or_err = PrintPicture((Handle)value);
           }
           else {
-            ppcStack_136 = (Handle)PushValue(ppAStack_132);
-            ppcStack_136 = (Handle)DisplayValueLine();
-            ppcStack_136 = (Handle)PopValue(&ppAStack_132);
+            item_or_err = PushValue(value);
+            item_or_err = DisplayValueLine();
+            item_or_err = PopValue(&value);
           }
         }
         sVar2 = LNextCellGlue();
@@ -620,15 +624,15 @@ LAB_00070c8a:
       PrintEnd();
     }
     LDisposeGlue();
-    _DisposeDialog(pDStack_10);
-    gTasks[gCurTask].outputMode = iStack_16a;
-    gTasks[gCurTask].captureHandle = ppcStack_1e;
+    _DisposeDialog(dlg);
+    gTasks[gCurTask].outputMode = savedOutputMode;
+    gTasks[gCurTask].captureHandle = savedCapture;
   }
   else {
     _SysBeep(1);
-    ppcStack_136 = (Handle)&UNK_00000001;
+    item_or_err = 1;
   }
-  return (int)ppcStack_136;
+  return item_or_err;
 }
 
 
@@ -646,32 +650,32 @@ short __consulair ListDialogFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2
   Boolean BVar5;
   undefined1 uVar6;
   undefined1 uVar7;
-  Point local_2a;
-  Rect RStack_26;
-  Handle ppcStack_1e;
-  INTEGER IStack_1a;
-  DialogPtr local_18;
-  short *local_14;
-  undefined2 *local_10;
+  Point where;
+  Rect itemRect;
+  Handle item;
+  short itemType;
+  DialogPtr dlgArg;
+  EventRecord *eventArg;
+  short *itemHitArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  local_18 = dialogPtr0;
-  local_14 = p1;
-  local_10 = p2;
+  dlgArg = dialogPtr0;
+  eventArg = (EventRecord *)p1;
+  itemHitArg = p2;
   if (*p1 == 1) {
-    local_2a = *(Point *)(p1 + 5);
-    _GlobalToLocal(&local_2a);
-    _GetDialogItem(local_18,3,&IStack_1a,&ppcStack_1e,&RStack_26);
-    BVar5 = _PtInRect(local_2a,&RStack_26);
+    where = *(Point *)(p1 + 5);
+    _GlobalToLocal(&where);
+    _GetDialogItem(dlgArg,3,&itemType,&item,&itemRect);
+    BVar5 = _PtInRect(where,&itemRect);
     if (BVar5 != 0) {
       LClickGlue();
-      _GetDialogItem(local_18,1,&IStack_1a,&ppcStack_1e,&RStack_26);
-      uVar4 = (undefined2)((uint)ppcStack_1e >> 0x10);
-      uVar6 = (undefined1)((uint)ppcStack_1e >> 8);
-      uVar7 = SUB41(ppcStack_1e,0);
+      _GetDialogItem(dlgArg,1,&itemType,&item,&itemRect);
+      uVar4 = (undefined2)((uint)item >> 0x10);
+      uVar6 = (undefined1)((uint)item >> 8);
+      uVar7 = SUB41(item,0);
       iVar2 = ListHasSelection(gDlgList);
       if (iVar2 == 0) {
         cVar3 = -1;
@@ -697,10 +701,10 @@ short __consulair ListDialogFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2
     iVar2 = ListHasSelection(gDlgList);
     if (iVar2 == 0) {
       _SysBeep(1);
-      *local_10 = 0;
+      *itemHitArg = 0;
     }
     else {
-      *local_10 = 1;
+      *itemHitArg = 1;
     }
     return -1;
   }

@@ -78,13 +78,13 @@ void __consulair AdjustMenus(void)
   INTEGER aIStackY_13e [128];
   undefined2 uVar3;
   short asStack_34 [18];
-  WindowPtr pWStack_10;
+  WindowPtr front;
   undefined *frameMarker;
   
   frameMarker = (undefined *)(asStack_34 + 0x18);
-  pWStack_10 = _FrontWindow();
+  front = _FrontWindow();
   uVar3 = (undefined2)((uint)gMenus[1] >> 0x10);
-  if (pWStack_10 == (WindowPtr)0x0) {
+  if (front == (WindowPtr)0x0) {
     _EnableItem((MenuHandle)CONCAT22(1,uVar3),(short)gMenus[1]);
     _EnableItem((MenuHandle)CONCAT22(2,(short)((uint)gMenus[1] >> 0x10)),(short)gMenus[1]);
     _DisableItem(gMenus[1],3);
@@ -102,7 +102,7 @@ void __consulair AdjustMenus(void)
     return;
   }
   _EnableItem((MenuHandle)CONCAT22(3,uVar3),(short)gMenus[1]);
-  if (pWStack_10->nextWindow == (WindowRecord *)0x0) {
+  if (front->nextWindow == (WindowRecord *)0x0) {
     _DisableItem(gMenus[2],10);
     psVar1 = asStack_34 + -1;
   }
@@ -135,7 +135,7 @@ void __consulair AdjustMenus(void)
     psVar1[-0xffffffff00000004] = 0x19c;
     _DisableItem(*(MenuHandle *)(psVar1 + -2),psVar1[-3]);
   }
-  switch(pWStack_10->windowKind) {
+  switch(front->windowKind) {
   case kMacAPLSession:
     if (gNoKeyFile == 0) {
       *(MenuHandle *)(psVar1 + -2) = gMenus[1];

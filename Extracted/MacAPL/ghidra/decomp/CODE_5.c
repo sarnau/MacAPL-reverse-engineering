@@ -122,30 +122,31 @@ APLError __consulair PutChar(TokenCode token)
 
 {
   Handle h0;
-  byte bVar1;
+  undefined1 uVar1;
   int iVar2;
   APLError AVar3;
   OSErr OVar4;
-  undefined4 local_10;
+  Handle outBuf;
+  TokenCode tokenArg;
   undefined *savedA5;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   iVar2 = gTasks[gCurTask].outputMode;
-  local_10._3_1_ = (byte)token;
-  local_10 = token;
+  tokenArg._3_1_ = (undefined1)token;
+  tokenArg = token;
   if (iVar2 == 1) {
     h0 = gTasks[gCurTask].outputBuffer;
-    if ((byte)local_10 == 8) {
+    if ((undefined1)tokenArg == 8) {
       frameMarker = (undefined *)((int)register_SP + -4);
       FlushSessionOutput();
-      _TEKey((short)(char)(byte)local_10,gTasks[gCurTask].te);
+      _TEKey((short)(char)(undefined1)tokenArg,gTasks[gCurTask].te);
     }
     else {
-      bVar1 = (byte)local_10;
-      CharQueueAppend(h0,bVar1);
-      if ((byte)local_10 == '\r') {
+      uVar1 = (undefined1)tokenArg;
+      CharQueueAppend(h0,uVar1);
+      if ((undefined1)tokenArg == 0xd) {
         FlushSessionOutput();
       }
       else {
@@ -159,7 +160,7 @@ APLError __consulair PutChar(TokenCode token)
   }
   else if (iVar2 == 6) {
     frameMarker = (undefined *)((int)register_SP + -4);
-    OVar4 = _PtrAndHand((void *)((int)&local_10 + 3),gTasks[gCurTask].captureHandle,1);
+    OVar4 = _PtrAndHand((byte *)((int)&tokenArg + 3),gTasks[gCurTask].captureHandle,1);
     if (OVar4 != noErr) {
       return errWSFull;
     }
@@ -168,9 +169,9 @@ APLError __consulair PutChar(TokenCode token)
     if (iVar2 != 7) {
       return errNotInThisVersion;
     }
-    bVar1 = (byte)local_10;
+    uVar1 = (undefined1)tokenArg;
     frameMarker = (undefined *)((int)register_SP + -4);
-    PrintChar(bVar1);
+    PrintChar(uVar1);
   }
   return errNone;
 }
@@ -953,16 +954,16 @@ APLError __consulair PopValue(APLValueHandle *value)
 APLError __consulair PopAndDispose(void)
 
 {
-  APLValueHandle local_14;
-  APLError local_10;
+  APLValueHandle value;
+  APLError err;
   undefined *frameMarker;
   
   frameMarker = (undefined *)((int)register_SP + -4);
-  local_10 = PopValue(&local_14);
-  if (local_10 == errNone) {
-    local_10 = DisposeIfTemp(local_14);
+  err = PopValue(&value);
+  if (err == errNone) {
+    err = DisposeIfTemp(value);
   }
-  return local_10;
+  return err;
 }
 
 

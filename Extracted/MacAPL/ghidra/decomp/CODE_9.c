@@ -298,6 +298,16 @@ void __consulair LDisposeGlue(void)
 }
 
 
+// ==== FUN_0009019a @ 0009019a  size 18  callers: 
+
+undefined2 FUN_0009019a(void)
+
+{
+  __m68k_trap(0xa9e7);
+  return 4;
+}
+
+
 // ==== LAddRowGlue @ 000901ac  size 18  callers: CmdCopyObjects,FillObjectList,LAddRowGlue
 
 /*  [high; E_ui] */
