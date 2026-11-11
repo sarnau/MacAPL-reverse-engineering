@@ -1,0 +1,475 @@
+block	addr	name	size	callers	callees	traps
+CODE_1	00010000	START	48	START	CatchSignal,__GetGlobals,main	_ExitToShell,_InitFonts,_InitGraf,_InitWindows
+CODE_1	00010034	__GetGlobals	218	START		_GetHandleSize,_GetResource,_HLock,_HUnlock,_NewPtr,_ReleaseResource
+CODE_1	0001010e	CatchSignal	16	START		
+CODE_1	0001011e	Signal	2	EditCopy,Signal		
+CODE_1	00010120	localSignal	16			
+CODE_1	00010130	LMULS	36	ActivateWindow,AssignIndexed,BitmapFlipVertical,ByteBoolToFloatInPlace,CatenateBitMatrices,CloseEditWindow,CloseWorkspace,CmdPrintText,CopyScalarConvert,DeactivateWindow,DoKeyDown,DoOneEvent,DoUpdate,DyBinomialInt,DyEqual,DyLogarithm,DyMaximum,DyMinimum,DyNotEqual,DyPower,DyResidue,EditClear,EditCopy,EditCut,EditPaste,ElementPtr,HideSIWindow,InitApplication,IntFactorial,IntToFloatInPlace,LMULS,MonFactorial,OpInnerProduct,OpOuterProduct,PackedBoolToFloatInPlace,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimGradeDown,PrimGradeUp,PrimIndex,PrimMonadicTranspose,PrimReshape,PrimReverse,PrimReverseFirst,QuadCLIPBOARD_Get,ReferenceFindKey,ScalarAnd,ScalarKernelAdd,ScalarKernelCircle,ScalarKernelDivide,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarKernelMultiply,ScalarKernelSubtract,ScalarLessEq,ScalarNand,ScalarNor,ScalarOr,SetValueCount,SysDL,TEShowCaret,TextToCharMatrix,ValueCount	LMULU	
+CODE_1	00010154	LMULU	26	AssignIndexed,CatenateAlongAxis,GetBit,LMULS,LMULU,NewValue,PrimCompress,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimExpand,PrimIndex,PrimReshape,PrimReverse,PrimReverseFirst,PushExec,SetBit		
+CODE_1	0001016e	LDIVS	38	AppendData,DisplayValue,DyBinomialInt,DyResidue,LDIVS,MonRoll,OpReduce,OpScan,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrinterToPoints,ScalarKernelDivide,SetValueCount,ValueCount	LDIVU	
+CODE_1	00010194	LDIVU	74	GetBit,LDIVS,LDIVU,NewValue,PrintPicture,SetBit,UIntToRadixStr		
+CODE_1	000101de	_GETBITS	50			
+CODE_1	00010218	_SETBITS	96	CmdPageFormat,DefineName,ObjCopyIntoVar,_SETBITS		
+CODE_1	00010280	CtoPStr	28	CtoPStr,ParseNumericLiteral		
+CODE_1	0001029c	PtoCStr	24	CmdEditObject,PtoCStr,ReportAPLError		
+CODE_1	000102b4	pbCall	30	ATP_CloseSocket,ATP_OpenSocket,LoadWorkspaceFile,NBP_RegisterName,NBP_RemoveName,NetOpen,OpenReferenceWindow,QuadPORTS_Get,WS_ReadRecord,pbCall		
+CODE_1	000102d2	_CP2C	6			
+CODE_1	000102d8	_CP2I	6			
+CODE_1	000102de	X2CM	8			
+CODE_1	000102e6	X2IM	8			
+CODE_1	000102ee	_CP2L	4			
+CODE_1	000102f2	X2LM	80			_Pack4
+CODE_1	00010342	_F2C	6			
+CODE_1	00010348	_F2I	6			
+CODE_1	0001034e	_F2L	6			
+CODE_1	00010354	_D2C	6			
+CODE_1	0001035a	_D2I	6			
+CODE_1	00010360	_D2L	6			
+CODE_1	00010366	_X2C	8	ObjToByteBool,_X2C		
+CODE_1	0001036e	_X2I	8			
+CODE_1	00010376	_X2L	8	CopyScalarConvert,DyBinomialInt,MonCeiling,MonFloor,MonRoll,ObjToInteger,PrimDyadicDeal_Dead,QuadRL_Get,ScalarKernelCircle,_X2L		
+CODE_1	00010382	_CP2U	18			_Pack4
+CODE_1	00010394	X2U_X	52			_Pack4
+CODE_1	000103c8	_F2U	6			
+CODE_1	000103ce	_D2U	6			
+CODE_1	000103d4	_X2U	16	SysDL,_X2U		
+CODE_1	000103ee	_CP2B	4			
+CODE_1	000103f2	X2B_COMMON	12			_Pack4
+CODE_1	000103fe	_F2B	6			
+CODE_1	00010404	_D2B	6			
+CODE_1	0001040a	_X2B	6	DyResidue,MonSignum,_X2B		
+CODE_1	00010410	_C2CP	2			
+CODE_1	00010412	_I2CP	2			
+CODE_1	00010414	_L2CP	38			_Pack4
+CODE_1	0001043a	_C2F	2			
+CODE_1	0001043c	_I2F	2			
+CODE_1	0001043e	_L2F	6			
+CODE_1	00010444	_C2D	2			
+CODE_1	00010446	_I2D	2			
+CODE_1	00010448	_L2D	6			
+CODE_1	0001044e	_C2X	2	ByteBoolToFloatInPlace,CopyScalarConvert,MonExponential,MonNaturalLog,MonPiTimes,PrimIndexOf,PrimMembership,_C2X		
+CODE_1	00010450	_I2X	2			
+CODE_1	00010452	_L2X	16	CircleFunctionEval,CopyScalarConvert,DyBinomialInt,DyEqual,DyLogarithm,DyMaximum,DyMinimum,DyNotEqual,DyPower,DyResidue,IntToFloatInPlace,LoadWorkspaceFile,MonCeiling,MonExponential,MonFactorial,MonFloor,MonNaturalLog,MonPiTimes,MonReciprocal,MonSignum,PackedBoolToFloatInPlace,PrimIndexOf,PrimMembership,QuadCT_Set,QuadRL_Set,ScalarKernelAdd,ScalarKernelCircle,ScalarKernelDivide,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarKernelMultiply,ScalarKernelSubtract,ScalarLessEq,_L2X		_Pack4
+CODE_1	00010462	_NEGCP	4			
+CODE_1	00010466	_NEG_COMMON	14			_Pack4
+CODE_1	00010474	_NEGD	6			
+CODE_1	0001047a	_NEGF	6			
+CODE_1	00010480	_NEGX	6	CircleFunctionEval,CopyScalarConvert,ObjToInteger,PrimMonadicNot,ScalarAnd,ScalarNand,ScalarNor,ScalarOr,_NEGX		
+CODE_1	00010486	str2dec	24	ParseNumericLiteral,str2dec	str2decScan	
+CODE_1	000104a0	str2decScan	494	str2dec	HexDigitChar,ScanNextChar,ScanNextUpper,ScanStoreDigit	
+CODE_1	00010574	ScanStoreDigit	24	str2decScan		
+CODE_1	0001058c	ScanNextChar	136	ScanNextUpper,str2decScan		
+CODE_1	00010730	ScanNextUpper	24	str2decScan	ScanNextChar	
+CODE_1	00010748	HexDigitChar	20	str2decScan		
+CODE_1	0001075c	SqrtX	32	CircleFunctionEval,SqrtX		_Pack4
+CODE_1	0001077c	RintX	6	ObjToByteBool,ObjToInteger,ObjToPackedBool,RintX,SysDL		
+CODE_1	00010784	TruncX	6	MonCeiling,MonFloor,ObjToByteBool,ObjToInteger,ObjToPackedBool,TruncX		
+CODE_1	0001078c	LogbX	6			
+CODE_1	00010794	AbsX	6	AbsX,CircleFunctionEval,DyEqual,DyNotEqual,MonMagnitude		
+CODE_1	00010808	CopySignX	28	CircleFunctionEval,CopySignX		_Pack4
+CODE_1	00010882	ScalbX	24	CircleFunctionEval,ScalbX		_Pack4
+CODE_1	000108ba	RemX	30			_Pack4
+CODE_1	000108da	LnX	16	DyLogarithm,LnX,MonNaturalLog		_Pack5
+CODE_1	000108ec	Ln1X	6	CircleFunctionEval,Ln1X		
+CODE_1	000108f4	Log2X	6			
+CODE_1	000108fc	Log21X	6			
+CODE_1	00010904	ExpX	6	CircleFunctionEval,ExpX,MonExponential		
+CODE_1	0001090c	Exp1X	6	CircleFunctionEval,Exp1X		
+CODE_1	00010914	Exp2X	6			
+CODE_1	0001091c	Exp21X	6			
+CODE_1	00010924	SinX	6	CircleFunctionEval,SinX		
+CODE_1	0001092c	CosX	6	CircleFunctionEval,CosX		
+CODE_1	00010934	TanX	6	CircleFunctionEval,TanX		
+CODE_1	0001093c	AtanX	6	AtanX,CircleFunctionEval		
+CODE_1	00010944	RandomX	18	MonRoll,PrimDyadicDeal_Dead,RandomX		_Pack5
+CODE_1	00010958	XpwrY	28	DyPower,XpwrY		_Pack5
+CODE_1	00010976	XpwrI	14	CircleFunctionEval,DyPower,XpwrI		
+CODE_1	000109ce	InfX	14	CircleFunctionEval,InfX		
+CODE_1	000109e0	PiX	6	MonPiTimes,PiX		
+CODE_1	000109f2	Dec2X	18	Dec2X,ParseNumericLiteral		_Pack4
+CODE_1	00010a04	BeepEvery64Seconds	34			_SysBeep
+CODE_1	00010a26	SetSwitcherBackground	64			
+CODE_1	00010a66	main	72	START	InitApplication,InterpStep	_MoreMasters,_UnloadSeg
+CODE_1	00010ab2	InterpStep	6344	main	AssignIndexed,AssignName,CallDyadicPrim,CallMonadicOperator,CallMonadicPrim,CallProduct,CallSystemName,CollectIndexList,DisplayValueLine,DisposeValue,DoOneEvent,HasLeftOperand,LookupName,NakedBranchUnwind,ObjCopyIntoVar,PeekExec,PeekValue,PokeExec,PopAndDispose,PopExec,PopValue,PrintInputPrompt,PushExec,PushValue,PutChars,ReadLineChar,ReportAPLError,SetValueCount,TokenizeLine,ValueCount	_HLock,_HUnlock,_UnloadSeg
+CODE_1	0001238a	HasLeftOperand	212	InterpStep	LookupName	
+CODE_1	0001245e	CollectIndexList	446	InterpStep	AppendData,NewValue,PeekExec,PopExec,PopValue,PushValue	_UnloadSeg
+CODE_1	00012624	DoOneEvent	602	DisplayValue,DoOneEvent,DumpSymbolTable,InterpStep	ActivateWindow,ClearKey1TransFlag,DeactivateWindow,DoDiskEvent,DoDriverEvent,DoKeyDown,DoMouseDown,DoUpdate,ExportScrap,LMULS,UpdateClipboardWindow	_DisableItem,_DrawMenuBar,_FrontWindow,_GetCursor,_GetMouse,_GetNextEvent,_GetPort,_GetWRefCon,_InitCursor,_PtInRect,_SetCursor,_SetPort,_SystemTask,_TEIdle,_UnloadSeg
+CODE_1	000128a4	DoMouseDown	1608	DoOneEvent	AdjustMenus,CloseFrontWindow,DoMenuCommand,DrawFnLineNumbers,IsDoubleClick,RelayoutWindow,ToggleZoom,UpdateClipboardWindow	_BlockMove,_DragWindow,_FindControl,_FindWindow,_FrontWindow,_GetControlValue,_GetWRefCon,_GlobalToLocal,_GrowWindow,_HiWord,_MenuSelect,_SelectWindow,_SetPort,_SystemClick,_TEClick,_TEScroll,_TrackBox,_TrackControl,_TrackGoAway,_UnloadSeg,_ZoomWindow
+CODE_1	00012f10	HScrollAction	330		UpdateClipboardWindow	_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue,_TEScroll
+CODE_1	00013070	VScrollAction	328		DrawFnLineNumbers,UpdateClipboardWindow	_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue,_TEScroll
+CODE_1	000131ce	ScrollStepAction	268	ScrollStepActionGlue		_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue
+CODE_1	000132dc	ScrollStepActionGlue	20		ScrollStepAction	
+CODE_1	000132f0	IsDoubleClick	32	DoMouseDown		
+CODE_1	00013310	SetWatchCursor	26	CatenateAlongAxis,CloseWorkspace,CmdCopyObjects,CmdEditObject,CmdPrintObjects,CmdQuit,DyEqual,DyNotEqual,InitApplication,LoadWorkspaceFile,NewWorkspace,ObjToByteBool,ObjToInteger,ObjectListCommand,ScalarAnd,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarKernelMultiply,ScalarLessEq,ScalarNand,ScalarNor,ScalarOr,SetWatchCursor		_GetCursor,_SetCursor
+CODE_1	0001332a	DoKeyDown	544	DoOneEvent	AdjustMenus,CharQueueAppend,DoMenuCommand,DrawFnLineNumbers,LMULS,ReferenceFindKey	_FrontWindow,_GetWRefCon,_HiWord,_MenuKey,_SysBeep,_TEKey,_UnloadSeg
+CODE_1	0001354a	CharQueueAppend	296	CharQueueAppend,DoKeyDown,EditPaste,PutChar		_BlockMove,_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_1	00013672	QuitApp	14	QuitApp	SetKey1TransFlag	_ExitToShell
+CODE_1	00013684	SetKey1TransFlag	24	CmdQuit,QuitApp,SetKey1TransFlag		
+CODE_2	00020000	ReturnZeroPascalGlue	32		ReturnZero	
+CODE_2	00020020	ReturnZero	16	ReturnZero,ReturnZeroPascalGlue		
+CODE_2	00020030	ExportScrap	116	DoOneEvent,ExportScrap	TEToScrapGlue	_GetHandleSize,_HLock,_PutScrap,_SetHandleSize,_ZeroScrap
+CODE_2	000200a4	AdjustMenus	680	AdjustMenus,DoKeyDown,DoMouseDown		_DisableItem,_EnableItem,_FrontWindow
+CODE_3	00030000	DoUpdate	606	DoOneEvent,DoUpdate	DrawFnLineNumbers,LMULS,UpdateClipboardWindow,UpdateSIWindow	_BeginUpdate,_CopyBits,_DrawControls,_DrawGrowIcon,_DrawString,_DrawText,_EndUpdate,_EraseRect,_GetHandleSize,_GetIcon,_GetString,_GetWRefCon,_HLock,_HUnlock,_Line,_MoveTo,_OffsetRect,_PlotIcon,_SetPort,_SetRect,_TEUpdate,_TextFont,_UnloadSeg
+CODE_3	00030270	DoDiskEvent	2	DoDiskEvent,DoOneEvent		
+CODE_3	00030272	DoDriverEvent	2	DoDriverEvent,DoOneEvent		
+CODE_3	00030274	TEShowCaret	848	FlushSessionOutput,TEShowCaret	LMULS	_GetControlMaximum,_GetControlValue,_GetWRefCon,_SetControlMaximum,_SetControlValue,_TEDelete,_TEScroll,_TESetSelect
+CODE_4	00040000	DoMenuCommand	1110	DoKeyDown,DoMenuCommand,DoMouseDown	CloseFrontWindow,CmdCopyObjects,CmdEditObject,CmdExpungeObjects,CmdHideObjects,CmdLockObjects,CmdPageFormat,CmdPageSetup,CmdPrintObjects,CmdPrintText,CmdQuit,EditClear,EditCopy,EditCut,EditPaste,EditUndo,HideClipboard,HideSIWindow,MenuOpenWorkspace,NewWorkspace,NumToString,OpenReferenceWindow,ShowClipboard,ShowSIWindow,TEToScrapGlue,UpdateClipboardWindow	_Alert,_FrontWindow,_GetHandleSize,_GetMenuItemText,_GetResource,_HLock,_HUnlock,_HiWord,_HiliteMenu,_InitCursor,_OpenDeskAcc,_ParamText,_PutScrap,_ReleaseResource,_SendBehind,_ShowWindow,_SysBeep,_SystemEdit,_UnloadSeg,_ZeroScrap
+CODE_4	0004049a	RelayoutWindow	764	DoMouseDown,RelayoutWindow	PlaceHScrollBar,PlaceVScrollBar,ResizeTE	_DrawGrowIcon,_EraseRect,_GetControlValue,_GetWRefCon,_HiWord,_InvalRect,_LoWord,_SetPort,_SizeWindow,_TEScroll
+CODE_4	000407a2	PlaceVScrollBar	90	RelayoutWindow,ToggleZoom		_HideControl,_MoveControl,_ShowControl,_SizeControl
+CODE_4	000407fc	PlaceHScrollBar	92	RelayoutWindow,ToggleZoom		_BlockMove,_HideControl,_MoveControl,_ShowControl,_SizeControl
+CODE_4	00040858	ToggleZoom	1340	DoMouseDown,ToggleZoom	PlaceHScrollBar,PlaceVScrollBar,ResizeTE	_GetControlValue,_LocalToGlobal,_MoveWindow,_SetPort,_ShowHide,_SizeWindow,_TEScroll
+CODE_4	00040d94	DrawFnLineNumbers	280	DoKeyDown,DoMouseDown,DoUpdate,DrawFnLineNumbers,EditClear,EditCut,EditPaste,VScrollAction	NumToString	_DrawChar,_DrawString,_EraseRect,_Move,_MoveTo,_ValidRect
+CODE_4	00040eac	RectMinusScrollBars	48	NewWindowTE		
+CODE_4	00040edc	NewWindowTE	60		RectMinusScrollBars	_TENew
+CODE_4	00040f18	ResizeTE	118	RelayoutWindow,ToggleZoom		_TECalText
+CODE_4	00040f8e	ReportAPLError	1734	CmdEditObject,InterpStep,ReportAPLError	CStrLen,DisplayValueLine,FlushSessionOutput,GetIndString,LookupName,NumToString,PeekExec,PokeExec,PopAndDispose,PopExec,PopValue,PrintFunctionLine,PtoCStr,PushExec,PushValue,PutChar,PutChars,ShowErrorAlert,TECurrentColumn,TokenizeLine,ValueCount	_GetHandleSize,_HLock,_HUnlock,_HiliteMenu,_InitCursor,_SetHandleSize
+CODE_4	00041654	ShowErrorAlert	88	ReportAPLError	CStrLen	_Alert,_BlockMove,_GetPort,_InitCursor,_ParamText,_SetPort
+CODE_4	000416ac	ClearKey1TransFlag	22	ActivateWindow,ClearKey1TransFlag,DoOneEvent,InitApplication		
+CODE_4	000416c2	ActivateWindow	570	ActivateWindow,DoOneEvent	ClearKey1TransFlag,LMULS	_DisableItem,_DrawGrowIcon,_DrawMenuBar,_EnableItem,_GetString,_GetWRefCon,_HLock,_HUnlock,_HiliteControl,_ReleaseResource,_SetMenuItemText,_SetPort,_TEActivate
+CODE_4	00041900	DeactivateWindow	422	DeactivateWindow,DoOneEvent	LMULS	_DrawGrowIcon,_EraseRect,_GetWRefCon,_HiliteControl,_SetPort,_TEDeactivate,_ValidRect
+CODE_4	00041aaa	CStrLen	44	CStrLen,DisplayValue,NewValue,ReportAPLError,ShowErrorAlert		
+CODE_4	00041ad6	ToUpperASCII	54	SymTabSearch,ToUpperASCII		
+CODE_5	00050000	InputAvailable	74	InputAvailable,ReadLineChar	FlushSessionOutput	
+CODE_5	0005004e	GetInputChar	106	GetInputChar,ReadLineChar		
+CODE_5	000500bc	FlushSessionOutput	202	FlushSessionOutput,InputAvailable,PutChar,ReportAPLError	TEShowCaret	_HLock,_HUnlock,_TEInsert,_TESetSelect
+CODE_5	00050186	TECurrentColumn	90	PutChar,ReportAPLError,TECurrentColumn		
+CODE_5	000501e0	PutChar	284	CmdPrintObjects,DisplayValue,DisplayValueLine,DumpSymbolTable,LoadWorkspaceFile,PrintFunctionLine,PutChar,PutChars,ReadLineChar,ReportAPLError	CharQueueAppend,FlushSessionOutput,PrintChar,PutChar,TECurrentColumn	_PtrAndHand,_TEKey
+CODE_5	00050300	PutChars	52	CmdPrintObjects,DisplayValue,DumpSymbolTable,InterpStep,LoadWorkspaceFile,PrintFunctionLine,PrintInputPrompt,PutChars,ReportAPLError	PutChar	
+CODE_5	00050334	NewValue	956	AssignIndexed,AssignName,BuildIndexList_Dead,CatenateAlongAxis,CatenateBitMatrices,CloseEditWindow,CmdEditObject,CollectIndexList,CompileFunctionText,MonCeiling,MonExponential,MonFactorial,MonFloor,MonMagnitude,MonNaturalLog,MonNegate,MonPiTimes,MonReciprocal,MonSignum,NewValue,NewWorkspace,NewWorkspaceTask,ObjToByteBool,ObjToInteger,ObjToPackedBool,OpInnerProduct,OpOuterProduct,OpReduce,OpScan,ParseNumericLiteral,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicTake,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimIndexOf,PrimMembership,PrimMonadicFormat,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimShape,QuadLoadCommon,ScalarDyadic,SysCR,SysEX,SysFX,SysHIDE,SysLOCK,SysMAC,SysNC,SysNL,SysSTOP,SysTRACE,SysVR,TokenizeLine,UpdateSIWindow	CStrLen,LDIVU,LMULU,NewValue	_BlockMove,_HLock,_HUnlock,_NewHandle
+CODE_5	00050700	NewWorkspaceTask	1134	LoadWorkspaceFile,NewWorkspace,NewWorkspaceTask	NewValue	_BlockMove,_GetNewWindow,_LocalToGlobal,_MoveWindow,_NewControl,_NewHandle,_SetPort,_SetWRefCon,_SetWTitle,_TENew,_TextFont
+CODE_5	00050b6e	DisposeValue	804	AssignIndexed,AssignName,CatenateAlongAxis,CloseEditWindow,CloseFrontWindow,CloseWorkspace,CompileFunctionText,DefineName,DisposeIfTemp,DisposeValue,InterpStep,MonFactorial,MonPiTimes,MonReciprocal,MonRoll,ObjToByteBool,ObjToInteger,ObjToPackedBool,ObjectListCommand,OpInnerProduct,OpOuterProduct,OpReduce,OpScan,ParseNumericLiteral,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimDyadicTranspose,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimMembership,PrimMonadicFormat,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,QuadCLIPBOARD_Set,QuadLoadCommon,QuadPICT_Set,ScalarDyadic,SysEX,SysFX,SysNL,SysSTOP,SysTRACE,TokenizeLine,UpdateSIWindow	DisposeIfTemp,DisposeValue,ValueCount	_CloseWindow,_DisposeHandle,_HLock,_HUnlock
+CODE_5	00050ea2	DisposeIfTemp	42	DisplayValue,DisposeIfTemp,DisposeValue,PopAndDispose,PrimCompress,QuadIO_Set,QuadPP_Set,QuadPW_Set,QuadRL_Set,QuadUnnamed1D_Set	DisposeValue	
+CODE_5	00050ecc	ValueCount	242	AssignIndexed,AssignName,BuildIndexList_Dead,ByteBoolToFloatInPlace,ByteBoolToIntInPlace,CatenateAlongAxis,CmdCopyObjects,DisplayValue,DisposeValue,FillObjectList,IntToFloatInPlace,InterpStep,LoadWorkspaceFile,LookupName,MonCeiling,MonExponential,MonFactorial,MonFloor,MonMagnitude,MonNaturalLog,MonNegate,MonPiTimes,MonReciprocal,MonRoll,MonSignum,NLCollectFromSymtab,ObjDeepCopy,ObjToByteBool,ObjToInteger,ObjToPackedBool,OpOuterProduct,OpReduce,OpScan,PackedBoolToFloatInPlace,PackedBoolToIntInPlace,PrimBranch,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimDyadicTranspose,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimIndexOf,PrimMembership,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,QuadLoadCommon,QuadRL_Set,RemoveName,ReportAPLError,ScalarDyadic,SymTabSearch,SysCR,SysDL,SysDUMP,SysEDIT,SysEX,SysHIDE,SysLOCK,SysNL,SysSTOP,SysTRACE,SysVR,TextToCharMatrix,ValueCount,WS_ReadValueTree	LDIVS,LMULS	
+CODE_5	00050fbe	ElementPtr	94	AssignIndexed,DefineName,ElementPtr,LookupName,ParseNumericLiteral,PeekExec,PeekValue,PokeExec,PopExec,PopValue,PrimIndex,ReadLineChar,RemoveName,SysNL,WS_ReadValueTree	LMULS	
+CODE_5	0005101c	GetBit	122	AssignIndexed,CopyScalarConvert,DisplayValue,DyBinomialInt,DyEqual,DyLogarithm,DyMaximum,DyMinimum,DyNotEqual,DyPower,DyResidue,GetBit,MonNegate,MonPiTimes,ObjToByteBool,ObjToInteger,PackedBoolToFloatInPlace,PackedBoolToIntInPlace,PrimDyadicDrop,PrimDyadicTake,PrimReshape,ScalarAnd,ScalarKernelAdd,ScalarKernelCircle,ScalarKernelDivide,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarKernelMultiply,ScalarKernelSubtract,ScalarLessEq,ScalarNand,ScalarNor,ScalarOr	LDIVU,LMULU	_BitTst
+CODE_5	00051096	SetBit	144	AssignIndexed,CopyScalarConvert,DyEqual,DyMaximum,DyMinimum,DyNotEqual,DyResidue,ObjToPackedBool,PrimDyadicDrop,PrimDyadicTake,PrimMonadicNot,ScalarAnd,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarLessEq,ScalarNand,ScalarNor,ScalarOr,SetBit	LDIVU,LMULU	_BitClr,_BitSet
+CODE_5	00051126	SetValueCount	246	BuildIndexList_Dead,CloseEditWindow,DefineName,InterpStep,PopExec,PopValue,PrimReshape,PushExec,PushValue,QuadCLIPBOARD_Set,QuadLC_Get,QuadQuad_Get,QuadQuoteQuad_Get,QuadSI_Get,ReadLineChar,RemoveName,SetValueCount,TokenizeLine	LDIVS,LMULS	_GetHandleSize,_SetHandleSize
+CODE_5	0005121c	AppendData	188	AppendData,CollectIndexList,CompileFunctionText,NLCollectFromSymtab,QuadLC_Get,QuadPORTS_Get,QuadSI_Get,TokenizeLine	LDIVS	_BlockMove,_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_5	000512d8	PushValue	138	AssignIndexed,BitmapFlipVertical,BuildIndexList_Dead,CatenateAlongAxis,CloseEditWindow,CmdPrintObjects,CollectIndexList,DisplayValue,InterpStep,MonCeiling,MonConjugateIdentity,MonExponential,MonFactorial,MonFloor,MonMagnitude,MonNaturalLog,MonNegate,MonPiTimes,MonReciprocal,MonRoll,MonSignum,OpInnerProduct,OpOuterProduct,OpReduce,OpScan,OpenEditWindow,ParseNumericLiteral,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimIndexOf,PrimMembership,PrimMonadicFormat,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,PrimShape,PrimToPicture,PrintFunctionLine,PushValue,QuadLoadCommon,QuadQuad_Set,QuadQuoteQuad_Set,ReportAPLError,ScalarDyadic,SysCR,SysEX,SysFX,SysHIDE,SysLOCK,SysMAC,SysNC,SysNL,SysSTOP,SysTRACE,SysVR	SetValueCount	
+CODE_5	00051362	PopValue	192	BuildIndexList_Dead,CmdPrintObjects,CollectIndexList,DisplayValue,InterpStep,MonRoll,OpenEditWindow,PopAndDispose,PopValue,PrimBranch,PrimDyadicRotate,PrimReshape,PrintFunctionLine,QuadQuad_Set,QuadQuoteQuad_Set,ReportAPLError,SysCR,SysSTOP,SysTRACE,SysVR,TokenizeLine	ElementPtr,SetValueCount	
+CODE_5	00051422	PopAndDispose	48	AssignIndexed,BitmapFlipVertical,CatenateAlongAxis,InterpStep,MonCeiling,MonConjugateIdentity,MonExponential,MonFactorial,MonFloor,MonMagnitude,MonNaturalLog,MonNegate,MonPiTimes,MonReciprocal,MonSignum,NakedBranchUnwind,OpInnerProduct,OpOuterProduct,OpReduce,OpScan,PopAndDispose,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimDyadicTranspose,PrimExecute,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimIndexOf,PrimMembership,PrimMonadicFormat,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,PrimShape,PrimToPicture,QuadLoadCommon,ReportAPLError,ScalarDyadic,SysCR,SysEDIT,SysEX,SysFX,SysHIDE,SysLOCK,SysMAC,SysNC,SysNL,SysRESET,SysVR	DisposeIfTemp,PopValue	
+CODE_5	00051452	PeekValue	126	AssignIndexed,AssignName,BuildIndexList_Dead,CatenateAlongAxis,DisplayValue,InterpStep,MonCeiling,MonConjugateIdentity,MonExponential,MonFactorial,MonFloor,MonMagnitude,MonNaturalLog,MonNegate,MonPiTimes,MonReciprocal,MonRoll,MonSignum,OpInnerProduct,OpOuterProduct,OpReduce,OpScan,PeekValue,PrimCompress,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicRotateFirst,PrimDyadicTake,PrimDyadicTranspose,PrimExecute,PrimExpand,PrimGradeDown,PrimGradeUp,PrimIndex,PrimIndexOf,PrimMembership,PrimMonadicIota,PrimMonadicNot,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,PrimShape,PrimToPicture,QuadLoadCommon,ScalarDyadic,SysCR,SysDL,SysDUMP,SysEDIT,SysEX,SysFX,SysHIDE,SysLOCK,SysMAC,SysNC,SysNL,SysSTOP,SysTRACE,SysVR	ElementPtr	
+CODE_5	000514d0	PushExec	220	InterpStep,LoadWorkspaceFile,OpenEditWindow,PrimExecute,PushExec,QuadQuad_Get,QuadQuoteQuad_Get,ReportAPLError,SysDL	LMULU,SetValueCount,UpdateSIWindow	
+CODE_5	000515ac	PopExec	274	CollectIndexList,EditUndo,InterpStep,NakedBranchUnwind,PopExec,PrimBranch,ReportAPLError,SysRESET	ElementPtr,SetValueCount,UpdateSIWindow	
+CODE_5	000516be	PeekExec	136	CloseEditWindow,CollectIndexList,EditUndo,InterpStep,NakedBranchUnwind,OpenEditWindow,PeekExec,PrimBranch,QuadLC_Get,QuadSI_Get,ReportAPLError	ElementPtr	
+CODE_5	00051746	PokeExec	190	CloseEditWindow,InterpStep,PokeExec,PrimBranch,ReportAPLError	ElementPtr,UpdateSIWindow	
+CODE_5	00051804	SymTabSearch	684	LookupName	ToUpperASCII,ValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_5	00051ab0	LookupName	626	AssignIndexed,AssignName,CmdCopyObjects,CmdEditObject,CmdPrintObjects,DefineName,HasLeftOperand,InterpStep,LoadWorkspaceFile,LookupName,ObjectListCommand,RemoveName,ReportAPLError,SysCR,SysDUMP,SysEX,SysHIDE,SysLOCK,SysNC,SysSTOP,SysTRACE,SysVR	ElementPtr,SymTabSearch,ValueCount	_HLock,_HUnlock
+CODE_5	00051d26	DefineName	790	AssignName,CloseEditWindow,CmdEditObject,CompileFunctionText,DefineName,NewWorkspace,SysFX	DisposeValue,ElementPtr,LookupName,SetValueCount,_SETBITS	_BlockMove,_GetHandleSize,_HLock,_HUnlock
+CODE_5	0005203c	RemoveName	202	ObjectListCommand,SysEX	ElementPtr,LookupName,SetValueCount,ValueCount	_BlockMove,_GetHandleSize,_HLock,_HUnlock
+CODE_6	00060000	CloseFrontWindow	288	CloseFrontWindow,CmdQuit,DoMenuCommand,DoMouseDown,InitApplication	CloseEditWindow,CloseReferenceWindow,CloseWorkspace,DisposeValue,HideClipboard,HideSIWindow	_CloseDeskAcc,_CloseWindow,_FrontWindow,_GetWRefCon,_HideWindow,_UnloadSeg
+CODE_6	00060134	CloseWorkspace	566	CloseFrontWindow	CloseEditWindow,DisposeValue,HideSIWindow,LMULS,SetWatchCursor	_Alert,_CloseWindow,_DisableItem,_DisposeControl,_DisposeHandle,_DrawMenuBar,_GetWTitle,_InitCursor,_ParamText,_TEDispose
+CODE_6	0006036e	CloseEditWindow	988	CloseFrontWindow,CloseWorkspace	CompileFunctionText,DefineName,DisposeValue,GetIndString,LMULS,NewValue,NumToString,PeekExec,PokeExec,PushValue,SetValueCount	_Alert,_BlockMove,_CloseWindow,_HLock,_HUnlock,_ParamText,_TEDispose,_TESetSelect
+CODE_7	00070000	FontLineHeight	30	PrintEndPage,PrintPicture,PrintStartPage		_GetFontInfo
+CODE_7	0007001e	FontCharWidth	22	PrintEndPage,PrintStartPage		_GetFontInfo
+CODE_7	00070034	PrinterToPoints	32		LDIVS	
+CODE_7	00070054	PrintBegin	276	CmdPrintObjects,CmdPrintText	PrClose,PrCloseDocGlue,PrJobDialogGlue,PrOpen,PrOpenDocGlue,PrintStartPage	_Alert,_DrawDialog,_GetNewDialog,_SetPort,_TextFont,_TextSize
+CODE_7	00070168	PrintEnd	78	CmdPrintObjects,CmdPrintText	PrClose,PrCloseDocGlue,PrPicFileGlue,PrintEndPage	_DisposeDialog
+CODE_7	000701b6	PrintStartPage	324	CmdPrintObjects,PrintBegin,PrintNewLine,PrintPicture	FontCharWidth,FontLineHeight,NumToString,PrClose,PrCloseDocGlue,PrClosePageGlue,PrOpenPageGlue	_DrawString,_DrawText,_HLock,_HUnlock,_Line,_Move,_MoveTo,_SetPort,_TextFont,_TextSize
+CODE_7	000702fa	PrintEndPage	248	CmdPrintObjects,PrintEnd,PrintNewLine,PrintPicture	FontCharWidth,FontLineHeight,FormatDateTime,PrClose,PrCloseDocGlue,PrClosePageGlue	_DrawString,_DrawText,_Line,_Move,_MoveTo
+CODE_7	000703f2	PrintNewLine	92	PrintChar,PrintPicture	PrintEndPage,PrintStartPage	_Move
+CODE_7	0007044e	PrintChar	70	PrintBuffer,PrintChar,PutChar	PrintNewLine	_DrawChar
+CODE_7	00070494	PrintBuffer	88	CmdPrintText	PrintChar	
+CODE_7	000704ec	PrintPicture	274	CmdPrintObjects	FontLineHeight,LDIVU,PrintEndPage,PrintNewLine,PrintStartPage	_CopyBits,_HLock,_HUnlock,_OffsetRect
+CODE_7	000705fe	CmdPrintText	326	CmdPrintText,DoMenuCommand	LMULS,PrintBegin,PrintBuffer,PrintEnd	_FrontWindow,_GetWRefCon,_HLock,_HUnlock,_SysBeep
+CODE_7	00070756	CmdPrintObjects	1398	CmdPrintObjects,DoMenuCommand,InitApplication	CallSystemName,DisplayValueLine,FillObjectList,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LFindGlue,LGetSelectGlue,LNewGlue,LNextCellGlue,LUpdateGlue,LookupName,NumToString,PopValue,PrintBegin,PrintEnd,PrintEndPage,PrintPicture,PrintStartPage,PushValue,PutChar,PutChars,SetWatchCursor	_DisposeDialog,_FrameRect,_FrameRoundRect,_FrontWindow,_GetDialogItem,_GetNewDialog,_GetString,_GetWRefCon,_GetWTitle,_HLock,_HPurge,_HUnlock,_HideWindow,_HiliteControl,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_ParamText,_PenNormal,_PenSize,_SetPort,_SetRect,_SysBeep,_TETextBox,_UnloadSeg
+CODE_7	00070ce4	ListDialogFilter	272		LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
+CODE_8	00080000	SelectScalarKernel	862	OpInnerProduct,OpOuterProduct,OpReduce,OpScan,ScalarDyadic,SelectScalarKernel		
+CODE_8	00080362	CallMonadicPrim	442	CallMonadicPrim,InterpStep		_UnloadSeg
+CODE_8	00080520	CallDyadicPrim	348	CallDyadicPrim,InterpStep	BuildIndexList_Dead,PrimCatenate,PrimCatenateFirst,PrimCompress,PrimDecode_NA,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicRotateFirst,PrimDyadicTake,PrimDyadicTranspose,PrimEncode_NA,PrimExpand,PrimIndex,PrimIndexOf,PrimMembership,PrimReshape,ScalarDyadic	_UnloadSeg
+CODE_8	00080680	ScalarDyadic	1224	CallDyadicPrim,OpInnerProduct,ScalarDyadic	DisposeValue,NewValue,ObjToPackedBool,PeekValue,PopAndDispose,PushValue,SelectScalarKernel,ValueCount	_HLock,_HUnlock,_UnloadSeg
+CODE_8	00080b4c	CallMonadicOperator	86	CallMonadicOperator,InterpStep	OpReduce,OpScan	_UnloadSeg
+CODE_8	00080ba2	CallProduct	100	CallProduct,InterpStep	OpInnerProduct,OpOuterProduct	_UnloadSeg
+CODE_8	00080c06	CallSystemName	678	AssignIndexed,AssignName,CallSystemName,CmdEditObject,CmdPrintObjects,InterpStep	QuadALX_Get,QuadALX_Set,QuadCLIPBOARD_Get,QuadCLIPBOARD_Set,QuadCT_Get,QuadCT_Set,QuadDM_Get,QuadDM_Set,QuadELX_Get,QuadELX_Set,QuadEN_Get,QuadEN_Set,QuadIO_Get,QuadIO_Set,QuadLC_Get,QuadLC_Set,QuadLX_Get,QuadLX_Set,QuadPICT_Get,QuadPICT_Set,QuadPORTS_Get,QuadPORTS_Set,QuadPP_Get,QuadPP_Set,QuadPR_Get,QuadPR_Set,QuadPW_Get,QuadPW_Set,QuadQuad_Get,QuadQuad_Set,QuadQuoteQuad_Get,QuadQuoteQuad_Set,QuadRL_Get,QuadRL_Set,QuadSF_Get,QuadSF_Set,QuadSI_Get,QuadSI_Set,QuadTS_Get,QuadTS_Set,QuadUL_Get,QuadUL_Set,QuadUnnamed1D_Get,QuadUnnamed1D_Set,QuadVERSION_Get,QuadVERSION_Set,QuadWA_Get,QuadWA_Set,SysCR,SysDL,SysDUMP,SysEDIT,SysEX,SysFX,SysHIDE,SysLOAD,SysLOCK,SysMAC,SysNC,SysNL,SysRESET,SysSTOP,SysSVC,SysSVO,SysSVQ,SysSVR,SysTRACE,SysVR,SysXLOAD	_UnloadSeg
+CODE_9	00090000	GetIndString	54	CloseEditWindow,CmdEditObject,GetIndString,ObjectListCommand,ReportAPLError		_BlockMove,_GetResource
+CODE_9	00090036	NumToString	10	CloseEditWindow,CmdPrintObjects,DisplayValue,DoMenuCommand,DrawFnLineNumbers,NumToString,PrintStartPage,QuadSI_Get,ReportAPLError		_Pack7
+CODE_9	00090040	StringToNum	16	ParseNumericLiteral,StringToNum		_Pack7
+CODE_9	00090050	SFGetFile	24	CmdCopyObjects,MenuOpenWorkspace,OpenReferenceWindow,QuadLoadCommon,SFGetFile		_Pack3
+CODE_9	00090068	SFPutFile	20	SFPutFile		_Pack3
+CODE_9	0009007c	PrintDefaultGlue	8		PrintDefault	
+CODE_9	00090084	PrStlDialogGlue	12	CmdPageSetup,PrStlDialogGlue	PrStlDialog	
+CODE_9	00090090	PrJobDialogGlue	12	PrJobDialogGlue,PrintBegin	PrJobDialog	
+CODE_9	0009009c	PrValidateGlue	12		PrValidate	
+CODE_9	000900a8	PrPicFileGlue	16	PrPicFileGlue,PrintEnd	PrPicFile	
+CODE_9	000900b8	PrOpenDocGlue	16	PrOpenDocGlue,PrintBegin	PrOpenDoc	
+CODE_9	000900c8	PrOpenPageGlue	10	PrOpenPageGlue,PrintStartPage	PrOpenPage	
+CODE_9	000900d2	PrClosePageGlue	8	PrClosePageGlue,PrintEndPage,PrintStartPage	PrClosePage	
+CODE_9	000900da	PrCloseDocGlue	8	PrCloseDocGlue,PrintBegin,PrintEnd,PrintEndPage,PrintStartPage	PrCloseDoc	
+CODE_9	000900e2	TEFromScrapGlue	54	EditPaste,QuadCLIPBOARD_Get,TEFromScrapGlue,UpdateClipboardWindow		_GetScrap
+CODE_9	00090118	TEToScrapGlue	54	CmdQuit,DoMenuCommand,ExportScrap		_HLock,_HUnlock,_PutScrap
+CODE_9	0009014e	IUDateStringGlue	14	FormatDateTime,IUDateStringGlue		_Pack6
+CODE_9	0009015c	IUTimeStringGlue	14	FormatDateTime,IUTimeStringGlue		_Pack6
+CODE_9	0009016a	LNewGlue	38	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LNewGlue,ObjectListCommand		_Pack0
+CODE_9	00090190	LDisposeGlue	10	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LDisposeGlue,ObjectListCommand		_Pack0
+CODE_9	000901ac	LAddRowGlue	18	CmdCopyObjects,FillObjectList,LAddRowGlue		_Pack0
+CODE_9	000901be	LDelColumnGlue	14			
+CODE_9	000901cc	LDelRowGlue	14	CmdCopyObjects,CmdEditObject,CmdPrintObjects,FillObjectList,LDelRowGlue,ObjectListCommand		_Pack0
+CODE_9	000901da	LAddToCellGlue	16	CmdCopyObjects,FillObjectList,LAddToCellGlue		_Pack0
+CODE_9	000901ea	LClrCellGlue	12			
+CODE_9	000901f6	LGetCellGlue	16	CmdCopyObjects,CmdEditObject,LGetCellGlue		_Pack0
+CODE_9	00090206	LSetCellGlue	16			
+CODE_9	00090216	LCellSizeGlue	12			
+CODE_9	00090222	LGetSelectGlue	18	CmdCopyObjects,CmdEditObject,CmdPrintObjects,EditObjectDlgFilter,LGetSelectGlue,ListHasSelection,ObjectListCommand		_Pack0
+CODE_9	00090234	LSetSelectGlue	14	CmdEditObject,EditObjectDlgFilter,LSetSelectGlue		_Pack0
+CODE_9	00090242	LClickGlue	18	CopyObjectsDlgFilter,EditObjectDlgFilter,LClickGlue,ListDialogFilter,ObjectListDlgFilter		_Pack0
+CODE_9	00090254	LLastClickGlue	14			
+CODE_9	00090262	LFindGlue	16	CmdPrintObjects,LFindGlue,ObjectListCommand		_Pack0
+CODE_9	00090272	LNextCellGlue	20	CmdPrintObjects,LNextCellGlue,ObjectListCommand		_Pack0
+CODE_9	00090286	LRectGlue	14			
+CODE_9	00090294	LSearchGlue	22			
+CODE_9	000902aa	LSizeGlue	14			
+CODE_9	000902b8	LDrawGlue	12	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LDrawGlue,ObjectListCommand		_Pack0
+CODE_9	000902c4	LDoDrawGlue	12	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LDoDrawGlue,ObjectListCommand		_Pack0
+CODE_9	000902d0	LScrollGlue	14			
+CODE_9	000902de	LAutoScrollGlue	10			
+CODE_9	000902e8	LUpdateGlue	12	CmdCopyObjects,CmdEditObject,CmdPrintObjects,LUpdateGlue,ObjectListCommand		_Pack0
+CODE_9	000902f4	LActivateGlue	12			
+CODE_10	000a0000	InitApplication	960	InitApplication,main	ClearKey1TransFlag,CloseFrontWindow,CmdPrintObjects,CmdQuit,LMULS,LoadWorkspaceFile,NewWorkspace,SetWatchCursor	_AppendResMenu,_BlockMove,_DetachResource,_DisableItem,_DrawMenuBar,_ExitToShell,_GetMenu,_GetString,_HLock,_HUnlock,_InfoScrap,_InitDialogs,_InitMenus,_InitPack,_InsertMenu,_MaxApplZone,_NewHandle,_OpenResFile,_ReleaseResource,_SelectWindow,_SetMenuItemText,_ShowWindow,_TEInit,_UnloadScrap,_UnloadSeg
+CODE_11	000b0000	FormatDateTime	122	FormatDateTime,LoadWorkspaceFile,PrintEndPage	IUDateStringGlue,IUTimeStringGlue	_BlockMove
+CODE_11	000b007a	ListHasSelection	72	CopyObjectsDlgFilter,EditObjectDlgFilter,ListDialogFilter,ListHasSelection,ObjectListDlgFilter	LGetSelectGlue	
+CODE_11	000b00c2	CmdPageSetup	60	CmdPageSetup,DoMenuCommand	PrClose,PrOpen,PrStlDialogGlue	_Alert,_InitCursor
+CODE_11	000b00fe	CmdPageFormat	820	CmdPageFormat,DoMenuCommand	_SETBITS	_DisposeDialog,_GetDialogItem,_GetDialogItemText,_GetNewDialog,_HLock,_HUnlock,_InitCursor,_ModalDialog,_PtrToXHand,_SelectDialogItemText,_SetControlValue,_SetDialogItemText
+CODE_11	000b0444	CmdQuit	178	CmdQuit,DoMenuCommand,InitApplication	CloseFrontWindow,NetClose,SetKey1TransFlag,SetWatchCursor,TEToScrapGlue	_ExitToShell,_FrontWindow,_GetHandleSize,_HLock,_PutScrap,_ZeroScrap
+CODE_12	000c0000	PrOpenDoc	30	PrOpenDoc,PrOpenDocGlue		
+CODE_12	000c001e	PrCloseDoc	8	PrCloseDoc,PrCloseDocGlue		
+CODE_12	000c0026	PrOpenPage	8	PrOpenPage,PrOpenPageGlue		
+CODE_12	000c002e	PrClosePage	14	PrClosePage,PrClosePageGlue		
+CODE_12	000c0050	PrintDefault	8	PrintDefault,PrintDefaultGlue		
+CODE_12	000c0058	PrStlDialog	8	PrStlDialog,PrStlDialogGlue		
+CODE_12	000c0060	PrJobDialog	8	PrJobDialog,PrJobDialogGlue		
+CODE_12	000c0080	PrValidate	12	PrValidate,PrValidateGlue		
+CODE_12	000c0092	PrPicFile	90	PrPicFile,PrPicFileGlue		_GetResource
+CODE_12	000c00f8	PrDrvrOpen	30	PrOpen		_PBOpenSync
+CODE_12	000c015a	PrOpen	8	CmdPageSetup,PrOpen,PrintBegin	PrDrvrOpen	
+CODE_12	000c0162	PrClose	60	CmdPageSetup,PrClose,PrintBegin,PrintEnd,PrintEndPage,PrintStartPage	PrSetErrFromResErr	_CloseResFile,_GetResource,_OpenResFile
+CODE_12	000c0196	PrSetErrFromResErr	12	PrClose		
+CODE_13	000d0000	EditUndo	254	DoMenuCommand,EditUndo	PeekExec,PopExec	_CautionAlert,_CloseWindow,_FrontWindow,_GetWRefCon,_HUnlock,_InitCursor,_SysBeep,_TEDispose
+CODE_13	000d00fe	EditCut	266	DoMenuCommand,EditCut	DrawFnLineNumbers,LMULS,UpdateClipboardWindow	_FrontWindow,_GetWRefCon,_SetHandleSize,_TECut,_UnloadScrap
+CODE_13	000d020c	EditCopy	152	DoMenuCommand,EditCopy	LMULS,Signal,UpdateClipboardWindow	_FrontWindow,_GetWRefCon,_SetHandleSize,_TECopy,_UnloadScrap
+CODE_13	000d02a8	EditPaste	398	DoMenuCommand,EditPaste	CharQueueAppend,DrawFnLineNumbers,LMULS,TEFromScrapGlue	_FrontWindow,_GetWRefCon,_HLock,_HUnlock,_SysBeep,_TEPaste,_UnloadScrap
+CODE_13	000d043a	EditClear	214	DoMenuCommand,EditClear	DrawFnLineNumbers,LMULS	_FrontWindow,_GetWRefCon,_SysBeep,_TEDelete
+CODE_13	000d0510	ShowClipboard	358	DoMenuCommand,ShowClipboard	UpdateClipboardWindow	_GetNewWindow,_GetString,_HLock,_HUnlock,_NewControl,_ReleaseResource,_SetMenuItemText,_SetPort,_TENew,_TextFont
+CODE_13	000d0676	HideClipboard	88	CloseFrontWindow,DoMenuCommand,HideClipboard		_DisposeControl,_DisposeWindow,_GetString,_HLock,_HUnlock,_ReleaseResource,_SetMenuItemText,_TEDispose
+CODE_13	000d06ce	UpdateClipboardWindow	260	DoMenuCommand,DoMouseDown,DoOneEvent,DoUpdate,EditCopy,EditCut,HScrollAction,QuadCLIPBOARD_Set,ShowClipboard,UpdateClipboardWindow,VScrollAction	TEFromScrapGlue	_DrawControls,_DrawPicture,_EraseRect,_GetControlValue,_GetScrap,_HLock,_HUnlock,_OffsetRect,_SetPort,_TECalText,_TESetText,_TEUpdate,_UnloadScrap
+CODE_14	000e0000	ShowSIWindow	208	DoMenuCommand,ShowSIWindow		_GetNewControl,_GetNewWindow,_GetString,_HLock,_HUnlock,_ReleaseResource,_SelectWindow,_SetMenuItemText,_SetPort,_SetWRefCon,_TextFont
+CODE_14	000e00d0	UpdateSIWindow	230	DoUpdate,PokeExec,PopExec,PushExec,UpdateSIWindow	DisposeValue,NewValue,QuadSI_Get	_Delay,_GetControlValue,_GetPort,_GetWRefCon,_HLock,_SetPort,_TETextBox
+CODE_14	000e01b6	HideSIWindow	190	CloseFrontWindow,CloseWorkspace,DoMenuCommand,HideSIWindow	LMULS	_DisposeWindow,_FrontWindow,_GetString,_GetWRefCon,_HLock,_HUnlock,_ReleaseResource,_SetMenuItemText,_SysBeep
+CODE_14	000e0278	CmdLockObjects	18	CmdLockObjects,DoMenuCommand	ObjectListCommand	
+CODE_14	000e028a	CmdExpungeObjects	18	CmdExpungeObjects,DoMenuCommand	ObjectListCommand	
+CODE_14	000e029c	CmdHideObjects	18	CmdHideObjects,DoMenuCommand	ObjectListCommand	
+CODE_14	000e02ae	CmdEditObject	1524	CmdEditObject,DoMenuCommand	CallSystemName,DefineName,FillObjectList,GetIndString,IsValidAPLName,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LGetCellGlue,LGetSelectGlue,LNewGlue,LSetSelectGlue,LUpdateGlue,LookupName,NewValue,OpenEditWindow,PtoCStr,ReportAPLError,SetWatchCursor	_Alert,_DisposeDialog,_DrawString,_FrameRect,_FrameRoundRect,_FrontWindow,_GetControlValue,_GetDialogItem,_GetDialogItemText,_GetNewDialog,_GetString,_GetWRefCon,_GetWTitle,_HLock,_HPurge,_HUnlock,_HiliteControl,_HiliteMenu,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_MoveTo,_ParamText,_PenNormal,_PenSize,_SetControlValue,_SetPort,_SetRect,_SysBeep
+CODE_14	000e08aa	EditObjectDlgFilterGlue	20		EditObjectDlgFilter	
+CODE_14	000e08c2	EditObjectDlgFilter	550	EditObjectDlgFilterGlue	LClickGlue,LGetSelectGlue,LSetSelectGlue,ListHasSelection	_GetDialogItem,_GetDialogItemText,_GlobalToLocal,_HiliteControl,_PtInRect,_SetDialogItemText,_SysBeep
+CODE_14	000e0af0	OpenEditWindow	1226	CmdEditObject,OpenEditWindow,SysEDIT	DisplayValue,PeekExec,PopValue,PushExec,PushValue	_BlockMove,_GetHandleSize,_GetNewWindow,_HLock,_HUnlock,_LocalToGlobal,_MoveWindow,_NewControl,_SetPort,_SetWRefCon,_SetWTitle,_TECalText,_TENew,_TESetSelect,_TextFont,_TextSize
+CODE_14	000e0fba	CmdCopyObjects	1414	CmdCopyObjects,DoMenuCommand	LAddRowGlue,LAddToCellGlue,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LGetCellGlue,LGetSelectGlue,LNewGlue,LUpdateGlue,LookupName,SFGetFile,SetWatchCursor,ValueCount	_DisposeDialog,_DrawDialog,_DrawString,_FrameRect,_FrameRoundRect,_FrontWindow,_GetControlValue,_GetDialogItem,_GetHandleSize,_GetNewDialog,_GetString,_GetWTitle,_HLock,_HPurge,_HUnlock,_HiliteControl,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_MoveTo,_ParamText,_PenNormal,_PenSize,_SetControlValue,_SetPort,_SetRect,_SysBeep
+CODE_14	000e1564	CopyObjectsDlgFilter	282		LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
+CODE_14	000e1686	FillObjectList	764	CmdEditObject,CmdPrintObjects,FillObjectList,ObjectListCommand	LAddRowGlue,LAddToCellGlue,LDelRowGlue,ValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_14	000e1994	ObjectListCommand	882	CmdExpungeObjects,CmdHideObjects,CmdLockObjects	DisposeValue,FillObjectList,GetIndString,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LFindGlue,LGetSelectGlue,LNewGlue,LNextCellGlue,LUpdateGlue,LookupName,RemoveName,SetWatchCursor	_DisposeDialog,_DrawString,_FrameRect,_FrameRoundRect,_FrontWindow,_GetDialogItem,_GetNewDialog,_GetString,_GetWTitle,_HLock,_HPurge,_HUnlock,_HiliteControl,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_MoveTo,_ParamText,_PenNormal,_PenSize,_SetPort,_SetRect,_SysBeep
+CODE_14	000e1d10	ObjectListDlgFilterGlue	14		ObjectListDlgFilter	
+CODE_14	000e1d22	ObjectListDlgFilter	282	ObjectListDlgFilterGlue	LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
+CODE_15	000f0000	PrintInputPrompt	24	InterpStep,PrintInputPrompt	PutChars	
+CODE_15	000f0018	ReadLineChar	236	InterpStep,ReadLineChar	ElementPtr,GetInputChar,InputAvailable,PutChar,SetValueCount	_SysBeep
+CODE_16	00100000	ObjDeepCopy	352	BitmapFlipVertical,BuildIndexList_Dead,MonRoll,ObjDeepCopy,PrimDyadicRotate,PrimReverse,PrimReverseFirst	ObjDeepCopy,ValueCount	_BlockMove,_HLock,_HUnlock,_NewHandle
+CODE_16	00100170	ObjCopyIntoVar	508	AssignName,InterpStep,ObjCopyIntoVar	_SETBITS	_BlockMove,_HLock,_HUnlock,_NewHandle,_SetHandleSize
+CODE_16	0010036c	ObjToChar	50			
+CODE_16	0010039e	ObjToInteger	794	AssignIndexed,CatenateAlongAxis,MonFactorial,MonRoll,ObjToInteger,PrimBranch,PrimDyadicDeal_Dead,PrimDyadicDrop,PrimDyadicRotate,PrimDyadicTake,PrimDyadicTranspose,PrimIndex,PrimMonadicIota,QuadIO_Set,QuadPICT_Set,QuadPP_Set,QuadPW_Set,QuadRL_Set,QuadUnnamed1D_Set,SysNL,SysSTOP,SysTRACE	DisposeValue,GetBit,NewValue,RintX,SetWatchCursor,TruncX,ValueCount,_NEGX,_X2L	_HLock,_HUnlock,_Pack4
+CODE_16	001006bc	ObjToFloatInPlace	148	AssignIndexed,CatenateAlongAxis,ObjToFloatInPlace	ByteBoolToFloatInPlace,IntToFloatInPlace,ObjToByteBool	
+CODE_16	00100754	ObjToByteBool	856	AssignIndexed,CatenateAlongAxis,ObjToByteBool,ObjToFloatInPlace,PrimCompress,PrimDyadicRotate,PrimExpand,PrimIndex,PrimMonadicTranspose,PrimReshape,PrimReverse,PrimReverseFirst	DisposeValue,GetBit,NewValue,RintX,SetWatchCursor,TruncX,ValueCount,_X2C	_HLock,_HUnlock,_Pack4
+CODE_16	00100ab0	TokenizeLine	1984	CompileFunctionText,InterpStep,LoadWorkspaceFile,PrimExecute,ReportAPLError,TokenizeLine	AppendData,DisposeValue,NewValue,ParseNumericLiteral,PopValue,SetValueCount	_BlockMove,_HLock,_HUnlock
+CODE_16	00101278	ParseNumericLiteral	758	TokenizeLine	CtoPStr,Dec2X,DisposeValue,ElementPtr,NewValue,ObjToPackedBool,PushValue,StringToNum,str2dec	_HLock,_HUnlock
+CODE_16	0010156e	ObjToNested	50			
+CODE_16	001015a0	ObjToSymbolTable	50			
+CODE_16	001015d2	ObjToFunction	50			
+CODE_16	00101604	ObjToWorkspace	50			
+CODE_16	00101636	ObjToValueStack	50			
+CODE_16	00101668	ObjToExecStack	50			
+CODE_16	0010169a	ObjToPict	50			
+CODE_16	001016cc	IsValidAPLName	126	CmdEditObject,IsValidAPLName		
+CODE_16	0010174a	ByteBoolToIntInPlace	224	AssignIndexed,ByteBoolToIntInPlace	ValueCount	_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_16	0010182a	ByteBoolToFloatInPlace	240	AssignIndexed,ByteBoolToFloatInPlace,ObjToFloatInPlace	LMULS,ValueCount,_C2X	_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_16	0010191a	IntToFloatInPlace	246	AssignIndexed,IntToFloatInPlace,ObjToFloatInPlace	LMULS,ValueCount,_L2X	_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_16	00101a10	TextToCharMatrix	534	PrimMonadicFormat,QuadPORTS_Get,SysCR,SysNL,TextToCharMatrix	LMULS,ValueCount	_BlockMove,_GetHandleSize,_HLock,_HUnlock,_SetHandleSize
+CODE_16	00101c26	ObjToPictureBitmap	74	ObjToPictureBitmap,PrimCompress,PrimDyadicRotate,PrimIndex,PrimMonadicTranspose,PrimRavel,PrimReshape,PrimReverse,PrimReverseFirst,PrimToPicture	ObjToPackedBool	
+CODE_16	00101c70	ObjToPackedBool	1044	AssignIndexed,CatenateAlongAxis,MonConjugateIdentity,ObjToPackedBool,ObjToPictureBitmap,ParseNumericLiteral,PrimCompress,PrimDyadicRotate,PrimIndex,PrimMonadicNot,PrimMonadicTranspose,PrimReshape,PrimReverse,PrimReverseFirst,QuadCLIPBOARD_Set,ScalarDyadic	DisposeValue,NewValue,RintX,SetBit,TruncX,ValueCount	_ClosePort,_DrawPicture,_HLock,_HUnlock,_OpenPort,_Pack4,_SetPortBits
+CODE_16	00102088	PackedBoolToIntInPlace	302	AssignIndexed,PackedBoolToIntInPlace	GetBit,ValueCount	_BlockMove,_HLock,_HUnlock,_SetHandleSize
+CODE_16	001021b6	PackedBoolToFloatInPlace	336	AssignIndexed,PackedBoolToFloatInPlace	GetBit,LMULS,ValueCount,_L2X	_BlockMove,_HLock,_HUnlock,_SetHandleSize
+CODE_17	00110000	PrimDyadicDeal_Dead	750		DisposeValue,LDIVS,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,RandomX,ValueCount,_X2L	_HLock,_HUnlock
+CODE_17	001102ee	PrimDecode_NA	14	jt_PrimDecode_NA		
+CODE_17	001102fc	PrimEncode_NA	14	jt_PrimEncode_NA		
+CODE_17	0011030a	StubNotAvailable1	14			
+CODE_17	00110318	StubNotAvailable2	14			
+CODE_17	00110326	PrimDyadicRotate	1304	PrimDyadicRotateFirst,jt_PrimDyadicRotate	DisposeValue,LDIVS,LMULS,LMULU,ObjDeepCopy,ObjToByteBool,ObjToInteger,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PopValue,PushValue,ValueCount	_BlockMove,_DisposePtr,_HLock,_HUnlock,_NewPtr
+CODE_17	0011083e	PrimDyadicRotateFirst	66	jt_PrimDyadicRotateFirst	PeekValue,PrimDyadicRotate	
+CODE_17	00110880	PrimMonadicFormat	270	PrimMonadicFormat	DisplayValue,DisposeValue,NewValue,PopAndDispose,PushValue,TextToCharMatrix	_GetHandleSize
+CODE_17	0011098e	PrimMonadicIota	328	PrimMonadicIota	DisposeValue,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,ValueCount	
+CODE_17	00110ad6	PrimDomino_NA	14	PrimDomino_NA		
+CODE_17	00110ae4	PrimRavel	468	PrimRavel	DisposeValue,NewValue,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove
+CODE_17	00110cb8	PrimReverse	712	PrimReverse	DisposeValue,LMULS,LMULU,ObjDeepCopy,ObjToByteBool,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_17	00110f80	PrimReverseFirst	764	PrimReverseFirst	BitmapFlipVertical,DisposeValue,LMULS,LMULU,ObjDeepCopy,ObjToByteBool,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_17	0011127c	BitmapFlipVertical	330	PrimReverseFirst	LMULS,ObjDeepCopy,PopAndDispose,PushValue	_BlockMove,_DisposePtr,_HLock,_HUnlock,_NewPtr
+CODE_17	001113c6	PrimExecute	306	PrimExecute	PeekValue,PopAndDispose,PushExec,TokenizeLine	_HLock
+CODE_17	001114f8	PrimMonadicTranspose	848	PrimDyadicTranspose,PrimMonadicTranspose	DisposeValue,LMULS,NewValue,ObjToByteBool,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_17	00111848	PrimDyadicTranspose	416	jt_PrimDyadicTranspose	DisposeValue,ObjToInteger,PeekValue,PopAndDispose,PrimMonadicTranspose,ValueCount	
+CODE_17	001119e8	PrimToPicture	144	PrimToPicture	ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue	
+CODE_18	00120000	IntFactorial	62	DyBinomialInt	LMULS	
+CODE_18	0012003e	DyBinomialInt	2512	DyBinomialInt	GetBit,IntFactorial,LDIVS,LMULS,_L2X,_X2L	_Pack4
+CODE_18	00120a26	ReturnErrNone_120A26	6			
+CODE_18	00120a2c	DyLogarithm	2550	DyLogarithm	GetBit,LMULS,LnX,_L2X	_Pack4
+CODE_18	00121436	DyMaximum	2068	DyMaximum	GetBit,LMULS,SetBit,_L2X	_Pack4
+CODE_18	00121c72	DyMinimum	2068	DyMinimum	GetBit,LMULS,SetBit,_L2X	_Pack4
+CODE_18	001224ae	DyResidue	3816	DyResidue	GetBit,LDIVS,LMULS,SetBit,_L2X,_X2B	_Pack4
+CODE_18	001233be	DyPower	1494	DyPower	GetBit,LMULS,XpwrI,XpwrY,_L2X	
+CODE_19	00130000	MonMagnitude	588	MonMagnitude	AbsX,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock
+CODE_19	00130250	MonCeiling	688	MonCeiling	NewValue,PeekValue,PopAndDispose,PushValue,TruncX,ValueCount,_L2X,_X2L	_HLock,_HUnlock,_Pack4
+CODE_19	00130504	MonNaturalLog	780	MonNaturalLog	LnX,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_C2X,_L2X	_HLock,_HUnlock
+CODE_19	00130814	MonExponential	780	MonExponential	ExpX,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_C2X,_L2X	_HLock,_HUnlock
+CODE_19	00130b24	MonFactorial	630	MonFactorial	DisposeValue,LMULS,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,ValueCount,_L2X	_HLock,_HUnlock,_Pack4
+CODE_19	00130d9a	MonFloor	690	MonFloor	NewValue,PeekValue,PopAndDispose,PushValue,TruncX,ValueCount,_L2X,_X2L	_HLock,_HUnlock,_Pack4
+CODE_19	00131050	MonConjugateIdentity	144	MonConjugateIdentity	ObjToPackedBool,PeekValue,PopAndDispose,PushValue	
+CODE_19	001310e0	MonNegate	876	MonNegate	GetBit,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock,_Pack4
+CODE_19	00131450	MonPiTimes	728	MonPiTimes	DisposeValue,GetBit,NewValue,PeekValue,PiX,PopAndDispose,PushValue,ValueCount,_C2X,_L2X	_HLock,_HUnlock,_Pack4
+CODE_19	0013172c	MonReciprocal	604	MonReciprocal	DisposeValue,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_L2X	_HLock,_HUnlock,_Pack4
+CODE_19	0013198c	MonRoll	352	MonRoll	DisposeValue,LDIVS,ObjDeepCopy,ObjToInteger,PeekValue,PopValue,PushValue,RandomX,ValueCount,_X2L	_HLock,_HUnlock
+CODE_19	00131aec	MonSignum	672	MonSignum	NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_L2X,_X2B	_HLock,_HUnlock,_Pack4
+CODE_20	00140000	ScalarAnd	2940	ScalarAnd	GetBit,LMULS,SetBit,SetWatchCursor,_NEGX	_Pack4
+CODE_20	00140b90	ScalarLessEq	2058	ScalarLessEq	GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_20	001413ae	ScalarNand	3014	ScalarNand	GetBit,LMULS,SetBit,SetWatchCursor,_NEGX	_Pack4
+CODE_20	00141f88	ScalarNor	3014	ScalarNor	GetBit,LMULS,SetBit,SetWatchCursor,_NEGX	_Pack4
+CODE_20	00142b62	ScalarOr	2940	ScalarOr	GetBit,LMULS,SetBit,SetWatchCursor,_NEGX	_Pack4
+CODE_20	001436f2	PrimMonadicNot	1216	PrimMonadicNot	DisposeValue,NewValue,ObjToPackedBool,PeekValue,PopAndDispose,PushValue,SetBit,ValueCount,_NEGX	_HLock,_HUnlock,_Pack4
+CODE_21	00150000	PrimIndex	1908	jt_PrimIndex	DisposeValue,ElementPtr,LMULS,LMULU,NewValue,ObjToByteBool,ObjToInteger,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_DisposePtr,_HLock,_HUnlock,_NewPtr
+CODE_21	00150774	AssignName	734	AssignName,InterpStep	CallSystemName,DefineName,DisplayValue,DisplayValueLine,DisposeValue,LookupName,NewValue,ObjCopyIntoVar,PeekValue,ValueCount	_BlockMove,_CloseWindow,_InvalRect,_SetPort
+CODE_21	00150a56	AssignIndexed	3604	AssignIndexed,InterpStep	ByteBoolToFloatInPlace,ByteBoolToIntInPlace,CallSystemName,DisposeValue,ElementPtr,GetBit,IntToFloatInPlace,LMULS,LMULU,LookupName,NewValue,ObjToByteBool,ObjToFloatInPlace,ObjToInteger,ObjToPackedBool,PackedBoolToFloatInPlace,PackedBoolToIntInPlace,PeekValue,PopAndDispose,PushValue,SetBit,ValueCount	_BlockMove,_CloseWindow,_DisposePtr,_HLock,_HUnlock,_InvalRect,_NewPtr,_SetPort
+CODE_21	00151882	BuildIndexList_Dead	418	jt_BuildIndexList_Dead	NewValue,ObjDeepCopy,PeekValue,PopValue,PushValue,SetValueCount,ValueCount	_BlockMove
+CODE_21	00151a24	PrimBranch	438	PrimBranch	ObjToInteger,PeekExec,PokeExec,PopExec,PopValue,ValueCount	_HLock,_HUnlock
+CODE_21	00151bda	NakedBranchUnwind	282	InterpStep,NakedBranchUnwind	PeekExec,PopAndDispose,PopExec	
+CODE_21	00151cf4	StubNotAvailable3	14			
+CODE_21	00151d02	StubNotAvailable4	14			
+CODE_22	00160000	CompileFunctionText	2918	CloseEditWindow,CompileFunctionText,SysFX	AppendData,DefineName,DisposeValue,NewValue,TokenizeLine	_BlockMove,_DisposeHandle,_GetHandleSize,_HLock,_HUnlock,_NewHandle,_PtrAndHand,_PtrToHand
+CODE_22	00160b66	SysFX	452	jt_SysFX	CompileFunctionText,DefineName,DisposeValue,NewValue,PeekValue,PopAndDispose,PushValue	_BlockMove,_GetHandleSize,_HLock,_HUnlock
+CODE_22	00160d2e	SysNC	312	jt_SysNC	LookupName,NewValue,PeekValue,PopAndDispose,PushValue	_HLock,_HUnlock
+CODE_22	00160e66	SysEDIT	252	jt_SysEDIT	OpenEditWindow,PeekValue,PopAndDispose,ValueCount	_BlockMove,_FrontWindow,_HLock,_HUnlock,_SetWTitle
+CODE_22	00160f62	SysDUMP	242	jt_SysDUMP	LookupName,PeekValue,ValueCount	_HLock,_HUnlock
+CODE_22	00161068	SysMAC	222	jt_SysMAC	NewValue,PeekValue,PopAndDispose,PushValue	_HLock,_HUnlock
+CODE_22	00161146	SysDL	352	jt_SysDL	LMULS,PeekValue,PushExec,RintX,ValueCount,_X2U	_HLock,_HUnlock,_Pack4
+CODE_22	001612aa	SysRESET	66	jt_SysRESET	PopAndDispose,PopExec	
+CODE_22	001612ec	SysSTOP	812	jt_SysSTOP	DisposeValue,LookupName,NewValue,ObjToInteger,PeekValue,PopValue,PushValue,ValueCount	_HLock,_HUnlock
+CODE_22	00161618	SysTRACE	812	jt_SysTRACE	DisposeValue,LookupName,NewValue,ObjToInteger,PeekValue,PopValue,PushValue,ValueCount	_HLock,_HUnlock
+CODE_22	00161944	SysLOCK	286	jt_SysLOCK	LookupName,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock
+CODE_22	00161a62	SysHIDE	286	jt_SysHIDE	LookupName,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock
+CODE_22	00161b80	SysEX	380	jt_SysEX	DisposeValue,LookupName,NewValue,PeekValue,PopAndDispose,PushValue,RemoveName,ValueCount	_HLock,_HUnlock
+CODE_22	00161cfc	SysCR	614	jt_SysCR	DisplayValue,LookupName,NewValue,PeekValue,PopAndDispose,PopValue,PushValue,TextToCharMatrix,ValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_22	00161f62	SysVR	610	jt_SysVR	DisplayValue,LookupName,NewValue,PeekValue,PopAndDispose,PopValue,PushValue,ValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_22	001621c4	SysNL	628	jt_SysNL	DisposeValue,ElementPtr,NLCollectFromSymtab,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,TextToCharMatrix,ValueCount	_HLock,_HUnlock,_SetHandleSize
+CODE_22	00162438	NLCollectFromSymtab	518	SysNL	AppendData,ValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_22	0016263e	SysSVO	16	jt_SysSVO		
+CODE_22	0016264e	SysSVC	16	jt_SysSVC		
+CODE_22	0016265e	SysSVR	16	jt_SysSVR		
+CODE_22	0016266e	SysSVQ	16	jt_SysSVQ		
+CODE_23	00170000	QuadIO_Get	16	jt_QuadIO_Get		
+CODE_23	00170010	QuadIO_Set	162	jt_QuadIO_Set	DisposeIfTemp,ObjToInteger	
+CODE_23	001700b2	QuadTS_Get	88	jt_QuadTS_Get		_SecondsToDate
+CODE_23	0017010a	QuadTS_Set	16	jt_QuadTS_Set		
+CODE_23	0017011a	QuadCT_Get	16	jt_QuadCT_Get		
+CODE_23	0017012a	QuadCT_Set	172	jt_QuadCT_Set	_L2X	_Pack4
+CODE_23	001701d6	QuadDM_Get	16	jt_QuadDM_Get		
+CODE_23	001701e6	QuadDM_Set	16	jt_QuadDM_Set		
+CODE_23	001701f6	QuadPP_Get	16	jt_QuadPP_Get		
+CODE_23	00170206	QuadPP_Set	166	jt_QuadPP_Set	DisposeIfTemp,ObjToInteger	
+CODE_23	001702ac	QuadUL_Get	28	jt_QuadUL_Get		
+CODE_23	001702c8	QuadUL_Set	16	jt_QuadUL_Set		
+CODE_23	001702d8	QuadWA_Get	28	jt_QuadWA_Get		_FreeMem
+CODE_23	001702f4	QuadWA_Set	16	jt_QuadWA_Set		
+CODE_23	00170304	QuadSI_Get	466	UpdateSIWindow,jt_QuadSI_Get	AppendData,NumToString,PeekExec,SetValueCount	_GetHandleSize,_HLock,_HUnlock
+CODE_23	001704da	QuadSI_Set	16	jt_QuadSI_Set		
+CODE_23	001704ea	QuadQuad_Get	112	jt_QuadQuad_Get	PushExec,SetValueCount	
+CODE_23	0017055a	QuadQuad_Set	76	jt_QuadQuad_Set	DisplayValueLine,PopValue,PushValue	
+CODE_23	001705a6	QuadQuoteQuad_Get	92	jt_QuadQuoteQuad_Get	PushExec,SetValueCount	
+CODE_23	00170602	QuadQuoteQuad_Set	62	jt_QuadQuoteQuad_Set	DisplayValue,PopValue,PushValue	
+CODE_23	00170640	QuadALX_Get	16	jt_QuadALX_Get		
+CODE_23	00170650	QuadALX_Set	56	jt_QuadALX_Set		
+CODE_23	00170688	QuadELX_Get	16	jt_QuadELX_Get		
+CODE_23	00170698	QuadELX_Set	56	jt_QuadELX_Set		
+CODE_23	001706d0	QuadLX_Get	16	jt_QuadLX_Get		
+CODE_23	001706e0	QuadLX_Set	56	jt_QuadLX_Set		
+CODE_23	00170718	QuadEN_Get	16	jt_QuadEN_Get		
+CODE_23	00170728	QuadEN_Set	16	jt_QuadEN_Set		
+CODE_23	00170738	QuadUnnamed1D_Get	16	jt_QuadUnnamed1D_Get		
+CODE_23	00170748	QuadUnnamed1D_Set	134	jt_QuadUnnamed1D_Set	DisposeIfTemp,ObjToInteger	
+CODE_23	001707ce	QuadLC_Get	172	jt_QuadLC_Get	AppendData,PeekExec,SetValueCount	
+CODE_23	0017087a	QuadLC_Set	16	jt_QuadLC_Set		
+CODE_23	0017088a	QuadPR_Get	16	jt_QuadPR_Get		
+CODE_23	0017089a	QuadPR_Set	54	jt_QuadPR_Set		
+CODE_23	001708d0	QuadPW_Get	16	jt_QuadPW_Get		
+CODE_23	001708e0	QuadPW_Set	162	jt_QuadPW_Set	DisposeIfTemp,ObjToInteger	
+CODE_23	00170982	QuadRL_Get	72	jt_QuadRL_Get	_X2L	
+CODE_23	001709ca	QuadRL_Set	154	jt_QuadRL_Set	DisposeIfTemp,ObjToInteger,ValueCount,_L2X	
+CODE_23	00170a64	QuadSF_Get	16	jt_QuadSF_Get		
+CODE_23	00170a74	QuadSF_Set	56	jt_QuadSF_Set		
+CODE_23	00170aac	QuadVERSION_Get	122	jt_QuadVERSION_Get		_GetResource,_ReleaseResource
+CODE_23	00170b26	QuadVERSION_Set	16	jt_QuadVERSION_Set		
+CODE_23	00170b36	QuadCLIPBOARD_Get	596	jt_QuadCLIPBOARD_Get	LMULS,TEFromScrapGlue	_BlockMove,_ClosePort,_DrawPicture,_GetHandleSize,_GetScrap,_HLock,_HUnlock,_OpenPort,_SetHandleSize,_SetPortBits,_UnloadScrap
+CODE_23	00170d8e	QuadCLIPBOARD_Set	656	jt_QuadCLIPBOARD_Set	DisposeValue,ObjToPackedBool,SetValueCount,UpdateClipboardWindow	_BlockMove,_ClosePicture,_ClosePort,_CopyBits,_DisposeHandle,_GetHandleSize,_HLock,_HUnlock,_NewHandle,_OpenPicture,_OpenPort,_PtrToXHand,_SetHandleSize,_SetRectRgn
+CODE_23	00171040	QuadPICT_Get	16	jt_QuadPICT_Get		
+CODE_23	00171050	QuadPICT_Set	490	jt_QuadPICT_Set	DisposeValue,ObjToInteger	_HLock,_HUnlock,_InvalRect,_MoveWindow,_SetPort,_SizeWindow
+CODE_24	00180000	OpenReferenceWindow	928	DoMenuCommand,OpenReferenceWindow	SFGetFile,pbCall	_BlockMove,_ChangedResource,_DisposeDialog,_DisposeHandle,_DrawDialog,_GetNewDialog,_GetNewWindow,_GetString,_HLock,_HUnlock,_NewControl,_NewHandle,_SelectWindow,_SetControlMaximum,_SetHandleSize,_SetPort,_TECalText,_TENew,_TextFont,_WriteResource
+CODE_24	001803a0	CloseReferenceWindow	34	CloseFrontWindow,CloseReferenceWindow		_DisposeControl,_DisposeWindow,_TEDispose
+CODE_24	001803c2	ReferenceFindKey	486	DoKeyDown,ReferenceFindKey	LMULS	_GetControlValue,_GetHandleSize,_HLock,_HUnlock,_InvalRect,_NewHandle,_PtrAndHand,_SetControlValue,_SetHandleSize,_SetPort,_SysBeep,_TECalText,_TEScroll
+CODE_24	001805ac	MemEqual	66			
+CODE_25	00190000	OpScan	862	CallMonadicOperator,OpScan	CopyScalarConvert,DisposeValue,LDIVS,NewValue,PeekValue,PopAndDispose,PushValue,SelectScalarKernel,ValueCount	_HLock,_HUnlock,_UnloadSeg
+CODE_25	0019035e	OpReduce	766	CallMonadicOperator,OpInnerProduct,OpReduce	CopyScalarConvert,DisposeValue,LDIVS,NewValue,PeekValue,PopAndDispose,PushValue,SelectScalarKernel,ValueCount	_HLock,_HUnlock,_UnloadSeg
+CODE_25	0019065c	CopyScalarConvert	1636	CopyScalarConvert,OpInnerProduct,OpReduce,OpScan	GetBit,LMULS,SetBit,_C2X,_L2X,_NEGX,_X2L	_Pack4
+CODE_26	001a0000	OpInnerProduct	1508	CallProduct,OpInnerProduct	CopyScalarConvert,DisposeValue,LMULS,NewValue,OpReduce,PeekValue,PopAndDispose,PushValue,ScalarDyadic,SelectScalarKernel	_HLock,_HUnlock
+CODE_26	001a05e4	OpOuterProduct	768	CallProduct,OpOuterProduct	DisposeValue,LMULS,NewValue,PeekValue,PopAndDispose,PushValue,SelectScalarKernel,ValueCount	_HLock,_HUnlock
+CODE_27	001b0000	ScalarKernelAdd	2284	ScalarKernelAdd	GetBit,LMULS,_L2X	_Pack4
+CODE_28	001c0000	PrimDyadicTake	1802	jt_PrimDyadicTake	DisposeValue,GetBit,LMULS,LMULU,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,SetBit,ValueCount	_BlockMove,_ClosePort,_EraseRect,_HLock,_HUnlock,_OpenPort,_SetPortBits
+CODE_28	001c072c	PrimDyadicDrop	1300	jt_PrimDyadicDrop	DisposeValue,GetBit,LDIVS,LMULS,LMULU,NewValue,ObjToInteger,PeekValue,PopAndDispose,PushValue,SetBit,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_29	001d0000	ScalarKernelCircle	2028	ScalarKernelCircle	CircleFunctionEval,GetBit,LMULS,_L2X,_X2L	
+CODE_29	001d0800	CircleFunctionEval	2992	ScalarKernelCircle	AbsX,AtanX,CopySignX,CosX,Exp1X,ExpX,InfX,Ln1X,ScalbX,SinX,SqrtX,TanX,XpwrI,_L2X,_NEGX	_Pack4
+CODE_30	001e0000	ScalarKernelDivide	1420	ScalarKernelDivide	GetBit,LDIVS,LMULS,_L2X	_Pack4
+CODE_31	001f0000	ScalarKernelMultiply	2266	ScalarKernelMultiply	GetBit,LMULS,SetWatchCursor,_L2X	_Pack4
+CODE_32	00200000	ScalarKernelSubtract	2294	ScalarKernelSubtract	GetBit,LMULS,_L2X	_Pack4
+CODE_33	00210000	DyEqual	2312	DyEqual	AbsX,GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_33	0021091c	DyEqualReturnOK	6			
+CODE_33	00210922	DyNotEqual	2334	DyNotEqual	AbsX,GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_33	00211254	DyNotEqualReturnOK	6			
+CODE_34	00220000	ScalarKernelGreaterEq	2062	ScalarKernelGreaterEq	GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_35	00230000	ScalarKernelGreater	2060	ScalarKernelGreater	GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_36	00240000	ScalarKernelLess	2054	ScalarKernelLess	GetBit,LMULS,SetBit,SetWatchCursor,_L2X	_Pack4
+CODE_37	00250000	PrimGradeDown	860	PrimGradeDown	DisposeValue,LMULS,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock,_Pack4
+CODE_37	00250360	PrimGradeUp	860	PrimGradeUp	DisposeValue,LMULS,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount	_HLock,_HUnlock,_Pack4
+CODE_38	00260000	PrimMembership	2082	jt_PrimMembership	DisposeValue,NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_C2X,_L2X	_HLock,_HUnlock,_Pack4
+CODE_39	00270000	PrimCompress	1192	jt_PrimCompress	DisposeIfTemp,DisposeValue,LMULU,NewValue,ObjToByteBool,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_39	002704ac	PrimExpand	1088	jt_PrimExpand	DisposeValue,LMULU,NewValue,ObjToByteBool,PeekValue,PopAndDispose,PushValue,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_39	002708f0	StubNotAvailable5	14			
+CODE_40	00280000	PrimCatenate	18	jt_PrimCatenate	CatenateAlongAxis	
+CODE_40	00280012	PrimCatenateFirst	18	jt_PrimCatenateFirst	CatenateAlongAxis	
+CODE_40	00280024	CatenateAlongAxis	3112	PrimCatenate,PrimCatenateFirst	CatenateBitMatrices,DisposeValue,LMULU,NewValue,ObjToByteBool,ObjToFloatInPlace,ObjToInteger,ObjToPackedBool,PeekValue,PopAndDispose,PushValue,SetWatchCursor,ValueCount	_BlockMove,_HLock,_HUnlock
+CODE_40	00280c5c	CatenateBitMatrices	1026	CatenateAlongAxis	LMULS,NewValue	_ClosePort,_CopyBits,_HLock,_HUnlock,_OffsetRect,_OpenPort
+CODE_41	00290000	PrimIndexOf	2108	jt_PrimIndexOf	NewValue,PeekValue,PopAndDispose,PushValue,ValueCount,_C2X,_L2X	_HLock,_HUnlock,_Pack4
+CODE_42	002a0000	PrimReshape	1134	jt_PrimReshape	DisposeValue,GetBit,LMULS,LMULU,NewValue,ObjToByteBool,ObjToPackedBool,ObjToPictureBitmap,PeekValue,PopAndDispose,PopValue,PushValue,SetValueCount,ValueCount	_BlockMove
+CODE_42	002a0472	PrimShape	198	PrimShape	NewValue,PeekValue,PopAndDispose,PushValue	
+CODE_43	002b0000	NewWorkspace	6382	DoMenuCommand,InitApplication,NewWorkspace	DefineName,NewValue,NewWorkspaceTask,SetWatchCursor	_BlockMove,_GetString,_HLock,_HUnlock,_ReleaseResource,_SelectWindow,_ShowWindow,_TEInsert
+CODE_44	002c0000	MenuOpenWorkspace	94	DoMenuCommand,MenuOpenWorkspace	LoadWorkspaceFile,SFGetFile	
+CODE_44	002c005e	WS_ReadRecord	250	WS_ReadValueTree	pbCall	_HLock,_HUnlock,_NewHandle
+CODE_44	002c0158	WS_ReadValueTree	808	LoadWorkspaceFile,WS_ReadValueTree	ElementPtr,ValueCount,WS_ReadRecord,WS_ReadValueTree	_HLock,_HUnlock
+CODE_44	002c0484	LoadWorkspaceFile	1966	InitApplication,LoadWorkspaceFile,MenuOpenWorkspace,QuadLoadCommon	FormatDateTime,LookupName,NewWorkspaceTask,PushExec,PutChar,PutChars,SetWatchCursor,TokenizeLine,ValueCount,WS_ReadValueTree,_L2X,pbCall	_BlockMove,_GetString,_HLock,_HUnlock,_ReleaseResource,_SelectWindow,_SetWTitle,_ShowWindow,_TEInsert
+CODE_44	002c0c32	SysLOAD	20	jt_SysLOAD	QuadLoadCommon	
+CODE_44	002c0c46	SysXLOAD	20	jt_SysXLOAD	QuadLoadCommon	
+CODE_44	002c0c5a	QuadLoadCommon	504	SysLOAD,SysXLOAD	DisposeValue,LoadWorkspaceFile,NewValue,PeekValue,PopAndDispose,PushValue,SFGetFile,ValueCount	_BlockMove
+CODE_45	002d0000	UIntToRadixStr	180	FormatExtended,UIntToRadixStr	LDIVU,UIntToRadixStr	
+CODE_45	002d00b4	SANE_X2Dec	14	FormatExtended		_Pack4
+CODE_45	002d00c2	StrNCopy	26	FormatExtended		
+CODE_45	002d00dc	FormatExtended	974	DisplayValue,FormatExtended	FormatExtended,SANE_X2Dec,StrNCopy,UIntToRadixStr	
+CODE_45	002d04aa	DisplayValue	3542	AssignName,DisplayValue,DisplayValueLine,OpenEditWindow,PrimMonadicFormat,PrintFunctionLine,QuadQuoteQuad_Set,SysCR,SysVR	CStrLen,DisplayValue,DisposeIfTemp,DoOneEvent,DumpSymbolTable,FormatExtended,GetBit,LDIVS,NumToString,PeekValue,PopValue,PrintFunctionLine,PushValue,PutChar,PutChars,ValueCount	_BlockMove,_GetHandleSize,_GetNewWindow,_HLock,_HUnlock,_InvalRect,_MoveWindow,_SetPort,_SetWTitle,_SetWindowPic,_ShowWindow,_SizeWindow
+CODE_45	002d129e	DisplayValueLine	50	AssignName,CmdPrintObjects,DisplayValueLine,InterpStep,QuadQuad_Set,ReportAPLError	DisplayValue,PutChar	
+CODE_45	002d12d0	PrintFunctionLine	654	DisplayValue,PrintFunctionLine,ReportAPLError	DisplayValue,PopValue,PushValue,PutChar,PutChars	_DisposeHandle,_GetHandleSize,_HLock,_HUnlock,_NewHandle,_SetHandleSize
+CODE_45	002d155e	DumpSymbolTable	214	DisplayValue	DoOneEvent,PutChar,PutChars	_GetHandleSize,_HLock,_HUnlock
+CODE_46	002e0000	NBP_RegisterName	68	NetOpen	pbCall	
+CODE_46	002e0044	NBP_RemoveName	50	NetClose	pbCall	
+CODE_46	002e0076	ATP_OpenSocket	82	NetOpen	pbCall	
+CODE_46	002e00c8	ATP_CloseSocket	50	NetClose	pbCall	
+CODE_46	002e00fa	NetOpen	586	QuadPORTS_Get	ATP_OpenSocket,NBP_RegisterName,NetClose,pbCall	_BlockMove,_GetString,_ReleaseResource
+CODE_46	002e034c	NetClose	66	CmdQuit,NetClose,NetOpen	ATP_CloseSocket,NBP_RemoveName	
+CODE_46	002e038e	QuadPORTS_Get	414	jt_QuadPORTS_Get	AppendData,NetOpen,TextToCharMatrix,pbCall	_DisposePtr,_NewPtr,_SetHandleSize
+CODE_46	002e052c	QuadPORTS_Set	14	jt_QuadPORTS_Set		

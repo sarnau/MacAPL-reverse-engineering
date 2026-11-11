@@ -1,0 +1,742 @@
+[
+{
+"addr": "0x0001245e",
+"name": "CollectIndexList"
+},
+{
+"addr": "0x00012624",
+"name": "DoOneEvent"
+},
+{
+"addr": "0x000128a4",
+"name": "DoMouseDown"
+},
+{
+"addr": "0x00040000",
+"name": "DoMenuCommand"
+},
+{
+"addr": "0x000501e0",
+"name": "PutChar"
+},
+{
+"addr": "0x00050334",
+"name": "NewValue"
+},
+{
+"addr": "0x00050700",
+"name": "NewWorkspaceTask"
+},
+{
+"addr": "0x00050b6e",
+"name": "DisposeValue"
+},
+{
+"addr": "0x00050ea2",
+"name": "DisposeIfTemp"
+},
+{
+"addr": "0x00050fbe",
+"name": "ElementPtr"
+},
+{
+"addr": "0x00051126",
+"name": "SetValueCount"
+},
+{
+"addr": "0x0005121c",
+"name": "AppendData"
+},
+{
+"addr": "0x000512d8",
+"name": "PushValue"
+},
+{
+"addr": "0x00051362",
+"name": "PopValue"
+},
+{
+"addr": "0x00051422",
+"name": "PopAndDispose"
+},
+{
+"addr": "0x00051452",
+"name": "PeekValue"
+},
+{
+"addr": "0x000514d0",
+"name": "PushExec"
+},
+{
+"addr": "0x000515ac",
+"name": "PopExec"
+},
+{
+"addr": "0x000516be",
+"name": "PeekExec"
+},
+{
+"addr": "0x00051746",
+"name": "PokeExec"
+},
+{
+"addr": "0x00051d26",
+"name": "DefineName"
+},
+{
+"addr": "0x0005203c",
+"name": "RemoveName"
+},
+{
+"addr": "0x00060000",
+"name": "CloseFrontWindow"
+},
+{
+"addr": "0x00060134",
+"name": "CloseWorkspace"
+},
+{
+"addr": "0x0006036e",
+"name": "CloseEditWindow"
+},
+{
+"addr": "0x00080520",
+"name": "CallDyadicPrim"
+},
+{
+"addr": "0x00080680",
+"name": "ScalarDyadic"
+},
+{
+"addr": "0x00080b4c",
+"name": "CallMonadicOperator"
+},
+{
+"addr": "0x00080ba2",
+"name": "CallProduct"
+},
+{
+"addr": "0x00080c06",
+"name": "CallSystemName"
+},
+{
+"addr": "0x000d0028",
+"name": "FUN_000d0028"
+},
+{
+"addr": "0x000d00fe",
+"name": "EditCut"
+},
+{
+"addr": "0x000e0af0",
+"name": "OpenEditWindow"
+},
+{
+"addr": "0x00100000",
+"name": "ObjDeepCopy"
+},
+{
+"addr": "0x0010036c",
+"name": "RequireTypeChar"
+},
+{
+"addr": "0x0010039e",
+"name": "ObjToInteger"
+},
+{
+"addr": "0x001006bc",
+"name": "ObjToFloatInPlace"
+},
+{
+"addr": "0x00100754",
+"name": "ObjToByteBool"
+},
+{
+"addr": "0x00100ab0",
+"name": "TokenizeLine"
+},
+{
+"addr": "0x00101278",
+"name": "ParseNumericLiteral"
+},
+{
+"addr": "0x0010156e",
+"name": "FUN_0010156e"
+},
+{
+"addr": "0x001015a0",
+"name": "FUN_001015a0"
+},
+{
+"addr": "0x001015d2",
+"name": "FUN_001015d2"
+},
+{
+"addr": "0x00101604",
+"name": "FUN_00101604"
+},
+{
+"addr": "0x00101636",
+"name": "FUN_00101636"
+},
+{
+"addr": "0x00101668",
+"name": "FUN_00101668"
+},
+{
+"addr": "0x0010169a",
+"name": "FUN_0010169a"
+},
+{
+"addr": "0x0010174a",
+"name": "ByteBoolToIntInPlace"
+},
+{
+"addr": "0x0010182a",
+"name": "ByteBoolToFloatInPlace"
+},
+{
+"addr": "0x0010191a",
+"name": "IntToFloatInPlace"
+},
+{
+"addr": "0x00101a10",
+"name": "TextToCharMatrix"
+},
+{
+"addr": "0x00101c26",
+"name": "ObjToPictureBitmap"
+},
+{
+"addr": "0x00101c70",
+"name": "ObjToPackedBool"
+},
+{
+"addr": "0x00102088",
+"name": "PackedBoolToIntInPlace"
+},
+{
+"addr": "0x001021b6",
+"name": "PackedBoolToFloatInPlace"
+},
+{
+"addr": "0x00110000",
+"name": "PrimDyadicDeal_Dead"
+},
+{
+"addr": "0x001102ee",
+"name": "PrimDecode_NA"
+},
+{
+"addr": "0x001102fc",
+"name": "PrimEncode_NA"
+},
+{
+"addr": "0x0011030a",
+"name": "FUN_0011030a"
+},
+{
+"addr": "0x00110318",
+"name": "FUN_00110318"
+},
+{
+"addr": "0x00110326",
+"name": "PrimDyadicRotate"
+},
+{
+"addr": "0x0011083e",
+"name": "PrimDyadicRotateFirst"
+},
+{
+"addr": "0x00110880",
+"name": "PrimMonadicFormat"
+},
+{
+"addr": "0x0011098e",
+"name": "PrimMonadicIota"
+},
+{
+"addr": "0x00110ad6",
+"name": "PrimDomino_NA"
+},
+{
+"addr": "0x00110ae4",
+"name": "PrimRavel"
+},
+{
+"addr": "0x00110cb8",
+"name": "PrimReverse"
+},
+{
+"addr": "0x00110f80",
+"name": "PrimReverseFirst"
+},
+{
+"addr": "0x0011127c",
+"name": "BitmapFlipVertical"
+},
+{
+"addr": "0x001113c6",
+"name": "PrimExecute"
+},
+{
+"addr": "0x001114f8",
+"name": "PrimMonadicTranspose"
+},
+{
+"addr": "0x00111848",
+"name": "PrimDyadicTranspose"
+},
+{
+"addr": "0x001119e8",
+"name": "PrimToPicture"
+},
+{
+"addr": "0x0012003e",
+"name": "DyBinomialInt"
+},
+{
+"addr": "0x001201c2",
+"name": "FUN_001201c2"
+},
+{
+"addr": "0x001203b8",
+"name": "FUN_001203b8"
+},
+{
+"addr": "0x001204be",
+"name": "FUN_001204be"
+},
+{
+"addr": "0x00120a2c",
+"name": "DyLogarithm"
+},
+{
+"addr": "0x00121436",
+"name": "DyMaximum"
+},
+{
+"addr": "0x00121c72",
+"name": "DyMinimum"
+},
+{
+"addr": "0x001224ae",
+"name": "DyResidue"
+},
+{
+"addr": "0x001233be",
+"name": "DyPower"
+},
+{
+"addr": "0x00130000",
+"name": "MonMagnitude"
+},
+{
+"addr": "0x00130250",
+"name": "MonCeiling"
+},
+{
+"addr": "0x00130504",
+"name": "MonNaturalLog"
+},
+{
+"addr": "0x00130814",
+"name": "MonExponential"
+},
+{
+"addr": "0x00130b24",
+"name": "MonFactorial"
+},
+{
+"addr": "0x00130d9a",
+"name": "MonFloor"
+},
+{
+"addr": "0x00131050",
+"name": "MonConjugateIdentity"
+},
+{
+"addr": "0x001310e0",
+"name": "MonNegate"
+},
+{
+"addr": "0x00131450",
+"name": "MonPiTimes"
+},
+{
+"addr": "0x0013172c",
+"name": "MonReciprocal"
+},
+{
+"addr": "0x00131902",
+"name": "FUN_00131902"
+},
+{
+"addr": "0x0013198c",
+"name": "MonRoll"
+},
+{
+"addr": "0x00131aec",
+"name": "MonSignum"
+},
+{
+"addr": "0x00140000",
+"name": "ScalarAnd"
+},
+{
+"addr": "0x00140b90",
+"name": "ScalarLessEq"
+},
+{
+"addr": "0x001413ae",
+"name": "ScalarNand"
+},
+{
+"addr": "0x00141f88",
+"name": "ScalarNor"
+},
+{
+"addr": "0x00142b62",
+"name": "ScalarOr"
+},
+{
+"addr": "0x001436f2",
+"name": "PrimMonadicNot"
+},
+{
+"addr": "0x00150000",
+"name": "PrimIndex"
+},
+{
+"addr": "0x00150774",
+"name": "AssignName"
+},
+{
+"addr": "0x00150a56",
+"name": "AssignIndexed"
+},
+{
+"addr": "0x00151882",
+"name": "BuildIndexList"
+},
+{
+"addr": "0x00151a24",
+"name": "PrimBranch"
+},
+{
+"addr": "0x00151bda",
+"name": "NakedBranchUnwind"
+},
+{
+"addr": "0x00151cf4",
+"name": "FUN_00151cf4"
+},
+{
+"addr": "0x00151d02",
+"name": "FUN_00151d02"
+},
+{
+"addr": "0x00160b66",
+"name": "SysFX"
+},
+{
+"addr": "0x00160d2e",
+"name": "SysNC"
+},
+{
+"addr": "0x00160e66",
+"name": "SysEdit"
+},
+{
+"addr": "0x00160f62",
+"name": "SysDump_Stub"
+},
+{
+"addr": "0x00161146",
+"name": "SysDL"
+},
+{
+"addr": "0x001612ec",
+"name": "SysStop"
+},
+{
+"addr": "0x00161618",
+"name": "SysTrace"
+},
+{
+"addr": "0x00161944",
+"name": "SysLock"
+},
+{
+"addr": "0x00161a62",
+"name": "SysHide"
+},
+{
+"addr": "0x00161b80",
+"name": "SysEX"
+},
+{
+"addr": "0x00161cfc",
+"name": "SysCR"
+},
+{
+"addr": "0x00161f62",
+"name": "SysVR"
+},
+{
+"addr": "0x001621c4",
+"name": "SysNL"
+},
+{
+"addr": "0x0016263e",
+"name": "SysSVO_NA"
+},
+{
+"addr": "0x0016264e",
+"name": "SysSVC_NA"
+},
+{
+"addr": "0x0016265e",
+"name": "SysSVR_NA"
+},
+{
+"addr": "0x0016266e",
+"name": "SysSVQ_NA"
+},
+{
+"addr": "0x00170010",
+"name": "JT267"
+},
+{
+"addr": "0x0017012a",
+"name": "JT257"
+},
+{
+"addr": "0x00170206",
+"name": "JT279"
+},
+{
+"addr": "0x00170304",
+"name": "JT259"
+},
+{
+"addr": "0x001704ea",
+"name": "JT290"
+},
+{
+"addr": "0x001705a6",
+"name": "JT282"
+},
+{
+"addr": "0x00170602",
+"name": "JT256"
+},
+{
+"addr": "0x00170650",
+"name": "JT274"
+},
+{
+"addr": "0x00170698",
+"name": "JT287"
+},
+{
+"addr": "0x001706e0",
+"name": "JT278"
+},
+{
+"addr": "0x00170748",
+"name": "JT270"
+},
+{
+"addr": "0x001707ce",
+"name": "JT246"
+},
+{
+"addr": "0x0017089a",
+"name": "JT281"
+},
+{
+"addr": "0x001708e0",
+"name": "JT284"
+},
+{
+"addr": "0x001709ca",
+"name": "JT277"
+},
+{
+"addr": "0x00170a74",
+"name": "JT273"
+},
+{
+"addr": "0x00170d8e",
+"name": "JT264"
+},
+{
+"addr": "0x00171050",
+"name": "JT280"
+},
+{
+"addr": "0x00180000",
+"name": "OpenReferenceWindow"
+},
+{
+"addr": "0x00190000",
+"name": "OpScan"
+},
+{
+"addr": "0x0019035e",
+"name": "OpReduce"
+},
+{
+"addr": "0x0019065c",
+"name": "CopyScalarConvert"
+},
+{
+"addr": "0x001a0000",
+"name": "OpInnerProduct"
+},
+{
+"addr": "0x001a05e4",
+"name": "OpOuterProduct"
+},
+{
+"addr": "0x001b0000",
+"name": "ScalarKernelAdd"
+},
+{
+"addr": "0x001c0000",
+"name": "PrimDyadicTake"
+},
+{
+"addr": "0x001c072c",
+"name": "PrimDyadicDrop"
+},
+{
+"addr": "0x001d0000",
+"name": "ScalarKernelCircle"
+},
+{
+"addr": "0x001d0800",
+"name": "CircleFunctionEval"
+},
+{
+"addr": "0x001e0000",
+"name": "ScalarKernelDivide"
+},
+{
+"addr": "0x001f0000",
+"name": "ScalarKernelMultiply"
+},
+{
+"addr": "0x00200000",
+"name": "ScalarKernelSubtract"
+},
+{
+"addr": "0x00210000",
+"name": "DyEqual"
+},
+{
+"addr": "0x00210922",
+"name": "DyNotEqual"
+},
+{
+"addr": "0x00220000",
+"name": "ScalarKernelGreaterEq"
+},
+{
+"addr": "0x00230000",
+"name": "ScalarKernelGreater"
+},
+{
+"addr": "0x00240000",
+"name": "ScalarKernelLess"
+},
+{
+"addr": "0x00250000",
+"name": "PrimGradeDown"
+},
+{
+"addr": "0x00250360",
+"name": "PrimGradeUp"
+},
+{
+"addr": "0x00260000",
+"name": "PrimMembership"
+},
+{
+"addr": "0x00270000",
+"name": "PrimCompress"
+},
+{
+"addr": "0x002704ac",
+"name": "PrimExpand"
+},
+{
+"addr": "0x002708f0",
+"name": "StubNotAvailable"
+},
+{
+"addr": "0x00280024",
+"name": "CatenateAlongAxis"
+},
+{
+"addr": "0x00280c5c",
+"name": "CatenateBitMatrices"
+},
+{
+"addr": "0x00290000",
+"name": "PrimIndexOf"
+},
+{
+"addr": "0x002a0000",
+"name": "PrimReshape"
+},
+{
+"addr": "0x002a0472",
+"name": "PrimShape"
+},
+{
+"addr": "0x002b0000",
+"name": "NewWorkspace"
+},
+{
+"addr": "0x002c0000",
+"name": "MenuOpenWorkspace"
+},
+{
+"addr": "0x002c005e",
+"name": "WS_ReadRecord"
+},
+{
+"addr": "0x002c0158",
+"name": "WS_ReadValueTree"
+},
+{
+"addr": "0x002c0484",
+"name": "LoadWorkspaceFile"
+},
+{
+"addr": "0x002c0c5a",
+"name": "QuadLoadCommon"
+},
+{
+"addr": "0x002d04aa",
+"name": "DisplayValue"
+},
+{
+"addr": "0x002d129e",
+"name": "DisplayValueLine"
+},
+{
+"addr": "0x002d155e",
+"name": "DumpSymbolTable"
+},
+{
+"addr": "0x002e00fa",
+"name": "NetOpen"
+},
+{
+"addr": "0x002e038e",
+"name": "Quad_PORTS_Read"
+}
+]

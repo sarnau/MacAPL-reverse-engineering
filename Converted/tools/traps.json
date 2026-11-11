@@ -1,0 +1,3753 @@
+{
+"traps": {
+"A000": {
+"name": "PBOpenSync",
+"aliases": []
+},
+"A001": {
+"name": "PBCloseSync",
+"aliases": []
+},
+"A002": {
+"name": "PBReadSync",
+"aliases": []
+},
+"A003": {
+"name": "PBWriteSync",
+"aliases": []
+},
+"A004": {
+"name": "PBControlSync",
+"aliases": []
+},
+"A005": {
+"name": "PBStatusSync",
+"aliases": []
+},
+"A006": {
+"name": "PBKillIOSync",
+"aliases": []
+},
+"A007": {
+"name": "PBGetVInfoSync",
+"aliases": []
+},
+"A008": {
+"name": "PBCreateSync",
+"aliases": []
+},
+"A009": {
+"name": "PBDeleteSync",
+"aliases": []
+},
+"A00A": {
+"name": "PBOpenRFSync",
+"aliases": []
+},
+"A00B": {
+"name": "PBRenameSync",
+"aliases": []
+},
+"A00C": {
+"name": "PBGetFInfoSync",
+"aliases": []
+},
+"A00D": {
+"name": "PBSetFInfoSync",
+"aliases": []
+},
+"A00E": {
+"name": "PBUnmountVol",
+"aliases": []
+},
+"A00F": {
+"name": "PBMountVol",
+"aliases": []
+},
+"A010": {
+"name": "PBAllocateSync",
+"aliases": []
+},
+"A011": {
+"name": "PBGetEOFSync",
+"aliases": []
+},
+"A012": {
+"name": "PBSetEOFSync",
+"aliases": []
+},
+"A013": {
+"name": "PBFlushVolSync",
+"aliases": []
+},
+"A014": {
+"name": "PBGetVolSync",
+"aliases": []
+},
+"A015": {
+"name": "PBSetVolSync",
+"aliases": []
+},
+"A016": {
+"name": "FInitQueue",
+"aliases": []
+},
+"A017": {
+"name": "PBEject",
+"aliases": []
+},
+"A018": {
+"name": "PBGetFPosSync",
+"aliases": []
+},
+"A01B": {
+"name": "SetZone",
+"aliases": []
+},
+"A01C": {
+"name": "FreeMem",
+"aliases": []
+},
+"A01F": {
+"name": "DisposePtr",
+"aliases": []
+},
+"A020": {
+"name": "SetPtrSize",
+"aliases": []
+},
+"A021": {
+"name": "GetPtrSize",
+"aliases": []
+},
+"A023": {
+"name": "DisposeHandle",
+"aliases": []
+},
+"A024": {
+"name": "SetHandleSize",
+"aliases": []
+},
+"A025": {
+"name": "GetHandleSize",
+"aliases": []
+},
+"A027": {
+"name": "ReallocateHandle",
+"aliases": []
+},
+"A029": {
+"name": "HLock",
+"aliases": []
+},
+"A02A": {
+"name": "HUnlock",
+"aliases": []
+},
+"A02B": {
+"name": "EmptyHandle",
+"aliases": []
+},
+"A02C": {
+"name": "InitApplZone",
+"aliases": []
+},
+"A02D": {
+"name": "SetApplLimit",
+"aliases": []
+},
+"A02E": {
+"name": "BlockMove",
+"aliases": []
+},
+"A030": {
+"name": "OSEventAvail",
+"aliases": []
+},
+"A031": {
+"name": "GetOSEvent",
+"aliases": []
+},
+"A032": {
+"name": "FlushEvents",
+"aliases": []
+},
+"A033": {
+"name": "VInstall",
+"aliases": []
+},
+"A034": {
+"name": "VRemove",
+"aliases": []
+},
+"A035": {
+"name": "PBOffLine",
+"aliases": []
+},
+"A036": {
+"name": "MoreMasters",
+"aliases": []
+},
+"A038": {
+"name": "WriteParam",
+"aliases": []
+},
+"A039": {
+"name": "ReadDateTime",
+"aliases": []
+},
+"A03A": {
+"name": "SetDateTime",
+"aliases": []
+},
+"A03B": {
+"name": "Delay",
+"aliases": []
+},
+"A03F": {
+"name": "InitUtil",
+"aliases": []
+},
+"A040": {
+"name": "ReserveMem",
+"aliases": []
+},
+"A041": {
+"name": "PBSetFLockSync",
+"aliases": []
+},
+"A042": {
+"name": "PBRstFLockSync",
+"aliases": []
+},
+"A043": {
+"name": "PBSetFVersSync",
+"aliases": []
+},
+"A044": {
+"name": "PBSetFPosSync",
+"aliases": []
+},
+"A045": {
+"name": "PBFlushFileSync",
+"aliases": []
+},
+"A047": {
+"name": "SetTrapAddress",
+"aliases": []
+},
+"A049": {
+"name": "HPurge",
+"aliases": []
+},
+"A04A": {
+"name": "HNoPurge",
+"aliases": []
+},
+"A04B": {
+"name": "SetGrowZone",
+"aliases": []
+},
+"A04C": {
+"name": "CompactMem",
+"aliases": []
+},
+"A04D": {
+"name": "PurgeMem",
+"aliases": []
+},
+"A055": {
+"name": "StripAddress",
+"aliases": []
+},
+"A057": {
+"name": "SetApplBase",
+"aliases": []
+},
+"A058": {
+"name": "InsTime",
+"aliases": []
+},
+"A059": {
+"name": "RmvTime",
+"aliases": []
+},
+"A05A": {
+"name": "PrimeTime",
+"aliases": []
+},
+"A05D": {
+"name": "SwapMMUMode",
+"aliases": []
+},
+"A05E": {
+"name": "NMInstall",
+"aliases": []
+},
+"A05F": {
+"name": "NMRemove",
+"aliases": []
+},
+"A060": {
+"name": "FSDispatch",
+"aliases": []
+},
+"A061": {
+"name": "MaxBlock",
+"aliases": []
+},
+"A062": {
+"name": "PurgeSpace",
+"aliases": []
+},
+"A063": {
+"name": "MaxApplZone",
+"aliases": []
+},
+"A064": {
+"name": "MoveHHi",
+"aliases": []
+},
+"A065": {
+"name": "StackSpace",
+"aliases": []
+},
+"A067": {
+"name": "HSetRBit",
+"aliases": []
+},
+"A068": {
+"name": "HClrRBit",
+"aliases": []
+},
+"A069": {
+"name": "HGetState",
+"aliases": []
+},
+"A06A": {
+"name": "HSetState",
+"aliases": []
+},
+"A06F": {
+"name": "SlotVInstall",
+"aliases": []
+},
+"A070": {
+"name": "SlotVRemove",
+"aliases": []
+},
+"A077": {
+"name": "CountADBs",
+"aliases": []
+},
+"A078": {
+"name": "GetIndADB",
+"aliases": []
+},
+"A079": {
+"name": "GetADBInfo",
+"aliases": []
+},
+"A07A": {
+"name": "SetADBInfo",
+"aliases": []
+},
+"A07B": {
+"name": "ADBReInit",
+"aliases": []
+},
+"A090": {
+"name": "SysEnvirons",
+"aliases": []
+},
+"A0BD": {
+"name": "FlushCodeCache",
+"aliases": []
+},
+"A11A": {
+"name": "GetZone",
+"aliases": []
+},
+"A11D": {
+"name": "MaxMem",
+"aliases": []
+},
+"A11E": {
+"name": "NewPtr",
+"aliases": []
+},
+"A122": {
+"name": "NewHandle",
+"aliases": []
+},
+"A126": {
+"name": "HandleZone",
+"aliases": []
+},
+"A128": {
+"name": "RecoverHandle",
+"aliases": []
+},
+"A146": {
+"name": "GetTrapAddress",
+"aliases": []
+},
+"A148": {
+"name": "PtrZone",
+"aliases": []
+},
+"A166": {
+"name": "NewEmptyHandle",
+"aliases": []
+},
+"A198": {
+"name": "HWPriv",
+"aliases": []
+},
+"A200": {
+"name": "PBHOpenSync",
+"aliases": []
+},
+"A207": {
+"name": "PBHGetVInfoSync",
+"aliases": []
+},
+"A208": {
+"name": "PBHCreateSync",
+"aliases": []
+},
+"A209": {
+"name": "PBHDeleteSync",
+"aliases": []
+},
+"A20A": {
+"name": "PBHOpenRFSync",
+"aliases": []
+},
+"A20B": {
+"name": "PBHRenameSync",
+"aliases": []
+},
+"A20C": {
+"name": "PBHGetFInfoSync",
+"aliases": []
+},
+"A20D": {
+"name": "PBHSetFInfoSync",
+"aliases": []
+},
+"A214": {
+"name": "PBHGetVolSync",
+"aliases": []
+},
+"A215": {
+"name": "PBHSetVolSync",
+"aliases": []
+},
+"A22E": {
+"name": "BlockMoveData",
+"aliases": []
+},
+"A241": {
+"name": "PBHSetFLockSync",
+"aliases": []
+},
+"A242": {
+"name": "PBHRstFLockSync",
+"aliases": []
+},
+"A247": {
+"name": "SetOSTrapAddress",
+"aliases": []
+},
+"A31E": {
+"name": "NewPtrClear",
+"aliases": []
+},
+"A322": {
+"name": "NewHandleClear",
+"aliases": []
+},
+"A346": {
+"name": "GetOSTrapAddress",
+"aliases": []
+},
+"A400": {
+"name": "PBOpenAsync",
+"aliases": []
+},
+"A401": {
+"name": "PBCloseAsync",
+"aliases": []
+},
+"A402": {
+"name": "PBReadAsync",
+"aliases": []
+},
+"A403": {
+"name": "PBWriteAsync",
+"aliases": []
+},
+"A404": {
+"name": "PBControlAsync",
+"aliases": []
+},
+"A405": {
+"name": "PBStatusAsync",
+"aliases": []
+},
+"A406": {
+"name": "PBKillIOAsync",
+"aliases": []
+},
+"A407": {
+"name": "PBGetVInfoAsync",
+"aliases": []
+},
+"A408": {
+"name": "PBCreateAsync",
+"aliases": []
+},
+"A409": {
+"name": "PBDeleteAsync",
+"aliases": []
+},
+"A40A": {
+"name": "PBOpenRFAsync",
+"aliases": []
+},
+"A40B": {
+"name": "PBRenameAsync",
+"aliases": []
+},
+"A40C": {
+"name": "PBGetFInfoAsync",
+"aliases": []
+},
+"A40D": {
+"name": "PBSetFInfoAsync",
+"aliases": []
+},
+"A410": {
+"name": "PBAllocateAsync",
+"aliases": []
+},
+"A411": {
+"name": "PBGetEOFAsync",
+"aliases": []
+},
+"A412": {
+"name": "PBSetEOFAsync",
+"aliases": []
+},
+"A413": {
+"name": "PBFlushVolAsync",
+"aliases": []
+},
+"A414": {
+"name": "PBGetVolAsync",
+"aliases": []
+},
+"A415": {
+"name": "PBSetVolAsync",
+"aliases": []
+},
+"A418": {
+"name": "PBGetFPosAsync",
+"aliases": []
+},
+"A41C": {
+"name": "FreeMemSys",
+"aliases": []
+},
+"A440": {
+"name": "ReserveMemSys",
+"aliases": []
+},
+"A441": {
+"name": "PBSetFLockAsync",
+"aliases": []
+},
+"A442": {
+"name": "PBRstFLockAsync",
+"aliases": []
+},
+"A443": {
+"name": "PBSetFVersAsync",
+"aliases": []
+},
+"A444": {
+"name": "PBSetFPosAsync",
+"aliases": []
+},
+"A445": {
+"name": "PBFlushFileAsync",
+"aliases": []
+},
+"A44C": {
+"name": "CompactMemSys",
+"aliases": []
+},
+"A44D": {
+"name": "PurgeMemSys",
+"aliases": []
+},
+"A458": {
+"name": "InsXTime",
+"aliases": []
+},
+"A461": {
+"name": "MaxBlockSys",
+"aliases": []
+},
+"A462": {
+"name": "PurgeSpaceSys",
+"aliases": []
+},
+"A51D": {
+"name": "MaxMemSys",
+"aliases": []
+},
+"A51E": {
+"name": "NewPtrSys",
+"aliases": []
+},
+"A522": {
+"name": "NewHandleSys",
+"aliases": []
+},
+"A528": {
+"name": "RecoverHandleSys",
+"aliases": []
+},
+"A566": {
+"name": "NewEmptyHandleSys",
+"aliases": []
+},
+"A600": {
+"name": "PBHOpenAsync",
+"aliases": []
+},
+"A607": {
+"name": "PBHGetVInfoAsync",
+"aliases": []
+},
+"A608": {
+"name": "PBHCreateAsync",
+"aliases": []
+},
+"A609": {
+"name": "PBHDeleteAsync",
+"aliases": []
+},
+"A60A": {
+"name": "PBHOpenRFAsync",
+"aliases": []
+},
+"A60B": {
+"name": "PBHRenameAsync",
+"aliases": []
+},
+"A60C": {
+"name": "PBHGetFInfoAsync",
+"aliases": []
+},
+"A60D": {
+"name": "PBHSetFInfoAsync",
+"aliases": []
+},
+"A614": {
+"name": "PBHGetVolAsync",
+"aliases": []
+},
+"A615": {
+"name": "PBHSetVolAsync",
+"aliases": []
+},
+"A641": {
+"name": "PBHSetFLockAsync",
+"aliases": []
+},
+"A642": {
+"name": "PBHRstFLockAsync",
+"aliases": []
+},
+"A647": {
+"name": "SetToolTrapAddress",
+"aliases": []
+},
+"A71E": {
+"name": "NewPtrSysClear",
+"aliases": []
+},
+"A722": {
+"name": "NewHandleSysClear",
+"aliases": []
+},
+"A746": {
+"name": "GetToolTrapAddress",
+"aliases": []
+},
+"A800": {
+"name": "SoundDispatch",
+"aliases": []
+},
+"A801": {
+"name": "SndDisposeChannel",
+"aliases": []
+},
+"A802": {
+"name": "SndAddModifier",
+"aliases": []
+},
+"A803": {
+"name": "SndDoCommand",
+"aliases": []
+},
+"A804": {
+"name": "SndDoImmediate",
+"aliases": []
+},
+"A805": {
+"name": "SndPlay",
+"aliases": []
+},
+"A806": {
+"name": "SndControl",
+"aliases": []
+},
+"A807": {
+"name": "SndNewChannel",
+"aliases": []
+},
+"A808": {
+"name": "InitProcMenu",
+"aliases": []
+},
+"A809": {
+"name": "GetControlVariant",
+"aliases": []
+},
+"A80A": {
+"name": "GetWVariant",
+"aliases": []
+},
+"A80B": {
+"name": "PopUpMenuSelect",
+"aliases": []
+},
+"A80C": {
+"name": "RGetResource",
+"aliases": []
+},
+"A80D": {
+"name": "Count1Resources",
+"aliases": []
+},
+"A80E": {
+"name": "Get1IndResource",
+"aliases": []
+},
+"A80F": {
+"name": "Get1IndType",
+"aliases": []
+},
+"A810": {
+"name": "Unique1ID",
+"aliases": []
+},
+"A811": {
+"name": "TESelView",
+"aliases": []
+},
+"A812": {
+"name": "TEPinScroll",
+"aliases": []
+},
+"A813": {
+"name": "TEAutoView",
+"aliases": []
+},
+"A814": {
+"name": "SetFractEnable",
+"aliases": []
+},
+"A816": {
+"name": "Pack8",
+"aliases": []
+},
+"A817": {
+"name": "CopyMask",
+"aliases": []
+},
+"A818": {
+"name": "FixATan2",
+"aliases": []
+},
+"A81A": {
+"name": "HOpenResFile",
+"aliases": []
+},
+"A81B": {
+"name": "HCreateResFile",
+"aliases": []
+},
+"A81C": {
+"name": "Count1Types",
+"aliases": []
+},
+"A81D": {
+"name": "InvalMenuBar",
+"aliases": []
+},
+"A81F": {
+"name": "Get1Resource",
+"aliases": []
+},
+"A820": {
+"name": "Get1NamedResource",
+"aliases": []
+},
+"A821": {
+"name": "GetMaxResourceSize",
+"aliases": []
+},
+"A822": {
+"name": "ResourceDispatch",
+"aliases": []
+},
+"A823": {
+"name": "AliasDispatch",
+"aliases": []
+},
+"A826": {
+"name": "InsertMenuItem",
+"aliases": []
+},
+"A827": {
+"name": "HideDialogItem",
+"aliases": []
+},
+"A828": {
+"name": "ShowDialogItem",
+"aliases": []
+},
+"A82D": {
+"name": "Pack11",
+"aliases": []
+},
+"A82E": {
+"name": "Pack12",
+"aliases": []
+},
+"A830": {
+"name": "Pack14",
+"aliases": []
+},
+"A831": {
+"name": "Pack15",
+"aliases": []
+},
+"A834": {
+"name": "SetFScaleDisable",
+"aliases": []
+},
+"A835": {
+"name": "FontMetrics",
+"aliases": []
+},
+"A836": {
+"name": "GetMaskTable",
+"aliases": []
+},
+"A837": {
+"name": "MeasureText",
+"aliases": []
+},
+"A838": {
+"name": "CalcMask",
+"aliases": []
+},
+"A839": {
+"name": "SeedFill",
+"aliases": []
+},
+"A83A": {
+"name": "ZoomWindow",
+"aliases": []
+},
+"A83B": {
+"name": "TrackBox",
+"aliases": []
+},
+"A83C": {
+"name": "TEGetOffset",
+"aliases": []
+},
+"A83D": {
+"name": "TEDispatch",
+"aliases": []
+},
+"A83E": {
+"name": "TEStyleNew",
+"aliases": []
+},
+"A83F": {
+"name": "Long2Fix",
+"aliases": []
+},
+"A840": {
+"name": "Fix2Long",
+"aliases": []
+},
+"A841": {
+"name": "Fix2Frac",
+"aliases": []
+},
+"A842": {
+"name": "Frac2Fix",
+"aliases": []
+},
+"A847": {
+"name": "FracCos",
+"aliases": []
+},
+"A848": {
+"name": "FracSin",
+"aliases": []
+},
+"A849": {
+"name": "FracSqrt",
+"aliases": []
+},
+"A84A": {
+"name": "FracMul",
+"aliases": []
+},
+"A84B": {
+"name": "FracDiv",
+"aliases": []
+},
+"A84D": {
+"name": "FixDiv",
+"aliases": []
+},
+"A84E": {
+"name": "GetItemCmd",
+"aliases": []
+},
+"A84F": {
+"name": "SetItemCmd",
+"aliases": []
+},
+"A850": {
+"name": "InitCursor",
+"aliases": []
+},
+"A851": {
+"name": "SetCursor",
+"aliases": []
+},
+"A852": {
+"name": "HideCursor",
+"aliases": []
+},
+"A853": {
+"name": "ShowCursor",
+"aliases": []
+},
+"A854": {
+"name": "FontDispatch",
+"aliases": []
+},
+"A855": {
+"name": "ShieldCursor",
+"aliases": []
+},
+"A856": {
+"name": "ObscureCursor",
+"aliases": []
+},
+"A858": {
+"name": "BitAnd",
+"aliases": []
+},
+"A859": {
+"name": "BitXor",
+"aliases": []
+},
+"A85A": {
+"name": "BitNot",
+"aliases": []
+},
+"A85B": {
+"name": "BitOr",
+"aliases": []
+},
+"A85C": {
+"name": "BitShift",
+"aliases": []
+},
+"A85D": {
+"name": "BitTst",
+"aliases": []
+},
+"A85E": {
+"name": "BitSet",
+"aliases": []
+},
+"A85F": {
+"name": "BitClr",
+"aliases": []
+},
+"A860": {
+"name": "WaitNextEvent",
+"aliases": []
+},
+"A861": {
+"name": "Random",
+"aliases": []
+},
+"A862": {
+"name": "ForeColor",
+"aliases": []
+},
+"A863": {
+"name": "BackColor",
+"aliases": []
+},
+"A864": {
+"name": "ColorBit",
+"aliases": []
+},
+"A865": {
+"name": "GetPixel",
+"aliases": []
+},
+"A866": {
+"name": "StuffHex",
+"aliases": []
+},
+"A867": {
+"name": "LongMul",
+"aliases": []
+},
+"A868": {
+"name": "FixMul",
+"aliases": []
+},
+"A869": {
+"name": "FixRatio",
+"aliases": []
+},
+"A86A": {
+"name": "HiWord",
+"aliases": []
+},
+"A86B": {
+"name": "LoWord",
+"aliases": []
+},
+"A86C": {
+"name": "FixRound",
+"aliases": []
+},
+"A86D": {
+"name": "InitPort",
+"aliases": []
+},
+"A86E": {
+"name": "InitGraf",
+"aliases": []
+},
+"A86F": {
+"name": "OpenPort",
+"aliases": []
+},
+"A870": {
+"name": "LocalToGlobal",
+"aliases": []
+},
+"A871": {
+"name": "GlobalToLocal",
+"aliases": []
+},
+"A872": {
+"name": "GrafDevice",
+"aliases": []
+},
+"A873": {
+"name": "SetPort",
+"aliases": []
+},
+"A874": {
+"name": "GetPort",
+"aliases": []
+},
+"A875": {
+"name": "SetPortBits",
+"aliases": []
+},
+"A876": {
+"name": "PortSize",
+"aliases": []
+},
+"A877": {
+"name": "MovePortTo",
+"aliases": []
+},
+"A878": {
+"name": "SetOrigin",
+"aliases": []
+},
+"A879": {
+"name": "SetClip",
+"aliases": []
+},
+"A87A": {
+"name": "GetClip",
+"aliases": []
+},
+"A87B": {
+"name": "ClipRect",
+"aliases": []
+},
+"A87C": {
+"name": "BackPat",
+"aliases": []
+},
+"A87D": {
+"name": "ClosePort",
+"aliases": []
+},
+"A87E": {
+"name": "AddPt",
+"aliases": []
+},
+"A87F": {
+"name": "SubPt",
+"aliases": []
+},
+"A880": {
+"name": "SetPt",
+"aliases": []
+},
+"A881": {
+"name": "EqualPt",
+"aliases": []
+},
+"A882": {
+"name": "StdText",
+"aliases": []
+},
+"A883": {
+"name": "DrawChar",
+"aliases": []
+},
+"A884": {
+"name": "DrawString",
+"aliases": []
+},
+"A885": {
+"name": "DrawText",
+"aliases": []
+},
+"A886": {
+"name": "TextWidth",
+"aliases": []
+},
+"A887": {
+"name": "TextFont",
+"aliases": []
+},
+"A888": {
+"name": "TextFace",
+"aliases": []
+},
+"A889": {
+"name": "TextMode",
+"aliases": []
+},
+"A88A": {
+"name": "TextSize",
+"aliases": []
+},
+"A88B": {
+"name": "GetFontInfo",
+"aliases": []
+},
+"A88C": {
+"name": "StringWidth",
+"aliases": []
+},
+"A88D": {
+"name": "CharWidth",
+"aliases": []
+},
+"A88E": {
+"name": "SpaceExtra",
+"aliases": []
+},
+"A88F": {
+"name": "OSDispatch",
+"aliases": []
+},
+"A890": {
+"name": "StdLine",
+"aliases": []
+},
+"A891": {
+"name": "LineTo",
+"aliases": []
+},
+"A892": {
+"name": "Line",
+"aliases": []
+},
+"A893": {
+"name": "MoveTo",
+"aliases": []
+},
+"A894": {
+"name": "Move",
+"aliases": []
+},
+"A895": {
+"name": "ShutDown",
+"aliases": []
+},
+"A896": {
+"name": "HidePen",
+"aliases": []
+},
+"A897": {
+"name": "ShowPen",
+"aliases": []
+},
+"A898": {
+"name": "GetPenState",
+"aliases": []
+},
+"A899": {
+"name": "SetPenState",
+"aliases": []
+},
+"A89A": {
+"name": "GetPen",
+"aliases": []
+},
+"A89B": {
+"name": "PenSize",
+"aliases": []
+},
+"A89C": {
+"name": "PenMode",
+"aliases": []
+},
+"A89D": {
+"name": "PenPat",
+"aliases": []
+},
+"A89E": {
+"name": "PenNormal",
+"aliases": []
+},
+"A8A0": {
+"name": "StdRect",
+"aliases": []
+},
+"A8A1": {
+"name": "FrameRect",
+"aliases": []
+},
+"A8A2": {
+"name": "PaintRect",
+"aliases": []
+},
+"A8A3": {
+"name": "EraseRect",
+"aliases": []
+},
+"A8A4": {
+"name": "InvertRect",
+"aliases": []
+},
+"A8A5": {
+"name": "FillRect",
+"aliases": []
+},
+"A8A6": {
+"name": "EqualRect",
+"aliases": []
+},
+"A8A7": {
+"name": "SetRect",
+"aliases": []
+},
+"A8A8": {
+"name": "OffsetRect",
+"aliases": []
+},
+"A8A9": {
+"name": "InsetRect",
+"aliases": []
+},
+"A8AA": {
+"name": "SectRect",
+"aliases": []
+},
+"A8AB": {
+"name": "UnionRect",
+"aliases": []
+},
+"A8AC": {
+"name": "Pt2Rect",
+"aliases": []
+},
+"A8AD": {
+"name": "PtInRect",
+"aliases": []
+},
+"A8AE": {
+"name": "EmptyRect",
+"aliases": []
+},
+"A8AF": {
+"name": "StdRRect",
+"aliases": []
+},
+"A8B0": {
+"name": "FrameRoundRect",
+"aliases": []
+},
+"A8B1": {
+"name": "PaintRoundRect",
+"aliases": []
+},
+"A8B2": {
+"name": "EraseRoundRect",
+"aliases": []
+},
+"A8B3": {
+"name": "InvertRoundRect",
+"aliases": []
+},
+"A8B4": {
+"name": "FillRoundRect",
+"aliases": []
+},
+"A8B5": {
+"name": "ScriptUtil",
+"aliases": []
+},
+"A8B6": {
+"name": "StdOval",
+"aliases": []
+},
+"A8B7": {
+"name": "FrameOval",
+"aliases": []
+},
+"A8B8": {
+"name": "PaintOval",
+"aliases": []
+},
+"A8B9": {
+"name": "EraseOval",
+"aliases": []
+},
+"A8BA": {
+"name": "InvertOval",
+"aliases": []
+},
+"A8BB": {
+"name": "FillOval",
+"aliases": []
+},
+"A8BC": {
+"name": "SlopeFromAngle",
+"aliases": []
+},
+"A8BD": {
+"name": "StdArc",
+"aliases": []
+},
+"A8BE": {
+"name": "FrameArc",
+"aliases": []
+},
+"A8BF": {
+"name": "PaintArc",
+"aliases": []
+},
+"A8C0": {
+"name": "EraseArc",
+"aliases": []
+},
+"A8C1": {
+"name": "InvertArc",
+"aliases": []
+},
+"A8C2": {
+"name": "FillArc",
+"aliases": []
+},
+"A8C3": {
+"name": "PtToAngle",
+"aliases": []
+},
+"A8C4": {
+"name": "AngleFromSlope",
+"aliases": []
+},
+"A8C5": {
+"name": "StdPoly",
+"aliases": []
+},
+"A8C6": {
+"name": "FramePoly",
+"aliases": []
+},
+"A8C7": {
+"name": "PaintPoly",
+"aliases": []
+},
+"A8C8": {
+"name": "ErasePoly",
+"aliases": []
+},
+"A8C9": {
+"name": "InvertPoly",
+"aliases": []
+},
+"A8CA": {
+"name": "FillPoly",
+"aliases": []
+},
+"A8CB": {
+"name": "OpenPoly",
+"aliases": []
+},
+"A8CC": {
+"name": "ClosePoly",
+"aliases": []
+},
+"A8CD": {
+"name": "KillPoly",
+"aliases": []
+},
+"A8CE": {
+"name": "OffsetPoly",
+"aliases": []
+},
+"A8CF": {
+"name": "PackBits",
+"aliases": []
+},
+"A8D0": {
+"name": "UnpackBits",
+"aliases": []
+},
+"A8D1": {
+"name": "StdRgn",
+"aliases": []
+},
+"A8D2": {
+"name": "FrameRgn",
+"aliases": []
+},
+"A8D3": {
+"name": "PaintRgn",
+"aliases": []
+},
+"A8D4": {
+"name": "EraseRgn",
+"aliases": []
+},
+"A8D5": {
+"name": "InvertRgn",
+"aliases": []
+},
+"A8D6": {
+"name": "FillRgn",
+"aliases": []
+},
+"A8D7": {
+"name": "BitMapToRegion",
+"aliases": []
+},
+"A8D8": {
+"name": "NewRgn",
+"aliases": []
+},
+"A8D9": {
+"name": "DisposeRgn",
+"aliases": []
+},
+"A8DA": {
+"name": "OpenRgn",
+"aliases": []
+},
+"A8DB": {
+"name": "CloseRgn",
+"aliases": []
+},
+"A8DC": {
+"name": "CopyRgn",
+"aliases": []
+},
+"A8DD": {
+"name": "SetEmptyRgn",
+"aliases": []
+},
+"A8DE": {
+"name": "SetRectRgn",
+"aliases": []
+},
+"A8DF": {
+"name": "RectRgn",
+"aliases": []
+},
+"A8E0": {
+"name": "OffsetRgn",
+"aliases": []
+},
+"A8E1": {
+"name": "InsetRgn",
+"aliases": []
+},
+"A8E2": {
+"name": "EmptyRgn",
+"aliases": []
+},
+"A8E3": {
+"name": "EqualRgn",
+"aliases": []
+},
+"A8E4": {
+"name": "SectRgn",
+"aliases": []
+},
+"A8E5": {
+"name": "UnionRgn",
+"aliases": []
+},
+"A8E6": {
+"name": "DiffRgn",
+"aliases": []
+},
+"A8E7": {
+"name": "XorRgn",
+"aliases": []
+},
+"A8E8": {
+"name": "PtInRgn",
+"aliases": []
+},
+"A8E9": {
+"name": "RectInRgn",
+"aliases": []
+},
+"A8EA": {
+"name": "SetStdProcs",
+"aliases": []
+},
+"A8EB": {
+"name": "StdBits",
+"aliases": []
+},
+"A8EC": {
+"name": "CopyBits",
+"aliases": []
+},
+"A8ED": {
+"name": "StdTxMeas",
+"aliases": []
+},
+"A8EE": {
+"name": "StdGetPic",
+"aliases": []
+},
+"A8EF": {
+"name": "ScrollRect",
+"aliases": []
+},
+"A8F0": {
+"name": "StdPutPic",
+"aliases": []
+},
+"A8F1": {
+"name": "StdComment",
+"aliases": []
+},
+"A8F2": {
+"name": "PicComment",
+"aliases": []
+},
+"A8F3": {
+"name": "OpenPicture",
+"aliases": []
+},
+"A8F4": {
+"name": "ClosePicture",
+"aliases": []
+},
+"A8F5": {
+"name": "KillPicture",
+"aliases": []
+},
+"A8F6": {
+"name": "DrawPicture",
+"aliases": []
+},
+"A8F8": {
+"name": "ScalePt",
+"aliases": []
+},
+"A8F9": {
+"name": "MapPt",
+"aliases": []
+},
+"A8FA": {
+"name": "MapRect",
+"aliases": []
+},
+"A8FB": {
+"name": "MapRgn",
+"aliases": []
+},
+"A8FC": {
+"name": "MapPoly",
+"aliases": []
+},
+"A8FD": {
+"name": "PrGlue",
+"aliases": []
+},
+"A8FE": {
+"name": "InitFonts",
+"aliases": []
+},
+"A8FF": {
+"name": "GetFontName",
+"aliases": []
+},
+"A900": {
+"name": "GetFNum",
+"aliases": []
+},
+"A901": {
+"name": "FMSwapFont",
+"aliases": []
+},
+"A902": {
+"name": "RealFont",
+"aliases": []
+},
+"A903": {
+"name": "SetFontLock",
+"aliases": []
+},
+"A904": {
+"name": "DrawGrowIcon",
+"aliases": []
+},
+"A905": {
+"name": "DragGrayRgn",
+"aliases": []
+},
+"A906": {
+"name": "NewString",
+"aliases": []
+},
+"A907": {
+"name": "SetString",
+"aliases": []
+},
+"A908": {
+"name": "ShowHide",
+"aliases": []
+},
+"A909": {
+"name": "CalcVis",
+"aliases": []
+},
+"A90A": {
+"name": "CalcVisBehind",
+"aliases": []
+},
+"A90B": {
+"name": "ClipAbove",
+"aliases": []
+},
+"A90C": {
+"name": "PaintOne",
+"aliases": []
+},
+"A90D": {
+"name": "PaintBehind",
+"aliases": []
+},
+"A90E": {
+"name": "SaveOld",
+"aliases": []
+},
+"A90F": {
+"name": "DrawNew",
+"aliases": []
+},
+"A910": {
+"name": "GetWMgrPort",
+"aliases": []
+},
+"A911": {
+"name": "CheckUpdate",
+"aliases": []
+},
+"A912": {
+"name": "InitWindows",
+"aliases": []
+},
+"A913": {
+"name": "NewWindow",
+"aliases": []
+},
+"A914": {
+"name": "DisposeWindow",
+"aliases": []
+},
+"A915": {
+"name": "ShowWindow",
+"aliases": []
+},
+"A916": {
+"name": "HideWindow",
+"aliases": []
+},
+"A917": {
+"name": "GetWRefCon",
+"aliases": []
+},
+"A918": {
+"name": "SetWRefCon",
+"aliases": []
+},
+"A919": {
+"name": "GetWTitle",
+"aliases": []
+},
+"A91A": {
+"name": "SetWTitle",
+"aliases": []
+},
+"A91B": {
+"name": "MoveWindow",
+"aliases": []
+},
+"A91C": {
+"name": "HiliteWindow",
+"aliases": []
+},
+"A91D": {
+"name": "SizeWindow",
+"aliases": []
+},
+"A91E": {
+"name": "TrackGoAway",
+"aliases": []
+},
+"A91F": {
+"name": "SelectWindow",
+"aliases": []
+},
+"A920": {
+"name": "BringToFront",
+"aliases": []
+},
+"A921": {
+"name": "SendBehind",
+"aliases": []
+},
+"A922": {
+"name": "BeginUpdate",
+"aliases": []
+},
+"A923": {
+"name": "EndUpdate",
+"aliases": []
+},
+"A924": {
+"name": "FrontWindow",
+"aliases": []
+},
+"A925": {
+"name": "DragWindow",
+"aliases": []
+},
+"A926": {
+"name": "DragTheRgn",
+"aliases": []
+},
+"A927": {
+"name": "InvalRgn",
+"aliases": []
+},
+"A928": {
+"name": "InvalRect",
+"aliases": []
+},
+"A929": {
+"name": "ValidRgn",
+"aliases": []
+},
+"A92A": {
+"name": "ValidRect",
+"aliases": []
+},
+"A92B": {
+"name": "GrowWindow",
+"aliases": []
+},
+"A92C": {
+"name": "FindWindow",
+"aliases": []
+},
+"A92D": {
+"name": "CloseWindow",
+"aliases": []
+},
+"A92E": {
+"name": "SetWindowPic",
+"aliases": []
+},
+"A92F": {
+"name": "GetWindowPic",
+"aliases": []
+},
+"A930": {
+"name": "InitMenus",
+"aliases": []
+},
+"A931": {
+"name": "NewMenu",
+"aliases": []
+},
+"A932": {
+"name": "DisposeMenu",
+"aliases": []
+},
+"A933": {
+"name": "AppendMenu",
+"aliases": []
+},
+"A934": {
+"name": "ClearMenuBar",
+"aliases": []
+},
+"A935": {
+"name": "InsertMenu",
+"aliases": []
+},
+"A936": {
+"name": "DeleteMenu",
+"aliases": []
+},
+"A937": {
+"name": "DrawMenuBar",
+"aliases": []
+},
+"A938": {
+"name": "HiliteMenu",
+"aliases": []
+},
+"A939": {
+"name": "EnableItem",
+"aliases": []
+},
+"A93A": {
+"name": "DisableItem",
+"aliases": []
+},
+"A93B": {
+"name": "GetMenuBar",
+"aliases": []
+},
+"A93C": {
+"name": "SetMenuBar",
+"aliases": []
+},
+"A93D": {
+"name": "MenuSelect",
+"aliases": []
+},
+"A93E": {
+"name": "MenuKey",
+"aliases": []
+},
+"A93F": {
+"name": "GetItemIcon",
+"aliases": []
+},
+"A940": {
+"name": "SetItemIcon",
+"aliases": []
+},
+"A941": {
+"name": "GetItemStyle",
+"aliases": []
+},
+"A942": {
+"name": "SetItemStyle",
+"aliases": []
+},
+"A943": {
+"name": "GetItemMark",
+"aliases": []
+},
+"A944": {
+"name": "SetItemMark",
+"aliases": []
+},
+"A945": {
+"name": "CheckItem",
+"aliases": []
+},
+"A946": {
+"name": "GetMenuItemText",
+"aliases": []
+},
+"A947": {
+"name": "SetMenuItemText",
+"aliases": []
+},
+"A948": {
+"name": "CalcMenuSize",
+"aliases": []
+},
+"A949": {
+"name": "GetMenuHandle",
+"aliases": []
+},
+"A94A": {
+"name": "SetMenuFlash",
+"aliases": []
+},
+"A94B": {
+"name": "PlotIcon",
+"aliases": []
+},
+"A94C": {
+"name": "FlashMenuBar",
+"aliases": []
+},
+"A94D": {
+"name": "AppendResMenu",
+"aliases": []
+},
+"A94E": {
+"name": "PinRect",
+"aliases": []
+},
+"A94F": {
+"name": "DeltaPoint",
+"aliases": []
+},
+"A950": {
+"name": "CountMItems",
+"aliases": []
+},
+"A951": {
+"name": "InsertResMenu",
+"aliases": []
+},
+"A952": {
+"name": "DeleteMenuItem",
+"aliases": []
+},
+"A953": {
+"name": "UpdateControls",
+"aliases": []
+},
+"A954": {
+"name": "NewControl",
+"aliases": []
+},
+"A955": {
+"name": "DisposeControl",
+"aliases": []
+},
+"A956": {
+"name": "KillControls",
+"aliases": []
+},
+"A957": {
+"name": "ShowControl",
+"aliases": []
+},
+"A958": {
+"name": "HideControl",
+"aliases": []
+},
+"A959": {
+"name": "MoveControl",
+"aliases": []
+},
+"A95A": {
+"name": "GetControlReference",
+"aliases": []
+},
+"A95B": {
+"name": "SetControlReference",
+"aliases": []
+},
+"A95C": {
+"name": "SizeControl",
+"aliases": []
+},
+"A95D": {
+"name": "HiliteControl",
+"aliases": []
+},
+"A95E": {
+"name": "GetControlTitle",
+"aliases": []
+},
+"A95F": {
+"name": "SetControlTitle",
+"aliases": []
+},
+"A960": {
+"name": "GetControlValue",
+"aliases": []
+},
+"A961": {
+"name": "GetControlMinimum",
+"aliases": []
+},
+"A962": {
+"name": "GetControlMaximum",
+"aliases": []
+},
+"A963": {
+"name": "SetControlValue",
+"aliases": []
+},
+"A964": {
+"name": "SetControlMinimum",
+"aliases": []
+},
+"A965": {
+"name": "SetControlMaximum",
+"aliases": []
+},
+"A966": {
+"name": "TestControl",
+"aliases": []
+},
+"A967": {
+"name": "DragControl",
+"aliases": []
+},
+"A968": {
+"name": "TrackControl",
+"aliases": []
+},
+"A969": {
+"name": "DrawControls",
+"aliases": []
+},
+"A96A": {
+"name": "GetControlAction",
+"aliases": []
+},
+"A96B": {
+"name": "SetControlAction",
+"aliases": []
+},
+"A96C": {
+"name": "FindControl",
+"aliases": []
+},
+"A96D": {
+"name": "Draw1Control",
+"aliases": []
+},
+"A96E": {
+"name": "Dequeue",
+"aliases": []
+},
+"A96F": {
+"name": "Enqueue",
+"aliases": []
+},
+"A970": {
+"name": "GetNextEvent",
+"aliases": []
+},
+"A971": {
+"name": "EventAvail",
+"aliases": []
+},
+"A972": {
+"name": "GetMouse",
+"aliases": []
+},
+"A973": {
+"name": "StillDown",
+"aliases": []
+},
+"A974": {
+"name": "Button",
+"aliases": []
+},
+"A975": {
+"name": "TickCount",
+"aliases": []
+},
+"A976": {
+"name": "GetKeys",
+"aliases": []
+},
+"A977": {
+"name": "WaitMouseUp",
+"aliases": []
+},
+"A978": {
+"name": "UpdateDialog",
+"aliases": []
+},
+"A979": {
+"name": "CouldDialog",
+"aliases": []
+},
+"A97A": {
+"name": "FreeDialog",
+"aliases": []
+},
+"A97B": {
+"name": "InitDialogs",
+"aliases": []
+},
+"A97C": {
+"name": "GetNewDialog",
+"aliases": []
+},
+"A97D": {
+"name": "NewDialog",
+"aliases": []
+},
+"A97E": {
+"name": "SelectDialogItemText",
+"aliases": []
+},
+"A97F": {
+"name": "IsDialogEvent",
+"aliases": []
+},
+"A980": {
+"name": "DialogSelect",
+"aliases": []
+},
+"A981": {
+"name": "DrawDialog",
+"aliases": []
+},
+"A982": {
+"name": "CloseDialog",
+"aliases": []
+},
+"A983": {
+"name": "DisposeDialog",
+"aliases": []
+},
+"A984": {
+"name": "FindDialogItem",
+"aliases": []
+},
+"A985": {
+"name": "Alert",
+"aliases": []
+},
+"A986": {
+"name": "StopAlert",
+"aliases": []
+},
+"A987": {
+"name": "NoteAlert",
+"aliases": []
+},
+"A988": {
+"name": "CautionAlert",
+"aliases": []
+},
+"A989": {
+"name": "CouldAlert",
+"aliases": []
+},
+"A98A": {
+"name": "FreeAlert",
+"aliases": []
+},
+"A98B": {
+"name": "ParamText",
+"aliases": []
+},
+"A98C": {
+"name": "ErrorSound",
+"aliases": []
+},
+"A98D": {
+"name": "GetDialogItem",
+"aliases": []
+},
+"A98E": {
+"name": "SetDialogItem",
+"aliases": []
+},
+"A98F": {
+"name": "SetDialogItemText",
+"aliases": []
+},
+"A990": {
+"name": "GetDialogItemText",
+"aliases": []
+},
+"A991": {
+"name": "ModalDialog",
+"aliases": []
+},
+"A992": {
+"name": "DetachResource",
+"aliases": []
+},
+"A993": {
+"name": "SetResPurge",
+"aliases": []
+},
+"A994": {
+"name": "CurResFile",
+"aliases": []
+},
+"A995": {
+"name": "InitResources",
+"aliases": []
+},
+"A996": {
+"name": "RsrcZoneInit",
+"aliases": []
+},
+"A997": {
+"name": "OpenResFile",
+"aliases": []
+},
+"A998": {
+"name": "UseResFile",
+"aliases": []
+},
+"A999": {
+"name": "UpdateResFile",
+"aliases": []
+},
+"A99A": {
+"name": "CloseResFile",
+"aliases": []
+},
+"A99B": {
+"name": "SetResLoad",
+"aliases": []
+},
+"A99C": {
+"name": "CountResources",
+"aliases": []
+},
+"A99D": {
+"name": "GetIndResource",
+"aliases": []
+},
+"A99E": {
+"name": "CountTypes",
+"aliases": []
+},
+"A99F": {
+"name": "GetIndType",
+"aliases": []
+},
+"A9A0": {
+"name": "GetResource",
+"aliases": []
+},
+"A9A1": {
+"name": "GetNamedResource",
+"aliases": []
+},
+"A9A2": {
+"name": "LoadResource",
+"aliases": []
+},
+"A9A3": {
+"name": "ReleaseResource",
+"aliases": []
+},
+"A9A4": {
+"name": "HomeResFile",
+"aliases": []
+},
+"A9A5": {
+"name": "GetResourceSizeOnDisk",
+"aliases": []
+},
+"A9A6": {
+"name": "GetResAttrs",
+"aliases": []
+},
+"A9A7": {
+"name": "SetResAttrs",
+"aliases": []
+},
+"A9A8": {
+"name": "GetResInfo",
+"aliases": []
+},
+"A9A9": {
+"name": "SetResInfo",
+"aliases": []
+},
+"A9AA": {
+"name": "ChangedResource",
+"aliases": []
+},
+"A9AB": {
+"name": "AddResource",
+"aliases": []
+},
+"A9AD": {
+"name": "RemoveResource",
+"aliases": []
+},
+"A9AF": {
+"name": "ResError",
+"aliases": []
+},
+"A9B0": {
+"name": "WriteResource",
+"aliases": []
+},
+"A9B1": {
+"name": "CreateResFile",
+"aliases": []
+},
+"A9B2": {
+"name": "SystemEvent",
+"aliases": []
+},
+"A9B3": {
+"name": "SystemClick",
+"aliases": []
+},
+"A9B4": {
+"name": "SystemTask",
+"aliases": []
+},
+"A9B5": {
+"name": "SystemMenu",
+"aliases": []
+},
+"A9B6": {
+"name": "OpenDeskAcc",
+"aliases": []
+},
+"A9B7": {
+"name": "CloseDeskAcc",
+"aliases": []
+},
+"A9B8": {
+"name": "GetPattern",
+"aliases": []
+},
+"A9B9": {
+"name": "GetCursor",
+"aliases": []
+},
+"A9BA": {
+"name": "GetString",
+"aliases": []
+},
+"A9BB": {
+"name": "GetIcon",
+"aliases": []
+},
+"A9BC": {
+"name": "GetPicture",
+"aliases": []
+},
+"A9BD": {
+"name": "GetNewWindow",
+"aliases": []
+},
+"A9BE": {
+"name": "GetNewControl",
+"aliases": []
+},
+"A9BF": {
+"name": "GetMenu",
+"aliases": []
+},
+"A9C0": {
+"name": "GetNewMBar",
+"aliases": []
+},
+"A9C1": {
+"name": "UniqueID",
+"aliases": []
+},
+"A9C2": {
+"name": "SystemEdit",
+"aliases": []
+},
+"A9C3": {
+"name": "KeyTranslate",
+"aliases": []
+},
+"A9C4": {
+"name": "OpenRFPerm",
+"aliases": []
+},
+"A9C5": {
+"name": "RsrcMapEntry",
+"aliases": []
+},
+"A9C6": {
+"name": "SecondsToDate",
+"aliases": []
+},
+"A9C7": {
+"name": "DateToSeconds",
+"aliases": []
+},
+"A9C8": {
+"name": "SysBeep",
+"aliases": []
+},
+"A9C9": {
+"name": "SysError",
+"aliases": []
+},
+"A9CB": {
+"name": "TEGetText",
+"aliases": []
+},
+"A9CC": {
+"name": "TEInit",
+"aliases": []
+},
+"A9CD": {
+"name": "TEDispose",
+"aliases": []
+},
+"A9CE": {
+"name": "TETextBox",
+"aliases": []
+},
+"A9CF": {
+"name": "TESetText",
+"aliases": []
+},
+"A9D0": {
+"name": "TECalText",
+"aliases": []
+},
+"A9D1": {
+"name": "TESetSelect",
+"aliases": []
+},
+"A9D2": {
+"name": "TENew",
+"aliases": []
+},
+"A9D3": {
+"name": "TEUpdate",
+"aliases": []
+},
+"A9D4": {
+"name": "TEClick",
+"aliases": []
+},
+"A9D5": {
+"name": "TECopy",
+"aliases": []
+},
+"A9D6": {
+"name": "TECut",
+"aliases": []
+},
+"A9D7": {
+"name": "TEDelete",
+"aliases": []
+},
+"A9D8": {
+"name": "TEActivate",
+"aliases": []
+},
+"A9D9": {
+"name": "TEDeactivate",
+"aliases": []
+},
+"A9DA": {
+"name": "TEIdle",
+"aliases": []
+},
+"A9DB": {
+"name": "TEPaste",
+"aliases": []
+},
+"A9DC": {
+"name": "TEKey",
+"aliases": []
+},
+"A9DD": {
+"name": "TEScroll",
+"aliases": []
+},
+"A9DE": {
+"name": "TEInsert",
+"aliases": []
+},
+"A9DF": {
+"name": "TESetAlignment",
+"aliases": []
+},
+"A9E0": {
+"name": "Munger",
+"aliases": []
+},
+"A9E1": {
+"name": "HandToHand",
+"aliases": []
+},
+"A9E2": {
+"name": "PtrToXHand",
+"aliases": []
+},
+"A9E3": {
+"name": "PtrToHand",
+"aliases": []
+},
+"A9E4": {
+"name": "HandAndHand",
+"aliases": []
+},
+"A9E5": {
+"name": "InitPack",
+"aliases": []
+},
+"A9E6": {
+"name": "InitAllPacks",
+"aliases": []
+},
+"A9E7": {
+"name": "Pack0",
+"aliases": []
+},
+"A9E9": {
+"name": "Pack2",
+"aliases": []
+},
+"A9EA": {
+"name": "Pack3",
+"aliases": []
+},
+"A9EB": {
+"name": "Pack4",
+"aliases": []
+},
+"A9EC": {
+"name": "Pack5",
+"aliases": []
+},
+"A9ED": {
+"name": "Pack6",
+"aliases": []
+},
+"A9EE": {
+"name": "Pack7",
+"aliases": []
+},
+"A9EF": {
+"name": "PtrAndHand",
+"aliases": []
+},
+"A9F1": {
+"name": "UnloadSeg",
+"aliases": []
+},
+"A9F2": {
+"name": "LaunchApplication",
+"aliases": []
+},
+"A9F4": {
+"name": "ExitToShell",
+"aliases": []
+},
+"A9F5": {
+"name": "GetAppParms",
+"aliases": []
+},
+"A9F6": {
+"name": "GetResFileAttrs",
+"aliases": []
+},
+"A9F7": {
+"name": "SetResFileAttrs",
+"aliases": []
+},
+"A9F9": {
+"name": "InfoScrap",
+"aliases": []
+},
+"A9FA": {
+"name": "UnloadScrap",
+"aliases": []
+},
+"A9FB": {
+"name": "LoadScrap",
+"aliases": []
+},
+"A9FC": {
+"name": "ZeroScrap",
+"aliases": []
+},
+"A9FD": {
+"name": "GetScrap",
+"aliases": []
+},
+"A9FE": {
+"name": "PutScrap",
+"aliases": []
+},
+"A9FF": {
+"name": "Debugger",
+"aliases": []
+},
+"AA00": {
+"name": "OpenCPort",
+"aliases": []
+},
+"AA01": {
+"name": "InitCPort",
+"aliases": []
+},
+"AA02": {
+"name": "CloseCPort",
+"aliases": []
+},
+"AA03": {
+"name": "NewPixMap",
+"aliases": []
+},
+"AA04": {
+"name": "DisposePixMap",
+"aliases": []
+},
+"AA05": {
+"name": "CopyPixMap",
+"aliases": []
+},
+"AA06": {
+"name": "SetPortPix",
+"aliases": []
+},
+"AA07": {
+"name": "NewPixPat",
+"aliases": []
+},
+"AA08": {
+"name": "DisposePixPat",
+"aliases": []
+},
+"AA09": {
+"name": "CopyPixPat",
+"aliases": []
+},
+"AA0A": {
+"name": "PenPixPat",
+"aliases": []
+},
+"AA0B": {
+"name": "BackPixPat",
+"aliases": []
+},
+"AA0C": {
+"name": "GetPixPat",
+"aliases": []
+},
+"AA0D": {
+"name": "MakeRGBPat",
+"aliases": []
+},
+"AA0E": {
+"name": "FillCRect",
+"aliases": []
+},
+"AA0F": {
+"name": "FillCOval",
+"aliases": []
+},
+"AA10": {
+"name": "FillCRoundRect",
+"aliases": []
+},
+"AA11": {
+"name": "FillCArc",
+"aliases": []
+},
+"AA12": {
+"name": "FillCRgn",
+"aliases": []
+},
+"AA13": {
+"name": "FillCPoly",
+"aliases": []
+},
+"AA14": {
+"name": "RGBForeColor",
+"aliases": []
+},
+"AA15": {
+"name": "RGBBackColor",
+"aliases": []
+},
+"AA16": {
+"name": "SetCPixel",
+"aliases": []
+},
+"AA17": {
+"name": "GetCPixel",
+"aliases": []
+},
+"AA18": {
+"name": "GetCTable",
+"aliases": []
+},
+"AA19": {
+"name": "GetForeColor",
+"aliases": []
+},
+"AA1A": {
+"name": "GetBackColor",
+"aliases": []
+},
+"AA1B": {
+"name": "GetCCursor",
+"aliases": []
+},
+"AA1C": {
+"name": "SetCCursor",
+"aliases": []
+},
+"AA1D": {
+"name": "AllocCursor",
+"aliases": []
+},
+"AA1E": {
+"name": "GetCIcon",
+"aliases": []
+},
+"AA1F": {
+"name": "PlotCIcon",
+"aliases": []
+},
+"AA20": {
+"name": "OpenCPicture",
+"aliases": []
+},
+"AA21": {
+"name": "OpColor",
+"aliases": []
+},
+"AA22": {
+"name": "HiliteColor",
+"aliases": []
+},
+"AA23": {
+"name": "CharExtra",
+"aliases": []
+},
+"AA24": {
+"name": "DisposeCTable",
+"aliases": []
+},
+"AA25": {
+"name": "DisposeCIcon",
+"aliases": []
+},
+"AA26": {
+"name": "DisposeCCursor",
+"aliases": []
+},
+"AA27": {
+"name": "GetMaxDevice",
+"aliases": []
+},
+"AA28": {
+"name": "GetCTSeed",
+"aliases": []
+},
+"AA29": {
+"name": "GetDeviceList",
+"aliases": []
+},
+"AA2A": {
+"name": "GetMainDevice",
+"aliases": []
+},
+"AA2B": {
+"name": "GetNextDevice",
+"aliases": []
+},
+"AA2C": {
+"name": "TestDeviceAttribute",
+"aliases": []
+},
+"AA2D": {
+"name": "SetDeviceAttribute",
+"aliases": []
+},
+"AA2E": {
+"name": "InitGDevice",
+"aliases": []
+},
+"AA2F": {
+"name": "NewGDevice",
+"aliases": []
+},
+"AA30": {
+"name": "DisposeGDevice",
+"aliases": []
+},
+"AA31": {
+"name": "SetGDevice",
+"aliases": []
+},
+"AA32": {
+"name": "GetGDevice",
+"aliases": []
+},
+"AA33": {
+"name": "Color2Index",
+"aliases": []
+},
+"AA34": {
+"name": "Index2Color",
+"aliases": []
+},
+"AA35": {
+"name": "InvertColor",
+"aliases": []
+},
+"AA36": {
+"name": "RealColor",
+"aliases": []
+},
+"AA37": {
+"name": "GetSubTable",
+"aliases": []
+},
+"AA39": {
+"name": "MakeITable",
+"aliases": []
+},
+"AA3A": {
+"name": "AddSearch",
+"aliases": []
+},
+"AA3B": {
+"name": "AddComp",
+"aliases": []
+},
+"AA3C": {
+"name": "SetClientID",
+"aliases": []
+},
+"AA3D": {
+"name": "ProtectEntry",
+"aliases": []
+},
+"AA3E": {
+"name": "ReserveEntry",
+"aliases": []
+},
+"AA3F": {
+"name": "SetEntries",
+"aliases": []
+},
+"AA40": {
+"name": "QDError",
+"aliases": []
+},
+"AA41": {
+"name": "SetWinColor",
+"aliases": []
+},
+"AA42": {
+"name": "GetAuxWin",
+"aliases": []
+},
+"AA43": {
+"name": "SetControlColor",
+"aliases": []
+},
+"AA44": {
+"name": "GetAuxiliaryControlRecord",
+"aliases": []
+},
+"AA45": {
+"name": "NewCWindow",
+"aliases": []
+},
+"AA46": {
+"name": "GetNewCWindow",
+"aliases": []
+},
+"AA47": {
+"name": "SetDeskCPat",
+"aliases": []
+},
+"AA48": {
+"name": "GetCWMgrPort",
+"aliases": []
+},
+"AA49": {
+"name": "SaveEntries",
+"aliases": []
+},
+"AA4A": {
+"name": "RestoreEntries",
+"aliases": []
+},
+"AA4B": {
+"name": "NewColorDialog",
+"aliases": []
+},
+"AA4C": {
+"name": "DelSearch",
+"aliases": []
+},
+"AA4D": {
+"name": "DelComp",
+"aliases": []
+},
+"AA4E": {
+"name": "SetStdCProcs",
+"aliases": []
+},
+"AA4F": {
+"name": "CalcCMask",
+"aliases": []
+},
+"AA50": {
+"name": "SeedCFill",
+"aliases": []
+},
+"AA51": {
+"name": "CopyDeepMask",
+"aliases": []
+},
+"AA52": {
+"name": "HighLevelFSDispatch",
+"aliases": []
+},
+"AA59": {
+"name": "MixedModeDispatch",
+"aliases": []
+},
+"AA5A": {
+"name": "CodeFragmentDispatch",
+"aliases": []
+},
+"AA60": {
+"name": "DeleteMCEntries",
+"aliases": []
+},
+"AA61": {
+"name": "GetMCInfo",
+"aliases": []
+},
+"AA62": {
+"name": "SetMCInfo",
+"aliases": []
+},
+"AA63": {
+"name": "DisposeMCInfo",
+"aliases": []
+},
+"AA64": {
+"name": "GetMCEntry",
+"aliases": []
+},
+"AA65": {
+"name": "SetMCEntries",
+"aliases": []
+},
+"AA66": {
+"name": "MenuChoice",
+"aliases": []
+},
+"AA68": {
+"name": "DialogDispatch",
+"aliases": []
+},
+"AA90": {
+"name": "InitPalettes",
+"aliases": []
+},
+"AA91": {
+"name": "NewPalette",
+"aliases": []
+},
+"AA92": {
+"name": "GetNewPalette",
+"aliases": []
+},
+"AA93": {
+"name": "DisposePalette",
+"aliases": []
+},
+"AA94": {
+"name": "ActivatePalette",
+"aliases": []
+},
+"AA95": {
+"name": "NSetPalette",
+"aliases": []
+},
+"AA96": {
+"name": "GetPalette",
+"aliases": []
+},
+"AA97": {
+"name": "PmForeColor",
+"aliases": []
+},
+"AA98": {
+"name": "PmBackColor",
+"aliases": []
+},
+"AA99": {
+"name": "AnimateEntry",
+"aliases": []
+},
+"AA9A": {
+"name": "AnimatePalette",
+"aliases": []
+},
+"AA9B": {
+"name": "GetEntryColor",
+"aliases": []
+},
+"AA9C": {
+"name": "SetEntryColor",
+"aliases": []
+},
+"AA9D": {
+"name": "GetEntryUsage",
+"aliases": []
+},
+"AA9E": {
+"name": "SetEntryUsage",
+"aliases": []
+},
+"AA9F": {
+"name": "CTab2Palette",
+"aliases": []
+},
+"AAA0": {
+"name": "Palette2CTab",
+"aliases": []
+},
+"AAA1": {
+"name": "CopyPalette",
+"aliases": []
+},
+"AAA2": {
+"name": "PaletteDispatch",
+"aliases": []
+},
+"AAAA": {
+"name": "QuickTime",
+"aliases": []
+},
+"AB1D": {
+"name": "QDExtensions",
+"aliases": []
+},
+"ABC9": {
+"name": "IconDispatch",
+"aliases": []
+},
+"ABCA": {
+"name": "DeviceLoop",
+"aliases": []
+},
+"ABEB": {
+"name": "DisplayDispatch",
+"aliases": []
+},
+"ABFF": {
+"name": "DebugStr",
+"aliases": []
+}
+},
+"selectors": {
+"0xA260": {
+"0x7001": "PBOpenWDSync",
+"0x7002": "PBCloseWDSync",
+"0x7005": "PBCatMoveSync",
+"0x7006": "PBDirCreateSync",
+"0x7007": "PBGetWDInfoSync",
+"0x7008": "PBGetFCBInfoSync",
+"0x7009": "PBGetCatInfoSync",
+"0x700a": "PBSetCatInfoSync",
+"0x700b": "PBSetVInfoSync",
+"0x7010": "PBLockRangeSync",
+"0x7011": "PBUnlockRangeSync",
+"0x7014": "PBCreateFileIDRefSync",
+"0x7015": "PBDeleteFileIDRefSync",
+"0x7016": "PBResolveFileIDRefSync",
+"0x7017": "PBExchangeFilesSync",
+"0x7018": "PBCatSearchSync",
+"0x701a": "PBHOpenDFSync",
+"0x7030": "PBHGetVolParmsSync",
+"0x7031": "PBHGetLogInInfoSync",
+"0x7032": "PBHGetDirAccessSync",
+"0x7033": "PBHSetDirAccessSync",
+"0x7034": "PBHMapIDSync",
+"0x7035": "PBHMapNameSync",
+"0x7036": "PBHCopyFileSync",
+"0x7037": "PBHMoveRenameSync",
+"0x7038": "PBHOpenDenySync",
+"0x7022": "PBDTAddIconSync",
+"0x7023": "PBDTGetIconSync",
+"0x7024": "PBDTGetIconInfoSync",
+"0x7025": "PBDTAddAPPLSync",
+"0x7026": "PBDTRemoveAPPLSync",
+"0x7027": "PBDTGetAPPLSync",
+"0x7028": "PBDTSetCommentSync",
+"0x7029": "PBDTRemoveCommentSync",
+"0x702a": "PBDTGetCommentSync",
+"0x702b": "PBDTFlushSync",
+"0x702c": "PBDTResetSync",
+"0x702d": "PBDTGetInfoSync",
+"0x702f": "PBDTDeleteSync"
+},
+"0xA660": {
+"0x7001": "PBOpenWDAsync",
+"0x7002": "PBCloseWDAsync",
+"0x7005": "PBCatMoveAsync",
+"0x7006": "PBDirCreateAsync",
+"0x7007": "PBGetWDInfoAsync",
+"0x7008": "PBGetFCBInfoAsync",
+"0x7009": "PBGetCatInfoAsync",
+"0x700a": "PBSetCatInfoAsync",
+"0x700b": "PBSetVInfoAsync",
+"0x7010": "PBLockRangeAsync",
+"0x7011": "PBUnlockRangeAsync",
+"0x7014": "PBCreateFileIDRefAsync",
+"0x7015": "PBDeleteFileIDRefAsync",
+"0x7016": "PBResolveFileIDRefAsync",
+"0x7017": "PBExchangeFilesAsync",
+"0x7018": "PBCatSearchAsync",
+"0x701a": "PBHOpenDFAsync",
+"0x7030": "PBHGetVolParmsAsync",
+"0x7031": "PBHGetLogInInfoAsync",
+"0x7032": "PBHGetDirAccessAsync",
+"0x7033": "PBHSetDirAccessAsync",
+"0x7034": "PBHMapIDAsync",
+"0x7035": "PBHMapNameAsync",
+"0x7036": "PBHCopyFileAsync",
+"0x7037": "PBHMoveRenameAsync",
+"0x7038": "PBHOpenDenyAsync",
+"0x7022": "PBDTAddIconAsync",
+"0x7023": "PBDTGetIconAsync",
+"0x7024": "PBDTGetIconInfoAsync",
+"0x7025": "PBDTAddAPPLAsync",
+"0x7026": "PBDTRemoveAPPLAsync",
+"0x7027": "PBDTGetAPPLAsync",
+"0x7028": "PBDTSetCommentAsync",
+"0x7029": "PBDTRemoveCommentAsync",
+"0x702a": "PBDTGetCommentAsync",
+"0x702b": "PBDTFlushAsync",
+"0x702c": "PBDTResetAsync",
+"0x702d": "PBDTGetInfoAsync",
+"0x702f": "PBDTDeleteAsync"
+},
+"0xA060": {
+"0x701a": "PBOpenDFSync",
+"0x7020": "PBDTGetPath",
+"0x7021": "PBDTCloseDown",
+"0x702e": "PBDTOpenInform"
+},
+"0xA460": {
+"0x701a": "PBOpenDFAsync"
+},
+"0xAA52": {
+"0x7001": "FSMakeFSSpec",
+"0x700f": "FSpExchangeFiles",
+"0x7002": "FSpOpenDF",
+"0x7003": "FSpOpenRF",
+"0x7004": "FSpCreate",
+"0x7005": "FSpDirCreate",
+"0x7006": "FSpDelete",
+"0x7007": "FSpGetFInfo",
+"0x7008": "FSpSetFInfo",
+"0x7009": "FSpSetFLock",
+"0x700a": "FSpRstFLock",
+"0x700b": "FSpRename",
+"0x700c": "FSpCatMove",
+"0x700e": "FSpCreateResFile",
+"0x700d": "FSpOpenResFile"
+},
+"0xA823": {
+"0x7000": "FindFolder",
+"0x7002": "NewAlias",
+"0x7008": "NewAliasMinimal",
+"0x7009": "NewAliasMinimalFromFullPath",
+"0x7006": "UpdateAlias",
+"0x7003": "ResolveAlias",
+"0x700c": "ResolveAliasFile",
+"0x7005": "MatchAlias",
+"0x7007": "GetAliasInfo"
+},
+"0xA82D": {
+"0x303c 0x0100": "InitEditionPackVersion",
+"0x303c 0x0a02": "NewSection",
+"0x303c 0x0604": "RegisterSection",
+"0x303c 0x0206": "UnRegisterSection",
+"0x303c 0x0208": "IsRegisteredSection",
+"0x303c 0x040c": "AssociateSection",
+"0x303c 0x050e": "CreateEditionContainerFile",
+"0x303c 0x0210": "DeleteEditionContainerFile",
+"0x303c 0x0620": "SetEditionFormatMark",
+"0x303c 0x061e": "GetEditionFormatMark",
+"0x303c 0x0412": "OpenEdition",
+"0x303c 0x0618": "EditionHasFormat",
+"0x303c 0x081a": "ReadEdition",
+"0x303c 0x0814": "OpenNewEdition",
+"0x303c 0x081c": "WriteEdition",
+"0x303c 0x0316": "CloseEdition",
+"0x303c 0x0226": "GetLastEditionContainerUsed",
+"0x303c 0x0232": "NewSubscriberDialog",
+"0x303c 0x0236": "NewPublisherDialog",
+"0x303c 0x023a": "SectionOptionsDialog",
+"0x303c 0x0b34": "NewSubscriberExpDialog",
+"0x303c 0x0b38": "NewPublisherExpDialog",
+"0x303c 0x0b3c": "SectionOptionsExpDialog",
+"0x303c 0x0422": "GetEditionInfo",
+"0x303c 0x0224": "GoToPublisherSection",
+"0x303c 0x0a28": "GetStandardFormats",
+"0x303c 0x022a": "GetEditionOpenerProc",
+"0x303c 0x022c": "SetEditionOpenerProc",
+"0x303c 0x052e": "CallEditionOpenerProc",
+"0x303c 0x0530": "CallFormatIOProc"
+},
+"0xA032": {
+"0x201f": "FlushEvents"
+},
+"0xA88F": {
+"0x3f3c 0x0033": "AcceptHighLevelEvent",
+"0x3f3c 0x0045": "GetSpecificHighLevelEvent",
+"0x3f3c 0x0034": "PostHighLevelEvent",
+"0x3f3c 0x0018": "TempFreeMem",
+"0x3f3c 0x0015": "TempMaxMem",
+"0x3f3c 0x0016": "TempTopMem",
+"0x3f3c 0x001d": "TempNewHandle",
+"0x3f3c 0x001e": "TempHLock",
+"0x3f3c 0x001f": "TempHUnlock",
+"0x3f3c 0x0020": "TempDisposeHandle",
+"0x3f3c 0x0037": "GetCurrentProcess",
+"0x3f3c 0x0038": "GetNextProcess",
+"0x3f3c 0x003a": "GetProcessInformation",
+"0x3f3c 0x003d": "SameProcess",
+"0x3f3c 0x003b": "SetFrontProcess",
+"0x3f3c 0x003c": "WakeUpProcess",
+"0x3f3c 0x0035": "GetProcessSerialNumberFromPortName",
+"0x3f3c 0x0046": "GetPortNameFromProcessSerialNumber"
+},
+"0xA895": {
+"0x3f3c 0x0001": "ShutDwnPower",
+"0x3f3c 0x0002": "ShutDwnStart",
+"0x3f3c 0x0003": "ShutDwnInstall",
+"0x3f3c 0x0004": "ShutDwnRemove"
+},
+"0xA816": {
+"0x303c 0x092e": "_AE_hdlr_table_alloc",
+"0x303c 0x0632": "_AE_hdlr_delete",
+"0x303c 0x0833": "_AE_hdlr_lookup",
+"0x303c 0x0831": "_AE_hdlr_install",
+"0x303c 0x0b24": "AEGetCoercionHandler",
+"0x303c 0x0825": "AECreateDesc",
+"0x303c 0x0204": "AEDisposeDesc",
+"0x303c 0x0603": "AECoerceDesc",
+"0x303c 0x0e11": "AEGetParamPtr",
+"0x303c 0x0812": "AEGetParamDesc",
+"0x303c 0x0a0f": "AEPutParamPtr",
+"0x303c 0x0610": "AEPutParamDesc",
+"0x303c 0x0829": "AESizeOfParam",
+"0x303c 0x011e": "AESetInteractionAllowed",
+"0x303c 0x0219": "AEResetTimer",
+"0x303c 0x021a": "AEGetTheCurrentEvent",
+"0x303c 0x022c": "AESetTheCurrentEvent",
+"0x303c 0x022b": "AESuspendTheCurrentEvent",
+"0x303c 0x0818": "AEResumeTheCurrentEvent",
+"0x303c 0x021d": "AEGetInteractionAllowed",
+"0x303c 0x0405": "AEDuplicateDesc",
+"0x303c 0x0407": "AECountItems",
+"0x303c 0x040e": "AEDeleteItem",
+"0x303c 0x0413": "AEDeleteParam",
+"0x303c 0x0500": "AEInstallSpecialHandler",
+"0x303c 0x0501": "AERemoveSpecialHandler",
+"0x303c 0x052d": "AEGetSpecialHandler",
+"0x303c 0x0d17": "AESend",
+"0x303c 0x0a02": "AECoercePtr",
+"0x303c 0x0921": "AEGetEventHandler",
+"0x303c 0x0720": "AERemoveEventHandler",
+"0x303c 0x021b": "AEProcessAppleEvent",
+"0x303c 0x0609": "AEPutDesc",
+"0x303c 0x0a16": "AEPutAttributePtr",
+"0x303c 0x0627": "AEPutAttributeDesc",
+"0x303c 0x100a": "AEGetNthPtr",
+"0x303c 0x0e15": "AEGetAttributePtr",
+"0x303c 0x0d0c": "AEGetArray",
+"0x303c 0x0b14": "AECreateAppleEvent",
+"0x303c 0x0a22": "AEInstallCoercionHandler",
+"0x303c 0x091f": "AEInstallEventHandler",
+"0x303c 0x0723": "AERemoveCoercionHandler",
+"0x303c 0x0b0d": "AEPutArray",
+"0x303c 0x0706": "AECreateList",
+"0x303c 0x0826": "AEGetAttributeDesc",
+"0x303c 0x0828": "AESizeOfAttribute",
+"0x303c 0x0a0b": "AEGetNthDesc",
+"0x303c 0x082a": "AESizeOfNthItem",
+"0x303c 0x0a08": "AEPutPtr",
+"0x303c 0x061c": "AEInteractWithUser",
+"0x303c 0x0441": "AEManagerInfo",
+"0x303c 0x023a": "AEDisposeToken",
+"0x303c 0x0536": "AEResolve",
+"0x303c 0x0738": "AERemoveObjectAccessor",
+"0x303c 0x0937": "AEInstallObjectAccessor",
+"0x303c 0x0939": "AEGetObjectAccessor",
+"0x303c 0x0c3b": "AECallObjectAccessor",
+"0x303c 0x0e35": "AESetObjectCallbacks"
+},
+"0xA9ED": {
+"0x3f3c 0x000e": "IUDatePString",
+"0x3f3c 0x0006": "GetIntlResource",
+"0x3f3c 0x0000": "IUDateString",
+"0x3f3c 0x0010": "IUTimePString",
+"0x3f3c 0x0002": "IUTimeString",
+"0x3f3c 0x0004": "IsMetric",
+"0x3f3c 0x0008": "SetIntlResource",
+"0x3f3c 0x000a": "IUMagString",
+"0x3f3c 0x000c": "IUMagIDString",
+"0x3f3c 0x0012": "IUMystery",
+"0x3f3c 0x0014": "IULDateString",
+"0x3f3c 0x0016": "IULTimeString",
+"0x3f3c 0x0018": "ClearIntlResourceCache",
+"0x3f3c 0x001a": "IUMagPString",
+"0x3f3c 0x001c": "IUMagIDPString",
+"0x3f3c 0x001e": "IUScriptOrder",
+"0x3f3c 0x0020": "IULangOrder",
+"0x3f3c 0x0022": "IUTextOrder",
+"0x3f3c 0x0024": "GetIntlResourceTable"
+},
+"0xA822": {
+"0x7001": "ReadPartialResource",
+"0x7002": "WritePartialResource",
+"0x7003": "SetResourceSize",
+"0x700a": "GetNextFOND"
+},
+"0xA83D": {
+"0x3f3c 0x0005": "TESetStyleHandle",
+"0x3f3c 0x0004": "TEGetStyleHandle",
+"0x3f3c 0x0006": "TEGetStyleScrapHandle",
+"0x3f3c 0x0007": "TEStyleInsert",
+"0x3f3c 0x0008": "TEGetPoint",
+"0x3f3c 0x0009": "TEGetHeight",
+"0x3f3c 0x0003": "TEGetStyle",
+"0x3f3c 0x0000": "TEStylePaste",
+"0x3f3c 0x0001": "TESetStyle",
+"0x3f3c 0x0002": "TEReplaceStyle",
+"0x3f3c 0x000a": "TEContinuousStyle",
+"0x3f3c 0x000b": "TEUseStyleScrap",
+"0x3f3c 0x000c": "TECustomHook",
+"0x3f3c 0x000d": "TENumStyles",
+"0x3f3c 0x000e": "TEFeatureFlag"
+},
+"0xA830": {
+"0x7003": "HMGetBalloons",
+"0x303c 0x0104": "HMSetBalloons",
+"0x7007": "HMIsBalloon",
+"0x303c 0x0b01": "HMShowBalloon",
+"0x303c 0x0e05": "HMShowMenuBalloon",
+"0x7002": "HMRemoveBalloon",
+"0x303c 0x0200": "HMGetHelpMenuHandle",
+"0x303c 0x020a": "HMGetFont",
+"0x303c 0x020b": "HMGetFontSize",
+"0x303c 0x0108": "HMSetFont",
+"0x303c 0x0109": "HMSetFontSize",
+"0x303c 0x010c": "HMSetDialogResID",
+"0x303c 0x0213": "HMGetDialogResID",
+"0x303c 0x020d": "HMSetMenuResID",
+"0x303c 0x0314": "HMGetMenuResID",
+"0x303c 0x0410": "HMScanTemplateItems",
+"0x303c 0x040e": "HMBalloonRect",
+"0x303c 0x040f": "HMBalloonPict",
+"0x303c 0x0215": "HMGetBalloonWindow",
+"0x303c 0x0711": "HMExtractHelpMsg",
+"0x303c 0x1306": "HMGetIndHelpMsg"
+},
+"0xAA68": {
+"0x303c 0x0203": "GetStdFilterProc",
+"0x303c 0x0304": "SetDialogDefaultItem",
+"0x303c 0x0305": "SetDialogCancelItem",
+"0x303c 0x0306": "SetDialogTracksCursor"
+},
+"0xA9EA": {
+"0x3f3c 0x0003": "SFPPutFile",
+"0x3f3c 0x0001": "SFPutFile",
+"0x3f3c 0x0004": "SFPGetFile",
+"0x3f3c 0x0002": "SFGetFile",
+"0x3f3c 0x0006": "StandardGetFile",
+"0x3f3c 0x0005": "StandardPutFile",
+"0x3f3c 0x0007": "CustomPutFile",
+"0x3f3c 0x0008": "CustomGetFile"
+},
+"0xA8FD": {
+"0x2f3c 0xba00 0x0000": "PrError",
+"0x2f3c 0xc000 0x0200": "PrSetError",
+"0x2f3c 0xc800 0x0000": "PrOpen",
+"0x2f3c 0xd000 0x0000": "PrClose",
+"0x2f3c 0x8000 0x0000": "PrDrvrOpen",
+"0x2f3c 0x8800 0x0000": "PrDrvrClose",
+"0x2f3c 0xa000 0x0e00": "PrCtlCall",
+"0x2f3c 0x9400 0x0000": "PrDrvrDCE",
+"0x2f3c 0x9a00 0x0000": "PrDrvrVers",
+"0x2f3c 0x4404 0x0410": "PrJobInit",
+"0x2f3c 0x3c04 0x040c": "PrStlInit",
+"0x2f3c 0x4a04 0x0894": "PrDlgMain",
+"0x2f3c 0x7007 0x0480": "PrGeneral",
+"0x2f3c 0x0400 0x0c00": "PrOpenDoc",
+"0x2f3c 0x1000 0x0808": "PrOpenPage",
+"0x2f3c 0x1800 0x040c": "PrClosePage",
+"0x2f3c 0x0800 0x0484": "PrCloseDoc",
+"0x2f3c 0x6005 0x1480": "PrPicFile",
+"0x2f3c 0x2004 0x0480": "PrintDefault",
+"0x2f3c 0x5204 0x0498": "PrValidate",
+"0x2f3c 0x2a04 0x0484": "PrStlDialog",
+"0x2f3c 0x3204 0x0488": "PrJobDialog",
+"0x2f3c 0x5804 0x089c": "PrJobMerge"
+},
+"0xABC9": {
+"0x303c 0x0500": "PlotIconID",
+"0x303c 0x0805": "PlotIconMethod",
+"0x303c 0x061d": "PlotIconHandle",
+"0x303c 0x061f": "PlotCIconHandle",
+"0x303c 0x061e": "PlotSICNHandle",
+"0x303c 0x0501": "GetIconSuite",
+"0x303c 0x0207": "NewIconSuite",
+"0x303c 0x0608": "AddIconToSuite",
+"0x303c 0x0609": "GetIconFromSuite",
+"0x303c 0x0603": "PlotIconSuite",
+"0x303c 0x080a": "ForEachIconDo",
+"0x303c 0x0217": "GetSuiteLabel",
+"0x303c 0x0316": "SetSuiteLabel",
+"0x303c 0x050b": "GetLabel",
+"0x303c 0x0302": "DisposeIconSuite",
+"0x303c 0x0714": "IconSuiteToRgn",
+"0x303c 0x0613": "IconIDToRgn",
+"0x303c 0x0915": "IconMethodToRgn",
+"0x303c 0x070e": "PtInIconSuite",
+"0x303c 0x060d": "PtInIconID",
+"0x303c 0x090f": "PtInIconMethod",
+"0x303c 0x0711": "RectInIconSuite",
+"0x303c 0x0610": "RectInIconID",
+"0x303c 0x0912": "RectInIconMethod",
+"0x303c 0x0604": "MakeIconCache",
+"0x303c 0x0606": "LoadIconCache",
+"0x303c 0x0419": "GetIconCacheData",
+"0x303c 0x041a": "SetIconCacheData",
+"0x303c 0x041b": "GetIconCacheProc",
+"0x303c 0x041c": "SetIconCacheProc"
+},
+"0xA800": {
+"0x203c 0x0218 0x0008": "SndGetSysBeepState",
+"0x203c 0x011c 0x0008": "SndSetSysBeepState",
+"0x203c 0x0510 0x0008": "SndChannelStatus",
+"0x203c 0x0314 0x0008": "SndManagerStatus",
+"0x203c 0x000c 0x0008": "SndSoundManagerVersion",
+"0x7010": "MACEVersion",
+"0x7014": "SPBVersion",
+"0x203c 0x0d00 0x0008": "SndStartFilePlay",
+"0x203c 0x0204 0x0008": "SndPauseFilePlay",
+"0x203c 0x0308 0x0008": "SndStopFilePlay",
+"0x203c 0x0420 0x0008": "SndPlayDoubleBuffer",
+"0x203c 0x0004 0x0010": "Comp3to1",
+"0x203c 0x000c 0x0010": "Comp6to1",
+"0x203c 0x0008 0x0010": "Exp1to3",
+"0x203c 0x0010 0x0010": "Exp1to6",
+"0x203c 0x0804 0x0014": "SndRecord",
+"0x203c 0x0708 0x0014": "SndRecordToFile",
+"0x203c 0x0518 0x0014": "SPBOpenDevice",
+"0x203c 0x021c 0x0014": "SPBCloseDevice",
+"0x203c 0x0320 0x0014": "SPBRecord",
+"0x203c 0x0424 0x0014": "SPBRecordToFile",
+"0x203c 0x0228 0x0014": "SPBPauseRecording",
+"0x203c 0x022c 0x0014": "SPBResumeRecording",
+"0x203c 0x0230 0x0014": "SPBStopRecording",
+"0x203c 0x0e34 0x0014": "SPBGetRecordingStatus",
+"0x203c 0x0638 0x0014": "SPBGetDeviceInfo",
+"0x203c 0x063c 0x0014": "SPBSetDeviceInfo",
+"0x203c 0x0d48 0x0014": "SetupSndHeader",
+"0x203c 0x0b4c 0x0014": "SetupAIFFHeader",
+"0x203c 0x030c 0x0014": "SPBSignInDevice",
+"0x203c 0x0110 0x0014": "SPBSignOutDevice",
+"0x203c 0x0514 0x0014": "SPBGetIndexedDevice",
+"0x203c 0x0440 0x0014": "SPBMillisecondsToBytes",
+"0x203c 0x0444 0x0014": "SPBBytesToMilliseconds",
+"0x203c 0x0224 0x0018": "GetSysBeepVolume",
+"0x203c 0x0228 0x0018": "SetSysBeepVolume",
+"0x203c 0x022c 0x0018": "GetDefaultOutputVolume",
+"0x203c 0x0230 0x0018": "SetDefaultOutputVolume",
+"0x203c 0x0404 0x0018": "GetSoundHeaderOffset",
+"0x203c 0x060c 0x0018": "UnsignedFixedMulDiv",
+"0x203c 0x0710 0x0018": "GetCompressionInfo",
+"0x203c 0x0634 0x0018": "SetSoundPreference",
+"0x203c 0x0638 0x0018": "GetSoundPreference",
+"0x203c 0x063c 0x0018": "SndGetInfo",
+"0x203c 0x0640 0x0018": "SndSetInfo",
+"0x7000": "FinaleUnknown1",
+"0x203c 0x0004 0x0004": "FinaleUnknown2",
+"0x7004": "DirectorUnknown3",
+"0x203c 0x001c 0x0004": "DirectorUnknown4",
+"0x700c": "SpeechManagerVersion",
+"0x203c 0x003c 0x000c": "SpeechBusy",
+"0x203c 0x0040 0x000c": "SpeechBusySystemWide",
+"0x203c 0x0108 0x000c": "CountVoices",
+"0x203c 0x021c 0x000c": "DisposeSpeechChannel",
+"0x203c 0x0220 0x000c": "SpeakString",
+"0x203c 0x022c 0x000c": "StopSpeech",
+"0x203c 0x0238 0x000c": "ContinueSpeech",
+"0x203c 0x030c 0x000c": "GetIndVoice",
+"0x203c 0x0418 0x000c": "NewSpeechChannel",
+"0x203c 0x0430 0x000c": "StopSpeechAt",
+"0x203c 0x0434 0x000c": "PauseSpeechAt",
+"0x203c 0x0444 0x000c": "SetSpeechRate",
+"0x203c 0x0448 0x000c": "GetSpeechRate",
+"0x203c 0x044c 0x000c": "SetSpeechPitch",
+"0x203c 0x0450 0x000c": "GetSpeechPitch",
+"0x203c 0x0460 0x000c": "UseDictionary",
+"0x203c 0x0604 0x000c": "MakeVoiceSpec",
+"0x203c 0x0610 0x000c": "GetVoiceDescription",
+"0x203c 0x0614 0x000c": "GetVoiceInfo",
+"0x203c 0x0624 0x000c": "SpeakText",
+"0x203c 0x0654 0x000c": "SetSpeechInfo",
+"0x203c 0x0658 0x000c": "GetSpeechInfo",
+"0x203c 0x0828 0x000c": "SpeakBuffer",
+"0x203c 0x0a5c 0x000c": "TextToPhonemes"
+},
+"0xA9E7": {
+"0x3f3c 0x0034": "LGetCellDataLocation",
+"0x3f3c 0x0048": "LNextCell",
+"0x3f3c 0x004c": "LRect",
+"0x3f3c 0x0054": "LSearch",
+"0x3f3c 0x0060": "LSize",
+"0x3f3c 0x0004": "LAddColumn",
+"0x3f3c 0x0008": "LAddRow",
+"0x3f3c 0x0020": "LDelColumn",
+"0x3f3c 0x0024": "LDelRow",
+"0x3f3c 0x0044": "LNew",
+"0x3f3c 0x0028": "LDispose",
+"0x3f3c 0x0030": "LDraw",
+"0x3f3c 0x002c": "LSetDrawingMode",
+"0x3f3c 0x0050": "LScroll",
+"0x3f3c 0x0010": "LAutoScroll",
+"0x3f3c 0x0064": "LUpdate",
+"0x3f3c 0x0000": "LActivate",
+"0x3f3c 0x0018": "LClick",
+"0x3f3c 0x0040": "LLastClick",
+"0x3f3c 0x005c": "LSetSelect",
+"0x3f3c 0x000c": "LAddToCell",
+"0x3f3c 0x001c": "LClrCell",
+"0x3f3c 0x0038": "LGetCell",
+"0x3f3c 0x0058": "LSetCell",
+"0x3f3c 0x0014": "LCellSize",
+"0x3f3c 0x003c": "LGetSelect"
+},
+"0xAAA2": {
+"0x303c 0x0a14": "HasDepth",
+"0x303c 0x0a13": "SetDepth",
+"0x303c 0x0c19": "GetGray",
+"0x7002": "RestoreDeviceClut",
+"0x7003": "ResizePalette",
+"0x7015": "PMgrVersion",
+"0x303c 0x040d": "SaveFore",
+"0x303c 0x040f": "RestoreFore",
+"0x303c 0x040e": "SaveBack",
+"0x303c 0x0410": "RestoreBack",
+"0x303c 0x0616": "SetPaletteUpdates",
+"0x303c 0x0417": "GetPaletteUpdates",
+"0x7000": "Entry2Index"
+},
+"0xA82E": {
+"0x3f3c 0x0003": "CMY2RGB",
+"0x3f3c 0x0004": "RGB2CMY",
+"0x3f3c 0x0005": "HSL2RGB",
+"0x3f3c 0x0006": "RGB2HSL",
+"0x3f3c 0x0007": "HSV2RGB",
+"0x3f3c 0x0008": "RGB2HSV",
+"0x3f3c 0x0001": "Fix2SmallFract",
+"0x3f3c 0x0002": "SmallFract2Fix",
+"0x3f3c 0x0009": "GetColor"
+},
+"0xAB1D": {
+"0x203c 0x0016 0x0000": "NewGWorld",
+"0x203c 0x0004 0x0001": "LockPixels",
+"0x203c 0x0004 0x0002": "UnlockPixels",
+"0x203c 0x0016 0x0003": "UpdateGWorld",
+"0x203c 0x0004 0x0004": "DisposeGWorld",
+"0x203c 0x0008 0x0005": "GetGWorld",
+"0x203c 0x0008 0x0006": "SetGWorld",
+"0x203c 0x0004 0x000b": "AllowPurgePixels",
+"0x203c 0x0004 0x000c": "NoPurgePixels",
+"0x203c 0x0004 0x000d": "GetPixelsState",
+"0x203c 0x0008 0x000e": "SetPixelsState",
+"0x203c 0x0004 0x000f": "GetPixBaseAddr",
+"0x203c 0x000e 0x0010": "NewScreenBuffer",
+"0x203c 0x0004 0x0011": "DisposeScreenBuffer",
+"0x203c 0x0004 0x0012": "GetGWorldDevice",
+"0x203c 0x0004 0x0016": "PixMap32Bit",
+"0x203c 0x0004 0x0017": "GetGWorldPixMap",
+"0x203c 0x000e 0x0015": "NewTempScreenBuffer",
+"0x203c 0x0004 0x000a": "GDeviceChanged",
+"0x203c 0x0004 0x0009": "PortChanged",
+"0x203c 0x0004 0x0008": "PixPatChanged",
+"0x203c 0x0004 0x0007": "CTabChanged",
+"0x203c 0x0004 0x0013": "QDDone",
+"0x7014": "OffscreenVersion"
+},
+"0xA831": {
+"0x303c 0x0206": "DisposePictInfo",
+"0x303c 0x0403": "RecordPictInfo",
+"0x303c 0x0404": "RecordPixMapInfo",
+"0x303c 0x0505": "RetrievePictInfo",
+"0x303c 0x0602": "NewPictInfo",
+"0x303c 0x0800": "GetPictInfo",
+"0x303c 0x0801": "GetPixMapInfo"
+},
+"0xABEB": {
+"0x303c 0x0414": "DMRegisterNotifyProc"
+},
+"0xAA5A": {
+"0x3f3c 0x0002": "GetDiskFragment",
+"0x3f3c 0x0005": "FindSymbol",
+"0x3f3c 0x0004": "CloseConnection",
+"0x3f3c 0x0001": "GetSharedLibrary",
+"0x3f3c 0x0003": "GetMemFragment",
+"0x3f3c 0x0006": "CountSymbols",
+"0x3f3c 0x0007": "GetIndSymbol"
+},
+"0xA854": {
+"0x7001": "SetOutlinePreferred",
+"0x7009": "GetOutlinePreferred",
+"0x7000": "IsOutline",
+"0x7008": "OutlineMetrics",
+"0x700a": "SetPreserveGlyph",
+"0x700b": "GetPreserveGlyph",
+"0x700c": "FlushFonts"
+},
+"0xAA59": {
+"0x7000": "NewRoutineDescriptor",
+"0x7001": "DisposeRoutineDescriptor",
+"0x7002": "NewFatRoutineDescriptor",
+"0x7003": "SaveMixedModeState",
+"0x7004": "RestoreMixedModeState"
+},
+"0xA9E9": {
+"0x3f3c 0x0002": "DILoad",
+"0x3f3c 0x0004": "DIUnload",
+"0x3f3c 0x0000": "DIBadMount",
+"0x3f3c 0x0006": "DIFormat",
+"0x3f3c 0x0008": "DIVerify",
+"0x3f3c 0x000a": "DIZero"
+},
+"0xA9EE": {
+"0x3f3c 0x0000": "NumToString"
+},
+"0xA8B5": {
+"0x2f3c 0x8408 0x0028": "VisibleLength",
+"0x2f3c 0x8008 0xfff2": "LongDateToSeconds",
+"0x2f3c 0x8008 0xfff0": "LongSecondsToDate",
+"0x2f3c 0x8402 0x0008": "GetScriptManagerVariable",
+"0x2f3c 0x8206 0x000a": "SetScriptManagerVariable",
+"0x2f3c 0x8404 0x000c": "GetScriptVariable",
+"0x2f3c 0x8208 0x000e": "SetScriptVariable",
+"0x2f3c 0x8202 0x0006": "FontToScript",
+"0x2f3c 0x820e 0x0018": "Transliterate",
+"0x2f3c 0x8200 0x0000": "FontScript",
+"0x2f3c 0x8200 0x0002": "IntlScript",
+"0x2f3c 0x8002 0x0004": "KeyScript",
+"0x2f3c 0x8206 0x0012": "CharType",
+"0x2f3c 0x800c 0x0020": "MeasureJust",
+"0x2f3c 0x820e 0x0014": "Pixel2Char",
+"0x2f3c 0x820c 0x0016": "Char2Pixel",
+"0x2f3c 0x8012 0x001a": "FindWord",
+"0x2f3c 0x800e 0x001c": "HiliteText",
+"0x2f3c 0x8008 0x001e": "DrawJust",
+"0x2f3c 0x8214 0xfff4": "StringToTime",
+"0x2f3c 0x8204 0xfff8": "InitDateCache",
+"0x2f3c 0x8206 0x0010": "CharByte",
+"0x2f3c 0x8214 0xfff6": "StringToDate",
+"0x2f3c 0x821c 0xfffe": "StyledLineBreak",
+"0x2f3c 0x801a 0x0034": "MeasureJustified",
+"0x2f3c 0x8204 0x0022": "ParseTable",
+"0x2f3c 0xc204 0x0022": "FillParseTable",
+"0x2f3c 0x820c 0xffdc": "ReplaceText",
+"0x2f3c 0x8208 0xffe0": "TruncString",
+"0x2f3c 0x8210 0xffe6": "StringToExtended",
+"0x2f3c 0x8210 0xffe8": "ExtendedToString",
+"0x2f3c 0x820c 0xffec": "StringToFormatRec",
+"0x2f3c 0x820e 0xffee": "ToggleDate",
+"0x2f3c 0x8412 0x0036": "PortionLine",
+"0x2f3c 0x8016 0x0032": "DrawJustified",
+"0x2f3c 0x820c 0x0026": "FindScriptRun",
+"0x2f3c 0x8222 0x002e": "PixelToChar",
+"0x2f3c 0x821c 0x0030": "CharToPixel",
+"0x2f3c 0x800a 0xffb6": "TextUtilFunctions",
+"0x2f3c 0xc206 0x0010": "CharacterByteType",
+"0x2f3c 0xc206 0x0012": "CharacterType",
+"0x2f3c 0xc20e 0x0018": "TransliterateText"
+},
+"0xAAAA": {
+"0x7001": "EnterMovies",
+"0x7002": "ExitMovies",
+"0x7005": "MoviesTask",
+"0x7006": "PrerollMovie",
+"0x7009": "SetMovieActive",
+"0x700b": "StartMovie",
+"0x700c": "StopMovie",
+"0x700d": "GoToBeginningOfMovie",
+"0x7016": "SetMovieGWorld",
+"0x701f": "UpdateMovie",
+"0x7023": "DisposeMovie",
+"0x702e": "GetMovieVolume",
+"0x303c 0x00d5": "CloseMovieFile",
+"0x303c 0x00dd": "IsMovieDone",
+"0x303c 0x00f0": "NewMovieFromFile",
+"0x303c 0x00f3": "GetMoviePreferredRate",
+"0x303c 0x00f9": "GetMovieBox",
+"0x303c 0x00fa": "SetMovieBox",
+"0x303c 0x018a": "NewMovieController",
+"0x303c 0x018b": "DisposeMovieController",
+"0x303c 0x0192": "OpenMovieFile"
+}
+}
+}

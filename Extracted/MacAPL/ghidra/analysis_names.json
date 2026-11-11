@@ -1,0 +1,1986 @@
+{
+ "functions": [
+  {
+   "addr": "0x1075c",
+   "name": "SqrtX",
+   "comment": "Pack4 $12 (FOSQRT) [high; A_core]"
+  },
+  {
+   "addr": "0x1077c",
+   "name": "RintX",
+   "comment": "Pack4 $14 (FORTI) [high; A_core]"
+  },
+  {
+   "addr": "0x10784",
+   "name": "TruncX",
+   "comment": "Pack4 $16 (FOTTI) [high; A_core]"
+  },
+  {
+   "addr": "0x10882",
+   "name": "ScalbX",
+   "comment": "Pack4 $2018 (FOSCALB.int) [high; A_core]"
+  },
+  {
+   "addr": "0x108da",
+   "name": "LnX",
+   "comment": "Pack5 0 [high; A_core]"
+  },
+  {
+   "addr": "0x108ec",
+   "name": "Ln1X",
+   "comment": "Pack5 4 [high; A_core]"
+  },
+  {
+   "addr": "0x10904",
+   "name": "ExpX",
+   "comment": "Pack5 8 [high; A_core]"
+  },
+  {
+   "addr": "0x1090c",
+   "name": "Exp1X",
+   "comment": "Pack5 $C [high; A_core]"
+  },
+  {
+   "addr": "0x10924",
+   "name": "SinX",
+   "comment": "Pack5 $18 [high; A_core]"
+  },
+  {
+   "addr": "0x1092c",
+   "name": "CosX",
+   "comment": "Pack5 $1A [high; A_core]"
+  },
+  {
+   "addr": "0x10934",
+   "name": "TanX",
+   "comment": "Pack5 $1C [high; A_core]"
+  },
+  {
+   "addr": "0x1093c",
+   "name": "AtanX",
+   "comment": "Pack5 $1E [high; A_core]"
+  },
+  {
+   "addr": "0x10944",
+   "name": "RandomX",
+   "comment": "Pack5 $20 (FORANDX) [high; A_core]"
+  },
+  {
+   "addr": "0x10958",
+   "name": "XpwrY",
+   "comment": "Pack5 $8012 [high; A_core]"
+  },
+  {
+   "addr": "0x10976",
+   "name": "XpwrI",
+   "comment": "Pack5 $8010 [high; A_core]"
+  },
+  {
+   "addr": "0x109e0",
+   "name": "PiX",
+   "comment": "Returns the π extended constant [high; A_core]"
+  },
+  {
+   "addr": "0x10ab2",
+   "name": "InterpStep",
+   "comment": "Scheduler plus one micro-step of the current task [high; A_core]"
+  },
+  {
+   "addr": "0x1238a",
+   "name": "HasLeftOperand",
+   "comment": "Classify the token left of `pc` (dyadic or monadic) [high; A_core]"
+  },
+  {
+   "addr": "0x1245e",
+   "name": "CollectIndexList",
+   "comment": "Fold `;` markers into a type-6 index list [high; A_core]"
+  },
+  {
+   "addr": "0x12624",
+   "name": "DoOneEvent",
+   "comment": "Cursor/idle, GetNextEvent, dispatch; returns an error (13 = interrupt) [high; A_core]"
+  },
+  {
+   "addr": "0x128a4",
+   "name": "DoMouseDown",
+   "comment": "FindWindow dispatch [high; A_core]"
+  },
+  {
+   "addr": "0x12f10",
+   "name": "HScrollAction",
+   "comment": "TrackControl action proc, horizontal [high; A_core]"
+  },
+  {
+   "addr": "0x13070",
+   "name": "VScrollAction",
+   "comment": "TrackControl action proc, vertical [high; A_core]"
+  },
+  {
+   "addr": "0x132f0",
+   "name": "IsDoubleClick",
+   "comment": "when − prev.when ≤ DoubleTime [high; A_core]"
+  },
+  {
+   "addr": "0x13310",
+   "name": "SetWatchCursor",
+   "comment": "SetCursor(GetCursor(4)) [high; A_core]"
+  },
+  {
+   "addr": "0x1332a",
+   "name": "DoKeyDown",
+   "comment": "MenuKey, or keymap and route by window kind [high; A_core]"
+  },
+  {
+   "addr": "0x1354a",
+   "name": "CharQueueAppend",
+   "comment": "Append a byte to a type-ahead or output queue [high; A_core]"
+  },
+  {
+   "addr": "0x13672",
+   "name": "QuitApp",
+   "comment": "JT43, then ExitToShell (also the resume proc) [high; A_core]"
+  },
+  {
+   "addr": "0x20020",
+   "name": "ReturnZero",
+   "comment": "stub [medium; E_ui]"
+  },
+  {
+   "addr": "0x20030",
+   "name": "ExportScrap",
+   "comment": "TEToScrap or PutScrap PICT [high; E_ui]"
+  },
+  {
+   "addr": "0x200a4",
+   "name": "AdjustMenus",
+   "comment": "enable/disable items by front window [high; E_ui]"
+  },
+  {
+   "addr": "0x30000",
+   "name": "DoUpdate",
+   "comment": "Update-event dispatch by window kind [high; A_core]"
+  },
+  {
+   "addr": "0x30274",
+   "name": "TEShowCaret",
+   "comment": "Trim log above 20000 chars, scroll to caret, update bars [high; A_core]"
+  },
+  {
+   "addr": "0x40000",
+   "name": "DoMenuCommand",
+   "comment": "MENU 317–320 dispatch [high; E_ui]"
+  },
+  {
+   "addr": "0x4049a",
+   "name": "RelayoutWindow",
+   "comment": "after grow/zoom: controls+TE [high; E_ui]"
+  },
+  {
+   "addr": "0x407a2",
+   "name": "PlaceVScrollBar",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x407fc",
+   "name": "PlaceHScrollBar",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x40858",
+   "name": "ToggleZoom",
+   "comment": "manual zoom with saved rect [high; E_ui]"
+  },
+  {
+   "addr": "0x40d94",
+   "name": "DrawFnLineNumbers",
+   "comment": "∇ and [n] gutter [high; E_ui]"
+  },
+  {
+   "addr": "0x40eac",
+   "name": "RectMinusScrollBars",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x40f18",
+   "name": "ResizeTE",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x40f8e",
+   "name": "ReportAPLError",
+   "comment": "⎕EN/⎕DM/⎕ELX/⎕ALX [high; E_ui]"
+  },
+  {
+   "addr": "0x41654",
+   "name": "ShowErrorAlert",
+   "comment": "ALRT 337 [high; E_ui]"
+  },
+  {
+   "addr": "0x416c2",
+   "name": "ActivateWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x41900",
+   "name": "DeactivateWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x41aaa",
+   "name": "CStrLen",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x41ad6",
+   "name": "ToUpperASCII",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50000",
+   "name": "InputAvailable",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x5004e",
+   "name": "GetInputChar",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x500bc",
+   "name": "FlushSessionOutput",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50186",
+   "name": "TECurrentColumn",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x501e0",
+   "name": "PutChar",
+   "comment": "output-mode dispatch, ⎕PW wrap [high; E_ui]"
+  },
+  {
+   "addr": "0x50300",
+   "name": "PutChars",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50334",
+   "name": "NewValue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50700",
+   "name": "NewWorkspaceTask",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50b6e",
+   "name": "DisposeValue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50ea2",
+   "name": "DisposeIfTemp",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50ecc",
+   "name": "ValueCount",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x50fbe",
+   "name": "ElementPtr",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x5101c",
+   "name": "GetBit",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x51096",
+   "name": "SetBit",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x51126",
+   "name": "SetValueCount",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x5121c",
+   "name": "AppendData",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x512d8",
+   "name": "PushValue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51362",
+   "name": "PopValue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51422",
+   "name": "PopAndDispose",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51452",
+   "name": "PeekValue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x514d0",
+   "name": "PushExec",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x515ac",
+   "name": "PopExec",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x516be",
+   "name": "PeekExec",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51746",
+   "name": "PokeExec",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51804",
+   "name": "SymTabSearch",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51ab0",
+   "name": "LookupName",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x51d26",
+   "name": "DefineName",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x5203c",
+   "name": "RemoveName",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x60000",
+   "name": "CloseFrontWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x60134",
+   "name": "CloseWorkspace",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x6036e",
+   "name": "CloseEditWindow",
+   "comment": "commits the edit [high; E_ui]"
+  },
+  {
+   "addr": "0x70000",
+   "name": "FontLineHeight",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x7001e",
+   "name": "FontCharWidth",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x70054",
+   "name": "PrintBegin",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x70168",
+   "name": "PrintEnd",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x701b6",
+   "name": "PrintStartPage",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x702fa",
+   "name": "PrintEndPage",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x703f2",
+   "name": "PrintNewLine",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x7044e",
+   "name": "PrintChar",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x70494",
+   "name": "PrintBuffer",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x704ec",
+   "name": "PrintPicture",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0x705fe",
+   "name": "CmdPrintText",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x70756",
+   "name": "CmdPrintObjects",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x70ce4",
+   "name": "ListDialogFilter",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x80000",
+   "name": "SelectScalarKernel",
+   "comment": "Kernel and result type for a scalar dyadic [high; A_core]"
+  },
+  {
+   "addr": "0x80362",
+   "name": "CallMonadicPrim",
+   "comment": "Monadic primitive dispatch [high; A_core]"
+  },
+  {
+   "addr": "0x80520",
+   "name": "CallDyadicPrim",
+   "comment": "Dyadic primitive dispatch [high; A_core]"
+  },
+  {
+   "addr": "0x80680",
+   "name": "ScalarDyadic",
+   "comment": "Conformance, conversion, allocation, kernel call [high; A_core]"
+  },
+  {
+   "addr": "0x80b4c",
+   "name": "CallMonadicOperator",
+   "comment": "`/` reduce, `\\` scan [high; A_core]"
+  },
+  {
+   "addr": "0x80ba2",
+   "name": "CallProduct",
+   "comment": "Outer (`∘.`) or inner product [high; A_core]"
+  },
+  {
+   "addr": "0x80c06",
+   "name": "CallSystemName",
+   "comment": "⎕-name dispatch, 70 entries, else 17 [high; A_core]"
+  },
+  {
+   "addr": "0x90000",
+   "name": "GetIndString",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90036",
+   "name": "NumToString",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90040",
+   "name": "StringToNum",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x9007c",
+   "name": "PrintDefaultGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90084",
+   "name": "PrStlDialogGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90090",
+   "name": "PrJobDialogGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x9009c",
+   "name": "PrValidateGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900a8",
+   "name": "PrPicFileGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900b8",
+   "name": "PrOpenDocGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900c8",
+   "name": "PrOpenPageGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900d2",
+   "name": "PrClosePageGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900da",
+   "name": "PrCloseDocGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x900e2",
+   "name": "TEFromScrapGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90118",
+   "name": "TEToScrapGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x9014e",
+   "name": "IUDateStringGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x9015c",
+   "name": "IUTimeStringGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x9016a",
+   "name": "LNewGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90190",
+   "name": "LDisposeGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901ac",
+   "name": "LAddRowGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901be",
+   "name": "LDelColumnGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901cc",
+   "name": "LDelRowGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901da",
+   "name": "LAddToCellGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901ea",
+   "name": "LClrCellGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x901f6",
+   "name": "LGetCellGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90206",
+   "name": "LSetCellGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90216",
+   "name": "LCellSizeGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90222",
+   "name": "LGetSelectGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90234",
+   "name": "LSetSelectGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90242",
+   "name": "LClickGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90254",
+   "name": "LLastClickGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90262",
+   "name": "LFindGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90272",
+   "name": "LNextCellGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90286",
+   "name": "LRectGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x90294",
+   "name": "LSearchGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902aa",
+   "name": "LSizeGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902b8",
+   "name": "LDrawGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902c4",
+   "name": "LDoDrawGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902d0",
+   "name": "LScrollGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902de",
+   "name": "LAutoScrollGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902e8",
+   "name": "LUpdateGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0x902f4",
+   "name": "LActivateGlue",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xa0000",
+   "name": "InitApplication",
+   "comment": "Toolbox, menus, key file, Finder docs [high; A_core]"
+  },
+  {
+   "addr": "0xb0000",
+   "name": "FormatDateTime",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xb007a",
+   "name": "ListHasSelection",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xb00c2",
+   "name": "CmdPageSetup",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xb00fe",
+   "name": "CmdPageFormat",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xb0444",
+   "name": "CmdQuit",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0000",
+   "name": "PrOpenDoc",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc001e",
+   "name": "PrCloseDoc",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0026",
+   "name": "PrOpenPage",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc002e",
+   "name": "PrClosePage",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0050",
+   "name": "PrintDefault",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0058",
+   "name": "PrStlDialog",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0060",
+   "name": "PrJobDialog",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0080",
+   "name": "PrValidate",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0092",
+   "name": "PrPicFile",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc009a",
+   "name": "PrGlueDispatch",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc00f8",
+   "name": "PrDrvrOpen",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc015a",
+   "name": "PrOpen",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xc0162",
+   "name": "PrClose",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd0000",
+   "name": "EditUndo",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd00dc",
+   "name": "BeepReturn",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0xd00e6",
+   "name": "UndoEditWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd00fe",
+   "name": "EditCut",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd020c",
+   "name": "EditCopy",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd02a8",
+   "name": "EditPaste",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd043a",
+   "name": "EditClear",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd0510",
+   "name": "ShowClipboard",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd0676",
+   "name": "HideClipboard",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xd06ce",
+   "name": "UpdateClipboardWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe0000",
+   "name": "ShowSIWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe00d0",
+   "name": "UpdateSIWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe01b6",
+   "name": "HideSIWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe0278",
+   "name": "CmdLockObjects",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe028a",
+   "name": "CmdExpungeObjects",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe029c",
+   "name": "CmdHideObjects",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe02ae",
+   "name": "CmdEditObject",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe08c2",
+   "name": "EditObjectDlgFilter",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe0af0",
+   "name": "OpenEditWindow",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe0fba",
+   "name": "CmdCopyObjects",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe1564",
+   "name": "CopyObjectsDlgFilter",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe1686",
+   "name": "FillObjectList",
+   "comment": " [high; E_ui]"
+  },
+  {
+   "addr": "0xe1994",
+   "name": "ObjectListCommand",
+   "comment": "expunge/lock/hide [high; E_ui]"
+  },
+  {
+   "addr": "0xe1e2e",
+   "name": "ObjListDlgFilter",
+   "comment": " [medium; E_ui]"
+  },
+  {
+   "addr": "0xf0000",
+   "name": "PrintInputPrompt",
+   "comment": "Print 6 spaces [high; A_core]"
+  },
+  {
+   "addr": "0xf0018",
+   "name": "ReadLineChar",
+   "comment": "Non-blocking echoing line input [high; A_core]"
+  },
+  {
+   "addr": "0x100000",
+   "name": "ObjDeepCopy",
+   "comment": "copy non-temporary object, recursive for nested; 7–12 → 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x100170",
+   "name": "ObjCopyIntoVar",
+   "comment": "copy value into a (new) variable handle, keeping name/id/flags [high; B_objects]"
+  },
+  {
+   "addr": "0x10036c",
+   "name": "RequireTypeChar",
+   "comment": "unreferenced: type 1 ? 0 : 17 [medium; B_objects]"
+  },
+  {
+   "addr": "0x10039e",
+   "name": "ObjToInteger",
+   "comment": "convert to type-2 copy [high; B_objects]"
+  },
+  {
+   "addr": "0x1006bc",
+   "name": "ObjToFloatInPlace",
+   "comment": "convert to type 3 [high; B_objects]"
+  },
+  {
+   "addr": "0x100754",
+   "name": "ObjToByteBool",
+   "comment": "convert to type-4 copy [high; B_objects]"
+  },
+  {
+   "addr": "0x100ab0",
+   "name": "TokenizeLine",
+   "comment": "char vector → type-5 token string [high; B_objects]"
+  },
+  {
+   "addr": "0x101278",
+   "name": "ParseNumericLiteral",
+   "comment": "number vector literal → int/float/bool, push [high; B_objects]"
+  },
+  {
+   "addr": "0x1016cc",
+   "name": "IsValidAPLName",
+   "comment": "name syntax test [high; B_objects]"
+  },
+  {
+   "addr": "0x10174a",
+   "name": "ByteBoolToIntInPlace",
+   "comment": " [high; B_objects]"
+  },
+  {
+   "addr": "0x10182a",
+   "name": "ByteBoolToFloatInPlace",
+   "comment": " [high; B_objects]"
+  },
+  {
+   "addr": "0x10191a",
+   "name": "IntToFloatInPlace",
+   "comment": " [high; B_objects]"
+  },
+  {
+   "addr": "0x101a10",
+   "name": "TextToCharMatrix",
+   "comment": "split at CR, pad into a matrix [high; B_objects]"
+  },
+  {
+   "addr": "0x101c26",
+   "name": "ObjToPictureBitmap",
+   "comment": "→ type 14 [high; B_objects]"
+  },
+  {
+   "addr": "0x101c70",
+   "name": "ObjToPackedBool",
+   "comment": "→ type 13 (also renders PICT) [high; B_objects]"
+  },
+  {
+   "addr": "0x102088",
+   "name": "PackedBoolToIntInPlace",
+   "comment": " [high; B_objects]"
+  },
+  {
+   "addr": "0x1021b6",
+   "name": "PackedBoolToFloatInPlace",
+   "comment": " [high; B_objects]"
+  },
+  {
+   "addr": "0x110000",
+   "name": "PrimDyadicDeal_Dead",
+   "comment": "unreachable A?B [high; B_objects]"
+  },
+  {
+   "addr": "0x1102ee",
+   "name": "PrimDecode_NA",
+   "comment": "⊥ → 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x1102fc",
+   "name": "PrimEncode_NA",
+   "comment": "⊤ → 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x110326",
+   "name": "PrimDyadicRotate",
+   "comment": "A⌽B [high; B_objects]"
+  },
+  {
+   "addr": "0x11083e",
+   "name": "PrimDyadicRotateFirst",
+   "comment": "A⊖B (forwards to last-axis rotate) [high; B_objects]"
+  },
+  {
+   "addr": "0x110880",
+   "name": "PrimMonadicFormat",
+   "comment": "⍕B [high; B_objects]"
+  },
+  {
+   "addr": "0x11098e",
+   "name": "PrimMonadicIota",
+   "comment": "⍳B [high; B_objects]"
+  },
+  {
+   "addr": "0x110ad6",
+   "name": "PrimDomino_NA",
+   "comment": "⌹ → 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x110ae4",
+   "name": "PrimRavel",
+   "comment": ",B [high; B_objects]"
+  },
+  {
+   "addr": "0x110cb8",
+   "name": "PrimReverse",
+   "comment": "⌽B [high; B_objects]"
+  },
+  {
+   "addr": "0x110f80",
+   "name": "PrimReverseFirst",
+   "comment": "⊖B [high; B_objects]"
+  },
+  {
+   "addr": "0x11127c",
+   "name": "BitmapFlipVertical",
+   "comment": "row swap [high; B_objects]"
+  },
+  {
+   "addr": "0x1113c6",
+   "name": "PrimExecute",
+   "comment": "⍎B [high; B_objects]"
+  },
+  {
+   "addr": "0x1114f8",
+   "name": "PrimMonadicTranspose",
+   "comment": "⍉B [high; B_objects]"
+  },
+  {
+   "addr": "0x111848",
+   "name": "PrimDyadicTranspose",
+   "comment": "A⍉B [high; B_objects]"
+  },
+  {
+   "addr": "0x1119e8",
+   "name": "PrimToPicture",
+   "comment": "⌻B [high; B_objects]"
+  },
+  {
+   "addr": "0x120000",
+   "name": "IntFactorial",
+   "comment": "32-bit n!, returns 1 for n≤1 [high; C1_math]"
+  },
+  {
+   "addr": "0x12003e",
+   "name": "DyBinomialInt",
+   "comment": "A!B, integer only [high; C1_math]"
+  },
+  {
+   "addr": "0x120a2c",
+   "name": "DyLogarithm",
+   "comment": "A⍟B = ln B / ln A [high; C1_math]"
+  },
+  {
+   "addr": "0x121436",
+   "name": "DyMaximum",
+   "comment": "A⌈B [high; C1_math]"
+  },
+  {
+   "addr": "0x121c72",
+   "name": "DyMinimum",
+   "comment": "A⌊B [high; C1_math]"
+  },
+  {
+   "addr": "0x1224ae",
+   "name": "DyResidue",
+   "comment": "A\\ [high; C1_math]"
+  },
+  {
+   "addr": "0x1233be",
+   "name": "DyPower",
+   "comment": "A*B (FOXPWRI / FOXPWRY) [high; C1_math]"
+  },
+  {
+   "addr": "0x130000",
+   "name": "MonMagnitude",
+   "comment": "\\ [high; C1_math]"
+  },
+  {
+   "addr": "0x130250",
+   "name": "MonCeiling",
+   "comment": "⌈B with ⎕CT [high; C1_math]"
+  },
+  {
+   "addr": "0x130504",
+   "name": "MonNaturalLog",
+   "comment": "⍟B [high; C1_math]"
+  },
+  {
+   "addr": "0x130814",
+   "name": "MonExponential",
+   "comment": "*B [high; C1_math]"
+  },
+  {
+   "addr": "0x130b24",
+   "name": "MonFactorial",
+   "comment": "!B (integer only; code 17 for non-integers) [high; C1_math]"
+  },
+  {
+   "addr": "0x130d9a",
+   "name": "MonFloor",
+   "comment": "⌊B with ⎕CT [high; C1_math]"
+  },
+  {
+   "addr": "0x131050",
+   "name": "MonConjugateIdentity",
+   "comment": "+B (picture → boolean) [high; C1_math]"
+  },
+  {
+   "addr": "0x1310e0",
+   "name": "MonNegate",
+   "comment": "−B [high; C1_math]"
+  },
+  {
+   "addr": "0x131450",
+   "name": "MonPiTimes",
+   "comment": "○B [high; C1_math]"
+  },
+  {
+   "addr": "0x13172c",
+   "name": "MonReciprocal",
+   "comment": "÷B [high; C1_math]"
+  },
+  {
+   "addr": "0x13198c",
+   "name": "MonRoll",
+   "comment": "?B with SANE RandomX [high; C1_math]"
+  },
+  {
+   "addr": "0x131aec",
+   "name": "MonSignum",
+   "comment": "×B [high; C1_math]"
+  },
+  {
+   "addr": "0x140000",
+   "name": "ScalarAnd",
+   "comment": "∧ kernel [high; B_objects]"
+  },
+  {
+   "addr": "0x140b90",
+   "name": "ScalarLessEq",
+   "comment": "≤ kernel [high; B_objects]"
+  },
+  {
+   "addr": "0x1413ae",
+   "name": "ScalarNand",
+   "comment": "⍲ [high; B_objects]"
+  },
+  {
+   "addr": "0x141f88",
+   "name": "ScalarNor",
+   "comment": "⍱ [high; B_objects]"
+  },
+  {
+   "addr": "0x142b62",
+   "name": "ScalarOr",
+   "comment": "∨ [high; B_objects]"
+  },
+  {
+   "addr": "0x1436f2",
+   "name": "PrimMonadicNot",
+   "comment": "~B [high; B_objects]"
+  },
+  {
+   "addr": "0x150000",
+   "name": "PrimIndex",
+   "comment": "A[I] [high; B_objects]"
+  },
+  {
+   "addr": "0x150774",
+   "name": "AssignName",
+   "comment": "N←V [high; B_objects]"
+  },
+  {
+   "addr": "0x150a56",
+   "name": "AssignIndexed",
+   "comment": "N[I]←V [high; B_objects]"
+  },
+  {
+   "addr": "0x151882",
+   "name": "BuildIndexList_Dead",
+   "comment": "dyadic ';' list builder; unreachable (';' is a marker in the line scanner) [high; B_objects]"
+  },
+  {
+   "addr": "0x151a24",
+   "name": "PrimBranch",
+   "comment": "→B [high; B_objects]"
+  },
+  {
+   "addr": "0x151bda",
+   "name": "NakedBranchUnwind",
+   "comment": "bare → [medium; B_objects]"
+  },
+  {
+   "addr": "0x160000",
+   "name": "CompileFunctionText",
+   "comment": "⎕FX/editor compiler [high; B_objects]"
+  },
+  {
+   "addr": "0x160b66",
+   "name": "SysFX",
+   "comment": "⎕FX [high; B_objects]"
+  },
+  {
+   "addr": "0x160d2e",
+   "name": "SysNC",
+   "comment": "⎕NC [high; B_objects]"
+  },
+  {
+   "addr": "0x160e66",
+   "name": "SysEdit",
+   "comment": "⎕EDIT [high; B_objects]"
+  },
+  {
+   "addr": "0x160f62",
+   "name": "SysDump_Stub",
+   "comment": "⎕DUMP → 23 [medium; B_objects]"
+  },
+  {
+   "addr": "0x161068",
+   "name": "SysMac",
+   "comment": "⎕MAC [high; B_objects]"
+  },
+  {
+   "addr": "0x161146",
+   "name": "SysDL",
+   "comment": "⎕DL [high; B_objects]"
+  },
+  {
+   "addr": "0x1612aa",
+   "name": "SysReset",
+   "comment": "⎕RESET [high; B_objects]"
+  },
+  {
+   "addr": "0x1612ec",
+   "name": "SysStop",
+   "comment": "⎕STOP [high; B_objects]"
+  },
+  {
+   "addr": "0x161618",
+   "name": "SysTrace",
+   "comment": "⎕TRACE [high; B_objects]"
+  },
+  {
+   "addr": "0x161944",
+   "name": "SysLock",
+   "comment": "⎕LOCK [high; B_objects]"
+  },
+  {
+   "addr": "0x161a62",
+   "name": "SysHide",
+   "comment": "⎕HIDE [high; B_objects]"
+  },
+  {
+   "addr": "0x161b80",
+   "name": "SysEX",
+   "comment": "⎕EX [high; B_objects]"
+  },
+  {
+   "addr": "0x161cfc",
+   "name": "SysCR",
+   "comment": "⎕CR [high; B_objects]"
+  },
+  {
+   "addr": "0x161f62",
+   "name": "SysVR",
+   "comment": "⎕VR (also ⎕DEF) [high; B_objects]"
+  },
+  {
+   "addr": "0x1621c4",
+   "name": "SysNL",
+   "comment": "⎕NL [high; B_objects]"
+  },
+  {
+   "addr": "0x162438",
+   "name": "NLCollectFromSymtab",
+   "comment": "⎕NL helper [high; B_objects]"
+  },
+  {
+   "addr": "0x16263e",
+   "name": "SysSVO_NA",
+   "comment": "→ 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x16264e",
+   "name": "SysSVC_NA",
+   "comment": "→ 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x16265e",
+   "name": "SysSVR_NA",
+   "comment": "→ 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x16266e",
+   "name": "SysSVQ_NA",
+   "comment": "→ 17 [high; B_objects]"
+  },
+  {
+   "addr": "0x180000",
+   "name": "OpenReferenceWindow",
+   "comment": "Load the Reference text file [high; A_core]"
+  },
+  {
+   "addr": "0x1803a0",
+   "name": "CloseReferenceWindow",
+   "comment": "Dispose the window [high; A_core]"
+  },
+  {
+   "addr": "0x1803c2",
+   "name": "ReferenceFindKey",
+   "comment": "Single-char find in the Reference [high; A_core]"
+  },
+  {
+   "addr": "0x190000",
+   "name": "OpScan",
+   "comment": "f\\B [high; C1_math]"
+  },
+  {
+   "addr": "0x19035e",
+   "name": "OpReduce",
+   "comment": "f/B [high; C1_math]"
+  },
+  {
+   "addr": "0x19065c",
+   "name": "CopyScalarConvert",
+   "comment": "copy one element with type conversion and ⎕CT integer check [medium; C1_math]"
+  },
+  {
+   "addr": "0x1a0000",
+   "name": "OpInnerProduct",
+   "comment": "f.g [high; C2_prims]"
+  },
+  {
+   "addr": "0x1a05e4",
+   "name": "OpOuterProduct",
+   "comment": "∘.g [high; C2_prims]"
+  },
+  {
+   "addr": "0x1b0000",
+   "name": "ScalarKernelAdd",
+   "comment": "+ [high; C2_prims]"
+  },
+  {
+   "addr": "0x1c0000",
+   "name": "PrimDyadicTake",
+   "comment": "↑ [high; C2_prims]"
+  },
+  {
+   "addr": "0x1c072c",
+   "name": "PrimDyadicDrop",
+   "comment": "↓ [high; C2_prims]"
+  },
+  {
+   "addr": "0x1d0000",
+   "name": "ScalarKernelCircle",
+   "comment": "○ type driver [high; C2_prims]"
+  },
+  {
+   "addr": "0x1d0800",
+   "name": "CircleFunctionEval",
+   "comment": "sel○x switch [high; C2_prims]"
+  },
+  {
+   "addr": "0x1e0000",
+   "name": "ScalarKernelDivide",
+   "comment": "÷ [high; C2_prims]"
+  },
+  {
+   "addr": "0x1f0000",
+   "name": "ScalarKernelMultiply",
+   "comment": "× [high; C2_prims]"
+  },
+  {
+   "addr": "0x200000",
+   "name": "ScalarKernelSubtract",
+   "comment": "- [high; C2_prims]"
+  },
+  {
+   "addr": "0x210000",
+   "name": "DyEqual",
+   "comment": "A=B, absolute ⎕CT [high; C1_math]"
+  },
+  {
+   "addr": "0x210922",
+   "name": "DyNotEqual",
+   "comment": "A≠B [high; C1_math]"
+  },
+  {
+   "addr": "0x220000",
+   "name": "ScalarKernelGreaterEq",
+   "comment": "≥ [high; C2_prims]"
+  },
+  {
+   "addr": "0x230000",
+   "name": "ScalarKernelGreater",
+   "comment": "> [high; C2_prims]"
+  },
+  {
+   "addr": "0x240000",
+   "name": "ScalarKernelLess",
+   "comment": "< [high; C2_prims]"
+  },
+  {
+   "addr": "0x250000",
+   "name": "PrimGradeDown",
+   "comment": "⍒ [high; C2_prims]"
+  },
+  {
+   "addr": "0x250360",
+   "name": "PrimGradeUp",
+   "comment": "⍋ [high; C2_prims]"
+  },
+  {
+   "addr": "0x260000",
+   "name": "PrimMembership",
+   "comment": "dyadic ∊ [high; C2_prims]"
+  },
+  {
+   "addr": "0x270000",
+   "name": "PrimCompress",
+   "comment": "/ [high; C2_prims]"
+  },
+  {
+   "addr": "0x2704ac",
+   "name": "PrimExpand",
+   "comment": "\\ [high; C2_prims]"
+  },
+  {
+   "addr": "0x2708f0",
+   "name": "StubNotAvailable",
+   "comment": "dead, returns 17 [medium; C2_prims]"
+  },
+  {
+   "addr": "0x280000",
+   "name": "PrimCatenate",
+   "comment": ", [high; C2_prims]"
+  },
+  {
+   "addr": "0x280012",
+   "name": "PrimCatenateFirst",
+   "comment": "⍪ [high; C2_prims]"
+  },
+  {
+   "addr": "0x280024",
+   "name": "CatenateAlongAxis",
+   "comment": "worker (axis −1 = last) [high; C2_prims]"
+  },
+  {
+   "addr": "0x280c5c",
+   "name": "CatenateBitMatrices",
+   "comment": "CopyBits path [high; C2_prims]"
+  },
+  {
+   "addr": "0x290000",
+   "name": "PrimIndexOf",
+   "comment": "dyadic ⍳ [high; C2_prims]"
+  },
+  {
+   "addr": "0x2a0000",
+   "name": "PrimReshape",
+   "comment": "dyadic ⍴ [high; C2_prims]"
+  },
+  {
+   "addr": "0x2a0472",
+   "name": "PrimShape",
+   "comment": "monadic ⍴ [high; C2_prims]"
+  },
+  {
+   "addr": "0x2b0000",
+   "name": "NewWorkspace",
+   "comment": "File>New: allocate task, window, create all ⎕ names [high; D_system]"
+  },
+  {
+   "addr": "0x2c0000",
+   "name": "MenuOpenWorkspace",
+   "comment": "SFGetFile 'APLw' → LoadWorkspaceFile(run LX) [high; D_system]"
+  },
+  {
+   "addr": "0x2c005e",
+   "name": "WS_ReadRecord",
+   "comment": "read {id, size, data} into new handle [high; D_system]"
+  },
+  {
+   "addr": "0x2c0158",
+   "name": "WS_ReadValueTree",
+   "comment": "recursive object loader with relink [high; D_system]"
+  },
+  {
+   "addr": "0x2c0484",
+   "name": "LoadWorkspaceFile",
+   "comment": "open file, check version 6, load graph, restore ⎕vars, run ⎕LX [high; D_system]"
+  },
+  {
+   "addr": "0x2c0c32",
+   "name": "Quad_LOAD",
+   "comment": "⎕LOAD handler [high; D_system]"
+  },
+  {
+   "addr": "0x2c0c46",
+   "name": "Quad_XLOAD",
+   "comment": "⎕XLOAD handler [high; D_system]"
+  },
+  {
+   "addr": "0x2c0c5a",
+   "name": "QuadLoadCommon",
+   "comment": "argument checks / dialog, calls LoadWorkspaceFile [high; D_system]"
+  },
+  {
+   "addr": "0x2d0000",
+   "name": "UIntToRadixStr",
+   "comment": "recursive digit output [high; D_system]"
+  },
+  {
+   "addr": "0x2d00b4",
+   "name": "SANE_X2Dec",
+   "comment": "Pack4 FX2DEC wrapper [high; D_system]"
+  },
+  {
+   "addr": "0x2d00c2",
+   "name": "StrNCopyPad",
+   "comment": "strncpy-like [high; D_system]"
+  },
+  {
+   "addr": "0x2d00dc",
+   "name": "FormatExtended",
+   "comment": "extended → decimal text (fixed/E) [high; D_system]"
+  },
+  {
+   "addr": "0x2d04aa",
+   "name": "DisplayValue",
+   "comment": "type-dispatched output of the top value [high; D_system]"
+  },
+  {
+   "addr": "0x2d129e",
+   "name": "DisplayValueLine",
+   "comment": "DisplayValue + newline [high; D_system]"
+  },
+  {
+   "addr": "0x2d12d0",
+   "name": "PrintFunctionLine",
+   "comment": "untokenise/print a function line [medium; D_system]"
+  },
+  {
+   "addr": "0x2d155e",
+   "name": "DumpSymbolTable",
+   "comment": "\"[Symbol table]\" … \"[End of table]\" [high; D_system]"
+  },
+  {
+   "addr": "0x2e0000",
+   "name": "NBP_RegisterName",
+   "comment": ".MPP csCode 253 [high; D_system]"
+  },
+  {
+   "addr": "0x2e0044",
+   "name": "NBP_RemoveName",
+   "comment": ".MPP csCode 252 [high; D_system]"
+  },
+  {
+   "addr": "0x2e0076",
+   "name": "ATP_OpenSocket",
+   "comment": ".ATP csCode 254 [high; D_system]"
+  },
+  {
+   "addr": "0x2e00c8",
+   "name": "ATP_CloseSocket",
+   "comment": ".ATP csCode 250 [high; D_system]"
+  },
+  {
+   "addr": "0x2e00fa",
+   "name": "NetOpen",
+   "comment": "select/open network kind; AppleTalk only [high; D_system]"
+  },
+  {
+   "addr": "0x2e034c",
+   "name": "NetClose",
+   "comment": "unregister and close socket [high; D_system]"
+  },
+  {
+   "addr": "0x2e038e",
+   "name": "Quad_PORTS_Read",
+   "comment": "NBP lookup of \"=:MacAPL@=\" [high; D_system]"
+  },
+  {
+   "addr": "0x2e052c",
+   "name": "Quad_PORTS_Assign",
+   "comment": "no-op [high; D_system]"
+  },
+  {
+   "addr": "0x10a04",
+   "name": "BeepEvery64Seconds",
+   "comment": "SysBeep(1) when the LowMem Time (seconds) is a multiple of 64; no callers (debug leftover?)"
+  }
+ ],
+ "globals": [
+  {
+   "addr": "0x7fed7a",
+   "name": "gNoKeyFile",
+   "comment": "−1 if \"MacAPL Key\" is missing (runtime/free mode) [A_core]"
+  },
+  {
+   "addr": "0x7fed7c",
+   "name": "gEvent",
+   "comment": "EventRecord (what, then message −$1282, when −$127E, where −$127A, modifiers −$1276) [A_core]"
+  },
+  {
+   "addr": "0x7fed8c",
+   "name": "gPrevEvent",
+   "comment": "Copy of the last event (16 bytes); −$126E = previous `when` [A_core]"
+  },
+  {
+   "addr": "0x7fed9c",
+   "name": "gEventWindow",
+   "comment": "Window from `FindWindow`/update; also the current task window in JT130 [A_core]"
+  },
+  {
+   "addr": "0x7feda0",
+   "name": "gHitControl",
+   "comment": "`FindControl` result [A_core]"
+  },
+  {
+   "addr": "0x7feda4",
+   "name": "gHitPart",
+   "comment": "Control part code [A_core]"
+  },
+  {
+   "addr": "0x7feda8",
+   "name": "gCurItem",
+   "comment": "Current control-stack frame (12 bytes: −$1258 h, −$1254 code, −$1252 pos, −$124E A, −$124D B) [A_core]"
+  },
+  {
+   "addr": "0x7fedac",
+   "name": "gCurItemCode",
+   "comment": "its code word / line [B_objects]"
+  },
+  {
+   "addr": "0x7fedae",
+   "name": "gCurItemAux",
+   "comment": "its long field [B_objects]"
+  },
+  {
+   "addr": "0x7fedb2",
+   "name": "gCurItemDepth",
+   "comment": "its depth byte [B_objects]"
+  },
+  {
+   "addr": "0x7fedb8",
+   "name": "gTmpValue",
+   "comment": "Scratch value handle (JT64 peek) [A_core]"
+  },
+  {
+   "addr": "0x7fedbc",
+   "name": "gScrollTE",
+   "comment": "TE that the scroll procs act on [A_core]"
+  },
+  {
+   "addr": "0x7fedc0",
+   "name": "gErrorJustReported",
+   "comment": "Cleared each step, set to `$FF` by JT54 [A_core]"
+  },
+  {
+   "addr": "0x7fedc2",
+   "name": "gDlgList",
+   "comment": "ListHandle in the current list dialog [E_ui]"
+  },
+  {
+   "addr": "0x7fedc6",
+   "name": "gPrintProgressDlg",
+   "comment": "DLOG 340 [E_ui]"
+  },
+  {
+   "addr": "0x7fedca",
+   "name": "gArgCount",
+   "comment": "argc for the function call being built [A_core]"
+  },
+  {
+   "addr": "0x7fedcc",
+   "name": "gScalarExtent",
+   "comment": "Count for scalar extension (JT97) [A_core]"
+  },
+  {
+   "addr": "0x7fedd0",
+   "name": "gInBackground",
+   "comment": "Suspend/resume (MultiFinder/Switcher) [A_core]"
+  },
+  {
+   "addr": "0x7fedd2",
+   "name": "gPrintRec",
+   "comment": "`NewHandle(120)`, a THPrint [I] [A_core]"
+  },
+  {
+   "addr": "0x7fedd6",
+   "name": "gPrintPortOrVRFlag",
+   "comment": "TPPrPort while printing; 1 while ⎕VR formats; DisplayValue numbers function lines when non-zero"
+  },
+  {
+   "addr": "0x7fedda",
+   "name": "gPageNo",
+   "comment": "print position [E_ui]"
+  },
+  {
+   "addr": "0x7fede0",
+   "name": "gLinesPerPage",
+   "comment": " [E_ui]"
+  },
+  {
+   "addr": "0x7fede4",
+   "name": "gPrintTime",
+   "comment": "Time at the start of the job [E_ui]"
+  },
+  {
+   "addr": "0x7fede8",
+   "name": "gListingHeader",
+   "comment": "STR 336 \"MacAPL Listing\" (detached) [A_core]"
+  },
+  {
+   "addr": "0x7fedec",
+   "name": "gPrintFlags",
+   "comment": "Option bits (bits 2, 4–7 set, bit 3 clear) [I] [A_core]"
+  },
+  {
+   "addr": "0x7fedee",
+   "name": "gDragRect",
+   "comment": "Screen bounds, top + 38 [A_core]"
+  },
+  {
+   "addr": "0x7fedf6",
+   "name": "gZoomRect",
+   "comment": "full-screen rect for ToggleZoom [E_ui]"
+  },
+  {
+   "addr": "0x7fedfe",
+   "name": "gGrowLimits",
+   "comment": "Minimum 72×144, maximum from the screen [A_core]"
+  },
+  {
+   "addr": "0x7fee06",
+   "name": "gAppleMenu",
+   "comment": "MenuHandles 317–320 [A_core]"
+  },
+  {
+   "addr": "0x7fee16",
+   "name": "gMenuChoice",
+   "comment": "MenuSelect/MenuKey result [A_core]"
+  },
+  {
+   "addr": "0x7fee1e",
+   "name": "gDAMenuState",
+   "comment": "Commands menu disabled while a DA is in front [A_core]"
+  },
+  {
+   "addr": "0x7fee20",
+   "name": "gScrapInfo",
+   "comment": "InfoScrap pointer [A_core]"
+  },
+  {
+   "addr": "0x7fee26",
+   "name": "gPrivScrap",
+   "comment": "`NewHandle(0)` at init [I] [A_core]"
+  },
+  {
+   "addr": "0x7fee2a",
+   "name": "gClipboardState",
+   "comment": "Cleared at init; 2 = clipboard shown? [I] [A_core]"
+  },
+  {
+   "addr": "0x7fee36",
+   "name": "gClipWindow",
+   "comment": "Clipboard window [A_core]"
+  },
+  {
+   "addr": "0x7fee42",
+   "name": "gClipHScroll",
+   "comment": " [E_ui]"
+  },
+  {
+   "addr": "0x7fee4e",
+   "name": "gNetKind",
+   "comment": "0 none, 1 AppleTalk (2..4 serial, unsupported) [D_system]"
+  },
+  {
+   "addr": "0x7ff0b8",
+   "name": "gNBPEntry",
+   "comment": "NamesTableEntry for RegisterName [D_system]"
+  },
+  {
+   "addr": "0x7ff0bc",
+   "name": "gNBPNet",
+   "comment": "NTE address: net/node [D_system]"
+  },
+  {
+   "addr": "0x7ff0bf",
+   "name": "gATPSocket",
+   "comment": "ATP socket number [D_system]"
+  },
+  {
+   "addr": "0x7ff0c2",
+   "name": "gNBPEntityName",
+   "comment": "entity name (object, type, zone) [D_system]"
+  },
+  {
+   "addr": "0x7ff12e",
+   "name": "gCurTask",
+   "comment": "Current task index 0..3 (word) [A_core]"
+  },
+  {
+   "addr": "0x7ff130",
+   "name": "gTasks",
+   "comment": "Task records (0x19A each) [A_core]"
+  },
+  {
+   "addr": "0x7ff798",
+   "name": "gOpenWSCount",
+   "comment": "⎕UL value [B_objects]"
+  },
+  {
+   "addr": "0x7ff79c",
+   "name": "gCurEdit",
+   "comment": "Current edit-window index (word) [A_core]"
+  },
+  {
+   "addr": "0x7ff79e",
+   "name": "gEdits",
+   "comment": "Edit-window records (0xD2 each) [A_core]"
+  },
+  {
+   "addr": "0x7ffaea",
+   "name": "gRefWindow",
+   "comment": "Reference window [A_core]"
+  },
+  {
+   "addr": "0x7ffaf6",
+   "name": "gRefFindStr",
+   "comment": "Find string, position [A_core]"
+  },
+  {
+   "addr": "0x7ffafe",
+   "name": "gPictWindow",
+   "comment": "Window whose content click is a drag (About or picture?) [I] [A_core]"
+  },
+  {
+   "addr": "0x7ffb02",
+   "name": "gPictWindowRec",
+   "comment": "window storage (WindowRecord) [D_system]"
+  },
+  {
+   "addr": "0x7ffb12",
+   "name": "gPictInvalRect",
+   "comment": "rect invalidated on update [B_objects]"
+  },
+  {
+   "addr": "0x7ffb9e",
+   "name": "gPictBitmap",
+   "comment": "Bitmap for the kind-134 window [A_core]"
+  },
+  {
+   "addr": "0x7ffba2",
+   "name": "gElemSize",
+   "comment": "Element size per type [A_core]"
+  },
+  {
+   "addr": "0x7ffbb2",
+   "name": "gCharClass",
+   "comment": "Character-class words (section 3.6) [A_core]"
+  },
+  {
+   "addr": "0x7ffdb2",
+   "name": "gKeyMap",
+   "comment": "Keyboard → APL-font translation [A_core]"
+  },
+  {
+   "addr": "0x7ffeb6",
+   "name": "gScratchByte",
+   "comment": "Task try counter, current char [A_core]"
+  },
+  {
+   "addr": "0x7ffebc",
+   "name": "gMasterCount",
+   "comment": "`MoreMasters` counter in main; \"advance line\" flag in InterpStep [A_core]"
+  },
+  {
+   "addr": "0x7ffec0",
+   "name": "gLastError",
+   "comment": "Error code carried to the next step [A_core]"
+  },
+  {
+   "addr": "0x7ffec4",
+   "name": "gTmpErr",
+   "comment": "Scratch error code [A_core]"
+  },
+  {
+   "addr": "0x7ffec8",
+   "name": "gScanCount",
+   "comment": "Scan counter (name length, locals count) [A_core]"
+  },
+  {
+   "addr": "0x7ffecc",
+   "name": "gCurCharClass",
+   "comment": "Class word of the current char [A_core]"
+  },
+  {
+   "addr": "0x7ffed0",
+   "name": "gFrameDepth",
+   "comment": "Depth k of the frame being executed [A_core]"
+  },
+  {
+   "addr": "0x7ffed4",
+   "name": "gTmpHandle",
+   "comment": "Function handle being called [A_core]"
+  },
+  {
+   "addr": "0x7ffedc",
+   "name": "gLeftArg",
+   "comment": "Popped arguments at function entry [A_core]"
+  },
+  {
+   "addr": "0x7ffee4",
+   "name": "gLocalsList",
+   "comment": "Locals-list handle [A_core]"
+  },
+  {
+   "addr": "0x7ffee8",
+   "name": "gErrFrame",
+   "comment": "12-byte frame for the error report (−$114 code, −$112 pos) [A_core]"
+  },
+  {
+   "addr": "0x7ffef4",
+   "name": "gScanPtr",
+   "comment": "Byte pointer into the line text [A_core]"
+  },
+  {
+   "addr": "0x7ffef8",
+   "name": "gLocalsIter",
+   "comment": "Iterator over 8-byte local entries [A_core]"
+  }
+ ]
+}

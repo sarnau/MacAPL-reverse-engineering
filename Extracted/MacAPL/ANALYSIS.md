@@ -1,0 +1,504 @@
+# MacAPL 2.11: code analysis
+
+MacAPL 2.11 (Leptonic Systems Co., written by Michael C. O'Connor, January
+1987) is an APL interpreter for the 68000 Macintosh, built with Consulair
+Mac C 5.x. This document covers how it works, based on the 46 CODE segments
+in this copy.
+
+It summarizes six detailed reports in [analysis/](analysis/). Those reports
+have the address-level evidence and mark each claim as verified [V] or
+inferred [I]. Claims marked **✔︎ rechecked** below were checked a second time
+against the disassembly while this summary was written.
+
+Addresses are Ghidra addresses: `$nnXXXX` is CODE nn at segment offset
+`XXXX`, with the segment number in **hex** (CODE 38 = `$26xxxx`).
+A5 globals are written `A5-$XXXX`. The names used here are the ones now
+applied in the Ghidra project ([ghidra/README.md](ghidra/README.md)).
+
+| Report | Segments |
+|---|---|
+| [1-core-interpreter](analysis/1-core-interpreter.md) | CODE 1, 3, 8, 10, 15, 24 |
+| [2-values-parser-structural](analysis/2-values-parser-structural.md) | CODE 16, 17, 20, 21, 22, 23 |
+| [3-scalar-math](analysis/3-scalar-math.md) | CODE 18, 19, 25, 33 |
+| [4-primitive-segments](analysis/4-primitive-segments.md) | CODE 26–32, 34–42 |
+| [5-system-workspace-network](analysis/5-system-workspace-network.md) | CODE 43–46 |
+| [6-user-interface](analysis/6-user-interface.md) | CODE 2, 4–7, 9, 11–14 |
+
+---
+
+## 1. In brief
+
+- **Not a recursive evaluator.** MacAPL is a re-entrant stack machine: `main` calls `InterpStep` forever, and each call does one small step. It handles one Mac event, picks the next of up to **4 open workspaces** in round-robin order, and runs one step of that workspace. Several workspaces really do compute at the same time, each in its own window.
+- **Execution reads the tokenized text directly.** Each line is run right to left over its tokenized text. Pending primitives, operators, parentheses and brackets are frames on a per-workspace *control stack*. Values go on a separate *value stack* of handles.
+- **Every APL value is a Memory Manager handle** with a 16-byte header. There is no private heap and no garbage collector; temporaries are freed explicitly. Booleans are stored as **QuickDraw BitMaps**, which lets bitmaps act as "picture variables" in the language.
+- **Arithmetic uses SANE** (80-bit extended floats). Comparison tolerance is **absolute** (`|a−b| < ⎕CT`) ✔︎ rechecked. Integer overflow is never promoted to float.
+- **The free version is limited in two ways:**
+  - **Saving is missing.** Save and Save As call code in a CODE 47 that this copy doesn't have, and they are enabled only when a resource file called **"MacAPL Key"** can be opened ✔︎ rechecked.
+  - **Many features are stubs** that return error 17, "Not available in this version": the shared variables `⎕SVO ⎕SVC ⎕SVQ ⎕SVR` ✔︎ rechecked, `⊥ ⊤ ⌹`, non-integer `!`, higher-rank `⍉ ⊖`, and more.
+- **`⎕MAC` runs the bytes of its argument as 68000 code with no checking** ✔︎ rechecked.
+- **AppleTalk is real.** CODE 46 registers `<Chooser name>:MacAPL@*` with NBP. The shared-variable layer that would use it is stubbed out.
+
+---
+
+## 2. Segment map
+
+| Seg | Role | Key routines |
+|---|---|---|
+| 1 | Consulair runtime and SANE glue (`$10000–$10A02`), `main`, **the interpreter loop**, event handling, keyboard | `InterpStep` `$10AB2`, JT1 event handler |
+| 2 | Menu enabling, scrap export | JT45 `AdjustMenus` |
+| 3 | Window update dispatch by window kind; TextEdit caret and scrolling; trimming the session log (cut by 8000 characters once it passes 20000) | |
+| 4 | Menu dispatcher; window activate/zoom/grow; **error reporting** (builds ⎕EN/⎕DM, runs ⎕ELX/⎕ALX) | JT57 `MenuCommand`, JT54 |
+| 5 | Value runtime: allocate and free values, element access; control and value stacks; symbol table; session output with ⎕PW wrapping; workspace window creation | JT78, JT83/76/66/75, JT68/82/64/72, JT65, JT69, JT74 |
+| 6 | File ▸ Close (workspace or edit window) | JT89 |
+| 7 | Printing (Print Text, Print Objects, page layout) | |
+| 8 | **Primitive dispatch**: monadic (JT95), dyadic (JT93/JT97), scalar-dyadic engine (JT99), operators (JT96 `.`, JT98 `/ \`), the 70-entry system-name switch (JT94) | |
+| 9 | Library glue: strings, SFGetFile/SFPutFile, TE scrap, date and time, List Manager | |
+| 10 | Application startup | JT130 `InitApplication` |
+| 11 | Page Setup, Page Format, Quit, date/time formatting | |
+| 12 | Apple PrLink printing glue | |
+| 13 | Edit menu, APL Clipboard window | |
+| 14 | Commands menu: live State Indicator window, Edit Object, Copy/Lock/Hide/Expunge object lists, waiting on the editor | |
+| 15 | Line input, one character per call, so input never blocks the other workspaces | |
+| 16 | Type conversion and copying, **tokenizer** | JT170 |
+| 17 | `⌽ ⊖ ⍉ , ⍳ ⍕ ⍎ ⌻`, plus an unreachable dyadic `?` (deal) | |
+| 18 | Dyadic `! ⍟ ⌈ ⌊ | *` | |
+| 19 | Monadic `× ⌈ ! ⌊ - * ? + ○ | ÷ ⍟` | |
+| 20 | Boolean `∧ ∨ ⍲ ⍱ ≤`, `~` | |
+| 21 | Indexing, assignment, branch | |
+| 22 | System functions (`⎕MAC`, `⎕DL`, `⎕FX`/function compile, the `⎕SV*` stubs, …) | JT230, JT232 |
+| 23 | Read and assign hooks for 46 system variables | |
+| 24 | The "APL Reference" window (loads the text file, single-key find) | |
+| 25 | Reduce `/` and scan `\` | JT296/JT295 |
+| 26 | Inner product `f.g` and outer product `∘.g` | JT299/JT298 |
+| 27, 30, 31, 32 | `+ ÷ × -` element kernels | |
+| 28 | `↑ ↓` | |
+| 29 | Dyadic `○` | |
+| 33 | `= ≠` | |
+| 34, 35, 36 | `≥ > <`: copies of one template | |
+| 37 | `⍋ ⍒` (stable bubble sort) | |
+| 38 | Dyadic `∊` | |
+| 39 | Compress `/`, expand `\` (no replicate) | |
+| 40 | `, ⍪`: one routine; boolean matrices are joined with `CopyBits` | |
+| 41 | Dyadic `⍳` | |
+| 42 | Monadic and dyadic `⍴` | |
+| 43 | File ▸ New: creates the workspace and its **48 system names** from the table at `$2B18EE` | JT322 |
+| 44 | Workspace **loader** (File ▸ Open, `⎕LOAD`, `⎕XLOAD`) | JT325 |
+| 45 | Value display (every type, including pictures and the symbol table) | JT329 |
+| 46 | AppleTalk: .MPP/.ATP, an ATP socket, NBP register and lookup (`⎕PORTS`) | |
+| *47* | *Missing:* Save (JT334) and Save As (JT333) | |
+| 255 | Initial values of the A5 globals (unpacked by `__GetGlobals`) | |
+
+Segments 26–42 each hold a single primitive. Program size was managed
+with `UnloadSeg`, which is called after almost every cross-segment call.
+
+---
+
+## 3. Execution model
+
+### 3.1 Scheduler: `InterpStep` (`$10AB2`)
+
+Each call does the following:
+
+1. **Event.** It calls JT1, which handles one event: menus, keys, update, activate, the network.
+2. **Next workspace.** It moves the current-task index `gCurTask` (A5-$ED2) forward, round robin over the 4 task records `gTasks` at A5-$ED0. Each record is `$19A` bytes; a slot is active when its root handle at +0 is non-zero.
+3. **One frame.** It peeks the top frame of that task's control stack into `gCurItem` (A5-$1258) and runs a `switch` on the frame's 16-bit code.
+
+**Waiting never blocks.** Keyboard input, the `⎕`/`⍞` prompts, the editor
+and `⎕DL` are all frames that return without popping until their condition
+is met. For example, `⎕DL` waits until `Ticks ≥ pos`.
+
+**Errors are return codes, not exceptions.** Every routine returns a code in
+D0 (the 1-based index into the messages in STR# 339). `InterpStep` stores the
+code in `gLastError`. On the next step, JT54 does the following:
+
+- unwinds the control stack to the nearest function line and marks that line suspended (`pos = −1`);
+- builds `⎕EN` and `⎕DM` by redirecting output into a handle;
+- prints `name[line]` and the line with a caret;
+- pushes `⎕ALX` (after an interrupt) or `⎕ELX` as a new latent-line frame.
+
+**Interrupts work the same way.** Commands ▸ Interrupt Execution (Cmd-.)
+simply returns error 13 ("Attention Signaled"), so an interrupt is an error
+that arrives between two steps. Consulair's `CatchSignal`/`Signal` is set up
+in `START` but plays almost no part in APL errors.
+
+### 3.2 Control-stack frames (12 bytes)
+
+| Off | Size | Field |
+|---|---|---|
+| +0 | L | Handle: a tokenized line, a function, or 0 |
+| +4 | W | Code |
+| +6 | L | `pos`: the byte position in the line, counting down. −1 means suspended. Some frame codes reuse it, e.g. for the ⎕DL deadline or for operator characters. |
+| +$A | B | A: a primitive character, a saved depth, or the "branch taken" flag |
+| +$B | B | B: a saved outer depth, or the number of lines |
+
+| Code | Meaning |
+|---|---|
+| n ≥ 1 | Executing line n of a function. `→` sets the code to the target line and A to 1. |
+| 0 | Function call pending |
+| −1 | Immediate line (typed at the keyboard) |
+| −2 | Latent line (⎕ELX or ⎕ALX) |
+| −5 | `⎕` input being evaluated |
+| −6 | `⎕` input requested |
+| −7 | `⍎` |
+| `FFEB` | `⍞` input |
+| `FFEA` / `FFE9` | Waiting for the function / variable editor |
+| `FFE2` | Pending dyadic primitive (`[` means indexing) |
+| `FFE1` | Pending monadic primitive, or `←` |
+| `FFD8` | Pending `/` or `\` operator |
+| `FFD7` | Pending `.` product |
+| `FFCE` / `FFCD` / `FFCC` | `)` / `]` / `;` markers |
+| `FFC4` | `⎕DL` timer |
+
+The stack routines are in CODE 5.
+
+- **Control stack:**
+  - JT83 pushes.
+  - JT76 pops; it returns error 21, "Internal Confusion (stack)", when the stack is empty.
+  - JT66 peeks at depth k.
+  - JT75 overwrites at depth k.
+  - Each of these also refreshes the State Indicator window, which therefore works as a live execution monitor. A "Speed" slider in that window slows execution down.
+- **Value stack** (4-byte handles):
+  - JT68 pushes.
+  - JT82 pops.
+  - JT64 peeks.
+  - JT72 pops and frees.
+
+### 3.3 Tokenized lines (type 5) and functions (type 8)
+
+**Tokenizing.** The tokenizer JT170 (CODE 16) first runs input through the
+keyboard map at A5-$24E (for example, the `^` key becomes `$E9`, ⍳), then
+classifies each byte with the 256-word class table at A5-$44E. It produces
+a byte string:
+
+- APL bytes are kept as they are.
+- Names become `&name&`.
+- Numeric constants are parsed once and stored as `%` + a 4-byte handle + `%`.
+- Comments are kept, wrapped as `⍝text⍝`.
+- Parentheses and brackets are checked for balance.
+
+**Defined functions.** JT232 compiles a function, both for `⎕FX` and for the
+editor. The result is a type-8 vector:
+
+- element 0 is the local symbol table (type 7);
+- element 1 is the header;
+- elements 2… are the tokenized lines.
+
+Labels become locked integer variables in the local table.
+
+---
+
+## 4. Values
+
+### 4.1 Header (every value is a handle)
+
+| Off | Size | Meaning |
+|---|---|---|
+| +0 | L | Logical size (`$10 + 4·rank + data`) |
+| +4 | B | Flags: `$80` temporary, `$40` has children, `$20` locked, `$10` hidden, `$08` local/system; bits 0–2 say whether a function has a left argument, a right argument and a result |
+| +5 | B | Flags: on a function line, `$08` means ⎕STOP and `$20` means ⎕TRACE |
+| +8 | L | Name handle (C string), or 0 for a temporary |
+| +$C | B | Type |
+| +$D | B | Rank |
+| +$E | W | System-name id (0 = ordinary object). JT94 dispatches on it. |
+| +$10 | 4·rank | Shape; the data follows |
+
+### 4.2 Types
+
+The table of element sizes per type is at A5-$45E.
+
+| Type | Size | Meaning |
+|---|---|---|
+| 1 | 1 | Character (APL font bytes) |
+| 2 | 4 | 32-bit integer |
+| 3 | 10 | SANE extended float |
+| 4 | 1 | Boolean, one byte per element |
+| 5 | 1 | Tokenized line |
+| 6 | 4 | Array of handles: index lists and the `;` list. A nested type that is mostly disabled; `⊂ ⊃ ∪` have no handlers. |
+| 7 | 8 | Symbol table |
+| 8 | 4 | Defined function |
+| 9 | 4 | Workspace root: `[$Wsy` symbol table, `$WSI` control stack, `$Wos` value stack`]` |
+| 10 | 4 | Value stack |
+| 11 | 12 | Control stack |
+| 12 | 4 | QuickDraw PICT (PicHandle) |
+| 13 | 1 | Packed boolean, laid out as a **QuickDraw BitMap** (baseAddr, rowBytes, bounds, then the bits) |
+| 14 | 1 | Like type 13, but a "picture variable" shown in the picture window |
+
+Because booleans are BitMaps, QuickDraw can operate on them directly:
+`,` and `⍪` join boolean matrices with `CopyBits`, `⌻` and `⎕CLIPBOARD`
+turn pictures into bit arrays, and the picture window draws a boolean
+matrix as an image.
+
+### 4.3 Workspace file ('APLw', reader only)
+
+The file starts with a 26-byte header whose first word must be 6; otherwise
+the loader returns error 24. The object graph follows, written depth first
+as `{old handle, size, raw value block}` records, with each object's
+children (name, tokenized-line constants, symbol-table entries, function
+lines) after it. Pointers are fixed up by position.
+
+After loading, the loader puts ⎕PW, ⎕RL, ⎕IO, ⎕CT, ⎕PP, ⎕SF and ⎕PICT back
+into the task record, prints `SAVED <date>`, and runs `⎕LX`. The writer
+would be in CODE 47.
+
+---
+
+## 5. Primitives and numerics
+
+**Dispatch** is in CODE 8, keyed on APL-font bytes:
+
+- JT95 handles monadic primitives.
+- JT93 and JT97 handle dyadic structural primitives.
+- JT99 is the dyadic scalar engine. It builds a `$34`-byte operand descriptor (type, base, index and stride for the result and for each argument, plus a count at +$30) and calls a per-primitive kernel that loops over the type combinations.
+- **Result types are fixed by the primitive:** `!` always gives an integer; `× * ⍟` always give a float; the rest give an integer unless an argument is a float.
+
+**Numerics:**
+
+- **Tolerance:** `⎕CT` is an *absolute* tolerance. `=` tests `x+⎕CT > y ∧ x−⎕CT < y` (CODE 33 `$2101E6–$21024A`) ✔︎ rechecked. `∊`, `⍳`, residue, max/min and `!` ignore ⎕CT.
+- **Overflow:** integer `+` and `-` wrap silently; there is no overflow-to-float promotion anywhere.
+- **Random numbers:** `?` and `⎕RL` use SANE `RandomX`, the Park–Miller generator (16807 mod 2³¹−1), with an extended-precision seed at task+$154. The default seed is ⎕RL = 16807.
+- **Defaults** (set in CODE 43): ⎕IO 1, ⎕PP 10, ⎕PW 75, ⎕CT ≈ 1E¯13, ⎕TT 60, ⎕SF `'⎕:'`, ⎕NLT `'ENGLISH'`, ⎕PICT `22 256 0 0 0 2`.
+
+**Algorithms:**
+
+- Scan re-reduces every prefix, so it costs O(n²).
+- `⍋` and `⍒` are a stable bubble sort.
+- Reduce and scan work only along the last axis.
+- `⌿ ⍀ ¨` used as operators give SYNTAX ERROR.
+
+---
+
+## 6. System names
+
+CODE 43 turns each of the 48 names into an ordinary symbol whose header
+carries a handler code at +$E. JT94 (CODE 8) dispatches `code + isAssign`
+to a read or assign handler in CODE 22, 23, 44 or 46. Report 5 has the full
+table of name → type, rank, flags, handlers and default.
+
+Notable entries:
+
+- **`⎕MAC`** (JT230, `$161068`) ✔︎ rechecked:
+  - It locks the argument, points A0 at its first data byte (`$10 + 4·rank` past the header), saves D1–D7 and A0–A6, does `JSR (A0)`, and returns D0 as an integer scalar.
+  - There is no validation.
+  - Assigning to `⎕MAC` returns error 17.
+- **`⎕SVO ⎕SVC ⎕SVQ ⎕SVR`** (JT236/JT233/JT240/JT239, `$16263E–$16267C`) are each `moveq #17,d0; rts` ✔︎ rechecked. The AppleTalk layer in CODE 46 is live, but the shared-variable protocol on top of it is not there. The NetSet and NetMsg dialogs are not referenced by any code in this copy.
+- **`⎕PORTS`** does an NBP lookup of `=:MacAPL@=` (the other MacAPL users on the network). Networking over the modem and printer ports returns 17.
+- **`⎕VERSION`** reads resource `APLi` 0 and gives `2 11 31415`. The About box shows the same numbers as "version 2.11 serial 31415". Nothing computes or checks the serial.
+- **`⎕DEF`** has the same handler code as `⎕VR`, so it is an undocumented alias.
+- **`⎕DUMP`** always returns error 23, so the "[Symbol table]" dumper in CODE 45 cannot be reached.
+- **`⎕PICT`** holds the picture window's geometry. **`⎕CLIPBOARD`** reads a PICT from the scrap and draws it into a bit array; assigning text to it always gives DOMAIN ERROR.
+- **Listed but not implemented:** `⎕SAVE`, `⎕COPY` and `⎕PCOPY` are in the built-in Reference text but not in the name table.
+
+---
+
+## 7. User interface
+
+- **Window kinds** (`windowKind`):
+
+  | Kind | Window | WIND |
+  |---|---|---|
+  | $80 | Session | 323 |
+  | $81 | Clipboard | 325 |
+  | $82 | State Indicator | 326 |
+  | $83 | Reference | 327 |
+  | $84 | Function editor | 324 |
+  | $85 | Character-vector editor | 324 |
+  | $86 | Picture | 328 |
+
+  Every text window uses TextEdit with font 242 (APL).
+- **Menus:** JT57 maps MENU 317–320 to their handlers; report 6 has the complete table. Interrupt Execution returns error 13. Print Text and Quit do nothing while The Monkey is running.
+- **State Indicator window:** redrawn on every control-stack push or pop, with a speed slider that slows execution.
+- **Editing:** typing into a session window beeps while that workspace has an edit window open. Lock also sets the hide flag (`$E1CB2`).
+
+---
+
+## 8. Restrictions in the free version
+
+**"MacAPL Key"** ✔︎ rechecked:
+
+- At startup, CODE 10 `$A005E` calls `OpenResFile("MacAPL Key")`. If the call fails, it sets `gNoKeyFile` (A5-$1286) to −1.
+- With the flag set:
+  - Save and Save As are disabled (CODE 10, then JT45).
+  - The menu dispatcher returns error **31**, "Not available in the runtime version" (CODE 4 `$40190` and `$401B6`).
+  - Closing a workspace never asks whether to save.
+- With the key file present, Save and Save As call JT334 and JT333 in **CODE 47**, and the "Save before closing?" prompt uses **ALRT 326**. Neither is in this application. The key file is almost certainly a resource file that adds both through the resource chain (inferred).
+- There is no serial-number check and no other copy protection.
+
+**Error 17, "Not available in this version":**
+
+| Area | Where |
+|---|---|
+| `⎕SVO ⎕SVC ⎕SVQ ⎕SVR` | CODE 22 |
+| `⊥ ⊤ ⌹` | CODE 17 and 22 (report 2) |
+| `!` of a non-integer (no gamma function) | CODE 19 `$130B60` |
+| Inner product with a scalar and a matrix, or with rank > 2 | CODE 26 `$1A00C6`, `$1A00E2` |
+| `↑` of a type-6 array; `∊` with a type-6 left argument | CODE 28 `$1C03DA`; CODE 38 `$2607B0` |
+| `,` of arrays whose ranks differ by one, unless the smaller one is a vector | CODE 40 `$2809B4`, `$280A26` |
+| `⍴` with a float shape, e.g. `(6÷2)⍴1` | CODE 42 `$2A02A2` |
+| `⍉` with rank > 2, `A⍉B` with rank ≥ 3; `⊖` on anything but a vector or a picture; `A⊖B` with a left argument of rank ≥ 2 | CODE 17 |
+| Matrix arguments to `⎕NC ⎕EDIT ⎕LOCK ⎕HIDE ⎕EX` | CODE 22 and 23 |
+| Assigning to `⎕MAC`; modem or printer-port networking; display of types 0, 9, 10, 11 and 15 | CODE 22, 46, 45 |
+| System index 54, or an index outside 1–70 | CODE 8 JT94 |
+
+Several of these are probably limits of this version of the interpreter
+rather than deliberate cuts: mostly rank > 2 and nested arrays. The
+`⎕SV*` stubs and the missing gamma function look like deliberate cuts,
+given that the manual documents them.
+
+---
+
+## 9. Bugs found
+
+| Bug | Where | Status |
+|---|---|---|
+| `≥` and `>` on characters test *equality*, and only of the first element (the `=` loop was lost when the template was copied; `<` correctly uses `scs`) | CODE 34/35 `$2200A6`/`$2300A6` | ✔︎ rechecked |
+| `≤` on characters: same problem | CODE 20 | report 2 |
+| `!0` gives DOMAIN ERROR; `A!B` overflows for B ≥ 13 | CODE 18/19 | report 3 |
+| Monadic `÷` on boolean, picture or byte arrays returns all 1.0 | CODE 19 `$1318C4` | report 3 |
+| `A*B` with an integer B passes only the low 16 bits of the exponent to SANE | CODE 18 | report 3 |
+| `÷0` and `⍟` of non-positive numbers return ∞ or NaN instead of DOMAIN ERROR | CODE 19/30 | report 3 |
+| `÷` with an integer and a boolean gives DOMAIN ERROR; `×`'s boolean fast path writes bitmap words into a float result | CODE 30/31 | report 4 |
+| `3⍴⍳0` (reshape of an empty array) loops forever | CODE 42 | report 4 |
+| `A⊖B` rotates along the last axis | CODE 17 | report 2 |
+| Assigning text to `⎕CLIPBOARD` always gives DOMAIN ERROR. The text case has no `break`: after copying the text into the TextEdit scrap it falls into `default: return errDomain`, and the `jmp` that should end the case (`$170FE2`) can't be reached. The variable is never emptied and the clipboard window never redrawn. | CODE 23 `$170FC6`–`$170FE2` | ✔︎ rechecked |
+| Assigning to a locked object is silently ignored instead of raising error 25 | CODE 21 | report 2 |
+| The workspace loader never closes the file on error, and doesn't load children of nested arrays | CODE 44 | report 5 |
+| Ranges that differ from the manual: ⎕PP accepts 4–19 (manual 3–19); ⎕PW accepts 0–120 (manual 12–255); ⎕NC never returns 1 for labels | CODE 23 | report 2 |
+| `DefineName` ignores `SetValueCount`'s result when it grows a symbol table. If the workspace is full, it shifts entries with `BlockMove` past the end of the handle, and it has already incremented `count`. | CODE 5 `$51F76`–`$51FBC` | ✔︎ rechecked |
+| When `DefineName` rebinds a name that has no value, it copies the old object's **lock** bit into four `flags2` bits (`$A01`–`$D01`, which include ⎕STOP and ⎕TRACE): the same `btst #5,4(a0)` four times, which looks like a copy-paste bug. | CODE 5 `$51E98`–`$51F14` | ✔︎ rechecked |
+| `PopExec` decides whether to refresh the State Indicator by reading `elem->code` through a pointer into the control stack after it has been shrunk; it should use the popped copy. It works only because shrinking a handle never moves it. | CODE 5 `$5167E` | ✔︎ rechecked |
+| `DefineName` builds the key from the raw name, while `SymTabSearch` upper-cases `⎕` names. A `⎕` name containing lower-case letters would be filed under a key that no lookup finds (latent; system names are created in upper case). | CODE 5 | rechecked |
+| Edit Object passes the name's Pascal length byte sign-extended (`ext.w`/`ext.l`) to `LookupName` and `IsValidAPLName`. A name longer than 127 characters gets a negative length and is reported as error 23 (Symbol name error). | CODE 14 `$E0750` | ✔︎ rechecked |
+| The assign hooks of `⎕IO`, `⎕PP`, `⎕PW`, `⎕RL` (and the unnamed id `$1D`) convert a copy of the handle with `ObjToInteger`, then range-check and store the number from the **original**, unconverted value. A non-integer value, such as `⎕PW←80.0` or a boolean like `⎕IO←1=1`, is read as raw bytes (the float's first word, or the bitmap's base address) and usually gives DOMAIN ERROR. | CODE 23, e.g. `$170920` (⎕PW) | ✔︎ rechecked |
+| Reading `⎕CLIPBOARD` checks neither `SetHandleSize` call (text or picture). When memory is short, it then copies the scrap or draws the picture past the end of the value's handle. | CODE 23 `$170BB8`, `$170C90` | ✔︎ rechecked |
+| Reading a picture from `⎕CLIPBOARD` allocates `rows × cols` bytes for the bit image instead of `rows × rowBytes` (it computes `rowBytes` and stores it in the BitMap), about 8 times what is needed. Large pictures can fail for lack of memory. | CODE 23 `$170C76`–`$170C90` | ✔︎ rechecked |
+| The `⎕CLIPBOARD` picture bitmap is never erased before `DrawPicture`; nothing calls `EraseRect` or clears the grown handle. Pixels that the picture doesn't paint keep whatever bytes were in memory (inferred from the code; not tested on a Mac). | CODE 23 `$170C90`–`$170D60` | rechecked (code) |
+| Assigning a rank-2 integer, float or byte-boolean matrix to `⎕CLIPBOARD` is a **use-after-free**. The value is converted with `ObjToPackedBool` and recorded as a picture; the converted copy is then disposed (`$170F0E`), and the shared tail calls `SetValueCount` on it and writes through it (`$17101C`–`$171030`). The original value is never emptied. | CODE 23 `$170F02`–`$171030` | ✔︎ rechecked |
+| Assigning a character scalar (rank 0) to `⎕CLIPBOARD` takes the text length from offset `+$10`, where a scalar keeps the character itself, so it allocates and copies a garbage length. `TEScrpLength` is a 16-bit word, so text over 32767 characters is truncated. | CODE 23 `$170F3C`+ | rechecked (code) |
+| `⎕PICT` assignment has no range checks:<br>• each element is truncated to 16 bits, so 70000 wraps;<br>• negative sizes go straight to `SizeWindow`;<br>• elements 5 and 6 are stored but never read.<br>Height and width are used by this assign and by `DisplayValue`, which sizes the picture window to them when they are non-zero (at least 16 pixels), and otherwise to the picture.<br>Resizing leaves the current GrafPort set to the picture window. Reading `⎕PICT` does nothing (`QuadPICT_Get` returns at once), so after the user drags the picture window `⎕PICT` still holds the old position, and the next picture display moves the window back there. | CODE 23 `$171050`, `$171040` | rechecked (code) |
+| When `DisplayValue` sizes integer matrix columns, it takes `abs(x)` *before* testing the sign, so the `¯` of a negative number is not counted (only ¯2147483648 gets the extra column), while the padding does count it. Columns whose widest number is negative misalign by one, e.g. `2 2⍴¯100 1 2 3`. | CODE 45 `$2D083A`–`$2D0866` | ✔︎ rechecked |
+| `DisplayValue` prints the elements of a nested array back to back, with no blank between them, so `(1 2)(3 4)` shows as `1 23 4`. Boolean arrays print with a leading blank (` 1 0 1`). Higher-rank arrays get only one blank line between planes, whatever the rank. | CODE 45 `DisplayValue` | rechecked (code) |
+| Floats in scientific notation get an explicit `+` and a zero-padded 2-digit exponent (`E+05`, `E-05`). `DisplayValue` only turns `-` into `¯`, so large numbers show as `1.234E+15` and small ones as `1E¯05`, not APL's usual `1.234E15` / `1E¯5`. Fixed notation is used only for exponents −3…⎕PP−1, so `0.0001` shows as `1E¯04`. A negative zero would print as `¯0`, since the sign comes from SANE's decimal record. | CODE 45 `FormatExtended` `$2D00DC` | rechecked (code) |
+| When a function line is printed (`∇` display, `⎕CR`/`⎕VR`, error reports), `PrintFunctionLine` restores blanks only where a token delimiter (`&` or `%`) is *directly* followed by `&` or `%`. A constant's closing `%` is skipped together with its handle and never tested, and the `@` alignment pad that the tokenizer puts before a constant (on even length) hides the delimiter. So `1 F 2` likely prints as `1F 2`, and `A F 2` as `A F2` or `A F 2` depending on where the constant falls; the merged text means something else if re-entered. | CODE 45 `$2D1316`–`$2D1376`, CODE 16 `TokenizeLine` | ✔︎ rechecked (mechanism); output inferred |
+| `PrintFunctionLine` prints character constants between quotes but does not double an embedded `'`. It prints numeric constants through `DisplayValue`, i.e. with `⎕PP` digits (and `E+nn`), so function text loses precision. The error-caret column skips `&`/`@` bytes without counting them, so it likely drifts right after names. | CODE 45 `PrintFunctionLine` | rechecked (code) |
+| `TokenizeLine` stores a string with a doubled quote wrongly. It counts `''` as one character but then `BlockMove`s that many raw source bytes, so `'IT''S'` is stored as `IT''` (the doubled quote is kept and the last character lost). | CODE 16 `$1010D6`–`$101104` | ✔︎ rechecked |
+| `TokenizeLine` checks bracket balance only as `parens + brackets == 0`, and never the order, so `(1]`, `[1)` and `)(` are all accepted. | CODE 16 `$10122A`–`$101234` | ✔︎ rechecked |
+| More `TokenizeLine` problems:<br>• a comment ends at the next `⍝`, after which the rest of the line is tokenized as code again;<br>• the number scan treats blanks and `E`/`e` as part of the number, so `2 EXP 3` hands `2 E` to `ParseNumericLiteral`;<br>• `¨` is rejected as an illegal character;<br>• a label is read with the blanks removed (`A B:` becomes `AB:`);<br>• string constant handles are stored masked with `$7FFFFF`, numeric ones in full. | CODE 16 `TokenizeLine` | rechecked (code) |
+| `ReportAPLError` keeps the caret indent (function name length + 4 + line-number digits) in the length byte of its `Str255` buffer and reads it back sign-extended. With a name of about 124 characters or more the indent is negative and the blank loop (`while (--n != -1)`) runs about 2³² times, so the error report hangs. A total of exactly 256 wraps to 0 and prints 6 blanks instead. The caret is only drawn for columns 0–99. | CODE 4 `ReportAPLError` ($40F8E) | rechecked (code) |
+| `ReportAPLError` doesn't check the `⎕DM` lookup and calls `SetHandleSize(⎕DM, 20)` without checking the result. It also never resets `⎕DM`'s type or rank, so a `⎕DM` that isn't a character vector is overwritten as if it were one. | CODE 4 `$40FDA`–`$41010` | rechecked (code) |
+| `ReportAPLError` sets `⎕DM`'s length to the captured bytes minus one, assuming the text ends in CR. For a task that isn't a workspace the message goes to an alert, nothing is captured and `⎕DM` gets length −1; `DisplayValueLine` then prints that. For `errStopPoint` the trailing blank of `NAME[n] ` is cut. | CODE 4 `ReportAPLError` | rechecked (code); non-workspace case inferred |
+| When the top function item is `ecCallPending` (an error after the call, before line 1 runs), `ReportAPLError` takes that item's handle (the function value, not a tokenized line) as the line to show and passes its bytes to `PrintFunctionLine`. | CODE 4 `$410C6`–`$41118` | rechecked (code); effect inferred |
+| More `ReportAPLError` details:<br>• if `⎕ELX`/`⎕ALX` doesn't tokenize, the syntax error is dropped and `⎕DM` is displayed instead;<br>• when the `⎕ALX` lookup fails, it doesn't fall back to `⎕ELX`;<br>• the `line`/`pos` arguments (InterpStep's `gErrFrame`) are never used;<br>• `TECurrentColumn` reads the byte before the text when the session text is empty. | CODE 4 `ReportAPLError`, CODE 5 `TECurrentColumn` | rechecked (code) |
+| **Dyadic user functions get their arguments swapped.** Lines are scanned right to left, so for `A F B` the value `B` is pushed first and `A` ends up on top; dyadic primitives read the top as the left operand (e.g. `↑` takes its counts from depth 0). On entry `InterpStep` pops the top into `gRightArg` and binds it to the header name flagged `vfFnRightArg` (the right argument, as `CompileFunctionText` sets it), and binds the second value to the left-argument name. So inside `Z←A F B`, `A` holds the right operand and `B` the left one. (`gLeftArg = gRightArg` before the second pop is dead.) | CODE 1 `$11530`–`$11604` | ✔︎ rechecked (code); not run |
+| A function call keeps its number of lines in the item's byte `b` (`count − 2`), and the end-of-line test compares it sign-extended (`ext.w`, `code ≤ b`). A function with 128–255 lines therefore returns after its first line, and one with 256 or more lines wraps modulo 256. | CODE 1 `$121D4`–`$121E4` (set at `$11852`) | ✔︎ rechecked |
+| Locals live in the function object (`APLFunction.locals`), not per call. Entry overwrites the argument variables in place, and the return empties every local that isn't a label. So recursion doesn't work: an inner call overwrites the outer call's arguments, and on return the outer call's locals have no value. | CODE 1 `$11516`–`$1160A`, `$12270`–`$1237C` | rechecked (code); effect inferred |
+| With a stop set on line 1 (`⎕STOP`), entry raises `errStopPoint` before it pops and binds the arguments. ReportAPLError then disposes the values, so the suspended function runs with its header names unbound (or holding the previous call's values) when it's resumed. | CODE 1 `$114C8`–`$1150A` | rechecked (code) |
+| More `InterpStep` details:<br>• errors from `PopValue` and `ObjCopyIntoVar` at entry are overwritten by the next call, so only the last one counts;<br>• an immediate line that fails is popped by `ReportAPLError` without `DisposeValue`, which likely leaks its tokenized line and constants;<br>• an empty `⎕` input line turns the new (empty) token handle into a char vector that's never stored back, so it leaks;<br>• `ecDelay` compares the deadline with `Ticks` as a signed long. | CODE 1 `InterpStep` | rechecked (code) |
+| `CompileFunctionText` skips leading and trailing blanks without checking the row width of a matrix argument (`⎕FX`), so the skip runs into the next row and the 'characters left in this row' counter goes negative. An all-blank row therefore merges every following row into one line (up to a CR or the end). After a header row with no trailing blank, an indented line 1 is parsed as more header names, which typically gives a SYNTAX error. CR-separated text from the editor isn't affected. | CODE 22 `CompileFunctionText` (blank-skip loops) | rechecked (code) |
+| `CompileFunctionText` keeps only the last three header names: with a fourth name the first one is silently dropped, so `A B F C` defines `B F C`, a function named `F` with left argument `B`. | CODE 22 `CompileFunctionText` | rechecked (code) |
+| On any error `CompileFunctionText` leaves the new function value (with its locals and the lines so far) undisposed, and when `TokenizeLine` fails it also leaks that line's character vector. Every failed `⎕FX` or editor close leaks memory. | CODE 22 `$160B1C` | ✔︎ rechecked |
+| More `CompileFunctionText` details:<br>• after a local name, the next character is skipped whatever it is, so `;A+B` declares `A` and `B`;<br>• header name lengths are stored in a byte;<br>• a label is only recognized when `:` directly follows its name (`L1 :` is passed to the tokenizer, which rejects it);<br>• the error line is 0 for the header and 1-based otherwise, ignoring `⎕IO`. (The editor uses it as a `lineStarts` index; that's correct, because `OpenEditWindow` sets `crOnly = −1`, so editor lines never wrap.);<br>• the fourth argument is only ever cleared. | CODE 22 `CompileFunctionText`, CODE 6 `CloseEditWindow` | rechecked (code) |
+| `⎕FX` replaces whatever already has the name, with no checks: `DefineName` disposes the old object. This includes a variable, a locked function, and a function that is running or suspended. In the last case the exec stack still holds handles to its disposed lines, so continuing that function (or `⎕FX` of the function that's executing it) uses freed memory. `⎕` is a name-start character, so a header like `⎕IO` is accepted too and replaces the system variable's object. | CODE 22 `SysFX` `$160BFC`, CODE 5 `DefineName` | rechecked (code); effect inferred |
+| On a definition error `⎕FX` returns the failing line as a number: 0 for the header and *k* for line *k*, regardless of `⎕IO`. With the default `⎕IO←1` (set in `NewWorkspace`) the row index is one too low, and a header error returns 0, which isn't a valid row. | CODE 22 `SysFX` | ✔︎ rechecked |
+| `⎕FX` only accepts a character matrix: a CR-separated vector, which `CompileFunctionText` can compile and the editor uses, is rejected with RANK ERROR. | CODE 22 `SysFX` | ✔︎ rechecked |
+| When `DefineName` replaces an object that has no value, the new value inherits the old one's attribute bits. The last four copies (bit fields `$A`–`$D` = `flags2` `$20` trace, `$10`, `$08` stop, `$04`) all test the old object's `vfLocked` bit (`btst #5,4(a0)`) instead of the matching `flags2` bits. The new object gets trace, stop and both unknown bits set if the old one was locked and cleared otherwise, whatever its own settings were. | CODE 5 `$51E90`–`$51F14` | ✔︎ rechecked |
+| `DefineName` increments the table's count *before* growing it and ignores the `SetValueCount` result. If growing fails, the count is one too high and `BlockMove` shifts entries past the end of the handle. | CODE 5 `$51F5E`–`$51FBC` | ✔︎ rechecked |
+| `DefineName` disposes the old object without checking it: a locked or running function, a variable, or a system name is replaced (see `⎕FX` above). It also doesn't check whether the old object is the value being defined, in which case it would store a freed handle. A name that isn't found anywhere goes into the last table searched, which for context 0 or a function is the global table. | CODE 5 `$51F4C` | rechecked (code) |
+| **The left argument of a dyadic user function is evaluated in the callee's scope.** `InterpStep` pushes the `ecCallPending` item for `F` as soon as it reaches the name, before the left argument (to the left of `F`) has been evaluated. `LookupName` treats every `ecCallPending` item as an active scope; function values always have `vfHasChildren`, so the test never excludes one. So while `A` in `A F B` is evaluated, `F`'s header names, locals and labels shadow the caller's names. With header `Z←A F B`, `A F B` likely gives VALUE ERROR, since `F`'s local `A` has no value. A left argument that names one of `F`'s labels gets the label's line number. | CODE 5 `LookupName` `$51B56`, CODE 1 `$11910` (push), CODE 5 `NewValue` (flag) | rechecked (code); effect inferred |
+| `LookupName` returns other `SymTabSearch` errors at once, without setting `*found`, `*table` or `*index`. It also calls `ElementPtr` for index −1 when the exec stack is empty, and doesn't check the result (the loop then ends before the pointer is used). | CODE 5 `LookupName` | rechecked (code) |
+| `SymTabSearch` upper-cases a `⎕` name it searches for (key and bytes 4..) but compares it with the stored name as is, and `DefineName` stores the key from the raw bytes. A `⎕` name stored in lower case (e.g. a function header `⎕foo`, since `⎕` is a name-start character) can never be found again, and redefining it inserts another entry. It also writes `*found = 0` before its own NULL check. Searches are linear. | CODE 5 `SymTabSearch` `$51804` | rechecked (code) |
+| (Extends the earlier locked-assignment row: labels and system functions too.) `AssignName` returns success and does nothing when the target is locked. It tests `vfLocked` before the function check, so assigning to a label (`L1←5`), a locked function, or a system function (`⎕CR←5`, `⎕FX←M`; NewWorkspace creates these as locked `tFunction` objects) is silently ignored instead of giving SYNTAX ERROR. The value stays on the stack as the result. | CODE 21 `AssignName` `$15082C` | ✔︎ rechecked |
+| `ObjCopyIntoVar` (used by every assignment and by function entry) calls `SetHandleSize(dst, size)` without checking it, then `BlockMove`s `size` bytes into it. If the variable can't grow, the copy overruns the heap block. `AssignName` also sets `TF_MODIFIED` even when the copy fails. | CODE 16 `ObjCopyIntoVar` `$100170` | ✔︎ rechecked |
+| `ObjCopyIntoVar` copies a value with a plain `BlockMove`, which is a shallow copy (`ObjDeepCopy` exists but isn't used). After `B←A` with nested `A`, both variables point at the same element handles. Erasing or redefining one (`DefineName` → `DisposeValue` → `DisposeIfTemp` on each element) leaves the other with freed elements. Overwriting a nested variable also never frees its old elements, so they leak. | CODE 16 `ObjCopyIntoVar` `$100298`–`$1002BA` | rechecked (code); effect inferred |
+| Likely consequence: **assigning a nested array frees its elements at once.** Nested values come from `CollectIndexList`, which folds `;` lists at `(`, `[` or the line start. The list is nameless and so temporary (`NewValue` sets `vfTemporary` for every nameless value), and each element is the popped value as it is. With computed elements, `A←((1 2);(3 4))` shallow-copies the list into `A` and leaves the temporary list on the stack as the result. At the end of the line `InterpStep` discards it with `PopAndDispose`, and `DisposeIfTemp` → `DisposeValue` frees the temporary elements, which `A` still points at. With variable elements, `L←(B;C)` stores the objects `B` and `C` themselves, so `L` changes when `B` is reassigned and dangles when `B` is erased. | CODE 5 `DisposeIfTemp` `$50EA2`, `NewValue` `$504EE`, CODE 1 `CollectIndexList` `$1245E`, CODE 16 `ObjCopyIntoVar` | rechecked (code); effect inferred |
+| `BuildIndexList` (dyadic `;`, JT225) is unreachable. `CallDyadicPrim` is only called for `ecPendingDyadic` items, which carry a primitive character or `[`, never `;`, because the line scanner turns `;` into a marker first. Its latent problems: an unchecked `SetValueCount`; a nested right operand (from parentheses or a function result) is flattened into the list; and the stored elements stay temporary while `ObjDeepCopy` makes nested children non-temporary, so ownership is inconsistent. Renamed `BuildIndexList_Dead`. | CODE 21 `$151882` | ✔︎ rechecked |
+| `CollectIndexList` loses errors from inside a `;` list. When a segment holds more than one value (e.g. `(A B;C)`) it sets `errSyntax` and breaks out of the loop, but the code after the loop still handles the last segment, and its `PopValue` overwrites the error with `errNone`. The result is a list holding only the segments to the right; the extra values stay on the value stack below it, uncounted by `valueDepth`. A failed `AppendData` (WS FULL) in the loop is lost the same way. | CODE 1 `$1250C` (error) → `$125B0` (overwrite) | ✔︎ rechecked |
+| `CollectIndexList` never frees the half-built list or the values it already popped when it returns an error. | CODE 1 `CollectIndexList` | rechecked (code) |
+| **Errors and prompts throw away the values of suspended lines.** `ReportAPLError` starts with `do PopAndDispose() while ok`, and `InterpStep` does the same before every new input prompt. Both empty the task's whole value stack, not just the failing expression's values. A suspended function line that still had operands pending (e.g. the value of `G Y` in `Z←(F X)+G Y` when `F` fails) loses them. Resuming it (`→⎕LC`) then likely computes with missing operands or gives SYNTAX/VALUE ERROR. ReportAPLError's later loop, which keeps values up to the call's saved depth, has nothing left to keep. | CODE 4 `$40F9E`, CODE 1 `$10C0C` | rechecked (code); effect inferred |
+| `PopValue` decrements `valueDepth` on every pop. `valueDepth` only counts the current segment (`(`, `[` and `;` save the outer count in their markers), so these pop-everything loops can drive it negative. `ReportAPLError` resets it to 0 only when the exec stack ends up empty. While a function is suspended after an error inside parentheses with values outside (`Z←(2÷0)+3`), the counter likely stays at −1. Each immediate result then brings it back to 0, so it isn't displayed (and is cleared by the next prompt). | CODE 5 `PopValue` `$51362`, CODE 4 `ReportAPLError` | rechecked (code); effect inferred |
+| **Memory-allocation failures are never detected when values grow.** After `_SetHandleSize`, `SetValueCount` ignores D0 and tests the low-memory word `$0A60`. That's `ResErr` (the Resource Manager's last result, ToolEqu `ResErr EQU $A60`); the Memory Manager reports in `MemErr` (`$220`), which the program never reads. A failed grow therefore returns `errNone`, and the caller writes past the end of the block instead of getting WS FULL. The same check is in `AppendData`, the `ObjTo…InPlace` conversions (`ByteBoolToInt`, `ByteBoolToFloat`, `IntToFloat`, `PackedBoolToInt`, `PackedBoolToFloat`) and `TextToCharMatrix`. Every `PushValue` and every growing assignment depends on it. (A stale non-zero `ResErr` would instead make a successful grow report WS FULL.) | CODE 5 `$51202`, `$5125C`; CODE 16 `$101782`, `$101866`, `$10195A`, `$101AEC`, `$10210C`, `$102244` | ✔︎ rechecked |
+| **`S⍴R` writes past its result whenever the count isn't a multiple of `≢R`.** The fill loop copies `n = min(×/S, ≢R)` elements per pass and subtracts `n` from the remaining total, but never shortens the last pass. So `5⍴1 2 3` copies 6 elements into a 5-element block, and `7⍴⍳4` copies 8. | CODE 42 `PrimReshape` `$2A03AC`–`$2A03D2` | ✔︎ rechecked |
+| (Confirms the earlier `3⍴⍳0` row with the loop at $2A03AC.) **`S⍴R` with an empty `R` and a non-empty shape never ends**: `n = 0`, so the remaining total never decreases, and the loop doesn't poll events. `3⍴''` or `2 2⍴⍳0` hangs MacAPL (APL would fill with the prototype). | CODE 42 `PrimReshape` `$2A03AC` | ✔︎ rechecked |
+| More `PrimReshape` problems:<br>• it reads `S`'s data through a pointer taken *before* `NewValue` allocates the result, so heap compaction during that `NewHandle` leaves it stale;<br>• the element count `×/S` is multiplied with `LMULU` and only a negative product is rejected, so `65536 65536⍴0` silently gives an empty result and other overflows give a huge count, which `SetValueCount` (ResErr bug) may not refuse;<br>• for a nested `R` the element handles are copied as they are: repeated elements share one handle, and all are shared with `R`, which is popped and disposed straight after, so the result's elements are freed (and later freed again);<br>• a float shape gives NOT IN THIS VERSION even for `2.0`;<br>• a byte-boolean `R` comes back as packed bits. | CODE 42 `PrimReshape` | rechecked (code) |
+| `ObjToPackedBool` draws a picture (`tPict` → bits) with `OpenPort` on a local `GrafPort`, `SetPortBits`, `DrawPicture`, `ClosePort`, and never saves or restores the current port. Afterwards `thePort` points at the closed port in a stack frame that has just been popped, so the next QuickDraw call works on freed stack memory. The bitmap's bits (fresh `NewHandle`, not cleared) aren't erased before drawing, so the picture's background is whatever was in memory. | CODE 16 `ObjToPackedBool` `$10200E`–`$102036` | ✔︎ rechecked |
+| More `ObjToPackedBool` problems:<br>• `tPictureBits` is converted by changing the type byte of the value itself, not a copy; a caller passing a variable changes the variable;<br>• for an unsupported type it returns DOMAIN ERROR but still stores the new empty bitmap in `*value` (`ObjToByteBool` does the same, also for nested → NOT IN THIS VERSION), so the caller loses its handle to the original and the new value leaks;<br>• a boolean matrix with 0 columns sets `gScalarExtent = 0`, and `NewValue` then divides by zero (see the NewValue row). | CODE 16 `ObjToPackedBool` | rechecked (code) |
+| **Float booleans are accepted far too loosely.** `ObjToByteBool` and `ObjToPackedBool` test a float `x` with `r = rint(x)`, `0 ≤ r ≤ 1` and `trunc(x + (1 − ⎕CT)) = r`. That accepts every `x` in (0.5, 1+⎕CT) as 1 and every `x` in (−0.5, ⎕CT) as 0, instead of only values within `⎕CT` of 0 or 1. So boolean functions given `0.7` or `¯0.3` (e.g. `~0.7`, compress, or reshaping a boolean) quietly treat them as 1 or 0 instead of giving DOMAIN ERROR. | CODE 16 `ObjToByteBool` `$100938`–`$100A1C`, `ObjToPackedBool` `$101EC0`–`$101F98` | ✔︎ rechecked |
+| **`ObjToInteger` rejects every negative float and rounds positive ones.** It accepts a float when `trunc(x + (1 − ⎕CT)) = rint(x)` (the same test as the boolean conversions). For `x ≥ 0` that accepts anything in (n − 0.5, n + ⎕CT) as n, so `2.7↑V` takes 3. For a negative `x`, truncation toward zero makes the left side one more than `rint(x)`, so even `¯2.0` gives DOMAIN ERROR. Any integer argument that arrives as a float fails when negative: take/drop/rotate counts, `⎕IO`/`⎕PP`/`⎕PW` assignments, `(¯6÷2)↑V`, … | CODE 16 `ObjToInteger` `$100526`–`$1005E8` | ✔︎ rechecked |
+| `CallDyadicPrim` has no handler for 11 characters whose class says "dyadic function", so the parser accepts them dyadically and the call returns SYNTAX ERROR instead of NOT IN THIS VERSION. These are $B1, `⊂` $BD, $C0, `∪` $C3, `⊃` $C5, $C8, $D6, $E4, $E7, `⍒` $ED and `⍋` $EE. $C0/$C8 have exactly the class of `/` and `\` ($0420), so they're probably `⌿`/`⍀`: `A⌿B` and `A⍀B` (first-axis compress/expand) don't work, though `+⌿` does. Dyadic grade (collating sequence) isn't supported either. | CODE 8 `CallDyadicPrim` `$805EA` | ✔︎ rechecked (dispatch); glyphs inferred |
+| **`array f scalar` builds its boolean result with the wrong width.** For the bit width of a packed-bit result (`gScalarExtent`, which `NewValue` and `SetBit`/`GetBit` use), `ScalarDyadic` reads `shape[rank−1]` of the right operand at the left operand's rank when only the right one is a scalar ($8085C uses −$48(A6) = right; it should be −$44 = left). For a vector on the left that's the scalar's own data. Every comparison and logical function (`= ≠ < ≤ ≥ > ∨ ∧ ⍱ ⍲`, and `⌈ ⌊ |` on booleans) with an array on the left and a scalar on the right is affected. The likely effects, following the code, depend on the scalar:<br>• `V=0`: width 0, so `SetBit` maps every element to bit 0 (`LDIVU` by 0 returns $7FFFFFFF, row offset 0) and all elements read back as the last comparison;<br>• `V=k` with `k` > `≢V` or negative: no pixel bytes are allocated (rows = 0), so `SetBit` writes past the block;<br>• a float or character scalar (`V>0.5`, `V=' '`): the width comes from its data bytes and is over $7FFF, so `NewValue` returns LENGTH ERROR;<br>• `0<k≤≢V`: a different but self-consistent layout;<br>• a matrix on the left reads past the scalar's block.<br>`scalar f array` and `array f array` are correct. | CODE 8 `ScalarDyadic` `$80826`–`$8086C`, `NewValue`, `SetBit` | ✔︎ rechecked (code); effects inferred, not run |
+| `ScalarDyadic` locks both operands before checking types, ranks and shapes, and the DOMAIN/RANK/LENGTH returns don't unlock them. Each such error leaves two handles locked (heap fragmentation), including variables, which stay locked from then on. | CODE 8 `ScalarDyadic` `$806CC` (locks), first early return `$806FE` | ✔︎ rechecked |
+| Dyadic `?` (deal) gives SYNTAX ERROR. `?` is classed as a scalar dyadic, so `CallDyadicPrim` sends it to `ScalarDyadic`, but `SelectScalarKernel` has no kernel for it (it returns 6). `PrimDyadicDeal_Dead` exists but nothing calls it. Dyadic `~` gets the same treatment. | CODE 8 `SelectScalarKernel` `$80000` | ✔︎ rechecked |
+| Disk-inserted events are ignored: `DoOneEvent` sends `diskEvt` to `DoDiskEvent` (JT51), which is empty, so there's no `DIBadMount`. An unreadable or uninitialized disk is not offered for formatting and stays in the drive without a message. `driverEvt` goes to the empty `DoDriverEvent` (JT49). | CODE 3 `$30270`, `$30272`; CODE 1 `DoOneEvent` | ✔︎ rechecked |
+| `RectMinusScrollBars(w, r)` is meant to set `*r` to the window's port rectangle minus the scroll bars. Instead it stores `&w->portRect` into its own `r` argument slot and subtracts 15 from that rectangle's bottom and right, so it shrinks the window's real `portRect` and never writes `*r`. Latent: its only caller, `NewWindowTE`, is unreferenced. | CODE 4 `$40EAC`–`$40ED2` | ✔︎ rechecked |
+| One A5 global (A5−$122A, `gPrintPortOrVRFlag`) is both the printer port during printing and the `⎕VR` "number the lines" flag. `DisplayValue` numbers function lines whenever it's non-zero, so printing works only because the two uses never overlap. The `PrPicFile` glue saves D4/A3/A4 into a 12-byte area inside its own CODE segment (`gPrPicFileSavedRegs`), which isn't reentrant. | CODE 7, CODE 22 `SysVR`, CODE 45 `DisplayValue`; CODE 12 `$C00EC` | rechecked (code) |
+| **`=` uses `⎕CT` as an absolute tolerance with a strict `<`.** `DyEqual` treats floats `a`, `b` as equal when `|a−b| < ⎕CT`, and an int `x` and float `y` when `y−⎕CT < x < y+⎕CT`. APL's tolerance is relative (`|a−b| ≤ ⎕CT × max(|a|,|b|)`) and inclusive. Effects:<br>• with `⎕CT←0` a float is never equal to itself (`1.5=1.5` gives 0, `2=2.0` gives 0);<br>• with the default ≈1.42E¯14, tiny values all compare equal (`1E¯15=2E¯15` gives 1);<br>• large values get no tolerance (`3E9=1E10×0.3` can be 0 after rounding). | CODE 33 `DyEqual` `$2104D2`–`$2104FC` (float), `$2101E6`–`$21024C` (int-float) | ✔︎ rechecked |
+| **`<` says equal floats are less.** `ScalarKernelLess` adds `⎕CT` to the right operand for int<float and float<float (`a < b + ⎕CT`), where a tolerant `<` needs `a < b − ⎕CT` (as its float<int case does, `a + ⎕CT < b`). So `1.5<1.5`, `X<X` for any float `X`, and `2<2.0` give 1, and values up to `⎕CT` above `b` count as less. Character arguments are compared as unsigned bytes instead of giving DOMAIN ERROR; comparisons with packed bits are exact. | CODE 36 `ScalarKernelLess` `$2401B0`–`$2401C8` (int<float), `$2403E8`–`$2403F6` (float<float) | ✔︎ rechecked |
+| (Extends the earlier `≥`/`>`/`≤` character rows.) **Every inequality gets equal mixed int/float values wrong, and `≤ ≥ > ≠` compare characters for equality.** All six comparison kernels use one 10-case template (char, int–int, int–float, int–bits, float–int, float–float, float–bits, bits–int, bits–float, bits–bits), and the `⎕CT` term is put on the wrong side in some cases:<br>• `<`: int<float and float<float (`2<2.0`, `1.5<1.5` → 1; see above);<br>• `≤`: float≤int (`2.0≤2` → 0);<br>• `≥`: float≥int (`2.0≥2` → 0);<br>• `>`: int>float (`2>2.0` → 1).<br>The char–char case of `≤ ≥ > ≠` is a copied `seq` (test for equal), so `'a'≤'b'` is `'a'='b'` and `'a'≠'b'` gives 0; only `<` compares characters. Comparisons against packed bits are exact. `=`/`≠` are consistent with each other (absolute, strict). | CODE 20 `ScalarLessEq` `$140B90`, CODE 34 `ScalarKernelGreaterEq` `$220000`, CODE 35 `ScalarKernelGreater` `$230000`, CODE 33 `DyNotEqual` `$210922` | ✔︎ rechecked |
+| **Integer `+` and `-` wrap silently.** `SelectScalarKernel` gives int+int and int−int an integer result, and the kernels use a plain `add.l`/`sub.l` with no overflow test, so `2147483647+1` gives `¯2147483648` (APL would switch to floating point). `×` is always float, so it doesn't overflow. | CODE 27 `ScalarKernelAdd` `$1B0098`, CODE 32 `ScalarKernelSubtract` `$200098` | ✔︎ rechecked |
+| (Extends the earlier `÷0` row: also integer and boolean `÷`.) **`÷` doesn't check for zero.** Integer and float division go straight to SANE `FODIV`, so `1÷0` gives `INF` and `0÷0` `NAN` (SANE's default results) instead of DOMAIN ERROR and 1. Boolean `÷` boolean uses `LDIVS`, whose zero divisor returns 2147483647, so `1÷0` and `0÷0` on booleans give 2147483647. | CODE 30 `ScalarKernelDivide` (`FODIV`), `$1E04EC` (`LDIVS`) | ✔︎ rechecked |
+| **`0|B` gives 0 instead of `B`.** Integer residue takes `LDIVS`'s remainder, which is 0 for a zero divisor, and the sign fix-up leaves it alone, so `0|5` gives 0. (APL: `0|B` is `B`.) Negative `A` and `B` are handled correctly. | CODE 18 `DyResidue` `$122562`–`$1225CE` | ✔︎ rechecked |
+| (Same as the earlier `A!B` overflow row, now traced to `IntFactorial`.) **`A!B` is wrong for `B > 12`.** Binomial computes `B! ÷ (A! × (B−A)!)` with the 32-bit `IntFactorial` and integer `LMULS`/`LDIVS`, and 13! already overflows 32 bits. So `5!20` (15504) and every other binomial with a top over 12 give garbage. | CODE 18 `DyBinomialInt` `$12015A`, `IntFactorial` | ✔︎ rechecked |
+| **Indexing checks the wrong bound, so `V[1+⍴V]` and `M[5;1]` read, and `V[1+⍴V]←X` writes, past the data.** `PrimIndex` and `AssignIndexed` accept an index when `0 ≤ i−⎕IO ≤ ValueCount(A)` and subtract 1 from the bound only when `⎕IO=0`. Two errors result:<br>• the bound is the whole array's element count, not the length of that axis, so any row or column index up to the total passes (for a 2×3 `M`, `M[5;1]` is accepted);<br>• with the default `⎕IO←1` it's also off by one, so `V[4]` on a 3-element `V` is accepted.<br>Reads return the bytes after the data; indexed assignment overwrites them, which corrupts the heap. INDEX ERROR only appears beyond the total count. | CODE 21 `PrimIndex` `$150000`, `AssignIndexed` `$150A56` | ✔︎ rechecked (code); effect inferred |
+| `PrimIndex` leaks the integer copy of every index value that isn't already an integer. The copy is locked and used, but at the end only the original handle is unlocked, and the copy is never freed. | CODE 21 `PrimIndex` | rechecked (code) |
+| `⍳` and `∊` compare floats exactly (`FOCMP`, no `⎕CT`) while `=` uses `⎕CT`. So `(0.1+0.2)=0.3` is 1 but `0.3⍳0.1+0.2` gives 2 (not found) and `(0.1+0.2)∊0.3` is 0. | CODE 41 `PrimIndexOf` `$290000`, CODE 38 `PrimMembership` `$260000` | ✔︎ rechecked |
+| **`⍪` scrambles matrices** (and `s⍪M` with a scalar, which goes through the same row loop). `CatenateAlongAxis` copies, for each of *(product of all non-axis dimensions)* rows, `axisLen × elemSize` bytes of `L` and then of `R`. That's only the right layout for the last axis (`,`). `⍪` (`PrimCatenateFirst`, axis 0) on rank-2+ operands needs whole blocks of `axisLen × (product of later dimensions)` elements, repeated `product of earlier dimensions` times. For two 2×3 matrices the result is 4×3 but holds `a00 a01 b00 b01 a02 a10 …`. | CODE 40 `CatenateAlongAxis` (copy loop), `PrimCatenateFirst` `$280012` | rechecked (code); effect inferred |
+| `M⍪V` (matrix with vector) compares the non-axis dimensions index by index, so for axis 0 it reads `V`'s `shape[1]`, which is really `V`'s first data element. The result is LENGTH ERROR or a wrong shape depending on the data. Operand ranks differing by more than one, or a smaller operand that isn't a vector, give NOT IN THIS VERSION. | CODE 40 `CatenateAlongAxis` | rechecked (code) |
+| **Catenating a packed boolean with a non-boolean float can change values.** With packed bits on the left, `CatenateAlongAxis` first tries `ObjToPackedBool` on the other operand and only widens to float when that fails. Because of the loose float test, any float in (0.5, 1+⎕CT) passes as 1 and any in (−0.5, ⎕CT) as 0. So `(1 0=1 1),0.7` gives `1 0 1` instead of `1 0 0.7`. (Ints that aren't 0/1 are rejected correctly and widen.) | CODE 40 `$2802CE`–`$280344` | rechecked (code) |
+| **Catenating two packed-bit matrices creates a value of a random type.** `CatenateBitMatrices` sets its result-type variable only when one operand is picture bits (`move.l #$E` at $280CA2). For two plain `tBits` matrices, `NewValue` gets whatever was left in that stack slot ($280D18, $280EBA). That garbage then picks the size from `gElemSize[type]` (out of the 16-entry table for values ≥ 16), and the BitMap layout only applies to the two bit types, so `CopyBits` writes into a block of the wrong size and the result has a wrong type. Boolean results such as comparisons are packed bits, so `(M=1),(M=2)` or `(M=1)⍪(M=2)` on matrices goes through this path. | CODE 40 `CatenateBitMatrices` `$280C9E`–`$280CA2` | ✔︎ rechecked |
+| `CatenateBitMatrices` (like `ObjToPackedBool`) calls `OpenPort` on a local `GrafPort` and `ClosePort` without saving or restoring the current port, so `thePort` is left pointing into a dead stack frame. The result's row padding bits (beyond the width, up to the 16-bit row boundary) aren't cleared. | CODE 40 `CatenateBitMatrices` | ✔︎ rechecked |
+| **`ObjToFloatInPlace` changes the caller's object.** For an int or byte-boolean value it converts that very handle to `tFloat` (`IntToFloatInPlace`/`ByteBoolToFloatInPlace`). Catenate (`CatenateAlongAxis`) and indexed assignment (the source in `AssignIndexed`) peek their operands and pass them straight in, and names push the variable object itself. So `A,0.5` turns the integer variable `A` into a float variable, and a literal in a function line becomes a float constant for good. Combined with the `ObjToInteger` row: after `A←¯2` and `A,0.5`, `A↑V` gives DOMAIN ERROR. | CODE 16 `ObjToFloatInPlace` `$1006BC`, CODE 40 `CatenateAlongAxis`, CODE 21 `AssignIndexed` | rechecked (code); effect inferred |
+| `IntToFloatInPlace` and `ByteBoolToFloatInPlace` compute the new size from `GetHandleSize` plus the growth, not from the size field. Slack left by `SetValueCount`/`AppendData` (up to 16 bytes) is kept and then counted in `size`. Later `SetValueCount`/`AppendData` see one extra element, and appended data lands after the garbage bytes. They also test `ResErr` instead of `MemErr` (see the allocation row). | CODE 16 `$10191A`, `$10182A` | rechecked (code); effect inferred |
+| `NewValue` computes the header as `$10 + (byte)(rank << 2)`, the same 8-bit arithmetic every data access uses, and then zeroes `rank` shape longs. A rank of 64 or more wraps the header size, so the zeroing loop writes past the new block. `PrimReshape` creates its result with `NewValue(type, (byte)ValueCount(shape), 0)` and no limit, so a shape vector of 64+ elements overruns the heap block, and one of 256+ wraps the rank itself. | CODE 5 `NewValue` `$50334`, CODE 42 `PrimReshape` `$2A0000` | rechecked (code); effect inferred |
+| `NewValue` takes the width of a bitmap value (`tBits`, `tPictureBits`) from the global `gScalarExtent`, which callers have to set beforehand (AssignName, the conversions, the clipboard code and the operators do; `PrimReshape` doesn't, so it uses a leftover value). A width of 0 divides by zero (`count / width`, even for count 0), and the row count is truncated to 16 bits in the BitMap bounds. | CODE 5 `NewValue` | rechecked (code) |
+| `NewValue` leaks on its error paths: when the name handle, a function's locals table or a workspace child can't be allocated, it returns without freeing the block (and what it built so far). It also doesn't clear the data (`NewHandle`, not `NewHandleClear`), so a value is garbage until the caller fills it. | CODE 5 `NewValue` `$506F2` | ✔︎ rechecked |
+| More `SetValueCount` details:<br>• the current count is the size field divided by `gElemSize[type]`, which is 0 for `tNone` (and for the unused type 15), so a call on such a value divides by zero (`AppendData` divides the same way);<br>• `count × elemSize` isn't checked for overflow and a negative count is accepted, so a huge count from, say, reshape can wrap to a small or negative size — and with the `ResErr` bug even a failing grow goes unnoticed;<br>• it updates only the size field; callers must set the shape themselves. | CODE 5 `SetValueCount` `$51126`, `gElemSize` A5-$45E | rechecked (code) |
+| More `AppendData` details (besides the `ResErr` check above):<br>• only a rank-1 value gets its count updated, and by `length / elemSize` with truncation, so appending a 4-byte handle to a float vector adds 0 elements;<br>• it always `HUnlock`s the target, which would drop a caller's own lock (Mac handle locks aren't counted). No current caller holds one, and every caller that passes a pointer into a handle (`*h`) locks that handle first. | CODE 5 `AppendData` `$5121C` | ✔︎ rechecked |
+| `CloseEditWindow` commits into the exec stack of `gCurTask`, not of the window's `ownerTask`. `CloseFrontWindow` sets `gCurTask` from the refCon for workspace windows but not for edit windows (kinds $84/$85), so `gCurTask` is whichever task the scheduler ran last. With two workspaces open, closing an editor either fails with NOT IN THIS VERSION (the window stays open) or, when the other task is also waiting on an editor, writes this window's text into the other workspace's variable, or defines the function there. | CODE 6 `CloseEditWindow` `$6036E`, `CloseFrontWindow` `$60000` | rechecked (code) |
+| `CloseEditWindow` defines an edited function with `DefineName(0, fn)`, i.e. through the dynamic scope, while `⎕FX` uses the global table. If the name is a local of a pending or suspended function, the editor replaces that local instead of the global function. It also ignores `DefineName`'s and `PushValue`'s results (both are overwritten by `PokeExec`'s), so after a failed define the window closes, the new function leaks and the edit is lost without a message. | CODE 6 `CloseEditWindow` | rechecked (code) |
+| `CmdEditObject` tests `gTasks[gCurTask].editWindowIndex < 0` (one editor per workspace) *before* setting `gCurTask` to the front session window's task. With two workspaces open it tests the wrong one: Edit Object either beeps for a workspace that has no editor, or opens a second editor for one that already has one. The new editor's index overwrites `editWindowIndex`, and the first editor is no longer tracked. | CODE 14 `$E02D8`–`$E02EA` (test), set after `$E02F6` | ✔︎ rechecked |
+| More `CmdEditObject` problems:<br>• when a system variable's get hook fails, it returns with the modal dialog still on screen and `gDlgList` not disposed;<br>• the error code lives in the same slot as a dialog-item handle and isn't cleared after its alert, so each radio-button toggle shows the last error again;<br>• for a new name, `NewValue`'s error is overwritten by `DefineName` (which then works on an undefined handle), and the empty variable or function (count 0, no locals) is defined before anything is edited;<br>• lookup and define errors go to `ReportAPLError`, which unwinds the task's exec and value stacks (the SI) because of a dialog error. | CODE 14 `CmdEditObject` | rechecked (code) |
+| `OpenEditWindow` accepts a character **scalar** (rank < 2), which `⎕EDIT` (`SysEDIT`) can pass, but `CloseEditWindow` commits every variable as a vector. It copies the text to `+$10`, which for rank 0 is the data, then stores the length in `+$10` (`shape[0]` for a vector). The first 4 characters are overwritten by the length, and the value stays rank 0 with a longer size. | CODE 14 `OpenEditWindow` `$E0B14` (rank test), CODE 6 `CloseEditWindow` | rechecked (code) |
+| `OpenEditWindow` ignores errors while filling the editor: `DisplayValue` captures into the TE text handle via `PtrAndHand`, and a WS FULL partway leaves the editor with partial text. Committing then replaces the variable or function with the truncated text without a warning. `teLength` is set from the handle size as a 16-bit value, so text over 32767 bytes gives TextEdit a wrong (possibly negative) length. `PushValue`/`PopValue`/`PushExec` results are ignored too, as are `GetNewWindow`/`NewControl` NULLs. | CODE 14 `OpenEditWindow` | rechecked (code); effect inferred |
+| `OpenEditWindow` copies the object's name into the window title with its length sign-extended (`(short)(char)len`), so a name of 128 bytes or more gives `BlockMove` a negative count. | CODE 14 `OpenEditWindow` | ✔︎ rechecked |
+| `⎕EDIT` (`title ⎕EDIT text`) pops both arguments with `PopAndDispose` right after `OpenEditWindow`, but the editor keeps the text's handle. A computed (temporary) text, e.g. `'T' ⎕EDIT 3↑'abcd'`, is freed at once, and closing the editor writes into the freed block. A literal text is a constant of the tokenized line, so editing it changes the literal inside the line or function from then on. | CODE 22 `SysEDIT` `$160E66` | rechecked (code); effect inferred |
+| **A named left argument of `⎕EDIT` makes `LookupName` read past the end of a block.** NewWorkspace gives the `⎕EDIT` object `vfHasChildren` although it's a count-0 function (`$14` bytes, no locals table). Lines run right to left, so the `ecCallPending` item for `⎕EDIT` is on the exec stack while its left argument is evaluated. `LookupName` treats it as a scope and takes the 4 bytes at `+$14`, past the block, as a symbol-table handle for `SymTabSearch`. `⎕NC` and `⎕VR` get the same flag but are monadic, so nothing is looked up while their item is pending. | CODE 43 `NewWorkspace` (`sidEDIT` flags), CODE 5 `LookupName` `$51B56` | rechecked (code); effect inferred |
+| More `⎕EDIT` details: the title argument's type isn't checked (its data bytes are used as text) and its length is taken mod 256; the object is declared with a result (`vfFnResult`) but nothing is pushed; the two `PopAndDispose` results are ignored. | CODE 22 `SysEDIT` | ✔︎ rechecked |
+| **`⎕DEF` runs `⎕VR`.** NewWorkspace creates `⎕DEF` with `sysId = sidVR` and the same flags as `⎕VR` (plus `vfHasChildren`); the block looks copied from `⎕VR`. There is no `sidDEF`, so `⎕DEF X` returns the visual representation instead of defining anything. | CODE 43 `NewWorkspace` (⎕DEF block) | ✔︎ rechecked |
+| **File > New with all 4 workspaces open** returns `errTooManyWorkspaces` with `gCurTask` left at 4. `DoMenuCommand` doesn't check the result: it calls `ShowWindow(gTasks[gCurTask].window)` at once ($40160), and `gTasks[4].window` is the 4 bytes after the array (the end of `gTasks[3]`/start of `gEdits[0]`). That garbage window pointer is likely to crash, unless the menu item is disabled elsewhere (not checked). | CODE 43 `NewWorkspace` `$2B000C`–`$2B0016`, CODE 4 `DoMenuCommand` `$40146`–`$40160` | rechecked (code); effect inferred |
+| `NewWorkspace` returns at the first error while defining its 48 system names. The slot keeps its `wsRoot` and window with only part of the system names, and the STR 331 resource stays locked. | CODE 43 `NewWorkspace` | rechecked (code) |
+| Odd defaults in `NewWorkspace`: `⎕CT` starts at ≈ 1.42×10⁻¹⁴ (SANE extended `3FD0 FFC00000C99D6631`, neither 1E¯13 nor 1E¯14). `⎕TT` (60), `⎕AV` and `⎕NLT` are plain locked variables without a `sysId`, so assigning them is silently ignored and `⎕TT` never reflects `gTasks.quadTT`. `⎕NC`, `⎕EDIT` and `⎕DEF` get `vfHasChildren` without having a locals table (see the `⎕EDIT` row). | CODE 43 `NewWorkspace`, `$2B19EE` | ✔︎ rechecked |
+| `NewWorkspaceTask` passes the window title, a Pascal string from STR 331, to `NewValue` as the value's (C-string) name. `NewValue` measures it with `CStrLen`, so the workspace value's name gets the length byte plus the text plus whatever follows the 1+len-byte resource up to the next zero byte. It also copies a fixed 64 bytes from the title into `wsName`, reading past a short STR resource. | CODE 5 `NewWorkspaceTask` `$50700` | ✔︎ rechecked |
+| `NewWorkspaceTask` doesn't check `NewHandle($A6)` (input queue) or `NewHandle($110)` (output buffer) and clears bytes 4–$F of each through the result. A failed allocation zeroes low-memory 4–$F, which holds 68000 exception vectors. `GetNewWindow`, `TENew` and `NewControl` aren't checked either, and when the input line (`$Wst`) can't be created it returns with `wsRoot` and the window already set (see the NewWorkspace half-built row). | CODE 5 `NewWorkspaceTask` | ✔︎ rechecked |
+| `ObjCopyIntoVar(src, 0)`, used for a function's result at return, doesn't check `NewHandle` for NULL. It also takes the new copy's `sysId` and its `vfLocked`/`vfHidden` bits from the uninitialized new block (they're saved as 'dst' bits and restored after the copy). The result temporary can therefore carry a random system-name id or lock bit. | CODE 16 `$1001A2`–`$1001F8` | ✔︎ rechecked |
+| `ObjCopyIntoVar` keeps the target's name, `sysId` and arg/result/temporary/hidden/locked bits, but takes `vfSystem` and all of `flags2` from the source. So `A←⎕IO` gives `A` the system flag, and binding an argument clears the `vfSystem` that `CompileFunctionText` set on the header name. | CODE 16 `ObjCopyIntoVar` | rechecked (code) |
+| At function entry the popped arguments are copied into the header variables, but the popped values are never disposed. Every call with a computed argument leaks that temporary's block, and its children are now shared with the local. | CODE 1 `$11530`–`$11604` | rechecked (code) |
+| `DisposeValue` on a tokenized line treats every `%` byte as a constant marker and disposes the 4 bytes after it as a handle. A `%` inside a comment (`⍝ 50% done`) therefore frees a garbage handle; at an odd position the 68000 would even take an address error on the long read. It also counts a constant as 5 bytes but advances 6 (`$50C1E`–`$50C34`), so for each constant the scan reads one byte past the end of the line. | CODE 5 `DisposeValue` `$50C0E` | ✔︎ rechecked |
+| `DisposeValue` frees a function's locals table with a plain `DisposeHandle` instead of `DisposeValue`. The variable objects in it (header names, locals, labels, with their names and any values) are never freed. Every erase or redefinition of a function (`⎕FX`, the editor, `DefineName`) leaks them. | CODE 5 `$50D30` | ✔︎ rechecked |
+| `DisposeValue` has no case for the exec stack (`tExecStack`), so disposing a workspace frees the stack block but not the tokenized immediate lines its items own. | CODE 5 `DisposeValue` | rechecked (code) |
+| More `AssignName` details:<br>• for a system variable it runs the get handler before the set handler (harmless: get handlers refresh the value in place and push nothing);<br>• assigning to the picture variable calls `SetPort(picture window)` and never restores the port. | CODE 21 `AssignName` | rechecked (code) |
+| `PutChars` ignores the errors `PutChar` returns and always reports `errNone`; a negative `len` (e.g. a sign-extended Pascal length ≥ 128) makes it loop about 2³² times. All current callers pass lengths below 128, except the indent case above. | CODE 5 `$50300` | ✔︎ rechecked |
+| `ReadLineChar` tests for CR a second time after the CR case has already been handled (dead code), and appends a character after an unchecked `SetValueCount`; if growing the line fails, it writes past the end of the handle. | CODE 15 `$F0018` | ✔︎ rechecked |
+| Dyadic deal `A?B` is fully written (`$110000`) but nothing calls it | CODE 17 | report 2 |
+
+"Report n" means the bug is described with addresses in that report but was
+not traced a second time here.
+
+---
+
+## 10. Changes to the Ghidra project during this analysis
+
+- **Calling convention:** a `__consulair` calling convention (arguments in D0–D6, result in D0, only A5/A6/SP preserved) was added as a program spec extension and applied to all 539 compiled routines. The decompiler now shows real parameters.
+- **Names:** 323 routines and 68 globals were renamed from the reports' proposals (high and medium confidence only). The source report and confidence are in each function comment. Examples: `InterpStep`, `InitApplication`, `MenuCommand`, `TokenizeLine`, `NewValue`, the `Prim…` kernels.
+- **Fake functions removed:** Ghidra's "Shared Return Calls" analyzer had turned 159 branches into shared epilogues and switch tails into fake tail calls. Those overrides were cleared, the 72 fake functions they created were deleted, function bodies were rebuilt, and the analyzer was turned off.
+- **Byte `$E9`:** the core-loop report found that the interpreter's `⍳` is byte `$E9`. The font draws the same glyph at both `$5E` and `$E9`, so the document conversion was right; `Converted/tools/aplmap.py` now maps `$E9` too.
+- **Task struct:** `TaskRecord` (`$19A` bytes) is applied as `gTasks[4]` at `$7FF130`, and `ExecItem` (12 bytes) is applied to `gCurItem` and the four control-stack routines. The full field list is in `Converted/tools/ghidra/MacAPLTaskStruct.java`. The decompiler shows the fields, e.g. `gTasks[gCurTask].execDepth` and `.quadCT`.
+- **Toolbox types:** the classic Toolbox types are in `/MacOS`, checked against m68k gcc. The trap stubs have real Pascal or register prototypes, and the Toolbox globals and low-memory globals are typed. The decompiler now shows calls such as `_FindWindow(gEvent.where, &gEventWindow)` and `switch (gEventWindow->windowKind) { case kMacAPLSession: … }`.
+- **Rebuild:** these steps are in `Converted/tools/ghidra_load.py`, together with the scripts in `Converted/tools/ghidra/`. The analysis names are applied separately with `MacAPLNames.java` from `ghidra/analysis_names.json`.
+
+---
+
+## 11. Open questions
+
+- **What the key file contains.** It is probably a resource file with CODE 47 and ALRT 326. A copy of a registered MacAPL would settle this.
+- **Unclear details:** the exact meaning of value types 4 and 9–11, and some task-record fields and flag bits.
+- **Uncertain algorithms:** whether `f.g` accumulates in the right order for non-commutative `f`; the start-offset arithmetic of `↓`; a possible off-by-one in the ⎕STOP line check (JT224).
+- **Unexplained code paths:** why a network event returns error 13; how dyadic `;` (JT225) is reached; what the low-memory globals `$29E` and `$282` are used for.

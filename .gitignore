@@ -1,0 +1,6 @@
+# Ghidra lock files (present while the project is open)
+*.lock
+*.lock~
+# macOS / local tooling
+.DS_Store
+.claude/

@@ -1,0 +1,336 @@
+<title>MacAPL 2.11 Bug Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a summary strip of the five impact groups, then one section per group with bug entries. */
+:root {
+  --bg: #f6f7f9;
+  --paper: #ffffff;
+  --ink: #1b2330;
+  --muted: #5b6575;
+  --rule: #dde2ea;
+  --accent: #2f5fa8;
+  --crit: #b3261e;
+  --high: #a15c00;
+  --med: #4a5d78;
+  --ok: #2e6b3f;
+  --code-bg: #eef1f5;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", "SF Mono", Menlo, Consolas, "Apple Symbols", "Segoe UI Symbol", monospace;
+  --apl: "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans Mono", "IBM Plex Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --paper: #1a2029; --ink: #e4e8ee; --muted: #9aa5b5; --rule: #2c3442;
+    --accent: #7fa8e8; --crit: #f08a82; --high: #e6b061; --med: #a8b6cc; --ok: #84c596; --code-bg: #232b37;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --paper: #1a2029; --ink: #e4e8ee; --muted: #9aa5b5; --rule: #2c3442;
+  --accent: #7fa8e8; --crit: #f08a82; --high: #e6b061; --med: #a8b6cc; --ok: #84c596; --code-bg: #232b37;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 66ch; color: var(--muted); }
+.lede strong { color: var(--ink); font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.strip a { background: var(--paper); padding: 14px 14px 12px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.strip a:hover, .strip a:focus-visible { background: var(--code-bg); outline: none; }
+.strip .n { font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.strip .l { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.strip a[data-sev="crit"] .n { color: var(--crit); }
+.strip a[data-sev="high"] .n { color: var(--high); }
+.strip a[data-sev="med"] .n { color: var(--med); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.sec-head { display: flex; flex-direction: column; gap: 4px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 22px; margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h2 .count { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--muted); }
+.sec-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 66ch; }
+ol.bugs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.bug { background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--sev, var(--med)); border-radius: 4px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bug[data-sev="crit"] { --sev: var(--crit); }
+.bug[data-sev="high"] { --sev: var(--high); }
+.bug[data-sev="med"] { --sev: var(--med); }
+.bug h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.bug p { margin: 0; font-size: 14px; color: var(--ink); max-width: 72ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; color: var(--muted); }
+.where { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: 0.03em; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
+.pill.asm { color: var(--ok); }
+.pill.code { color: var(--accent); }
+.pill.inf { color: var(--high); }
+code, .ex { font-family: var(--apl); font-size: 13.5px; background: var(--code-bg); border-radius: 3px; padding: 0 4px; }
+.ex { display: inline-block; }
+.fine { font-size: 13px; color: var(--muted); max-width: 70ch; margin: 0; }
+footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 720px) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: no-preference) { .strip a { transition: background 120ms ease; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
+    <h1>MacAPL 2.11 Bug Report</h1>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>127 findings</strong> in total: 61 confirmed instruction by instruction in the 68000 code, the rest read from the decompiled code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <ul class="legend" aria-label="Confidence">
+      <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
+      <li><span class="pill code">code</span> read from the decompiled code</li>
+      <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
+    </ul>
+  </header>
+
+  <nav class="strip" aria-label="Groups">
+    <a href="#memory" data-sev="crit"><span class="n">16</span><span class="l">Memory corruption, crashes, hangs</span></a>
+    <a href="#results" data-sev="high"><span class="n">22</span><span class="l">Wrong results without an error</span></a>
+    <a href="#functions" data-sev="high"><span class="n">8</span><span class="l">User functions and the interpreter</span></a>
+    <a href="#features" data-sev="med"><span class="n">7</span><span class="l">Missing or refused features</span></a>
+    <a href="#leaks" data-sev="med"><span class="n">8</span><span class="l">Leaks, editor and workspace</span></a>
+  </nav>
+
+  <section id="memory">
+    <div class="sec-head">
+      <h2>Memory corruption, crashes and hangs <span class="count">16 headline items</span></h2>
+      <p>Bugs that write past a heap block, free memory still in use, or stop the program. On a 1987 Mac with no memory protection, any of these can take down the whole machine.</p>
+    </div>
+    <ol class="bugs">
+      <li class="bug" data-sev="crit"><h3>Out-of-memory is never detected when a value grows</h3>
+        <p>After <code>SetHandleSize</code>, eight routines test <code>ResErr</code> (the Resource Manager’s result, $A60) instead of <code>MemErr</code> ($220). A failed grow reports success, and the caller writes past the block. Every push onto the value stack and every growing assignment depends on it.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 SetValueCount $51202, AppendData; 6 conversions in CODE 16</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Indexing checks the wrong bound</h3>
+        <p>An index is accepted up to the array’s <em>total</em> element count, not the axis length, and with the default <code>⎕IO←1</code> one past it. <span class="ex">V[1+⍴V]</span> and <span class="ex">M[5;1]</span> on a 2×3 matrix read past the data; <span class="ex">V[1+⍴V]←X</span> writes past it.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 21 PrimIndex $150000, AssignIndexed $150A56</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Reshape overruns its result</h3>
+        <p>The fill loop copies whole periods of <code>R</code> and never shortens the last one, so <span class="ex">5⍴1 2 3</span> writes 6 elements into a 5-element block.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 42 PrimReshape $2A03AC</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Reshape of an empty array hangs</h3>
+        <p><span class="ex">3⍴''</span> or <span class="ex">2 2⍴⍳0</span> loops forever: the step is 0 and the loop doesn’t check for events, so the Mac locks up.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 42 PrimReshape $2A03AC</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Comparing an array with a scalar builds a broken bitmap</h3>
+        <p>For <span class="ex">array f scalar</span>, the boolean result’s bit width is read from the scalar instead of the array. <span class="ex">V=0</span> folds every element into one bit; <span class="ex">V=k</span> with <code>k</code> above <span class="ex">≢V</span> writes past the block; <span class="ex">V&gt;0.5</span> and <span class="ex">V=' '</span> give LENGTH ERROR.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 8 ScalarDyadic $8085C</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Catenating two boolean matrices uses an uninitialized type</h3>
+        <p>For two packed-bit matrices (any comparison results), the result type is never set, so <code>NewValue</code> gets stack garbage. Examples are <span class="ex">(M=1),(M=2)</span> and <span class="ex">(M=1)⍪(M=2)</span>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 40 CatenateBitMatrices $280CA2</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Assigning a nested value frees its elements</h3>
+        <p>Assignment makes a shallow copy, then the temporary result is disposed at the end of the line, together with the elements the variable now shares. After <span class="ex">A←((1 2);(3 4))</span>, <code>A</code> points at freed blocks.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 16 ObjCopyIntoVar, CODE 5 DisposeIfTemp, CODE 1 CollectIndexList</span></div></li>
+      <li class="bug" data-sev="crit"><h3><code>⎕FX</code> can free a running function</h3>
+        <p><code>⎕FX</code> (and the editor) replace any object with the same name without checks, including a function that’s executing or suspended. Its lines are freed while the execution stack still points at them.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 22 SysFX $160BFC, CODE 5 DefineName</span></div></li>
+      <li class="bug" data-sev="crit"><h3><code>⎕EDIT</code> edits freed or shared memory</h3>
+        <p><span class="ex">'T' ⎕EDIT 3↑'abcd'</span> frees the edited text right away and writes into it on close. A literal text is edited in place inside the line. A named left argument makes name lookup read past the <code>⎕EDIT</code> object. A character scalar is corrupted on commit.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 22 SysEDIT, CODE 14 OpenEditWindow, CODE 6 CloseEditWindow</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Converting a picture leaves QuickDraw pointing at a dead port</h3>
+        <p>Picture-to-bitmap conversion and bitmap catenation open a private port in a stack frame and close it without restoring the previous one. The next drawing call uses freed stack memory.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 ObjToPackedBool $10200E, CODE 40 CatenateBitMatrices</span></div></li>
+      <li class="bug" data-sev="crit"><h3>File &gt; New with four workspaces open</h3>
+        <p>The slot search leaves the task index at 4, and the menu code shows <code>gTasks[4].window</code>, which lies past the end of the array, without checking the error.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 43 NewWorkspace $2B000C, CODE 4 DoMenuCommand $40160</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Ranks of 64 or more overflow the value header</h3>
+        <p>Header sizes are computed as <code>(byte)(rank&lt;&lt;2)</code>. A shape vector of 64+ elements given to <code>⍴</code> wraps the header size, and zeroing the shape writes past the block.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 5 NewValue, CODE 42 PrimReshape</span></div></li>
+      <li class="bug" data-sev="crit"><h3>A <code>%</code> in a comment frees a garbage handle</h3>
+        <p>Disposing a tokenized line treats every <code>%</code> byte as a constant marker, so <span class="ex">⍝ 50% done</span> disposes four comment bytes as a handle, or takes an address error at an odd position.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 DisposeValue $50C0E</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Assigning a matrix to <code>⎕CLIPBOARD</code> uses freed memory</h3>
+        <p>An integer, float or boolean matrix is converted and the copy freed before it’s used; text assignment always fails; reading a picture under-allocates and doesn’t erase the bitmap.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 23 QuadCLIPBOARD_Set / _Get</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Long function names hang the error report</h3>
+        <p>The caret indent is kept in a Pascal length byte and read back sign-extended. With a name of about 124+ characters it goes negative and the blank loop runs about 2³² times.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 4 ReportAPLError</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Failed allocations write to low memory</h3>
+        <p>Creating a workspace doesn’t check two <code>NewHandle</code> calls and clears 12 bytes through the result. On failure that zeroes low memory $4–$F, part of the 68000 exception vectors.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 NewWorkspaceTask $50700</span></div></li>
+    </ol>
+  </section>
+
+  <section id="results">
+    <div class="sec-head">
+      <h2>Wrong results without an error <span class="count">22 headline items</span></h2>
+      <p>Expressions that quietly return the wrong answer. Several concern <code>⎕CT</code>, which MacAPL uses as an absolute tolerance (default ≈ 1.42×10⁻¹⁴), not the relative one APL defines.</p>
+    </div>
+    <ol class="bugs">
+      <li class="bug" data-sev="high"><h3>Dyadic user functions get their arguments swapped</h3>
+        <p>The left operand ends up on top of the value stack, but function entry binds the top value to the <em>right</em>-argument name. Inside <span class="ex">Z←A F B</span>, <code>A</code> holds the right operand.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $11530–$11604</span></div></li>
+      <li class="bug" data-sev="high"><h3>Every inequality mishandles equal int/float values</h3>
+        <p>The <code>⎕CT</code> term sits on the wrong side in some cases: <span class="ex">2&lt;2.0</span>, <span class="ex">1.5&lt;1.5</span> and <span class="ex">2&gt;2.0</span> give 1; <span class="ex">2.0≤2</span> and <span class="ex">2.0≥2</span> give 0.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 36/20/34/35 comparison kernels</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>≤ ≥ &gt; ≠</code> compare characters for equality</h3>
+        <p>The character case was copied from <code>=</code>: <span class="ex">'a'≤'b'</span> means <span class="ex">'a'='b'</span>, and <span class="ex">'a'≠'b'</span> gives 0.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 20 ScalarLessEq, 33 DyNotEqual, 34, 35</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>=</code> uses <code>⎕CT</code> absolutely and strictly</h3>
+        <p>With <span class="ex">⎕CT←0</span> a float isn’t equal to itself (<span class="ex">1.5=1.5</span> is 0); with the default, tiny values all match (<span class="ex">1E¯15=2E¯15</span> is 1).</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 33 DyEqual $2104D2</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⍳</code> and <code>∊</code> ignore <code>⎕CT</code></h3>
+        <p>They compare floats exactly, while <code>=</code> is tolerant: <span class="ex">(0.1+0.2)=0.3</span> is 1, but <span class="ex">(0.1+0.2)∊0.3</span> is 0.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 41 PrimIndexOf, 38 PrimMembership</span></div></li>
+      <li class="bug" data-sev="high"><h3>Negative floats can’t be used as integers</h3>
+        <p>The float-to-integer test rejects every negative float, even <span class="ex">¯2.0</span>, and rounds positive ones (<span class="ex">2.7↑V</span> takes 3). <span class="ex">(¯6÷2)↑V</span> gives DOMAIN ERROR.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 ObjToInteger $1005D4</span></div></li>
+      <li class="bug" data-sev="high"><h3>Catenate permanently turns integer variables into floats</h3>
+        <p><span class="ex">A,0.5</span> converts the variable <code>A</code> itself to float. After <span class="ex">A←¯2</span> and <span class="ex">A,0.5</span>, <span class="ex">A↑V</span> gives DOMAIN ERROR.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 16 ObjToFloatInPlace, CODE 40 CatenateAlongAxis</span></div></li>
+      <li class="bug" data-sev="high"><h3>Booleans accept non-boolean floats</h3>
+        <p>Any float from just above 0.5 up to 1+⎕CT passes as 1, and from just above ¯0.5 to below ⎕CT as 0. So <span class="ex">~0.7</span> works, and <span class="ex">(1 0=1 1),0.7</span> gives <span class="ex">1 0 1</span>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 ObjToByteBool, ObjToPackedBool</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⍪</code> scrambles matrices</h3>
+        <p>The copy loop is only right for the last axis. Two 2×3 matrices give a 4×3 result whose data is interleaved; <span class="ex">M⍪V</span> reads <code>V</code>’s first element as a dimension.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 40 CatenateAlongAxis</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⊖</code> rotates along the last axis</h3>
+        <p>First-axis rotate behaves like <code>⌽</code>.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 17 PrimDyadicRotateFirst</span></div></li>
+      <li class="bug" data-sev="high"><h3>Integer <code>+</code> and <code>-</code> wrap</h3>
+        <p><span class="ex">2147483647+1</span> gives <span class="ex">¯2147483648</span>: there’s no overflow test and no switch to floating point.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 27 ScalarKernelAdd $1B0098, CODE 32 Subtract</span></div></li>
+      <li class="bug" data-sev="high"><h3>Division by zero returns INF and NAN</h3>
+        <p><span class="ex">1÷0</span> gives INF and <span class="ex">0÷0</span> gives NAN instead of DOMAIN ERROR and 1. On booleans both give 2147483647.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 30 ScalarKernelDivide</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>0|B</code> gives 0</h3>
+        <p>Residue with a zero left argument should return <code>B</code>; <span class="ex">0|5</span> gives 0.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyResidue $122562</span></div></li>
+      <li class="bug" data-sev="high"><h3>Binomial overflows above 12</h3>
+        <p><span class="ex">A!B</span> computes factorials in 32 bits, so <span class="ex">5!20</span> and every binomial with a top over 12 are wrong.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyBinomialInt, IntFactorial</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>A*B</code> uses only the low 16 bits of an integer exponent</h3>
+        <p>Large integer powers are computed with the exponent truncated.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 18 DyPower</span></div></li>
+      <li class="bug" data-sev="high"><h3>Strings with doubled quotes are stored wrongly</h3>
+        <p><span class="ex">'IT''S'</span> becomes <span class="ex">IT''</span>: the length counts <code>''</code> once, but the raw source bytes are copied.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 TokenizeLine $1010D6</span></div></li>
+      <li class="bug" data-sev="high"><h3>Syntax errors inside <code>;</code> lists are lost</h3>
+        <p><span class="ex">(A B;C)</span> returns a one-element list holding <code>C</code>, and leaves <code>A</code> and <code>B</code> on the stack uncounted.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 CollectIndexList $1250C</span></div></li>
+      <li class="bug" data-sev="high"><h3>Assigning to a locked object is silently ignored</h3>
+        <p><span class="ex">L1←5</span> for a label, a locked function, or <span class="ex">⎕CR←5</span> returns success and changes nothing.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 21 AssignName $15082C</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⎕DEF</code> runs <code>⎕VR</code></h3>
+        <p>Its system id was copied from <code>⎕VR</code>, so <span class="ex">⎕DEF X</span> shows the function’s text instead of defining it.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 43 NewWorkspace</span></div></li>
+      <li class="bug" data-sev="high"><h3><code>⎕FX</code> returns the wrong row on error</h3>
+        <p>It reports 0 for the header and <em>k</em> for line <em>k</em>, ignoring <code>⎕IO</code>, so with the default <span class="ex">⎕IO←1</span> the row is one too low.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 SysFX</span></div></li>
+      <li class="bug" data-sev="high"><h3>Display drops minus signs and separators</h3>
+        <p>Integer-matrix column widths ignore the <code>¯</code>; nested arrays print elements back to back (<span class="ex">1 23 4</span>); exponents print as <code>E+05</code>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 45 DisplayValue, FormatExtended</span></div></li>
+      <li class="bug" data-sev="high"><h3>Function text loses blanks and quotes when printed</h3>
+        <p><span class="ex">1 F 2</span> can print as <span class="ex">1F 2</span>, embedded quotes aren’t doubled, and numeric constants lose precision to <code>⎕PP</code>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 45 PrintFunctionLine</span></div></li>
+    </ol>
+  </section>
+
+  <section id="functions">
+    <div class="sec-head">
+      <h2>User functions and the interpreter <span class="count">8 headline items</span></h2>
+      <p>Defined functions don’t behave the way APL specifies once they get longer, recursive or suspended.</p>
+    </div>
+    <ol class="bugs">
+      <li class="bug" data-sev="high"><h3>Functions of 128 lines or more return after line 1</h3>
+        <p>The line count is a signed byte, so from 128 lines the end-of-function test fires early.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $121D4</span></div></li>
+      <li class="bug" data-sev="high"><h3>Recursion doesn’t work</h3>
+        <p>Locals belong to the function, not to each call. An inner call overwrites the caller’s arguments and empties its locals on return.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 1 InterpStep</span></div></li>
+      <li class="bug" data-sev="high"><h3>A dyadic call’s left argument sees the callee’s locals</h3>
+        <p>The call item is pushed before the left argument is evaluated. With header <span class="ex">Z←A F B</span>, calling <span class="ex">A F B</span> likely gives VALUE ERROR.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 5 LookupName, CODE 1 InterpStep $11910</span></div></li>
+      <li class="bug" data-sev="high"><h3>Errors throw away suspended lines’ operands</h3>
+        <p>Error reports and every new prompt empty the whole value stack, so resuming a suspended function with <span class="ex">→⎕LC</span> runs with operands missing.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 4 ReportAPLError $40F9E, CODE 1 $10C0C</span></div></li>
+      <li class="bug" data-sev="high"><h3>Immediate results can stop showing after an error</h3>
+        <p>The value-depth counter can be left at −1 after an error inside parentheses in a suspended function. Every result typed afterwards then goes undisplayed.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 5 PopValue, CODE 4 ReportAPLError</span></div></li>
+      <li class="bug" data-sev="high"><h3>A stop on line 1 skips argument binding</h3>
+        <p>With <code>⎕STOP</code> on line 1, the function is suspended before its arguments are bound.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 1 InterpStep $11500</span></div></li>
+      <li class="bug" data-sev="high"><h3>Header and matrix quirks in the function compiler</h3>
+        <p>A fourth header name silently drops the first. In a <code>⎕FX</code> matrix, an all-blank row merges every later row into one line.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 22 CompileFunctionText</span></div></li>
+      <li class="bug" data-sev="high"><h3>The tokenizer accepts unbalanced brackets</h3>
+        <p>Only <code>parens + brackets = 0</code> is checked, so <span class="ex">(1]</span> and <span class="ex">)(</span> pass. A second <code>⍝</code> ends a comment, and <span class="ex">2 E</span> is read as part of a number.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 16 TokenizeLine $10122A</span></div></li>
+    </ol>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <h2>Missing or refused features <span class="count">7 headline items</span></h2>
+      <p>Things the parser or the documentation promise that the code doesn’t deliver, usually with a misleading error.</p>
+    </div>
+    <ol class="bugs">
+      <li class="bug" data-sev="med"><h3>Eleven dyadic symbols give SYNTAX ERROR</h3>
+        <p>Characters classed as dyadic functions but without a handler include first-axis <span class="ex">A⌿B</span>/<span class="ex">A⍀B</span> (glyphs inferred from their class), dyadic grade, <code>⊂ ∪ ⊃</code>.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 8 CallDyadicPrim $805EA</span></div></li>
+      <li class="bug" data-sev="med"><h3>Dyadic <code>?</code> (deal) gives SYNTAX ERROR</h3>
+        <p>A complete deal routine exists but nothing calls it; <code>?</code> is classed as scalar and has no kernel.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 8 SelectScalarKernel, CODE 17 PrimDyadicDeal_Dead</span></div></li>
+      <li class="bug" data-sev="med"><h3><code>⎕FX</code> rejects character vectors</h3>
+        <p>Only matrices are accepted, though the compiler handles CR-separated text, which the editor uses.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 SysFX</span></div></li>
+      <li class="bug" data-sev="med"><h3>Float shapes are refused</h3>
+        <p><span class="ex">2.0 3⍴X</span> gives NOT IN THIS VERSION.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 42 PrimReshape</span></div></li>
+      <li class="bug" data-sev="med"><h3>Mixed-rank catenation is limited</h3>
+        <p>Ranks may differ by one only, and the smaller operand must be a vector.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 40 CatenateAlongAxis</span></div></li>
+      <li class="bug" data-sev="med"><h3>Unreadable disks are ignored</h3>
+        <p>Disk-inserted events go to an empty handler, so there’s no offer to initialize a disk.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 3 DoDiskEvent $30270</span></div></li>
+      <li class="bug" data-sev="med"><h3>System-variable ranges differ from the manual</h3>
+        <p><code>⎕PP</code> accepts 4–19 (manual 3–19), <code>⎕PW</code> 0–120 (manual 12–255), and <code>⎕NC</code> never returns 1 for labels.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 23 set hooks</span></div></li>
+    </ol>
+  </section>
+
+  <section id="leaks">
+    <div class="sec-head">
+      <h2>Leaks, the editor and workspaces <span class="count">8 headline items</span></h2>
+      <p>Memory that’s never returned, and object-editor and workspace bugs that show up with more than one workspace open.</p>
+    </div>
+    <ol class="bugs">
+      <li class="bug" data-sev="med"><h3>A function’s local variables are never freed</h3>
+        <p>The locals table is released with a plain <code>DisposeHandle</code>, so every erase or redefinition leaks its variables.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 DisposeValue $50D30</span></div></li>
+      <li class="bug" data-sev="med"><h3>Every call with a computed argument leaks it</h3>
+        <p>Argument values are copied into the locals but never disposed.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 1 InterpStep $11530</span></div></li>
+      <li class="bug" data-sev="med"><h3>Failed <code>⎕FX</code> and editor commits leak the function</h3>
+        <p>The half-built function value is never disposed on a definition error.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 22 CompileFunctionText $160B1C</span></div></li>
+      <li class="bug" data-sev="med"><h3>Errors leave operands locked</h3>
+        <p>Scalar functions lock both operands and don’t unlock them on DOMAIN/RANK/LENGTH errors; index copies stay locked and leak.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 8 ScalarDyadic $806CC, CODE 21 PrimIndex</span></div></li>
+      <li class="bug" data-sev="med"><h3>Closing an editor can commit into another workspace</h3>
+        <p>The commit uses whichever workspace the scheduler ran last, not the window’s owner. It either fails or writes the text into another workspace’s variable.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 6 CloseEditWindow, CloseFrontWindow</span></div></li>
+      <li class="bug" data-sev="med"><h3>Edit Object checks the wrong workspace</h3>
+        <p>The one-editor-per-workspace test runs before switching to the front workspace, so a second editor can open or the command beeps.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 14 CmdEditObject $E02D8</span></div></li>
+      <li class="bug" data-sev="med"><h3>The editor defines functions in the current scope</h3>
+        <p>Unlike <code>⎕FX</code>, it uses dynamic lookup: a name shadowed by a suspended function’s local replaces that local. A failed define closes the window and loses the edit.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 6 CloseEditWindow</span></div></li>
+      <li class="bug" data-sev="med"><h3>A failed new workspace stays half built</h3>
+        <p>An error while creating the 48 system names returns at once, leaving the slot and its window in use.</p>
+        <div class="meta"><span class="pill code">code</span><span class="where">CODE 43 NewWorkspace</span></div></li>
+    </ol>
+  </section>
+
+  <footer>
+    <p class="fine">This page lists the 61 items with the most user-visible impact. The full table of 127 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
+  </footer>
+</div>

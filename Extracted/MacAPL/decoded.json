@@ -1,0 +1,3611 @@
+{
+ "CODE 0": {
+  "aboveA5": 2712,
+  "belowA5": 4796,
+  "jumpTableSize": 2680,
+  "jumpTableOffset": 32,
+  "entries": [
+   {
+    "entry": 0,
+    "segment": 1,
+    "offset": "0x0"
+   },
+   {
+    "entry": 1,
+    "segment": 1,
+    "offset": "0x2624"
+   },
+   {
+    "entry": 2,
+    "segment": 1,
+    "offset": "0x77c"
+   },
+   {
+    "entry": 3,
+    "segment": 1,
+    "offset": "0x93c"
+   },
+   {
+    "entry": 4,
+    "segment": 1,
+    "offset": "0x486"
+   },
+   {
+    "entry": 5,
+    "segment": 1,
+    "offset": "0x452"
+   },
+   {
+    "entry": 6,
+    "segment": 1,
+    "offset": "0x29c"
+   },
+   {
+    "entry": 7,
+    "segment": 1,
+    "offset": "0x976"
+   },
+   {
+    "entry": 8,
+    "segment": 1,
+    "offset": "0x92c"
+   },
+   {
+    "entry": 9,
+    "segment": 1,
+    "offset": "0x3672"
+   },
+   {
+    "entry": 10,
+    "segment": 1,
+    "offset": "0x2b4"
+   },
+   {
+    "entry": 11,
+    "segment": 1,
+    "offset": "0x784"
+   },
+   {
+    "entry": 12,
+    "segment": 1,
+    "offset": "0x354a"
+   },
+   {
+    "entry": 13,
+    "segment": 1,
+    "offset": "0x9ce"
+   },
+   {
+    "entry": 14,
+    "segment": 1,
+    "offset": "0x280"
+   },
+   {
+    "entry": 15,
+    "segment": 1,
+    "offset": "0x480"
+   },
+   {
+    "entry": 16,
+    "segment": 1,
+    "offset": "0x40a"
+   },
+   {
+    "entry": 17,
+    "segment": 1,
+    "offset": "0x9f2"
+   },
+   {
+    "entry": 18,
+    "segment": 1,
+    "offset": "0x44e"
+   },
+   {
+    "entry": 19,
+    "segment": 1,
+    "offset": "0x366"
+   },
+   {
+    "entry": 20,
+    "segment": 1,
+    "offset": "0x882"
+   },
+   {
+    "entry": 21,
+    "segment": 1,
+    "offset": "0x904"
+   },
+   {
+    "entry": 22,
+    "segment": 1,
+    "offset": "0x130"
+   },
+   {
+    "entry": 23,
+    "segment": 1,
+    "offset": "0x218"
+   },
+   {
+    "entry": 24,
+    "segment": 1,
+    "offset": "0x8da"
+   },
+   {
+    "entry": 25,
+    "segment": 1,
+    "offset": "0x154"
+   },
+   {
+    "entry": 26,
+    "segment": 1,
+    "offset": "0x794"
+   },
+   {
+    "entry": 27,
+    "segment": 1,
+    "offset": "0x11e"
+   },
+   {
+    "entry": 28,
+    "segment": 1,
+    "offset": "0x3310"
+   },
+   {
+    "entry": 29,
+    "segment": 1,
+    "offset": "0x376"
+   },
+   {
+    "entry": 30,
+    "segment": 1,
+    "offset": "0x808"
+   },
+   {
+    "entry": 31,
+    "segment": 1,
+    "offset": "0x958"
+   },
+   {
+    "entry": 32,
+    "segment": 1,
+    "offset": "0x934"
+   },
+   {
+    "entry": 33,
+    "segment": 1,
+    "offset": "0x9e0"
+   },
+   {
+    "entry": 34,
+    "segment": 1,
+    "offset": "0x3d4"
+   },
+   {
+    "entry": 35,
+    "segment": 1,
+    "offset": "0x75c"
+   },
+   {
+    "entry": 36,
+    "segment": 1,
+    "offset": "0x90c"
+   },
+   {
+    "entry": 37,
+    "segment": 1,
+    "offset": "0x8ec"
+   },
+   {
+    "entry": 38,
+    "segment": 1,
+    "offset": "0x944"
+   },
+   {
+    "entry": 39,
+    "segment": 1,
+    "offset": "0x16e"
+   },
+   {
+    "entry": 40,
+    "segment": 1,
+    "offset": "0x924"
+   },
+   {
+    "entry": 41,
+    "segment": 1,
+    "offset": "0x194"
+   },
+   {
+    "entry": 42,
+    "segment": 1,
+    "offset": "0x16e"
+   },
+   {
+    "entry": 43,
+    "segment": 1,
+    "offset": "0x3684"
+   },
+   {
+    "entry": 44,
+    "segment": 1,
+    "offset": "0x194"
+   },
+   {
+    "entry": 45,
+    "segment": 2,
+    "offset": "0xa4"
+   },
+   {
+    "entry": 46,
+    "segment": 2,
+    "offset": "0x20"
+   },
+   {
+    "entry": 47,
+    "segment": 2,
+    "offset": "0x30"
+   },
+   {
+    "entry": 48,
+    "segment": 3,
+    "offset": "0x0"
+   },
+   {
+    "entry": 49,
+    "segment": 3,
+    "offset": "0x272"
+   },
+   {
+    "entry": 50,
+    "segment": 3,
+    "offset": "0x274"
+   },
+   {
+    "entry": 51,
+    "segment": 3,
+    "offset": "0x270"
+   },
+   {
+    "entry": 52,
+    "segment": 4,
+    "offset": "0x858"
+   },
+   {
+    "entry": 53,
+    "segment": 4,
+    "offset": "0x16c2"
+   },
+   {
+    "entry": 54,
+    "segment": 4,
+    "offset": "0xf8e"
+   },
+   {
+    "entry": 55,
+    "segment": 4,
+    "offset": "0x16ac"
+   },
+   {
+    "entry": 56,
+    "segment": 4,
+    "offset": "0x1900"
+   },
+   {
+    "entry": 57,
+    "segment": 4,
+    "offset": "0x0"
+   },
+   {
+    "entry": 58,
+    "segment": 4,
+    "offset": "0x1aaa"
+   },
+   {
+    "entry": 59,
+    "segment": 4,
+    "offset": "0x49a"
+   },
+   {
+    "entry": 60,
+    "segment": 4,
+    "offset": "0xd94"
+   },
+   {
+    "entry": 61,
+    "segment": 4,
+    "offset": "0x1ad6"
+   },
+   {
+    "entry": 62,
+    "segment": 5,
+    "offset": "0x121c"
+   },
+   {
+    "entry": 63,
+    "segment": 5,
+    "offset": "0xecc"
+   },
+   {
+    "entry": 64,
+    "segment": 5,
+    "offset": "0x1452"
+   },
+   {
+    "entry": 65,
+    "segment": 5,
+    "offset": "0x1ab0"
+   },
+   {
+    "entry": 66,
+    "segment": 5,
+    "offset": "0x16be"
+   },
+   {
+    "entry": 67,
+    "segment": 5,
+    "offset": "0xbc"
+   },
+   {
+    "entry": 68,
+    "segment": 5,
+    "offset": "0x12d8"
+   },
+   {
+    "entry": 69,
+    "segment": 5,
+    "offset": "0x1e0"
+   },
+   {
+    "entry": 70,
+    "segment": 5,
+    "offset": "0xfbe"
+   },
+   {
+    "entry": 71,
+    "segment": 5,
+    "offset": "0x186"
+   },
+   {
+    "entry": 72,
+    "segment": 5,
+    "offset": "0x1422"
+   },
+   {
+    "entry": 73,
+    "segment": 5,
+    "offset": "0x0"
+   },
+   {
+    "entry": 74,
+    "segment": 5,
+    "offset": "0x700"
+   },
+   {
+    "entry": 75,
+    "segment": 5,
+    "offset": "0x1746"
+   },
+   {
+    "entry": 76,
+    "segment": 5,
+    "offset": "0x15ac"
+   },
+   {
+    "entry": 77,
+    "segment": 5,
+    "offset": "0x203c"
+   },
+   {
+    "entry": 78,
+    "segment": 5,
+    "offset": "0x334"
+   },
+   {
+    "entry": 79,
+    "segment": 5,
+    "offset": "0x101c"
+   },
+   {
+    "entry": 80,
+    "segment": 5,
+    "offset": "0x300"
+   },
+   {
+    "entry": 81,
+    "segment": 5,
+    "offset": "0xb6e"
+   },
+   {
+    "entry": 82,
+    "segment": 5,
+    "offset": "0x1362"
+   },
+   {
+    "entry": 83,
+    "segment": 5,
+    "offset": "0x14d0"
+   },
+   {
+    "entry": 84,
+    "segment": 5,
+    "offset": "0x1d26"
+   },
+   {
+    "entry": 85,
+    "segment": 5,
+    "offset": "0x1096"
+   },
+   {
+    "entry": 86,
+    "segment": 5,
+    "offset": "0xea2"
+   },
+   {
+    "entry": 87,
+    "segment": 5,
+    "offset": "0x4e"
+   },
+   {
+    "entry": 88,
+    "segment": 5,
+    "offset": "0x1126"
+   },
+   {
+    "entry": 89,
+    "segment": 6,
+    "offset": "0x0"
+   },
+   {
+    "entry": 90,
+    "segment": 7,
+    "offset": "0x5fe"
+   },
+   {
+    "entry": 91,
+    "segment": 7,
+    "offset": "0x44e"
+   },
+   {
+    "entry": 92,
+    "segment": 7,
+    "offset": "0x756"
+   },
+   {
+    "entry": 93,
+    "segment": 8,
+    "offset": "0x520"
+   },
+   {
+    "entry": 94,
+    "segment": 8,
+    "offset": "0xc06"
+   },
+   {
+    "entry": 95,
+    "segment": 8,
+    "offset": "0x362"
+   },
+   {
+    "entry": 96,
+    "segment": 8,
+    "offset": "0xba2"
+   },
+   {
+    "entry": 97,
+    "segment": 8,
+    "offset": "0x680"
+   },
+   {
+    "entry": 98,
+    "segment": 8,
+    "offset": "0xb4c"
+   },
+   {
+    "entry": 99,
+    "segment": 8,
+    "offset": "0x0"
+   },
+   {
+    "entry": 100,
+    "segment": 9,
+    "offset": "0x50"
+   },
+   {
+    "entry": 101,
+    "segment": 9,
+    "offset": "0xb8"
+   },
+   {
+    "entry": 102,
+    "segment": 9,
+    "offset": "0x40"
+   },
+   {
+    "entry": 103,
+    "segment": 9,
+    "offset": "0x90"
+   },
+   {
+    "entry": 104,
+    "segment": 9,
+    "offset": "0x1cc"
+   },
+   {
+    "entry": 105,
+    "segment": 9,
+    "offset": "0xa8"
+   },
+   {
+    "entry": 106,
+    "segment": 9,
+    "offset": "0xd2"
+   },
+   {
+    "entry": 107,
+    "segment": 9,
+    "offset": "0x118"
+   },
+   {
+    "entry": 108,
+    "segment": 9,
+    "offset": "0x2c4"
+   },
+   {
+    "entry": 109,
+    "segment": 9,
+    "offset": "0x16a"
+   },
+   {
+    "entry": 110,
+    "segment": 9,
+    "offset": "0x0"
+   },
+   {
+    "entry": 111,
+    "segment": 9,
+    "offset": "0x1ac"
+   },
+   {
+    "entry": 112,
+    "segment": 9,
+    "offset": "0x36"
+   },
+   {
+    "entry": 113,
+    "segment": 9,
+    "offset": "0x68"
+   },
+   {
+    "entry": 114,
+    "segment": 9,
+    "offset": "0x2e8"
+   },
+   {
+    "entry": 115,
+    "segment": 9,
+    "offset": "0x14e"
+   },
+   {
+    "entry": 116,
+    "segment": 9,
+    "offset": "0x84"
+   },
+   {
+    "entry": 117,
+    "segment": 9,
+    "offset": "0x222"
+   },
+   {
+    "entry": 118,
+    "segment": 9,
+    "offset": "0x1da"
+   },
+   {
+    "entry": 119,
+    "segment": 9,
+    "offset": "0x262"
+   },
+   {
+    "entry": 120,
+    "segment": 9,
+    "offset": "0x234"
+   },
+   {
+    "entry": 121,
+    "segment": 9,
+    "offset": "0xda"
+   },
+   {
+    "entry": 122,
+    "segment": 9,
+    "offset": "0x242"
+   },
+   {
+    "entry": 123,
+    "segment": 9,
+    "offset": "0x1f6"
+   },
+   {
+    "entry": 124,
+    "segment": 9,
+    "offset": "0x2b8"
+   },
+   {
+    "entry": 125,
+    "segment": 9,
+    "offset": "0x272"
+   },
+   {
+    "entry": 126,
+    "segment": 9,
+    "offset": "0xe2"
+   },
+   {
+    "entry": 127,
+    "segment": 9,
+    "offset": "0xc8"
+   },
+   {
+    "entry": 128,
+    "segment": 9,
+    "offset": "0x190"
+   },
+   {
+    "entry": 129,
+    "segment": 9,
+    "offset": "0x15c"
+   },
+   {
+    "entry": 130,
+    "segment": 10,
+    "offset": "0x0"
+   },
+   {
+    "entry": 131,
+    "segment": 11,
+    "offset": "0x0"
+   },
+   {
+    "entry": 132,
+    "segment": 11,
+    "offset": "0x444"
+   },
+   {
+    "entry": 133,
+    "segment": 11,
+    "offset": "0xc2"
+   },
+   {
+    "entry": 134,
+    "segment": 11,
+    "offset": "0xfe"
+   },
+   {
+    "entry": 135,
+    "segment": 11,
+    "offset": "0x7a"
+   },
+   {
+    "entry": 136,
+    "segment": 12,
+    "offset": "0x26"
+   },
+   {
+    "entry": 137,
+    "segment": 12,
+    "offset": "0x0"
+   },
+   {
+    "entry": 138,
+    "segment": 12,
+    "offset": "0x80"
+   },
+   {
+    "entry": 139,
+    "segment": 12,
+    "offset": "0x92"
+   },
+   {
+    "entry": 140,
+    "segment": 12,
+    "offset": "0x60"
+   },
+   {
+    "entry": 141,
+    "segment": 12,
+    "offset": "0x2e"
+   },
+   {
+    "entry": 142,
+    "segment": 12,
+    "offset": "0x162"
+   },
+   {
+    "entry": 143,
+    "segment": 12,
+    "offset": "0x58"
+   },
+   {
+    "entry": 144,
+    "segment": 12,
+    "offset": "0x15a"
+   },
+   {
+    "entry": 145,
+    "segment": 12,
+    "offset": "0x1e"
+   },
+   {
+    "entry": 146,
+    "segment": 12,
+    "offset": "0x50"
+   },
+   {
+    "entry": 147,
+    "segment": 13,
+    "offset": "0x676"
+   },
+   {
+    "entry": 148,
+    "segment": 13,
+    "offset": "0x43a"
+   },
+   {
+    "entry": 149,
+    "segment": 13,
+    "offset": "0x6ce"
+   },
+   {
+    "entry": 150,
+    "segment": 13,
+    "offset": "0x510"
+   },
+   {
+    "entry": 151,
+    "segment": 13,
+    "offset": "0x2a8"
+   },
+   {
+    "entry": 152,
+    "segment": 13,
+    "offset": "0x0"
+   },
+   {
+    "entry": 153,
+    "segment": 13,
+    "offset": "0x20c"
+   },
+   {
+    "entry": 154,
+    "segment": 13,
+    "offset": "0xfe"
+   },
+   {
+    "entry": 155,
+    "segment": 14,
+    "offset": "0x2ae"
+   },
+   {
+    "entry": 156,
+    "segment": 14,
+    "offset": "0x0"
+   },
+   {
+    "entry": 157,
+    "segment": 14,
+    "offset": "0x28a"
+   },
+   {
+    "entry": 158,
+    "segment": 14,
+    "offset": "0xd0"
+   },
+   {
+    "entry": 159,
+    "segment": 14,
+    "offset": "0xaf0"
+   },
+   {
+    "entry": 160,
+    "segment": 14,
+    "offset": "0x278"
+   },
+   {
+    "entry": 161,
+    "segment": 14,
+    "offset": "0x29c"
+   },
+   {
+    "entry": 162,
+    "segment": 14,
+    "offset": "0x1686"
+   },
+   {
+    "entry": 163,
+    "segment": 14,
+    "offset": "0x1b6"
+   },
+   {
+    "entry": 164,
+    "segment": 14,
+    "offset": "0xfba"
+   },
+   {
+    "entry": 165,
+    "segment": 15,
+    "offset": "0x18"
+   },
+   {
+    "entry": 166,
+    "segment": 15,
+    "offset": "0x0"
+   },
+   {
+    "entry": 167,
+    "segment": 16,
+    "offset": "0x174a"
+   },
+   {
+    "entry": 168,
+    "segment": 16,
+    "offset": "0x39e"
+   },
+   {
+    "entry": 169,
+    "segment": 16,
+    "offset": "0x21b6"
+   },
+   {
+    "entry": 170,
+    "segment": 16,
+    "offset": "0xab0"
+   },
+   {
+    "entry": 171,
+    "segment": 16,
+    "offset": "0x1a10"
+   },
+   {
+    "entry": 172,
+    "segment": 16,
+    "offset": "0x191a"
+   },
+   {
+    "entry": 173,
+    "segment": 16,
+    "offset": "0x182a"
+   },
+   {
+    "entry": 174,
+    "segment": 16,
+    "offset": "0x1c70"
+   },
+   {
+    "entry": 175,
+    "segment": 16,
+    "offset": "0x16cc"
+   },
+   {
+    "entry": 176,
+    "segment": 16,
+    "offset": "0x6bc"
+   },
+   {
+    "entry": 177,
+    "segment": 16,
+    "offset": "0x2088"
+   },
+   {
+    "entry": 178,
+    "segment": 16,
+    "offset": "0x754"
+   },
+   {
+    "entry": 179,
+    "segment": 16,
+    "offset": "0x170"
+   },
+   {
+    "entry": 180,
+    "segment": 16,
+    "offset": "0x0"
+   },
+   {
+    "entry": 181,
+    "segment": 16,
+    "offset": "0x1c26"
+   },
+   {
+    "entry": 182,
+    "segment": 17,
+    "offset": "0xad6"
+   },
+   {
+    "entry": 183,
+    "segment": 17,
+    "offset": "0x13c6"
+   },
+   {
+    "entry": 184,
+    "segment": 17,
+    "offset": "0x83e"
+   },
+   {
+    "entry": 185,
+    "segment": 17,
+    "offset": "0x326"
+   },
+   {
+    "entry": 186,
+    "segment": 17,
+    "offset": "0xcb8"
+   },
+   {
+    "entry": 187,
+    "segment": 17,
+    "offset": "0xae4"
+   },
+   {
+    "entry": 188,
+    "segment": 17,
+    "offset": "0x1848"
+   },
+   {
+    "entry": 189,
+    "segment": 17,
+    "offset": "0xf80"
+   },
+   {
+    "entry": 190,
+    "segment": 17,
+    "offset": "0x880"
+   },
+   {
+    "entry": 191,
+    "segment": 17,
+    "offset": "0x2ee"
+   },
+   {
+    "entry": 192,
+    "segment": 17,
+    "offset": "0x98e"
+   },
+   {
+    "entry": 193,
+    "segment": 17,
+    "offset": "0x19e8"
+   },
+   {
+    "entry": 194,
+    "segment": 17,
+    "offset": "0x14f8"
+   },
+   {
+    "entry": 195,
+    "segment": 17,
+    "offset": "0x2fc"
+   },
+   {
+    "entry": 196,
+    "segment": 18,
+    "offset": "0x1436"
+   },
+   {
+    "entry": 197,
+    "segment": 18,
+    "offset": "0x1c72"
+   },
+   {
+    "entry": 198,
+    "segment": 18,
+    "offset": "0xa2c"
+   },
+   {
+    "entry": 199,
+    "segment": 18,
+    "offset": "0x24ae"
+   },
+   {
+    "entry": 200,
+    "segment": 18,
+    "offset": "0x3e"
+   },
+   {
+    "entry": 201,
+    "segment": 18,
+    "offset": "0x33be"
+   },
+   {
+    "entry": 202,
+    "segment": 19,
+    "offset": "0x1aec"
+   },
+   {
+    "entry": 203,
+    "segment": 19,
+    "offset": "0x250"
+   },
+   {
+    "entry": 204,
+    "segment": 19,
+    "offset": "0xb24"
+   },
+   {
+    "entry": 205,
+    "segment": 19,
+    "offset": "0xd9a"
+   },
+   {
+    "entry": 206,
+    "segment": 19,
+    "offset": "0x10e0"
+   },
+   {
+    "entry": 207,
+    "segment": 19,
+    "offset": "0x814"
+   },
+   {
+    "entry": 208,
+    "segment": 19,
+    "offset": "0x198c"
+   },
+   {
+    "entry": 209,
+    "segment": 19,
+    "offset": "0x1050"
+   },
+   {
+    "entry": 210,
+    "segment": 19,
+    "offset": "0x1450"
+   },
+   {
+    "entry": 211,
+    "segment": 19,
+    "offset": "0x0"
+   },
+   {
+    "entry": 212,
+    "segment": 19,
+    "offset": "0x172c"
+   },
+   {
+    "entry": 213,
+    "segment": 19,
+    "offset": "0x504"
+   },
+   {
+    "entry": 214,
+    "segment": 20,
+    "offset": "0x13ae"
+   },
+   {
+    "entry": 215,
+    "segment": 20,
+    "offset": "0x36f2"
+   },
+   {
+    "entry": 216,
+    "segment": 20,
+    "offset": "0xb90"
+   },
+   {
+    "entry": 217,
+    "segment": 20,
+    "offset": "0x0"
+   },
+   {
+    "entry": 218,
+    "segment": 20,
+    "offset": "0x1f88"
+   },
+   {
+    "entry": 219,
+    "segment": 20,
+    "offset": "0x2b62"
+   },
+   {
+    "entry": 220,
+    "segment": 21,
+    "offset": "0x1bda"
+   },
+   {
+    "entry": 221,
+    "segment": 21,
+    "offset": "0xa56"
+   },
+   {
+    "entry": 222,
+    "segment": 21,
+    "offset": "0x774"
+   },
+   {
+    "entry": 223,
+    "segment": 21,
+    "offset": "0x0"
+   },
+   {
+    "entry": 224,
+    "segment": 21,
+    "offset": "0x1a24"
+   },
+   {
+    "entry": 225,
+    "segment": 21,
+    "offset": "0x1882"
+   },
+   {
+    "entry": 226,
+    "segment": 22,
+    "offset": "0x1f62"
+   },
+   {
+    "entry": 227,
+    "segment": 22,
+    "offset": "0x12ec"
+   },
+   {
+    "entry": 228,
+    "segment": 22,
+    "offset": "0x1618"
+   },
+   {
+    "entry": 229,
+    "segment": 22,
+    "offset": "0xe66"
+   },
+   {
+    "entry": 230,
+    "segment": 22,
+    "offset": "0x1068"
+   },
+   {
+    "entry": 231,
+    "segment": 22,
+    "offset": "0xf62"
+   },
+   {
+    "entry": 232,
+    "segment": 22,
+    "offset": "0x0"
+   },
+   {
+    "entry": 233,
+    "segment": 22,
+    "offset": "0x264e"
+   },
+   {
+    "entry": 234,
+    "segment": 22,
+    "offset": "0x1146"
+   },
+   {
+    "entry": 235,
+    "segment": 22,
+    "offset": "0x12aa"
+   },
+   {
+    "entry": 236,
+    "segment": 22,
+    "offset": "0x263e"
+   },
+   {
+    "entry": 237,
+    "segment": 22,
+    "offset": "0x1944"
+   },
+   {
+    "entry": 238,
+    "segment": 22,
+    "offset": "0x1cfc"
+   },
+   {
+    "entry": 239,
+    "segment": 22,
+    "offset": "0x266e"
+   },
+   {
+    "entry": 240,
+    "segment": 22,
+    "offset": "0x265e"
+   },
+   {
+    "entry": 241,
+    "segment": 22,
+    "offset": "0x1a62"
+   },
+   {
+    "entry": 242,
+    "segment": 22,
+    "offset": "0xd2e"
+   },
+   {
+    "entry": 243,
+    "segment": 22,
+    "offset": "0x1b80"
+   },
+   {
+    "entry": 244,
+    "segment": 22,
+    "offset": "0xb66"
+   },
+   {
+    "entry": 245,
+    "segment": 22,
+    "offset": "0x21c4"
+   },
+   {
+    "entry": 246,
+    "segment": 23,
+    "offset": "0x7ce"
+   },
+   {
+    "entry": 247,
+    "segment": 23,
+    "offset": "0x640"
+   },
+   {
+    "entry": 248,
+    "segment": 23,
+    "offset": "0xb36"
+   },
+   {
+    "entry": 249,
+    "segment": 23,
+    "offset": "0x0"
+   },
+   {
+    "entry": 250,
+    "segment": 23,
+    "offset": "0x738"
+   },
+   {
+    "entry": 251,
+    "segment": 23,
+    "offset": "0x1e6"
+   },
+   {
+    "entry": 252,
+    "segment": 23,
+    "offset": "0x688"
+   },
+   {
+    "entry": 253,
+    "segment": 23,
+    "offset": "0x55a"
+   },
+   {
+    "entry": 254,
+    "segment": 23,
+    "offset": "0xa64"
+   },
+   {
+    "entry": 255,
+    "segment": 23,
+    "offset": "0x728"
+   },
+   {
+    "entry": 256,
+    "segment": 23,
+    "offset": "0x602"
+   },
+   {
+    "entry": 257,
+    "segment": 23,
+    "offset": "0x12a"
+   },
+   {
+    "entry": 258,
+    "segment": 23,
+    "offset": "0x87a"
+   },
+   {
+    "entry": 259,
+    "segment": 23,
+    "offset": "0x304"
+   },
+   {
+    "entry": 260,
+    "segment": 23,
+    "offset": "0x2d8"
+   },
+   {
+    "entry": 261,
+    "segment": 23,
+    "offset": "0x982"
+   },
+   {
+    "entry": 262,
+    "segment": 23,
+    "offset": "0x6d0"
+   },
+   {
+    "entry": 263,
+    "segment": 23,
+    "offset": "0x1f6"
+   },
+   {
+    "entry": 264,
+    "segment": 23,
+    "offset": "0xd8e"
+   },
+   {
+    "entry": 265,
+    "segment": 23,
+    "offset": "0x88a"
+   },
+   {
+    "entry": 266,
+    "segment": 23,
+    "offset": "0x1040"
+   },
+   {
+    "entry": 267,
+    "segment": 23,
+    "offset": "0x10"
+   },
+   {
+    "entry": 268,
+    "segment": 23,
+    "offset": "0x2ac"
+   },
+   {
+    "entry": 269,
+    "segment": 23,
+    "offset": "0x8d0"
+   },
+   {
+    "entry": 270,
+    "segment": 23,
+    "offset": "0x748"
+   },
+   {
+    "entry": 271,
+    "segment": 23,
+    "offset": "0xb2"
+   },
+   {
+    "entry": 272,
+    "segment": 23,
+    "offset": "0xaac"
+   },
+   {
+    "entry": 273,
+    "segment": 23,
+    "offset": "0xa74"
+   },
+   {
+    "entry": 274,
+    "segment": 23,
+    "offset": "0x650"
+   },
+   {
+    "entry": 275,
+    "segment": 23,
+    "offset": "0x4da"
+   },
+   {
+    "entry": 276,
+    "segment": 23,
+    "offset": "0x2f4"
+   },
+   {
+    "entry": 277,
+    "segment": 23,
+    "offset": "0x9ca"
+   },
+   {
+    "entry": 278,
+    "segment": 23,
+    "offset": "0x6e0"
+   },
+   {
+    "entry": 279,
+    "segment": 23,
+    "offset": "0x206"
+   },
+   {
+    "entry": 280,
+    "segment": 23,
+    "offset": "0x1050"
+   },
+   {
+    "entry": 281,
+    "segment": 23,
+    "offset": "0x89a"
+   },
+   {
+    "entry": 282,
+    "segment": 23,
+    "offset": "0x5a6"
+   },
+   {
+    "entry": 283,
+    "segment": 23,
+    "offset": "0x2c8"
+   },
+   {
+    "entry": 284,
+    "segment": 23,
+    "offset": "0x8e0"
+   },
+   {
+    "entry": 285,
+    "segment": 23,
+    "offset": "0xb26"
+   },
+   {
+    "entry": 286,
+    "segment": 23,
+    "offset": "0x10a"
+   },
+   {
+    "entry": 287,
+    "segment": 23,
+    "offset": "0x698"
+   },
+   {
+    "entry": 288,
+    "segment": 23,
+    "offset": "0x1d6"
+   },
+   {
+    "entry": 289,
+    "segment": 23,
+    "offset": "0x718"
+   },
+   {
+    "entry": 290,
+    "segment": 23,
+    "offset": "0x4ea"
+   },
+   {
+    "entry": 291,
+    "segment": 23,
+    "offset": "0x11a"
+   },
+   {
+    "entry": 292,
+    "segment": 24,
+    "offset": "0x0"
+   },
+   {
+    "entry": 293,
+    "segment": 24,
+    "offset": "0x3a0"
+   },
+   {
+    "entry": 294,
+    "segment": 24,
+    "offset": "0x3c2"
+   },
+   {
+    "entry": 295,
+    "segment": 25,
+    "offset": "0x0"
+   },
+   {
+    "entry": 296,
+    "segment": 25,
+    "offset": "0x35e"
+   },
+   {
+    "entry": 297,
+    "segment": 25,
+    "offset": "0x65c"
+   },
+   {
+    "entry": 298,
+    "segment": 26,
+    "offset": "0x5e4"
+   },
+   {
+    "entry": 299,
+    "segment": 26,
+    "offset": "0x0"
+   },
+   {
+    "entry": 300,
+    "segment": 27,
+    "offset": "0x0"
+   },
+   {
+    "entry": 301,
+    "segment": 28,
+    "offset": "0x0"
+   },
+   {
+    "entry": 302,
+    "segment": 28,
+    "offset": "0x72c"
+   },
+   {
+    "entry": 303,
+    "segment": 29,
+    "offset": "0x0"
+   },
+   {
+    "entry": 304,
+    "segment": 30,
+    "offset": "0x0"
+   },
+   {
+    "entry": 305,
+    "segment": 31,
+    "offset": "0x0"
+   },
+   {
+    "entry": 306,
+    "segment": 32,
+    "offset": "0x0"
+   },
+   {
+    "entry": 307,
+    "segment": 33,
+    "offset": "0x0"
+   },
+   {
+    "entry": 308,
+    "segment": 33,
+    "offset": "0x922"
+   },
+   {
+    "entry": 309,
+    "segment": 34,
+    "offset": "0x0"
+   },
+   {
+    "entry": 310,
+    "segment": 35,
+    "offset": "0x0"
+   },
+   {
+    "entry": 311,
+    "segment": 36,
+    "offset": "0x0"
+   },
+   {
+    "entry": 312,
+    "segment": 37,
+    "offset": "0x0"
+   },
+   {
+    "entry": 313,
+    "segment": 37,
+    "offset": "0x360"
+   },
+   {
+    "entry": 314,
+    "segment": 38,
+    "offset": "0x0"
+   },
+   {
+    "entry": 315,
+    "segment": 39,
+    "offset": "0x4ac"
+   },
+   {
+    "entry": 316,
+    "segment": 39,
+    "offset": "0x0"
+   },
+   {
+    "entry": 317,
+    "segment": 40,
+    "offset": "0x12"
+   },
+   {
+    "entry": 318,
+    "segment": 40,
+    "offset": "0x0"
+   },
+   {
+    "entry": 319,
+    "segment": 41,
+    "offset": "0x0"
+   },
+   {
+    "entry": 320,
+    "segment": 42,
+    "offset": "0x472"
+   },
+   {
+    "entry": 321,
+    "segment": 42,
+    "offset": "0x0"
+   },
+   {
+    "entry": 322,
+    "segment": 43,
+    "offset": "0x0"
+   },
+   {
+    "entry": 323,
+    "segment": 44,
+    "offset": "0xc46"
+   },
+   {
+    "entry": 324,
+    "segment": 44,
+    "offset": "0xc32"
+   },
+   {
+    "entry": 325,
+    "segment": 44,
+    "offset": "0x484"
+   },
+   {
+    "entry": 326,
+    "segment": 44,
+    "offset": "0x0"
+   },
+   {
+    "entry": 327,
+    "segment": 45,
+    "offset": "0x129e"
+   },
+   {
+    "entry": 328,
+    "segment": 45,
+    "offset": "0x12d0"
+   },
+   {
+    "entry": 329,
+    "segment": 45,
+    "offset": "0x4aa"
+   },
+   {
+    "entry": 330,
+    "segment": 46,
+    "offset": "0x34c"
+   },
+   {
+    "entry": 331,
+    "segment": 46,
+    "offset": "0x52c"
+   },
+   {
+    "entry": 332,
+    "segment": 46,
+    "offset": "0x38e"
+   },
+   {
+    "entry": 333,
+    "segment": 47,
+    "offset": "0x10"
+   },
+   {
+    "entry": 334,
+    "segment": 47,
+    "offset": "0x0"
+   }
+  ]
+ },
+ "CODE 1": {
+  "firstJumpTableEntryOffset": 0,
+  "jumpTableEntries": 45,
+  "codeBytes": 13980
+ },
+ "CODE 2": {
+  "firstJumpTableEntryOffset": 360,
+  "jumpTableEntries": 3,
+  "codeBytes": 862
+ },
+ "CODE 3": {
+  "firstJumpTableEntryOffset": 384,
+  "jumpTableEntries": 4,
+  "codeBytes": 1480
+ },
+ "CODE 4": {
+  "firstJumpTableEntryOffset": 416,
+  "jumpTableEntries": 10,
+  "codeBytes": 6960
+ },
+ "CODE 5": {
+  "firstJumpTableEntryOffset": 496,
+  "jumpTableEntries": 27,
+  "codeBytes": 8476
+ },
+ "CODE 6": {
+  "firstJumpTableEntryOffset": 712,
+  "jumpTableEntries": 1,
+  "codeBytes": 1868
+ },
+ "CODE 7": {
+  "firstJumpTableEntryOffset": 720,
+  "jumpTableEntries": 3,
+  "codeBytes": 3594
+ },
+ "CODE 8": {
+  "firstJumpTableEntryOffset": 744,
+  "jumpTableEntries": 7,
+  "codeBytes": 3904
+ },
+ "CODE 9": {
+  "firstJumpTableEntryOffset": 800,
+  "jumpTableEntries": 30,
+  "codeBytes": 768
+ },
+ "CODE 10": {
+  "firstJumpTableEntryOffset": 1040,
+  "jumpTableEntries": 1,
+  "codeBytes": 976
+ },
+ "CODE 11": {
+  "firstJumpTableEntryOffset": 1048,
+  "jumpTableEntries": 5,
+  "codeBytes": 1274
+ },
+ "CODE 12": {
+  "firstJumpTableEntryOffset": 1088,
+  "jumpTableEntries": 11,
+  "codeBytes": 442
+ },
+ "CODE 13": {
+  "firstJumpTableEntryOffset": 1176,
+  "jumpTableEntries": 8,
+  "codeBytes": 2008
+ },
+ "CODE 14": {
+  "firstJumpTableEntryOffset": 1240,
+  "jumpTableEntries": 10,
+  "codeBytes": 7756
+ },
+ "CODE 15": {
+  "firstJumpTableEntryOffset": 1320,
+  "jumpTableEntries": 2,
+  "codeBytes": 272
+ },
+ "CODE 16": {
+  "firstJumpTableEntryOffset": 1336,
+  "jumpTableEntries": 15,
+  "codeBytes": 9004
+ },
+ "CODE 17": {
+  "firstJumpTableEntryOffset": 1456,
+  "jumpTableEntries": 14,
+  "codeBytes": 6780
+ },
+ "CODE 18": {
+  "firstJumpTableEntryOffset": 1568,
+  "jumpTableEntries": 6,
+  "codeBytes": 14770
+ },
+ "CODE 19": {
+  "firstJumpTableEntryOffset": 1616,
+  "jumpTableEntries": 12,
+  "codeBytes": 7598
+ },
+ "CODE 20": {
+  "firstJumpTableEntryOffset": 1712,
+  "jumpTableEntries": 6,
+  "codeBytes": 15296
+ },
+ "CODE 21": {
+  "firstJumpTableEntryOffset": 1760,
+  "jumpTableEntries": 6,
+  "codeBytes": 7440
+ },
+ "CODE 22": {
+  "firstJumpTableEntryOffset": 1808,
+  "jumpTableEntries": 20,
+  "codeBytes": 9870
+ },
+ "CODE 23": {
+  "firstJumpTableEntryOffset": 1968,
+  "jumpTableEntries": 46,
+  "codeBytes": 4692
+ },
+ "CODE 24": {
+  "firstJumpTableEntryOffset": 2336,
+  "jumpTableEntries": 3,
+  "codeBytes": 1520
+ },
+ "CODE 25": {
+  "firstJumpTableEntryOffset": 2360,
+  "jumpTableEntries": 3,
+  "codeBytes": 3294
+ },
+ "CODE 26": {
+  "firstJumpTableEntryOffset": 2384,
+  "jumpTableEntries": 2,
+  "codeBytes": 2276
+ },
+ "CODE 27": {
+  "firstJumpTableEntryOffset": 2400,
+  "jumpTableEntries": 1,
+  "codeBytes": 2316
+ },
+ "CODE 28": {
+  "firstJumpTableEntryOffset": 2408,
+  "jumpTableEntries": 2,
+  "codeBytes": 3150
+ },
+ "CODE 29": {
+  "firstJumpTableEntryOffset": 2424,
+  "jumpTableEntries": 1,
+  "codeBytes": 5096
+ },
+ "CODE 30": {
+  "firstJumpTableEntryOffset": 2432,
+  "jumpTableEntries": 1,
+  "codeBytes": 1440
+ },
+ "CODE 31": {
+  "firstJumpTableEntryOffset": 2440,
+  "jumpTableEntries": 1,
+  "codeBytes": 2298
+ },
+ "CODE 32": {
+  "firstJumpTableEntryOffset": 2448,
+  "jumpTableEntries": 1,
+  "codeBytes": 2326
+ },
+ "CODE 33": {
+  "firstJumpTableEntryOffset": 2456,
+  "jumpTableEntries": 2,
+  "codeBytes": 4698
+ },
+ "CODE 34": {
+  "firstJumpTableEntryOffset": 2472,
+  "jumpTableEntries": 1,
+  "codeBytes": 2082
+ },
+ "CODE 35": {
+  "firstJumpTableEntryOffset": 2480,
+  "jumpTableEntries": 1,
+  "codeBytes": 2080
+ },
+ "CODE 36": {
+  "firstJumpTableEntryOffset": 2488,
+  "jumpTableEntries": 1,
+  "codeBytes": 2074
+ },
+ "CODE 37": {
+  "firstJumpTableEntryOffset": 2496,
+  "jumpTableEntries": 2,
+  "codeBytes": 1728
+ },
+ "CODE 38": {
+  "firstJumpTableEntryOffset": 2512,
+  "jumpTableEntries": 1,
+  "codeBytes": 2096
+ },
+ "CODE 39": {
+  "firstJumpTableEntryOffset": 2520,
+  "jumpTableEntries": 2,
+  "codeBytes": 2312
+ },
+ "CODE 40": {
+  "firstJumpTableEntryOffset": 2536,
+  "jumpTableEntries": 2,
+  "codeBytes": 4194
+ },
+ "CODE 41": {
+  "firstJumpTableEntryOffset": 2552,
+  "jumpTableEntries": 1,
+  "codeBytes": 2108
+ },
+ "CODE 42": {
+  "firstJumpTableEntryOffset": 2560,
+  "jumpTableEntries": 2,
+  "codeBytes": 1336
+ },
+ "CODE 43": {
+  "firstJumpTableEntryOffset": 2576,
+  "jumpTableEntries": 1,
+  "codeBytes": 6648
+ },
+ "CODE 44": {
+  "firstJumpTableEntryOffset": 2584,
+  "jumpTableEntries": 4,
+  "codeBytes": 3700
+ },
+ "CODE 45": {
+  "firstJumpTableEntryOffset": 2616,
+  "jumpTableEntries": 3,
+  "codeBytes": 5748
+ },
+ "CODE 46": {
+  "firstJumpTableEntryOffset": 2640,
+  "jumpTableEntries": 3,
+  "codeBytes": 1366
+ },
+ "CODE 255": {
+  "firstJumpTableEntryOffset": 65409,
+  "jumpTableEntries": 256,
+  "codeBytes": 3706
+ },
+ "SIZE -1": {
+  "flags": "0xc000",
+  "preferredSize": 491520,
+  "minimumSize": 229376
+ },
+ "FOND 242 \"APL\"": {
+  "familyID": 242,
+  "firstChar": 0,
+  "lastChar": 0,
+  "fontAssoc": [
+   {
+    "size": 12,
+    "style": 0,
+    "fontResID": 30988
+   }
+  ]
+ },
+ "FOND 0 \"Chicago\"": {
+  "familyID": 0,
+  "firstChar": 0,
+  "lastChar": 0,
+  "fontAssoc": [
+   {
+    "size": 12,
+    "style": 0,
+    "fontResID": 12
+   }
+  ]
+ },
+ "STR 321 \"sCLP\"": "Show Clipboard",
+ "STR 322 \"hCLP\"": "Hide Clipboard",
+ "STR 328 \"sSI\"": "Show State Indicator",
+ "STR 329 \"hSI\"": "Hide State Indicator",
+ "STR 330 \"ClrWS\"": "Clear Workspace\r",
+ "STR 331 \"Unttl\"": "Untitled",
+ "STR 332 \"Savd\"": "Saved",
+ "STR 333 \"qNLT\"": "ENGLISH",
+ "STR 338 \"RFile\"": "Reference",
+ "STR 336 \"PHdr\"": "MacAPL Listing",
+ "STR 337 \"Page\"": "Page",
+ "STR 339 \"Find\"": "Find: ",
+ "STR 335 \"edCan\"": "Cancel Editing",
+ "STR 334 \"edObj\"": "Edit APL Object…",
+ "STR 340 \"NoObj\"": "(empty list)",
+ "STR 341 \"NoUsr\"": "Anonymous",
+ "STR 342 \"NetType\"": "MacAPL",
+ "STR# 339 \"Cond\"": [
+  "Unexpected Error",
+  "Workspace Not Found",
+  "Workspace Full",
+  "Function Definition Error",
+  "Label Error",
+  "Syntax Error",
+  "Index Error",
+  "Rank Error",
+  "Length Error",
+  "Value Error",
+  "Range Error",
+  "Domain Error",
+  "Attention Signaled",
+  "End of File",
+  "File not Found",
+  "Timeout",
+  "Not available in this version of MacAPL",
+  "Resumed after a System error",
+  "Can't open another workspace - close one first",
+  "Can't open another edit window - close one first",
+  "Internal Confusion (stack)",
+  "Illegal character in line",
+  "Symbol name error",
+  "File is in an improper internal format",
+  "Attempt to modify a locked object",
+  "Not with suspended functions",
+  "The disk is locked",
+  "The file is locked",
+  "The disk is full",
+  "A disk I/O error has occurred",
+  "Not available in the runtime version of MacAPL",
+  "¬STOP point reached",
+  "¬TRACE point reached",
+  "Network not available",
+  "Network link limit exceeded",
+  "Network error"
+ ],
+ "STR# 340 \"Gens\"": [
+  "",
+  "",
+  "expunge",
+  "lock",
+  "hide"
+ ],
+ "WIND 327 \"Ref\"": {
+  "rect": [
+   226,
+   4,
+   336,
+   508
+  ],
+  "procID": 8,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "title": "APL Reference"
+ },
+ "WIND 326 \"SI\"": {
+  "rect": [
+   40,
+   364,
+   336,
+   508
+  ],
+  "procID": 4,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "title": " State Indicator"
+ },
+ "WIND 325 \"Clip\"": {
+  "rect": [
+   262,
+   8,
+   337,
+   504
+  ],
+  "procID": 8,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "title": "APL Clipboard"
+ },
+ "WIND 323 \"WS\"": {
+  "rect": [
+   44,
+   4,
+   284,
+   484
+  ],
+  "procID": 8,
+  "visible": false,
+  "goAway": true,
+  "refCon": 0,
+  "title": "WS"
+ },
+ "WIND 324 \"Edit\"": {
+  "rect": [
+   54,
+   24,
+   210,
+   464
+  ],
+  "procID": 8,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "title": "Editor"
+ },
+ "WIND 328 \"Pic\"": {
+  "rect": [
+   36,
+   16,
+   236,
+   256
+  ],
+  "procID": 2,
+  "visible": false,
+  "goAway": true,
+  "refCon": 0,
+  "title": "Picture"
+ },
+ "MENU 319 \"Edit\"": {
+  "id": 319,
+  "title": "Edit",
+  "enableFlags": "0xffffe901",
+  "items": [
+   {
+    "text": "Undo",
+    "key": "Z",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Cut",
+    "key": "X",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Copy",
+    "key": "C",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Paste",
+    "key": "V",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Clear",
+    "key": "B",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "APL Clipboard",
+    "key": "D",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Send to Back",
+    "key": "-",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   }
+  ]
+ },
+ "MENU 320 \"Cmds\"": {
+  "id": 320,
+  "title": "Commands",
+  "enableFlags": "0xffffffd6",
+  "items": [
+   {
+    "text": "State Indicator",
+    "key": "I",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Interrupt Execution",
+    "key": ".",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Edit Object…",
+    "key": "E",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Copy Objects…",
+    "key": "Y",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Lock Objects…",
+    "key": "K",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Hide Objects…",
+    "key": "H",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Expunge Objects…",
+    "key": "U",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   }
+  ]
+ },
+ "MENU 318 \"File\"": {
+  "id": 318,
+  "title": "File",
+  "enableFlags": "0xffffb3bf",
+  "items": [
+   {
+    "text": "New",
+    "key": "N",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Open…",
+    "key": "O",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Close",
+    "key": "L",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Save",
+    "key": "S",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Save As…",
+    "key": "A",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Page Setup…",
+    "key": "G",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Page Format…",
+    "key": "F",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Print Text…",
+    "key": "T",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Print Objects…",
+    "key": "P",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "Quit",
+    "key": "Q",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   }
+  ]
+ },
+ "MENU 317 \"Desk\"": {
+  "id": 317,
+  "title": "",
+  "enableFlags": "0xfffffff7",
+  "items": [
+   {
+    "text": "About MacAPL…",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "APL Reference",
+    "key": "R",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   },
+   {
+    "text": "-",
+    "key": "",
+    "icon": 0,
+    "mark": 0,
+    "style": 0
+   }
+  ]
+ },
+ "FREF 129 \"APLw\"": {
+  "fileType": "APLw",
+  "localIconID": 1,
+  "name": ""
+ },
+ "FREF 128 \"APPL\"": {
+  "fileType": "APPL",
+  "localIconID": 0,
+  "name": ""
+ },
+ "FREF 130 \"TEXT\"": {
+  "fileType": "TEXT",
+  "localIconID": 2,
+  "name": ""
+ },
+ "FREF 131 \"APLx\"": {
+  "fileType": "APLx",
+  "localIconID": 3,
+  "name": ""
+ },
+ "FONT 30988": {
+  "firstChar": 0,
+  "lastChar": 251,
+  "widMax": 7,
+  "fRectHeight": 12,
+  "ascent": 10,
+  "descent": 2,
+  "leading": 0,
+  "family": 242,
+  "pointSize": 12
+ },
+ "FONT 12": {
+  "firstChar": 0,
+  "lastChar": 216,
+  "widMax": 14,
+  "fRectHeight": 15,
+  "ascent": 12,
+  "descent": 3,
+  "leading": 1,
+  "family": 0,
+  "pointSize": 12
+ },
+ "DLOG 340 \"Prog\"": {
+  "rect": [
+   108,
+   110,
+   158,
+   380
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": false,
+  "refCon": 0,
+  "itemsID": 340,
+  "title": ""
+ },
+ "DLOG 339 \"PrObj\"": {
+  "rect": [
+   64,
+   84,
+   254,
+   404
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": false,
+  "refCon": 0,
+  "itemsID": 339,
+  "title": ""
+ },
+ "DLOG 331 \"EdObj\"": {
+  "rect": [
+   54,
+   88,
+   300,
+   394
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": false,
+  "refCon": 0,
+  "itemsID": 332,
+  "title": ""
+ },
+ "DLOG 342 \"Fmt\"": {
+  "rect": [
+   54,
+   60,
+   254,
+   450
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 342,
+  "title": "Page Format"
+ },
+ "DLOG 343 \"RfMsg\"": {
+  "rect": [
+   30,
+   8,
+   64,
+   504
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": false,
+  "refCon": 0,
+  "itemsID": 343,
+  "title": ""
+ },
+ "DLOG 345 \"Copy\"": {
+  "rect": [
+   70,
+   96,
+   290,
+   396
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 345,
+  "title": ""
+ },
+ "DLOG 346 \"CopP\"": {
+  "rect": [
+   49,
+   60,
+   68,
+   408
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 346,
+  "title": ""
+ },
+ "DLOG 347 \"Gen\"": {
+  "rect": [
+   70,
+   96,
+   290,
+   396
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 347,
+  "title": ""
+ },
+ "DLOG 350 \"NetSet\"": {
+  "rect": [
+   80,
+   82,
+   250,
+   422
+  ],
+  "procID": 1,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 350,
+  "title": ""
+ },
+ "DLOG 351 \"NetMsg\"": {
+  "rect": [
+   190,
+   6,
+   338,
+   506
+  ],
+  "procID": 0,
+  "visible": true,
+  "goAway": true,
+  "refCon": 0,
+  "itemsID": 351,
+  "title": "Network Message"
+ },
+ "DITL 340 \"Prog\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    122,
+    9,
+    142,
+    69
+   ],
+   "text": "Pause"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    124,
+    87,
+    144,
+    147
+   ],
+   "text": "Continue"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    127,
+    173,
+    147,
+    233
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    4,
+    43,
+    274
+   ],
+   "text": "Printing in progress. To cancel, hold the Command key down and type a period."
+  }
+ ],
+ "DITL 339 \"PrObj\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    72,
+    232,
+    92,
+    292
+   ],
+   "text": "Print"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    120,
+    232,
+    140,
+    292
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "userItem",
+   "enabled": false,
+   "rect": [
+    48,
+    16,
+    176,
+    208
+   ],
+   "data": -32000
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    16,
+    40,
+    296
+   ],
+   "text": "Select the objects you wish to print from the workspace \"^0\":"
+  }
+ ],
+ "DITL 328 \"Undo\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    64,
+    168,
+    84,
+    228
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    64,
+    32,
+    84,
+    92
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    2,
+    64,
+    52,
+    239
+   ],
+   "text": "Close this editing window without applying any of the changes you made?"
+  }
+ ],
+ "DITL 338 \"Msg\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    5,
+    8,
+    25,
+    63
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    72,
+    40,
+    480
+   ],
+   "text": "^0^1^2^3"
+  }
+ ],
+ "DITL 342 \"Fmt\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    136,
+    312,
+    156,
+    372
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    168,
+    312,
+    188,
+    372
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    144,
+    24,
+    160,
+    176
+   ],
+   "text": "Display Object Sizes"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    160,
+    24,
+    176,
+    184
+   ],
+   "text": "Display Object Values"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    56,
+    24,
+    72,
+    200
+   ],
+   "text": "Include Page Numbers"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    72,
+    24,
+    88,
+    192
+   ],
+   "text": "Include Date and Time"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    176,
+    24,
+    192,
+    232
+   ],
+   "text": "Display One Object Per Page"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    88,
+    24,
+    104,
+    216
+   ],
+   "text": "Include Workspace Name"
+  },
+  {
+   "type": "editText",
+   "enabled": false,
+   "rect": [
+    32,
+    8,
+    50,
+    373
+   ],
+   "text": "MacAPL Listing"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    8,
+    25,
+    344
+   ],
+   "text": "Heading and Format Options for all printed pages:"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    120,
+    8,
+    136,
+    280
+   ],
+   "text": "Format Options for \"Print APL Objects…\""
+  }
+ ],
+ "DITL 343 \"RfMsg\"": [
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    1,
+    1,
+    41,
+    505
+   ],
+   "text": "Can't locate the reference file (or you held the Option key while selecting from the menu). Specify a file to use or click \"Cancel\"."
+  }
+ ],
+ "DITL 345 \"Copy\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    104,
+    200,
+    124,
+    260
+   ],
+   "text": "Copy"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    152,
+    200,
+    172,
+    260
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "checkBox",
+   "enabled": true,
+   "rect": [
+    64,
+    200,
+    80,
+    288
+   ],
+   "text": "Protected"
+  },
+  {
+   "type": "userItem",
+   "enabled": false,
+   "rect": [
+    48,
+    8,
+    208,
+    176
+   ],
+   "data": 24352
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    8,
+    40,
+    288
+   ],
+   "text": "Select the objects to copy from \"^0\" into \"^1\":"
+  }
+ ],
+ "DITL 347 \"Gen\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    80,
+    200,
+    100,
+    260
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    152,
+    200,
+    172,
+    260
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "userItem",
+   "enabled": false,
+   "rect": [
+    48,
+    8,
+    208,
+    176
+   ],
+   "data": 0
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    8,
+    40,
+    288
+   ],
+   "text": "Select the objects to ^0 from \"^1\":"
+  }
+ ],
+ "DITL 346 \"CopP\"": [
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    1,
+    3,
+    17,
+    340
+   ],
+   "text": "Select the workspace file you want to copy from:"
+  }
+ ],
+ "DITL 344 \"EdErr\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    16,
+    10,
+    36,
+    65
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    5,
+    77,
+    54,
+    459
+   ],
+   "text": "Can't edit this object - ^0. Select another or Cancel."
+  }
+ ],
+ "DITL 332 \"EdObj\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    96,
+    208,
+    120,
+    280
+   ],
+   "text": "Edit"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    144,
+    208,
+    168,
+    280
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "editText",
+   "enabled": false,
+   "rect": [
+    224,
+    16,
+    240,
+    288
+   ],
+   "text": ""
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    8,
+    55,
+    283
+   ],
+   "text": "Choose the name of an APL object from the workspace \"^0\":"
+  },
+  {
+   "type": "userItem",
+   "enabled": false,
+   "rect": [
+    80,
+    8,
+    192,
+    173
+   ],
+   "data": 2126
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    200,
+    8,
+    216,
+    296
+   ],
+   "text": "Or, enter the name of a new object:"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    56,
+    8,
+    72,
+    136
+   ],
+   "text": "Defined function"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    56,
+    152,
+    72,
+    288
+   ],
+   "text": "Character vector"
+  }
+ ],
+ "DITL 348 \"PrErr\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    88,
+    120,
+    108,
+    180
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    8,
+    8,
+    80,
+    288
+   ],
+   "text": "Can't start printing. Make sure there is a printer driver file in the System Folder, and that you have used the Chooser desk accessory to select the printer."
+  }
+ ],
+ "DITL 349 \"DefErr\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    16,
+    10,
+    36,
+    65
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    5,
+    77,
+    54,
+    459
+   ],
+   "text": "Can't define the function - ^0. Change line ^1 or choose \"Undo\" from the \"Edit\" menu."
+  }
+ ],
+ "DITL 350 \"NetSet\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    64,
+    24,
+    84,
+    84
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    96,
+    24,
+    116,
+    84
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    32,
+    8,
+    48,
+    96
+   ],
+   "text": "AppleTalk"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    32,
+    112,
+    48,
+    216
+   ],
+   "text": "Modem port"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    32,
+    224,
+    48,
+    328
+   ],
+   "text": "Printer port"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    64,
+    112,
+    80,
+    168
+   ],
+   "text": "300"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    64,
+    184,
+    80,
+    240
+   ],
+   "text": "1200"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    64,
+    256,
+    80,
+    312
+   ],
+   "text": "2400"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    80,
+    112,
+    96,
+    168
+   ],
+   "text": "4800"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    80,
+    184,
+    96,
+    240
+   ],
+   "text": "9600"
+  },
+  {
+   "type": "radioButton",
+   "enabled": true,
+   "rect": [
+    80,
+    256,
+    96,
+    320
+   ],
+   "text": "19200"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    6,
+    113,
+    24,
+    220
+   ],
+   "text": "Network Setup"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    7,
+    233,
+    23,
+    305
+   ],
+   "text": ""
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    134,
+    42,
+    151,
+    120
+   ],
+   "text": "User name:"
+  },
+  {
+   "type": "editText",
+   "enabled": false,
+   "rect": [
+    133,
+    124,
+    149,
+    300
+   ],
+   "text": ""
+  }
+ ],
+ "DITL 351 \"NetMsg\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    120,
+    8,
+    140,
+    68
+   ],
+   "text": "Send"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    120,
+    88,
+    140,
+    148
+   ],
+   "text": "Lookup"
+  },
+  {
+   "type": "editText",
+   "enabled": false,
+   "rect": [
+    80,
+    168,
+    128,
+    488
+   ],
+   "text": "Message text"
+  },
+  {
+   "type": "userItem",
+   "enabled": false,
+   "rect": [
+    24,
+    8,
+    112,
+    136
+   ],
+   "data": ""
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    0,
+    168,
+    16,
+    488
+   ],
+   "text": "To send a message:"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    0,
+    8,
+    16,
+    160
+   ],
+   "text": "Network User List"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    24,
+    168,
+    72,
+    488
+   ],
+   "text": "Highlight the user(s) you want to send to.\rEnter your message below then click \"Send\".\rClick \"Lookup\" to update the user list."
+  }
+ ],
+ "DITL 352 \"BadUsr\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    67,
+    18,
+    87,
+    78
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    16,
+    96,
+    88,
+    240
+   ],
+   "text": "Your network name must be nonblank and less than 32 characters long."
+  }
+ ],
+ "DITL 327 \"Chg\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    58,
+    25,
+    76,
+    99
+   ],
+   "text": "Yes"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    86,
+    25,
+    104,
+    99
+   ],
+   "text": "No"
+  },
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    86,
+    141,
+    104,
+    215
+   ],
+   "text": "Cancel"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    12,
+    20,
+    45,
+    223
+   ],
+   "text": "Save \"^0\" before closing?"
+  }
+ ],
+ "DITL 315 \"About\"": [
+  {
+   "type": "button",
+   "enabled": true,
+   "rect": [
+    51,
+    15,
+    71,
+    70
+   ],
+   "text": "OK"
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    11,
+    89,
+    91,
+    431
+   ],
+   "text": "MacAPL version ^0.^1 serial ^2\rWritten by Michael C. O'Connor\r◊1987 Leptonic Systems Co. All rights reserved\r405 Tarrytown Rd. #145, White Plains, NY 10607\r(914) 682-0377"
+  },
+  {
+   "type": "icon",
+   "enabled": false,
+   "rect": [
+    17,
+    26,
+    49,
+    58
+   ],
+   "data": 129
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    96,
+    4,
+    145,
+    414
+   ],
+   "text": "A nonexclusive license is granted to all users of MacAPL. Unmodified copies may be distributed to others, but ownership of the software is not transferred."
+  },
+  {
+   "type": "staticText",
+   "enabled": false,
+   "rect": [
+    151,
+    4,
+    223,
+    436
+   ],
+   "text": "The full MacAPL allows you to create new workspaces. By sending $125 check or money order to the address above, you can obtain the latest version with a full User Guide and free software update subscription."
+  }
+ ],
+ "CNTL 321 \"Speed\"": {
+  "rect": [
+   -1,
+   19,
+   15,
+   119
+  ],
+  "value": 30,
+  "visible": true,
+  "max": 100,
+  "min": 0,
+  "procID": 16,
+  "refCon": 0,
+  "title": ""
+ },
+ "CNTL 4174 \"ListBox\"": {
+  "rect": [
+   0,
+   0,
+   110,
+   16
+  ],
+  "value": 0,
+  "visible": true,
+  "max": 100,
+  "min": 0,
+  "procID": 16,
+  "refCon": 0,
+  "title": ""
+ },
+ "BNDL 128": {
+  "signature": "APLi",
+  "signatureResID": 0,
+  "types": {
+   "ICN#": [
+    {
+     "localID": 0,
+     "resID": 128
+    },
+    {
+     "localID": 1,
+     "resID": 129
+    },
+    {
+     "localID": 2,
+     "resID": 130
+    },
+    {
+     "localID": 3,
+     "resID": 131
+    }
+   ],
+   "FREF": [
+    {
+     "localID": 0,
+     "resID": 128
+    },
+    {
+     "localID": 1,
+     "resID": 129
+    },
+    {
+     "localID": 2,
+     "resID": 130
+    },
+    {
+     "localID": 3,
+     "resID": 131
+    }
+   ]
+  }
+ },
+ "ALRT 337 \"Msg\"": {
+  "rect": [
+   300,
+   18,
+   330,
+   488
+  ],
+  "itemsID": 338,
+  "stages": "0x4444"
+ },
+ "ALRT 344 \"EdErr\"": {
+  "rect": [
+   282,
+   20,
+   332,
+   490
+  ],
+  "itemsID": 344,
+  "stages": "0x4444"
+ },
+ "ALRT 328 \"Undo\"": {
+  "rect": [
+   86,
+   120,
+   176,
+   380
+  ],
+  "itemsID": 328,
+  "stages": "0x4444"
+ },
+ "ALRT 348 \"PrErr\"": {
+  "rect": [
+   94,
+   102,
+   214,
+   402
+  ],
+  "itemsID": 348,
+  "stages": "0x5555"
+ },
+ "ALRT 349 \"DefErr\"": {
+  "rect": [
+   282,
+   20,
+   332,
+   490
+  ],
+  "itemsID": 349,
+  "stages": "0x4444"
+ },
+ "ALRT 352 \"BadUsr\"": {
+  "rect": [
+   106,
+   138,
+   206,
+   378
+  ],
+  "itemsID": 352,
+  "stages": "0x7654"
+ },
+ "ALRT 314 \"About\"": {
+  "rect": [
+   62,
+   30,
+   286,
+   462
+  ],
+  "itemsID": 315,
+  "stages": "0x4444"
+ },
+ "APLi 0": "MacAPL ©1987 Leptonic Systems Co."
+}

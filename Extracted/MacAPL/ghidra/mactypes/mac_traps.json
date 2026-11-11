@@ -1,0 +1,14488 @@
+{
+ "A000": [
+  {
+   "name": "PBOpenSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40960
+   ]
+  }
+ ],
+ "A001": [
+  {
+   "name": "PBCloseSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40961
+   ]
+  }
+ ],
+ "A002": [
+  {
+   "name": "PBReadSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40962
+   ]
+  }
+ ],
+ "A003": [
+  {
+   "name": "PBWriteSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40963
+   ]
+  }
+ ],
+ "A004": [
+  {
+   "name": "PBControlSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40964
+   ]
+  }
+ ],
+ "A005": [
+  {
+   "name": "PBStatusSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40965
+   ]
+  }
+ ],
+ "A006": [
+  {
+   "name": "PBKillIOSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40966
+   ]
+  }
+ ],
+ "A007": [
+  {
+   "name": "PBGetVInfoSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40967
+   ]
+  }
+ ],
+ "A008": [
+  {
+   "name": "PBCreateSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40968
+   ]
+  }
+ ],
+ "A009": [
+  {
+   "name": "PBDeleteSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40969
+   ]
+  }
+ ],
+ "A00A": [
+  {
+   "name": "PBOpenRFSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40970
+   ]
+  }
+ ],
+ "A00B": [
+  {
+   "name": "PBRenameSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40971
+   ]
+  }
+ ],
+ "A00C": [
+  {
+   "name": "PBGetFInfoSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40972
+   ]
+  }
+ ],
+ "A00D": [
+  {
+   "name": "PBSetFInfoSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40973
+   ]
+  }
+ ],
+ "A00E": [
+  {
+   "name": "PBUnmountVol",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40974
+   ]
+  }
+ ],
+ "A00F": [
+  {
+   "name": "PBMountVol",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40975
+   ]
+  }
+ ],
+ "A010": [
+  {
+   "name": "PBAllocateSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40976
+   ]
+  }
+ ],
+ "A011": [
+  {
+   "name": "PBGetEOFSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40977
+   ]
+  }
+ ],
+ "A012": [
+  {
+   "name": "PBSetEOFSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40978
+   ]
+  }
+ ],
+ "A013": [
+  {
+   "name": "PBFlushVolSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40979
+   ]
+  }
+ ],
+ "A014": [
+  {
+   "name": "PBGetVolSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40980
+   ]
+  }
+ ],
+ "A015": [
+  {
+   "name": "PBSetVolSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40981
+   ]
+  }
+ ],
+ "A016": [
+  {
+   "name": "FInitQueue",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    40982
+   ]
+  }
+ ],
+ "A017": [
+  {
+   "name": "PBEject",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40983
+   ]
+  }
+ ],
+ "A018": [
+  {
+   "name": "PBGetFPosSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    40984
+   ]
+  }
+ ],
+ "A01B": [
+  {
+   "name": "SetZone",
+   "params": [
+    [
+     "THz",
+     "hz"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40987
+   ]
+  }
+ ],
+ "A01C": [
+  {
+   "name": "FreeMem",
+   "params": [],
+   "regs": null,
+   "ret": "int32_t",
+   "words": [
+    40988
+   ]
+  }
+ ],
+ "A01F": [
+  {
+   "name": "DisposePtr",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40991
+   ]
+  }
+ ],
+ "A020": [
+  {
+   "name": "SetPtrSize",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "Size",
+     "newsize"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40992
+   ]
+  }
+ ],
+ "A021": [
+  {
+   "name": "GetPtrSize",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "Size",
+   "words": [
+    40993
+   ]
+  }
+ ],
+ "A023": [
+  {
+   "name": "DisposeHandle",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40995
+   ]
+  }
+ ],
+ "A024": [
+  {
+   "name": "SetHandleSize",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "Size",
+     "newsize"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40996
+   ]
+  }
+ ],
+ "A025": [
+  {
+   "name": "GetHandleSize",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "Size",
+   "words": [
+    40997
+   ]
+  }
+ ],
+ "A027": [
+  {
+   "name": "ReallocateHandle",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    40999
+   ]
+  }
+ ],
+ "A029": [
+  {
+   "name": "HLock",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41001
+   ]
+  }
+ ],
+ "A02A": [
+  {
+   "name": "HUnlock",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41002
+   ]
+  }
+ ],
+ "A02B": [
+  {
+   "name": "EmptyHandle",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41003
+   ]
+  }
+ ],
+ "A02C": [
+  {
+   "name": "InitApplZone",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    41004
+   ]
+  }
+ ],
+ "A02D": [
+  {
+   "name": "SetApplLimit",
+   "params": [
+    [
+     "Ptr",
+     "newlimit"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41005
+   ]
+  }
+ ],
+ "A02E": [
+  {
+   "name": "BlockMove",
+   "params": [
+    [
+     "const void *",
+     "src"
+    ],
+    [
+     "void *",
+     "dst"
+    ],
+    [
+     "Size",
+     "cnt"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41006
+   ]
+  }
+ ],
+ "A033": [
+  {
+   "name": "VInstall",
+   "params": [
+    [
+     "VBLTaskPtr",
+     "vtaskp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41011
+   ]
+  }
+ ],
+ "A034": [
+  {
+   "name": "VRemove",
+   "params": [
+    [
+     "VBLTaskPtr",
+     "vtaskp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41012
+   ]
+  }
+ ],
+ "A035": [
+  {
+   "name": "PBOffLine",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41013
+   ]
+  }
+ ],
+ "A036": [
+  {
+   "name": "MoreMasters",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    41014
+   ]
+  }
+ ],
+ "A038": [
+  {
+   "name": "WriteParam",
+   "params": [],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    41016
+   ]
+  }
+ ],
+ "A039": [
+  {
+   "name": "ReadDateTime",
+   "params": [
+    [
+     "ULONGINT *",
+     "secs"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41017
+   ]
+  }
+ ],
+ "A03A": [
+  {
+   "name": "SetDateTime",
+   "params": [
+    [
+     "ULONGINT",
+     "mactime"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41018
+   ]
+  }
+ ],
+ "A03B": [
+  {
+   "name": "Delay",
+   "params": [
+    [
+     "LONGINT",
+     "numTicks"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "LONGINT",
+   "words": [
+    41019
+   ]
+  }
+ ],
+ "A03F": [
+  {
+   "name": "InitUtil",
+   "params": [],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    41023
+   ]
+  }
+ ],
+ "A040": [
+  {
+   "name": "ReserveMem",
+   "params": [
+    [
+     "Size",
+     "needed"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41024
+   ]
+  }
+ ],
+ "A041": [
+  {
+   "name": "PBSetFLockSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41025
+   ]
+  }
+ ],
+ "A042": [
+  {
+   "name": "PBRstFLockSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41026
+   ]
+  }
+ ],
+ "A043": [
+  {
+   "name": "PBSetFVersSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41027
+   ]
+  }
+ ],
+ "A044": [
+  {
+   "name": "PBSetFPosSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41028
+   ]
+  }
+ ],
+ "A045": [
+  {
+   "name": "PBFlushFileSync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41029
+   ]
+  }
+ ],
+ "A047": [
+  {
+   "name": "SetTrapAddress",
+   "params": [
+    [
+     "ProcPtr",
+     "addr"
+    ],
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41031
+   ]
+  }
+ ],
+ "A049": [
+  {
+   "name": "HPurge",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41033
+   ]
+  }
+ ],
+ "A04A": [
+  {
+   "name": "HNoPurge",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41034
+   ]
+  }
+ ],
+ "A04B": [
+  {
+   "name": "SetGrowZone",
+   "params": [
+    [
+     "GrowZoneUPP",
+     "newgz"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41035
+   ]
+  }
+ ],
+ "A04C": [
+  {
+   "name": "CompactMem",
+   "params": [
+    [
+     "Size",
+     "sizeneeded"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "Size",
+   "words": [
+    41036
+   ]
+  }
+ ],
+ "A04D": [
+  {
+   "name": "PurgeMem",
+   "params": [
+    [
+     "Size",
+     "needed"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41037
+   ]
+  }
+ ],
+ "A055": [
+  {
+   "name": "StripAddress",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "Ptr",
+   "words": [
+    41045
+   ]
+  }
+ ],
+ "A057": [
+  {
+   "name": "SetApplBase",
+   "params": [
+    [
+     "Ptr",
+     "newbase"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41047
+   ]
+  }
+ ],
+ "A058": [
+  {
+   "name": "InsTime",
+   "params": [
+    [
+     "QElemPtr",
+     "taskp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41048
+   ]
+  }
+ ],
+ "A059": [
+  {
+   "name": "RmvTime",
+   "params": [
+    [
+     "QElemPtr",
+     "taskp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41049
+   ]
+  }
+ ],
+ "A05A": [
+  {
+   "name": "PrimeTime",
+   "params": [
+    [
+     "QElemPtr",
+     "taskp"
+    ],
+    [
+     "LONGINT",
+     "count"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41050
+   ]
+  }
+ ],
+ "A05E": [
+  {
+   "name": "NMInstall",
+   "params": [
+    [
+     "NMRecPtr",
+     "nmptr"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41054
+   ]
+  }
+ ],
+ "A05F": [
+  {
+   "name": "NMRemove",
+   "params": [
+    [
+     "NMRecPtr",
+     "nmptr"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41055
+   ]
+  }
+ ],
+ "A061": [
+  {
+   "name": "MaxBlock",
+   "params": [],
+   "regs": null,
+   "ret": "Size",
+   "words": [
+    41057
+   ]
+  }
+ ],
+ "A063": [
+  {
+   "name": "MaxApplZone",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    41059
+   ]
+  }
+ ],
+ "A064": [
+  {
+   "name": "MoveHHi",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41060
+   ]
+  }
+ ],
+ "A065": [
+  {
+   "name": "StackSpace",
+   "params": [],
+   "regs": null,
+   "ret": "Size",
+   "words": [
+    41061
+   ]
+  }
+ ],
+ "A067": [
+  {
+   "name": "HSetRBit",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41063
+   ]
+  }
+ ],
+ "A068": [
+  {
+   "name": "HClrRBit",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41064
+   ]
+  }
+ ],
+ "A069": [
+  {
+   "name": "HGetState",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "SignedByte",
+   "words": [
+    41065
+   ]
+  }
+ ],
+ "A06A": [
+  {
+   "name": "HSetState",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "SignedByte",
+     "flags"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41066
+   ]
+  }
+ ],
+ "A06F": [
+  {
+   "name": "SlotVInstall",
+   "params": [
+    [
+     "VBLTaskPtr",
+     "vtaskp"
+    ],
+    [
+     "INTEGER",
+     "slot"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41071
+   ]
+  }
+ ],
+ "A070": [
+  {
+   "name": "SlotVRemove",
+   "params": [
+    [
+     "VBLTaskPtr",
+     "vtaskp"
+    ],
+    [
+     "INTEGER",
+     "slot"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41072
+   ]
+  }
+ ],
+ "A077": [
+  {
+   "name": "CountADBs",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    41079
+   ]
+  }
+ ],
+ "A078": [
+  {
+   "name": "GetIndADB",
+   "params": [
+    [
+     "ADBDataBlock *",
+     "adbp"
+    ],
+    [
+     "INTEGER",
+     "index"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41080
+   ]
+  }
+ ],
+ "A079": [
+  {
+   "name": "GetADBInfo",
+   "params": [
+    [
+     "ADBDataBlock *",
+     "adbp"
+    ],
+    [
+     "INTEGER",
+     "address"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41081
+   ]
+  }
+ ],
+ "A07A": [
+  {
+   "name": "SetADBInfo",
+   "params": [
+    [
+     "ADBSetInfoBlock *",
+     "adbp"
+    ],
+    [
+     "INTEGER",
+     "address"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41082
+   ]
+  }
+ ],
+ "A07B": [
+  {
+   "name": "ADBReInit",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    41083
+   ]
+  }
+ ],
+ "A090": [
+  {
+   "name": "SysEnvirons",
+   "params": [
+    [
+     "INTEGER",
+     "vers"
+    ],
+    [
+     "SysEnvRecPtr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0",
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41104
+   ]
+  }
+ ],
+ "A0BD": [
+  {
+   "name": "FlushCodeCache",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    41149
+   ]
+  }
+ ],
+ "A11A": [
+  {
+   "name": "GetZone",
+   "params": [],
+   "regs": null,
+   "ret": "THz",
+   "words": [
+    41242
+   ]
+  }
+ ],
+ "A11E": [
+  {
+   "name": "NewPtr",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Ptr",
+   "words": [
+    41246
+   ]
+  }
+ ],
+ "A122": [
+  {
+   "name": "NewHandle",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    41250
+   ]
+  }
+ ],
+ "A126": [
+  {
+   "name": "HandleZone",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "THz",
+   "words": [
+    41254
+   ]
+  }
+ ],
+ "A128": [
+  {
+   "name": "RecoverHandle",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    41256
+   ]
+  }
+ ],
+ "A146": [
+  {
+   "name": "GetTrapAddress",
+   "params": [
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "ProcPtr",
+   "words": [
+    41286
+   ]
+  }
+ ],
+ "A148": [
+  {
+   "name": "PtrZone",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "THz",
+   "words": [
+    41288
+   ]
+  }
+ ],
+ "A166": [
+  {
+   "name": "NewEmptyHandle",
+   "params": [],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    41318
+   ]
+  }
+ ],
+ "A198": [
+  {
+   "name": "HWPriv",
+   "params": [
+    [
+     "LONGINT",
+     "d0"
+    ],
+    [
+     "LONGINT",
+     "a0"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0",
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41368
+   ]
+  }
+ ],
+ "A1AD": [
+  {
+   "name": "NewGestalt",
+   "params": [
+    [
+     "OSType",
+     "selector"
+    ],
+    [
+     "SelectorFunctionUPP",
+     "selFunc"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0",
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41389
+   ]
+  }
+ ],
+ "A200": [
+  {
+   "name": "PBHOpenSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41472
+   ]
+  }
+ ],
+ "A207": [
+  {
+   "name": "PBHGetVInfoSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41479
+   ]
+  }
+ ],
+ "A208": [
+  {
+   "name": "PBHCreateSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41480
+   ]
+  }
+ ],
+ "A209": [
+  {
+   "name": "PBHDeleteSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41481
+   ]
+  }
+ ],
+ "A20A": [
+  {
+   "name": "PBHOpenRFSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41482
+   ]
+  }
+ ],
+ "A20B": [
+  {
+   "name": "PBHRenameSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41483
+   ]
+  }
+ ],
+ "A20C": [
+  {
+   "name": "PBHGetFInfoSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41484
+   ]
+  }
+ ],
+ "A20D": [
+  {
+   "name": "PBHSetFInfoSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41485
+   ]
+  }
+ ],
+ "A214": [
+  {
+   "name": "PBHGetVolSync",
+   "params": [
+    [
+     "WDPBPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41492
+   ]
+  }
+ ],
+ "A215": [
+  {
+   "name": "PBHSetVolSync",
+   "params": [
+    [
+     "WDPBPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41493
+   ]
+  }
+ ],
+ "A22E": [
+  {
+   "name": "BlockMoveData",
+   "params": [
+    [
+     "const void *",
+     "src"
+    ],
+    [
+     "void *",
+     "dst"
+    ],
+    [
+     "Size",
+     "cnt"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41518
+   ]
+  }
+ ],
+ "A241": [
+  {
+   "name": "PBHSetFLockSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41537
+   ]
+  }
+ ],
+ "A242": [
+  {
+   "name": "PBHRstFLockSync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41538
+   ]
+  }
+ ],
+ "A247": [
+  {
+   "name": "SetOSTrapAddress",
+   "params": [
+    [
+     "ProcPtr",
+     "addr"
+    ],
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    41543
+   ]
+  }
+ ],
+ "A31E": [
+  {
+   "name": "NewPtrClear",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Ptr",
+   "words": [
+    41758
+   ]
+  }
+ ],
+ "A322": [
+  {
+   "name": "NewHandleClear",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    41762
+   ]
+  }
+ ],
+ "A346": [
+  {
+   "name": "GetOSTrapAddress",
+   "params": [
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "ProcPtr",
+   "words": [
+    41798
+   ]
+  }
+ ],
+ "A400": [
+  {
+   "name": "PBOpenAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41984
+   ]
+  }
+ ],
+ "A401": [
+  {
+   "name": "PBCloseAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41985
+   ]
+  }
+ ],
+ "A402": [
+  {
+   "name": "PBReadAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41986
+   ]
+  }
+ ],
+ "A403": [
+  {
+   "name": "PBWriteAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41987
+   ]
+  }
+ ],
+ "A404": [
+  {
+   "name": "PBControlAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41988
+   ]
+  }
+ ],
+ "A405": [
+  {
+   "name": "PBStatusAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41989
+   ]
+  }
+ ],
+ "A406": [
+  {
+   "name": "PBKillIOAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pbp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41990
+   ]
+  }
+ ],
+ "A407": [
+  {
+   "name": "PBGetVInfoAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41991
+   ]
+  }
+ ],
+ "A408": [
+  {
+   "name": "PBCreateAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41992
+   ]
+  }
+ ],
+ "A409": [
+  {
+   "name": "PBDeleteAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41993
+   ]
+  }
+ ],
+ "A40A": [
+  {
+   "name": "PBOpenRFAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41994
+   ]
+  }
+ ],
+ "A40B": [
+  {
+   "name": "PBRenameAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41995
+   ]
+  }
+ ],
+ "A40C": [
+  {
+   "name": "PBGetFInfoAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41996
+   ]
+  }
+ ],
+ "A40D": [
+  {
+   "name": "PBSetFInfoAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    41997
+   ]
+  }
+ ],
+ "A410": [
+  {
+   "name": "PBAllocateAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42000
+   ]
+  }
+ ],
+ "A411": [
+  {
+   "name": "PBGetEOFAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42001
+   ]
+  }
+ ],
+ "A412": [
+  {
+   "name": "PBSetEOFAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42002
+   ]
+  }
+ ],
+ "A413": [
+  {
+   "name": "PBFlushVolAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42003
+   ]
+  }
+ ],
+ "A414": [
+  {
+   "name": "PBGetVolAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42004
+   ]
+  }
+ ],
+ "A415": [
+  {
+   "name": "PBSetVolAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42005
+   ]
+  }
+ ],
+ "A418": [
+  {
+   "name": "PBGetFPosAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42008
+   ]
+  }
+ ],
+ "A41C": [
+  {
+   "name": "FreeMemSys",
+   "params": [],
+   "regs": null,
+   "ret": "int32_t",
+   "words": [
+    42012
+   ]
+  }
+ ],
+ "A440": [
+  {
+   "name": "ReserveMemSys",
+   "params": [
+    [
+     "Size",
+     "needed"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    42048
+   ]
+  }
+ ],
+ "A441": [
+  {
+   "name": "PBSetFLockAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42049
+   ]
+  }
+ ],
+ "A442": [
+  {
+   "name": "PBRstFLockAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42050
+   ]
+  }
+ ],
+ "A443": [
+  {
+   "name": "PBSetFVersAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42051
+   ]
+  }
+ ],
+ "A444": [
+  {
+   "name": "PBSetFPosAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42052
+   ]
+  }
+ ],
+ "A445": [
+  {
+   "name": "PBFlushFileAsync",
+   "params": [
+    [
+     "ParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42053
+   ]
+  }
+ ],
+ "A447": [
+  {
+   "name": "INVALID_SetTrapAddress",
+   "params": [
+    [
+     "ProcPtr",
+     "addr"
+    ],
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    42055
+   ]
+  }
+ ],
+ "A44C": [
+  {
+   "name": "CompactMemSys",
+   "params": [
+    [
+     "Size",
+     "sizeneeded"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "Size",
+   "words": [
+    42060
+   ]
+  }
+ ],
+ "A44D": [
+  {
+   "name": "PurgeMemSys",
+   "params": [
+    [
+     "Size",
+     "needed"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    42061
+   ]
+  }
+ ],
+ "A458": [
+  {
+   "name": "InsXTime",
+   "params": [
+    [
+     "QElemPtr",
+     "taskp"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    42072
+   ]
+  }
+ ],
+ "A461": [
+  {
+   "name": "MaxBlockSys",
+   "params": [],
+   "regs": null,
+   "ret": "Size",
+   "words": [
+    42081
+   ]
+  }
+ ],
+ "A51E": [
+  {
+   "name": "NewPtrSys",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Ptr",
+   "words": [
+    42270
+   ]
+  }
+ ],
+ "A522": [
+  {
+   "name": "NewHandleSys",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    42274
+   ]
+  }
+ ],
+ "A528": [
+  {
+   "name": "RecoverHandleSys",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    42280
+   ]
+  }
+ ],
+ "A546": [
+  {
+   "name": "INVALID_GetTrapAddress",
+   "params": [
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "ProcPtr",
+   "words": [
+    42310
+   ]
+  }
+ ],
+ "A566": [
+  {
+   "name": "NewEmptyHandleSys",
+   "params": [],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    42342
+   ]
+  }
+ ],
+ "A600": [
+  {
+   "name": "PBHOpenAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42496
+   ]
+  }
+ ],
+ "A607": [
+  {
+   "name": "PBHGetVInfoAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42503
+   ]
+  }
+ ],
+ "A608": [
+  {
+   "name": "PBHCreateAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42504
+   ]
+  }
+ ],
+ "A609": [
+  {
+   "name": "PBHDeleteAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42505
+   ]
+  }
+ ],
+ "A60A": [
+  {
+   "name": "PBHOpenRFAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42506
+   ]
+  }
+ ],
+ "A60B": [
+  {
+   "name": "PBHRenameAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42507
+   ]
+  }
+ ],
+ "A60C": [
+  {
+   "name": "PBHGetFInfoAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42508
+   ]
+  }
+ ],
+ "A60D": [
+  {
+   "name": "PBHSetFInfoAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42509
+   ]
+  }
+ ],
+ "A614": [
+  {
+   "name": "PBHGetVolAsync",
+   "params": [
+    [
+     "WDPBPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42516
+   ]
+  }
+ ],
+ "A615": [
+  {
+   "name": "PBHSetVolAsync",
+   "params": [
+    [
+     "WDPBPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42517
+   ]
+  }
+ ],
+ "A641": [
+  {
+   "name": "PBHSetFLockAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42561
+   ]
+  }
+ ],
+ "A642": [
+  {
+   "name": "PBHRstFLockAsync",
+   "params": [
+    [
+     "HParmBlkPtr",
+     "pb"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    42562
+   ]
+  }
+ ],
+ "A647": [
+  {
+   "name": "SetToolTrapAddress",
+   "params": [
+    [
+     "ProcPtr",
+     "addr"
+    ],
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    42567
+   ]
+  }
+ ],
+ "A71E": [
+  {
+   "name": "NewPtrSysClear",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Ptr",
+   "words": [
+    42782
+   ]
+  }
+ ],
+ "A722": [
+  {
+   "name": "NewHandleSysClear",
+   "params": [
+    [
+     "Size",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "Handle",
+   "words": [
+    42786
+   ]
+  }
+ ],
+ "A746": [
+  {
+   "name": "GetToolTrapAddress",
+   "params": [
+    [
+     "uint16_t",
+     "n"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0"
+    ],
+    "ret": "A0"
+   },
+   "ret": "ProcPtr",
+   "words": [
+    42822
+   ]
+  }
+ ],
+ "A801": [
+  {
+   "name": "SndDisposeChannel",
+   "params": [
+    [
+     "SndChannelPtr",
+     "chanp"
+    ],
+    [
+     "Boolean",
+     "quitnow"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43009
+   ]
+  }
+ ],
+ "A802": [
+  {
+   "name": "SndAddModifier",
+   "params": [
+    [
+     "SndChannelPtr",
+     "chanp"
+    ],
+    [
+     "ProcPtr",
+     "mod"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "LONGINT",
+     "init"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43010
+   ]
+  }
+ ],
+ "A803": [
+  {
+   "name": "SndDoCommand",
+   "params": [
+    [
+     "SndChannelPtr",
+     "chanp"
+    ],
+    [
+     "SndCommand *",
+     "cmdp"
+    ],
+    [
+     "Boolean",
+     "nowait"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43011
+   ]
+  }
+ ],
+ "A804": [
+  {
+   "name": "SndDoImmediate",
+   "params": [
+    [
+     "SndChannelPtr",
+     "chanp"
+    ],
+    [
+     "SndCommand *",
+     "cmdp"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43012
+   ]
+  }
+ ],
+ "A805": [
+  {
+   "name": "SndPlay",
+   "params": [
+    [
+     "SndChannelPtr",
+     "chanp"
+    ],
+    [
+     "Handle",
+     "sndh"
+    ],
+    [
+     "Boolean",
+     "async"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43013
+   ]
+  }
+ ],
+ "A806": [
+  {
+   "name": "SndControl",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "SndCommand *",
+     "cmdp"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43014
+   ]
+  }
+ ],
+ "A807": [
+  {
+   "name": "SndNewChannel",
+   "params": [
+    [
+     "SndChannelPtr *",
+     "chanpp"
+    ],
+    [
+     "INTEGER",
+     "synth"
+    ],
+    [
+     "LONGINT",
+     "init"
+    ],
+    [
+     "SndCallbackUPP",
+     "userroutinep"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43015
+   ]
+  }
+ ],
+ "A808": [
+  {
+   "name": "InitProcMenu",
+   "params": [
+    [
+     "INTEGER",
+     "mbid"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43016
+   ]
+  }
+ ],
+ "A809": [
+  {
+   "name": "GetControlVariant",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43017
+   ]
+  }
+ ],
+ "A80A": [
+  {
+   "name": "GetWVariant",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43018
+   ]
+  }
+ ],
+ "A80B": [
+  {
+   "name": "PopUpMenuSelect",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "top"
+    ],
+    [
+     "INTEGER",
+     "left"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43019
+   ]
+  }
+ ],
+ "A80C": [
+  {
+   "name": "RGetResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43020
+   ]
+  }
+ ],
+ "A80D": [
+  {
+   "name": "Count1Resources",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43021
+   ]
+  }
+ ],
+ "A80E": [
+  {
+   "name": "Get1IndResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "i"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43022
+   ]
+  }
+ ],
+ "A80F": [
+  {
+   "name": "Get1IndType",
+   "params": [
+    [
+     "ResType *",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "indx"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43023
+   ]
+  }
+ ],
+ "A810": [
+  {
+   "name": "Unique1ID",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43024
+   ]
+  }
+ ],
+ "A811": [
+  {
+   "name": "TESelView",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43025
+   ]
+  }
+ ],
+ "A812": [
+  {
+   "name": "TEPinScroll",
+   "params": [
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43026
+   ]
+  }
+ ],
+ "A813": [
+  {
+   "name": "TEAutoView",
+   "params": [
+    [
+     "Boolean",
+     "autoflag"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43027
+   ]
+  }
+ ],
+ "A814": [
+  {
+   "name": "SetFractEnable",
+   "params": [
+    [
+     "Boolean",
+     "enable"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43028
+   ]
+  }
+ ],
+ "A817": [
+  {
+   "name": "CopyMask",
+   "params": [
+    [
+     "BitMap *",
+     "srcbp"
+    ],
+    [
+     "BitMap *",
+     "mskbp"
+    ],
+    [
+     "BitMap *",
+     "dstbp"
+    ],
+    [
+     "const Rect *",
+     "srcrp"
+    ],
+    [
+     "const Rect *",
+     "mskrp"
+    ],
+    [
+     "const Rect *",
+     "dstrp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43031
+   ]
+  }
+ ],
+ "A818": [
+  {
+   "name": "FixATan2",
+   "params": [
+    [
+     "LONGINT",
+     "x"
+    ],
+    [
+     "LONGINT",
+     "y"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43032
+   ]
+  }
+ ],
+ "A81A": [
+  {
+   "name": "HOpenResFile",
+   "params": [
+    [
+     "INTEGER",
+     "vref"
+    ],
+    [
+     "LONGINT",
+     "dirid"
+    ],
+    [
+     "ConstStringPtr",
+     "file_name"
+    ],
+    [
+     "SignedByte",
+     "perm"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43034
+   ]
+  }
+ ],
+ "A81B": [
+  {
+   "name": "HCreateResFile",
+   "params": [
+    [
+     "INTEGER",
+     "vrefnum"
+    ],
+    [
+     "LONGINT",
+     "parid"
+    ],
+    [
+     "ConstStringPtr",
+     "name"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43035
+   ]
+  }
+ ],
+ "A81C": [
+  {
+   "name": "Count1Types",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43036
+   ]
+  }
+ ],
+ "A81D": [
+  {
+   "name": "InvalMenuBar",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43037
+   ]
+  }
+ ],
+ "A81F": [
+  {
+   "name": "Get1Resource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43039
+   ]
+  }
+ ],
+ "A820": [
+  {
+   "name": "Get1NamedResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43040
+   ]
+  }
+ ],
+ "A821": [
+  {
+   "name": "GetMaxResourceSize",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43041
+   ]
+  }
+ ],
+ "A826": [
+  {
+   "name": "InsertMenuItem",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "ConstStringPtr",
+     "str"
+    ],
+    [
+     "INTEGER",
+     "after"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43046
+   ]
+  }
+ ],
+ "A827": [
+  {
+   "name": "HideDialogItem",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43047
+   ]
+  }
+ ],
+ "A828": [
+  {
+   "name": "ShowDialogItem",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43048
+   ]
+  }
+ ],
+ "A834": [
+  {
+   "name": "SetFScaleDisable",
+   "params": [
+    [
+     "Boolean",
+     "disable"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43060
+   ]
+  }
+ ],
+ "A835": [
+  {
+   "name": "FontMetrics",
+   "params": [
+    [
+     "FMetricRec *",
+     "metrp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43061
+   ]
+  }
+ ],
+ "A836": [
+  {
+   "name": "GetMaskTable",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER*",
+   "words": [
+    43062
+   ]
+  }
+ ],
+ "A837": [
+  {
+   "name": "MeasureText",
+   "params": [
+    [
+     "INTEGER",
+     "n"
+    ],
+    [
+     "Ptr",
+     "text"
+    ],
+    [
+     "Ptr",
+     "chars"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43063
+   ]
+  }
+ ],
+ "A838": [
+  {
+   "name": "CalcMask",
+   "params": [
+    [
+     "Ptr",
+     "srcp"
+    ],
+    [
+     "Ptr",
+     "dstp"
+    ],
+    [
+     "INTEGER",
+     "srcr"
+    ],
+    [
+     "INTEGER",
+     "dstr"
+    ],
+    [
+     "INTEGER",
+     "height"
+    ],
+    [
+     "INTEGER",
+     "width"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43064
+   ]
+  }
+ ],
+ "A839": [
+  {
+   "name": "SeedFill",
+   "params": [
+    [
+     "Ptr",
+     "srcp"
+    ],
+    [
+     "Ptr",
+     "dstp"
+    ],
+    [
+     "INTEGER",
+     "srcr"
+    ],
+    [
+     "INTEGER",
+     "dstr"
+    ],
+    [
+     "INTEGER",
+     "height"
+    ],
+    [
+     "INTEGER",
+     "width"
+    ],
+    [
+     "INTEGER",
+     "seedh"
+    ],
+    [
+     "INTEGER",
+     "seedv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43065
+   ]
+  }
+ ],
+ "A83A": [
+  {
+   "name": "ZoomWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "wp"
+    ],
+    [
+     "INTEGER",
+     "part"
+    ],
+    [
+     "Boolean",
+     "front"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43066
+   ]
+  }
+ ],
+ "A83B": [
+  {
+   "name": "TrackBox",
+   "params": [
+    [
+     "WindowPtr",
+     "wp"
+    ],
+    [
+     "Point",
+     "pt"
+    ],
+    [
+     "INTEGER",
+     "part"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43067
+   ]
+  }
+ ],
+ "A83C": [
+  {
+   "name": "TEGetOffset",
+   "params": [
+    [
+     "Point",
+     "pt"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43068
+   ]
+  }
+ ],
+ "A83E": [
+  {
+   "name": "TEStyleNew",
+   "params": [
+    [
+     "const Rect *",
+     "dst"
+    ],
+    [
+     "const Rect *",
+     "view"
+    ]
+   ],
+   "regs": null,
+   "ret": "TEHandle",
+   "words": [
+    43070
+   ]
+  }
+ ],
+ "A83F": [
+  {
+   "name": "Long2Fix",
+   "params": [
+    [
+     "LONGINT",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43071
+   ]
+  }
+ ],
+ "A840": [
+  {
+   "name": "Fix2Long",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43072
+   ]
+  }
+ ],
+ "A841": [
+  {
+   "name": "Fix2Frac",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43073
+   ]
+  }
+ ],
+ "A842": [
+  {
+   "name": "Frac2Fix",
+   "params": [
+    [
+     "Fract",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43074
+   ]
+  }
+ ],
+ "A844": [
+  {
+   "name": "R_X2Fix",
+   "params": [
+    [
+     "extended80 *",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43076
+   ]
+  }
+ ],
+ "A846": [
+  {
+   "name": "R_X2Frac",
+   "params": [
+    [
+     "extended80 *",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43078
+   ]
+  }
+ ],
+ "A847": [
+  {
+   "name": "FracCos",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43079
+   ]
+  }
+ ],
+ "A848": [
+  {
+   "name": "FracSin",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43080
+   ]
+  }
+ ],
+ "A849": [
+  {
+   "name": "FracSqrt",
+   "params": [
+    [
+     "Fract",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43081
+   ]
+  }
+ ],
+ "A84A": [
+  {
+   "name": "FracMul",
+   "params": [
+    [
+     "Fract",
+     "x"
+    ],
+    [
+     "Fract",
+     "y"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43082
+   ]
+  }
+ ],
+ "A84B": [
+  {
+   "name": "FracDiv",
+   "params": [
+    [
+     "Fract",
+     "x"
+    ],
+    [
+     "Fract",
+     "y"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fract",
+   "words": [
+    43083
+   ]
+  }
+ ],
+ "A84D": [
+  {
+   "name": "FixDiv",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ],
+    [
+     "Fixed",
+     "y"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43085
+   ]
+  }
+ ],
+ "A84E": [
+  {
+   "name": "GetItemCmd",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "CharParameter *",
+     "cmdp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43086
+   ]
+  }
+ ],
+ "A84F": [
+  {
+   "name": "SetItemCmd",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "CharParameter",
+     "cmd"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43087
+   ]
+  }
+ ],
+ "A850": [
+  {
+   "name": "InitCursor",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43088
+   ]
+  }
+ ],
+ "A851": [
+  {
+   "name": "SetCursor",
+   "params": [
+    [
+     "Cursor *",
+     "cp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43089
+   ]
+  }
+ ],
+ "A852": [
+  {
+   "name": "HideCursor",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43090
+   ]
+  }
+ ],
+ "A853": [
+  {
+   "name": "ShowCursor",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43091
+   ]
+  }
+ ],
+ "A855": [
+  {
+   "name": "ShieldCursor",
+   "params": [
+    [
+     "Rect *",
+     "rp"
+    ],
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43093
+   ]
+  }
+ ],
+ "A856": [
+  {
+   "name": "ObscureCursor",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43094
+   ]
+  }
+ ],
+ "A858": [
+  {
+   "name": "BitAnd",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ],
+    [
+     "LONGINT",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43096
+   ]
+  }
+ ],
+ "A859": [
+  {
+   "name": "BitXor",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ],
+    [
+     "LONGINT",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43097
+   ]
+  }
+ ],
+ "A85A": [
+  {
+   "name": "BitNot",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43098
+   ]
+  }
+ ],
+ "A85B": [
+  {
+   "name": "BitOr",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ],
+    [
+     "LONGINT",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43099
+   ]
+  }
+ ],
+ "A85C": [
+  {
+   "name": "BitShift",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ],
+    [
+     "INTEGER",
+     "n"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43100
+   ]
+  }
+ ],
+ "A85D": [
+  {
+   "name": "BitTst",
+   "params": [
+    [
+     "Ptr",
+     "bp"
+    ],
+    [
+     "LONGINT",
+     "bn"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43101
+   ]
+  }
+ ],
+ "A85E": [
+  {
+   "name": "BitSet",
+   "params": [
+    [
+     "Ptr",
+     "bp"
+    ],
+    [
+     "LONGINT",
+     "bn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43102
+   ]
+  }
+ ],
+ "A85F": [
+  {
+   "name": "BitClr",
+   "params": [
+    [
+     "Ptr",
+     "bp"
+    ],
+    [
+     "LONGINT",
+     "bn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43103
+   ]
+  }
+ ],
+ "A860": [
+  {
+   "name": "WaitNextEvent",
+   "params": [
+    [
+     "INTEGER",
+     "mask"
+    ],
+    [
+     "EventRecord *",
+     "evp"
+    ],
+    [
+     "LONGINT",
+     "sleep"
+    ],
+    [
+     "RgnHandle",
+     "mousergn"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43104
+   ]
+  }
+ ],
+ "A861": [
+  {
+   "name": "Random",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43105
+   ]
+  }
+ ],
+ "A862": [
+  {
+   "name": "ForeColor",
+   "params": [
+    [
+     "LONGINT",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43106
+   ]
+  }
+ ],
+ "A863": [
+  {
+   "name": "BackColor",
+   "params": [
+    [
+     "LONGINT",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43107
+   ]
+  }
+ ],
+ "A864": [
+  {
+   "name": "ColorBit",
+   "params": [
+    [
+     "INTEGER",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43108
+   ]
+  }
+ ],
+ "A865": [
+  {
+   "name": "GetPixel",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43109
+   ]
+  }
+ ],
+ "A866": [
+  {
+   "name": "StuffHex",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43110
+   ]
+  }
+ ],
+ "A867": [
+  {
+   "name": "LongMul",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ],
+    [
+     "LONGINT",
+     "b"
+    ],
+    [
+     "Int64Bit *",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43111
+   ]
+  }
+ ],
+ "A868": [
+  {
+   "name": "FixMul",
+   "params": [
+    [
+     "Fixed",
+     "a"
+    ],
+    [
+     "Fixed",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43112
+   ]
+  }
+ ],
+ "A869": [
+  {
+   "name": "FixRatio",
+   "params": [
+    [
+     "INTEGER",
+     "n"
+    ],
+    [
+     "INTEGER",
+     "d"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43113
+   ]
+  }
+ ],
+ "A86A": [
+  {
+   "name": "HiWord",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43114
+   ]
+  }
+ ],
+ "A86B": [
+  {
+   "name": "LoWord",
+   "params": [
+    [
+     "LONGINT",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43115
+   ]
+  }
+ ],
+ "A86C": [
+  {
+   "name": "FixRound",
+   "params": [
+    [
+     "Fixed",
+     "x"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43116
+   ]
+  }
+ ],
+ "A86D": [
+  {
+   "name": "InitPort",
+   "params": [
+    [
+     "GrafPtr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43117
+   ]
+  }
+ ],
+ "A86E": [
+  {
+   "name": "InitGraf",
+   "params": [
+    [
+     "GrafPtr *",
+     "gp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43118
+   ]
+  }
+ ],
+ "A86F": [
+  {
+   "name": "OpenPort",
+   "params": [
+    [
+     "GrafPtr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43119
+   ]
+  }
+ ],
+ "A870": [
+  {
+   "name": "LocalToGlobal",
+   "params": [
+    [
+     "Point *",
+     "pt"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43120
+   ]
+  }
+ ],
+ "A871": [
+  {
+   "name": "GlobalToLocal",
+   "params": [
+    [
+     "Point *",
+     "pt"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43121
+   ]
+  }
+ ],
+ "A872": [
+  {
+   "name": "GrafDevice",
+   "params": [
+    [
+     "INTEGER",
+     "d"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43122
+   ]
+  }
+ ],
+ "A873": [
+  {
+   "name": "SetPort",
+   "params": [
+    [
+     "GrafPtr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43123
+   ]
+  }
+ ],
+ "A874": [
+  {
+   "name": "GetPort",
+   "params": [
+    [
+     "GrafPtr *",
+     "pp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43124
+   ]
+  }
+ ],
+ "A875": [
+  {
+   "name": "SetPortBits",
+   "params": [
+    [
+     "BitMap *",
+     "bm"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43125
+   ]
+  }
+ ],
+ "A876": [
+  {
+   "name": "PortSize",
+   "params": [
+    [
+     "INTEGER",
+     "w"
+    ],
+    [
+     "INTEGER",
+     "h"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43126
+   ]
+  }
+ ],
+ "A877": [
+  {
+   "name": "MovePortTo",
+   "params": [
+    [
+     "INTEGER",
+     "lg"
+    ],
+    [
+     "INTEGER",
+     "tg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43127
+   ]
+  }
+ ],
+ "A878": [
+  {
+   "name": "SetOrigin",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43128
+   ]
+  }
+ ],
+ "A879": [
+  {
+   "name": "SetClip",
+   "params": [
+    [
+     "RgnHandle",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43129
+   ]
+  }
+ ],
+ "A87A": [
+  {
+   "name": "GetClip",
+   "params": [
+    [
+     "RgnHandle",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43130
+   ]
+  }
+ ],
+ "A87B": [
+  {
+   "name": "ClipRect",
+   "params": [
+    [
+     "Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43131
+   ]
+  }
+ ],
+ "A87C": [
+  {
+   "name": "BackPat",
+   "params": [
+    [
+     "const Pattern *",
+     "pp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43132
+   ]
+  }
+ ],
+ "A87D": [
+  {
+   "name": "ClosePort",
+   "params": [
+    [
+     "GrafPtr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43133
+   ]
+  }
+ ],
+ "A87E": [
+  {
+   "name": "AddPt",
+   "params": [
+    [
+     "Point",
+     "src"
+    ],
+    [
+     "Point *",
+     "dst"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43134
+   ]
+  }
+ ],
+ "A87F": [
+  {
+   "name": "SubPt",
+   "params": [
+    [
+     "Point",
+     "src"
+    ],
+    [
+     "Point *",
+     "dst"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43135
+   ]
+  }
+ ],
+ "A880": [
+  {
+   "name": "SetPt",
+   "params": [
+    [
+     "Point *",
+     "pt"
+    ],
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43136
+   ]
+  }
+ ],
+ "A881": [
+  {
+   "name": "EqualPt",
+   "params": [
+    [
+     "Point",
+     "p1"
+    ],
+    [
+     "Point",
+     "p2"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43137
+   ]
+  }
+ ],
+ "A882": [
+  {
+   "name": "StdText",
+   "params": [
+    [
+     "INTEGER",
+     "n"
+    ],
+    [
+     "Ptr",
+     "textbufp"
+    ],
+    [
+     "Point",
+     "num"
+    ],
+    [
+     "Point",
+     "den"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43138
+   ]
+  }
+ ],
+ "A883": [
+  {
+   "name": "DrawChar",
+   "params": [
+    [
+     "CharParameter",
+     "thec"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43139
+   ]
+  }
+ ],
+ "A884": [
+  {
+   "name": "DrawString",
+   "params": [
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43140
+   ]
+  }
+ ],
+ "A885": [
+  {
+   "name": "DrawText",
+   "params": [
+    [
+     "Ptr",
+     "tb"
+    ],
+    [
+     "INTEGER",
+     "fb"
+    ],
+    [
+     "INTEGER",
+     "bc"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43141
+   ]
+  }
+ ],
+ "A886": [
+  {
+   "name": "TextWidth",
+   "params": [
+    [
+     "Ptr",
+     "tb"
+    ],
+    [
+     "INTEGER",
+     "fb"
+    ],
+    [
+     "INTEGER",
+     "bc"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43142
+   ]
+  }
+ ],
+ "A887": [
+  {
+   "name": "TextFont",
+   "params": [
+    [
+     "INTEGER",
+     "f"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43143
+   ]
+  }
+ ],
+ "A888": [
+  {
+   "name": "TextFace",
+   "params": [
+    [
+     "INTEGER",
+     "thef"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43144
+   ]
+  }
+ ],
+ "A889": [
+  {
+   "name": "TextMode",
+   "params": [
+    [
+     "INTEGER",
+     "m"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43145
+   ]
+  }
+ ],
+ "A88A": [
+  {
+   "name": "TextSize",
+   "params": [
+    [
+     "INTEGER",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43146
+   ]
+  }
+ ],
+ "A88B": [
+  {
+   "name": "GetFontInfo",
+   "params": [
+    [
+     "FontInfo *",
+     "ip"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43147
+   ]
+  }
+ ],
+ "A88C": [
+  {
+   "name": "StringWidth",
+   "params": [
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43148
+   ]
+  }
+ ],
+ "A88D": [
+  {
+   "name": "CharWidth",
+   "params": [
+    [
+     "CharParameter",
+     "thec"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43149
+   ]
+  }
+ ],
+ "A88E": [
+  {
+   "name": "SpaceExtra",
+   "params": [
+    [
+     "Fixed",
+     "e"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43150
+   ]
+  }
+ ],
+ "A890": [
+  {
+   "name": "StdLine",
+   "params": [
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43152
+   ]
+  }
+ ],
+ "A891": [
+  {
+   "name": "LineTo",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43153
+   ]
+  }
+ ],
+ "A892": [
+  {
+   "name": "Line",
+   "params": [
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43154
+   ]
+  }
+ ],
+ "A893": [
+  {
+   "name": "MoveTo",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43155
+   ]
+  }
+ ],
+ "A894": [
+  {
+   "name": "Move",
+   "params": [
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43156
+   ]
+  }
+ ],
+ "A896": [
+  {
+   "name": "HidePen",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43158
+   ]
+  }
+ ],
+ "A897": [
+  {
+   "name": "ShowPen",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43159
+   ]
+  }
+ ],
+ "A898": [
+  {
+   "name": "GetPenState",
+   "params": [
+    [
+     "PenState *",
+     "ps"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43160
+   ]
+  }
+ ],
+ "A899": [
+  {
+   "name": "SetPenState",
+   "params": [
+    [
+     "PenState *",
+     "ps"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43161
+   ]
+  }
+ ],
+ "A89A": [
+  {
+   "name": "GetPen",
+   "params": [
+    [
+     "Point *",
+     "ptp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43162
+   ]
+  }
+ ],
+ "A89B": [
+  {
+   "name": "PenSize",
+   "params": [
+    [
+     "INTEGER",
+     "w"
+    ],
+    [
+     "INTEGER",
+     "h"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43163
+   ]
+  }
+ ],
+ "A89C": [
+  {
+   "name": "PenMode",
+   "params": [
+    [
+     "INTEGER",
+     "m"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43164
+   ]
+  }
+ ],
+ "A89D": [
+  {
+   "name": "PenPat",
+   "params": [
+    [
+     "const Pattern *",
+     "pp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43165
+   ]
+  }
+ ],
+ "A89E": [
+  {
+   "name": "PenNormal",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43166
+   ]
+  }
+ ],
+ "A8A0": [
+  {
+   "name": "StdRect",
+   "params": [
+    [
+     "GrafVerb",
+     "v"
+    ],
+    [
+     "const Rect *",
+     "rp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43168
+   ]
+  }
+ ],
+ "A8A1": [
+  {
+   "name": "FrameRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43169
+   ]
+  }
+ ],
+ "A8A2": [
+  {
+   "name": "PaintRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43170
+   ]
+  }
+ ],
+ "A8A3": [
+  {
+   "name": "EraseRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43171
+   ]
+  }
+ ],
+ "A8A4": [
+  {
+   "name": "InvertRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43172
+   ]
+  }
+ ],
+ "A8A5": [
+  {
+   "name": "FillRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43173
+   ]
+  }
+ ],
+ "A8A6": [
+  {
+   "name": "EqualRect",
+   "params": [
+    [
+     "const Rect *",
+     "r1"
+    ],
+    [
+     "const Rect *",
+     "r2"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43174
+   ]
+  }
+ ],
+ "A8A7": [
+  {
+   "name": "SetRect",
+   "params": [
+    [
+     "Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "left"
+    ],
+    [
+     "INTEGER",
+     "top"
+    ],
+    [
+     "INTEGER",
+     "right"
+    ],
+    [
+     "INTEGER",
+     "bottom"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43175
+   ]
+  }
+ ],
+ "A8A8": [
+  {
+   "name": "OffsetRect",
+   "params": [
+    [
+     "Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43176
+   ]
+  }
+ ],
+ "A8A9": [
+  {
+   "name": "InsetRect",
+   "params": [
+    [
+     "Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43177
+   ]
+  }
+ ],
+ "A8AA": [
+  {
+   "name": "SectRect",
+   "params": [
+    [
+     "const Rect *",
+     "s1"
+    ],
+    [
+     "const Rect *",
+     "s2"
+    ],
+    [
+     "Rect *",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43178
+   ]
+  }
+ ],
+ "A8AB": [
+  {
+   "name": "UnionRect",
+   "params": [
+    [
+     "const Rect *",
+     "s1"
+    ],
+    [
+     "const Rect *",
+     "s2"
+    ],
+    [
+     "Rect *",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43179
+   ]
+  }
+ ],
+ "A8AC": [
+  {
+   "name": "Pt2Rect",
+   "params": [
+    [
+     "Point",
+     "p1"
+    ],
+    [
+     "Point",
+     "p2"
+    ],
+    [
+     "Rect *",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43180
+   ]
+  }
+ ],
+ "A8AD": [
+  {
+   "name": "PtInRect",
+   "params": [
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43181
+   ]
+  }
+ ],
+ "A8AE": [
+  {
+   "name": "EmptyRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43182
+   ]
+  }
+ ],
+ "A8AF": [
+  {
+   "name": "StdRRect",
+   "params": [
+    [
+     "GrafVerb",
+     "verb"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "width"
+    ],
+    [
+     "INTEGER",
+     "height"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43183
+   ]
+  }
+ ],
+ "A8B0": [
+  {
+   "name": "FrameRoundRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "ow"
+    ],
+    [
+     "INTEGER",
+     "oh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43184
+   ]
+  }
+ ],
+ "A8B1": [
+  {
+   "name": "PaintRoundRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "ow"
+    ],
+    [
+     "INTEGER",
+     "oh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43185
+   ]
+  }
+ ],
+ "A8B2": [
+  {
+   "name": "EraseRoundRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "ow"
+    ],
+    [
+     "INTEGER",
+     "oh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43186
+   ]
+  }
+ ],
+ "A8B3": [
+  {
+   "name": "InvertRoundRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "ow"
+    ],
+    [
+     "INTEGER",
+     "oh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43187
+   ]
+  }
+ ],
+ "A8B4": [
+  {
+   "name": "FillRoundRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "ow"
+    ],
+    [
+     "INTEGER",
+     "oh"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43188
+   ]
+  }
+ ],
+ "A8B6": [
+  {
+   "name": "StdOval",
+   "params": [
+    [
+     "GrafVerb",
+     "v"
+    ],
+    [
+     "const Rect *",
+     "rp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43190
+   ]
+  }
+ ],
+ "A8B7": [
+  {
+   "name": "FrameOval",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43191
+   ]
+  }
+ ],
+ "A8B8": [
+  {
+   "name": "PaintOval",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43192
+   ]
+  }
+ ],
+ "A8B9": [
+  {
+   "name": "EraseOval",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43193
+   ]
+  }
+ ],
+ "A8BA": [
+  {
+   "name": "InvertOval",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43194
+   ]
+  }
+ ],
+ "A8BB": [
+  {
+   "name": "FillOval",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43195
+   ]
+  }
+ ],
+ "A8BC": [
+  {
+   "name": "SlopeFromAngle",
+   "params": [
+    [
+     "INTEGER",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "Fixed",
+   "words": [
+    43196
+   ]
+  }
+ ],
+ "A8BD": [
+  {
+   "name": "StdArc",
+   "params": [
+    [
+     "GrafVerb",
+     "verb"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "starta"
+    ],
+    [
+     "INTEGER",
+     "arca"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43197
+   ]
+  }
+ ],
+ "A8BE": [
+  {
+   "name": "FrameArc",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "angle"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43198
+   ]
+  }
+ ],
+ "A8BF": [
+  {
+   "name": "PaintArc",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "angle"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43199
+   ]
+  }
+ ],
+ "A8C0": [
+  {
+   "name": "EraseArc",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "angle"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43200
+   ]
+  }
+ ],
+ "A8C1": [
+  {
+   "name": "InvertArc",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "angle"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43201
+   ]
+  }
+ ],
+ "A8C2": [
+  {
+   "name": "FillArc",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "angle"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43202
+   ]
+  }
+ ],
+ "A8C3": [
+  {
+   "name": "PtToAngle",
+   "params": [
+    [
+     "const Rect *",
+     "rp"
+    ],
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "INTEGER *",
+     "angle"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43203
+   ]
+  }
+ ],
+ "A8C4": [
+  {
+   "name": "AngleFromSlope",
+   "params": [
+    [
+     "Fixed",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43204
+   ]
+  }
+ ],
+ "A8C5": [
+  {
+   "name": "StdPoly",
+   "params": [
+    [
+     "GrafVerb",
+     "verb"
+    ],
+    [
+     "PolyHandle",
+     "ph"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43205
+   ]
+  }
+ ],
+ "A8C6": [
+  {
+   "name": "FramePoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43206
+   ]
+  }
+ ],
+ "A8C7": [
+  {
+   "name": "PaintPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43207
+   ]
+  }
+ ],
+ "A8C8": [
+  {
+   "name": "ErasePoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43208
+   ]
+  }
+ ],
+ "A8C9": [
+  {
+   "name": "InvertPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43209
+   ]
+  }
+ ],
+ "A8CA": [
+  {
+   "name": "FillPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43210
+   ]
+  }
+ ],
+ "A8CB": [
+  {
+   "name": "OpenPoly",
+   "params": [],
+   "regs": null,
+   "ret": "PolyHandle",
+   "words": [
+    43211
+   ]
+  }
+ ],
+ "A8CC": [
+  {
+   "name": "ClosePoly",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43212
+   ]
+  }
+ ],
+ "A8CD": [
+  {
+   "name": "KillPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43213
+   ]
+  }
+ ],
+ "A8CE": [
+  {
+   "name": "OffsetPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43214
+   ]
+  }
+ ],
+ "A8CF": [
+  {
+   "name": "PackBits",
+   "params": [
+    [
+     "Ptr *",
+     "sp"
+    ],
+    [
+     "Ptr *",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "len"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43215
+   ]
+  }
+ ],
+ "A8D0": [
+  {
+   "name": "UnpackBits",
+   "params": [
+    [
+     "Ptr *",
+     "sp"
+    ],
+    [
+     "Ptr *",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "len"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43216
+   ]
+  }
+ ],
+ "A8D1": [
+  {
+   "name": "StdRgn",
+   "params": [
+    [
+     "GrafVerb",
+     "verb"
+    ],
+    [
+     "RgnHandle",
+     "rgn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43217
+   ]
+  }
+ ],
+ "A8D2": [
+  {
+   "name": "FrameRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43218
+   ]
+  }
+ ],
+ "A8D3": [
+  {
+   "name": "PaintRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43219
+   ]
+  }
+ ],
+ "A8D4": [
+  {
+   "name": "EraseRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43220
+   ]
+  }
+ ],
+ "A8D5": [
+  {
+   "name": "InvertRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43221
+   ]
+  }
+ ],
+ "A8D6": [
+  {
+   "name": "FillRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "const Pattern *",
+     "pat"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43222
+   ]
+  }
+ ],
+ "A8D7": [
+  {
+   "name": "BitMapToRegion",
+   "params": [
+    [
+     "RgnHandle",
+     "arg"
+    ],
+    [
+     "const BitMap*",
+     "arg1"
+    ]
+   ],
+   "regs": null,
+   "ret": "OSErr",
+   "words": [
+    43223
+   ]
+  }
+ ],
+ "A8D8": [
+  {
+   "name": "NewRgn",
+   "params": [],
+   "regs": null,
+   "ret": "RgnHandle",
+   "words": [
+    43224
+   ]
+  }
+ ],
+ "A8D9": [
+  {
+   "name": "DisposeRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43225
+   ]
+  }
+ ],
+ "A8DA": [
+  {
+   "name": "OpenRgn",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43226
+   ]
+  }
+ ],
+ "A8DB": [
+  {
+   "name": "CloseRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43227
+   ]
+  }
+ ],
+ "A8DC": [
+  {
+   "name": "CopyRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "s"
+    ],
+    [
+     "RgnHandle",
+     "d"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43228
+   ]
+  }
+ ],
+ "A8DD": [
+  {
+   "name": "SetEmptyRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43229
+   ]
+  }
+ ],
+ "A8DE": [
+  {
+   "name": "SetRectRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "INTEGER",
+     "left"
+    ],
+    [
+     "INTEGER",
+     "top"
+    ],
+    [
+     "INTEGER",
+     "right"
+    ],
+    [
+     "INTEGER",
+     "bottom"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43230
+   ]
+  }
+ ],
+ "A8DF": [
+  {
+   "name": "RectRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "const Rect *",
+     "rect"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43231
+   ]
+  }
+ ],
+ "A8E0": [
+  {
+   "name": "OffsetRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43232
+   ]
+  }
+ ],
+ "A8E1": [
+  {
+   "name": "InsetRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43233
+   ]
+  }
+ ],
+ "A8E2": [
+  {
+   "name": "EmptyRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43234
+   ]
+  }
+ ],
+ "A8E3": [
+  {
+   "name": "EqualRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "r1"
+    ],
+    [
+     "RgnHandle",
+     "r2"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43235
+   ]
+  }
+ ],
+ "A8E4": [
+  {
+   "name": "SectRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "s1"
+    ],
+    [
+     "RgnHandle",
+     "s2"
+    ],
+    [
+     "RgnHandle",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43236
+   ]
+  }
+ ],
+ "A8E5": [
+  {
+   "name": "UnionRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "s1"
+    ],
+    [
+     "RgnHandle",
+     "s2"
+    ],
+    [
+     "RgnHandle",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43237
+   ]
+  }
+ ],
+ "A8E6": [
+  {
+   "name": "DiffRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "s1"
+    ],
+    [
+     "RgnHandle",
+     "s2"
+    ],
+    [
+     "RgnHandle",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43238
+   ]
+  }
+ ],
+ "A8E7": [
+  {
+   "name": "XorRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "s1"
+    ],
+    [
+     "RgnHandle",
+     "s2"
+    ],
+    [
+     "RgnHandle",
+     "dest"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43239
+   ]
+  }
+ ],
+ "A8E8": [
+  {
+   "name": "PtInRgn",
+   "params": [
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43240
+   ]
+  }
+ ],
+ "A8E9": [
+  {
+   "name": "RectInRgn",
+   "params": [
+    [
+     "const Rect *",
+     "rp"
+    ],
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43241
+   ]
+  }
+ ],
+ "A8EA": [
+  {
+   "name": "SetStdProcs",
+   "params": [
+    [
+     "QDProcs *",
+     "procs"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43242
+   ]
+  }
+ ],
+ "A8EB": [
+  {
+   "name": "StdBits",
+   "params": [
+    [
+     "const BitMap *",
+     "srcbmp"
+    ],
+    [
+     "const Rect *",
+     "srcrp"
+    ],
+    [
+     "const Rect *",
+     "dstrp"
+    ],
+    [
+     "INTEGER",
+     "mode"
+    ],
+    [
+     "RgnHandle",
+     "mask"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43243
+   ]
+  }
+ ],
+ "A8EC": [
+  {
+   "name": "CopyBits",
+   "params": [
+    [
+     "BitMap *",
+     "src_bitmap"
+    ],
+    [
+     "BitMap *",
+     "dst_bitmap"
+    ],
+    [
+     "const Rect *",
+     "src_rect"
+    ],
+    [
+     "const Rect *",
+     "dst_rect"
+    ],
+    [
+     "INTEGER",
+     "mode"
+    ],
+    [
+     "RgnHandle",
+     "mask"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43244
+   ]
+  }
+ ],
+ "A8ED": [
+  {
+   "name": "StdTxMeas",
+   "params": [
+    [
+     "INTEGER",
+     "n"
+    ],
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "Point *",
+     "nump"
+    ],
+    [
+     "Point *",
+     "denp"
+    ],
+    [
+     "FontInfo *",
+     "finfop"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43245
+   ]
+  }
+ ],
+ "A8EE": [
+  {
+   "name": "StdGetPic",
+   "params": [
+    [
+     "void *",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "bc"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43246
+   ]
+  }
+ ],
+ "A8EF": [
+  {
+   "name": "ScrollRect",
+   "params": [
+    [
+     "Rect *",
+     "rp"
+    ],
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ],
+    [
+     "RgnHandle",
+     "updatergn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43247
+   ]
+  }
+ ],
+ "A8F0": [
+  {
+   "name": "StdPutPic",
+   "params": [
+    [
+     "const void *",
+     "sp"
+    ],
+    [
+     "INTEGER",
+     "bc"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43248
+   ]
+  }
+ ],
+ "A8F1": [
+  {
+   "name": "StdComment",
+   "params": [
+    [
+     "INTEGER",
+     "kind"
+    ],
+    [
+     "INTEGER",
+     "size"
+    ],
+    [
+     "Handle",
+     "hand"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43249
+   ]
+  }
+ ],
+ "A8F2": [
+  {
+   "name": "PicComment",
+   "params": [
+    [
+     "INTEGER",
+     "kind"
+    ],
+    [
+     "INTEGER",
+     "size"
+    ],
+    [
+     "Handle",
+     "hand"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43250
+   ]
+  }
+ ],
+ "A8F3": [
+  {
+   "name": "OpenPicture",
+   "params": [
+    [
+     "const Rect *",
+     "pf"
+    ]
+   ],
+   "regs": null,
+   "ret": "PicHandle",
+   "words": [
+    43251
+   ]
+  }
+ ],
+ "A8F4": [
+  {
+   "name": "ClosePicture",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43252
+   ]
+  }
+ ],
+ "A8F5": [
+  {
+   "name": "KillPicture",
+   "params": [
+    [
+     "PicHandle",
+     "pic"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43253
+   ]
+  }
+ ],
+ "A8F6": [
+  {
+   "name": "DrawPicture",
+   "params": [
+    [
+     "PicHandle",
+     "pic"
+    ],
+    [
+     "const Rect *",
+     "destrp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43254
+   ]
+  }
+ ],
+ "A8F8": [
+  {
+   "name": "ScalePt",
+   "params": [
+    [
+     "Point *",
+     "pt"
+    ],
+    [
+     "const Rect *",
+     "srcr"
+    ],
+    [
+     "const Rect *",
+     "dstr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43256
+   ]
+  }
+ ],
+ "A8F9": [
+  {
+   "name": "MapPt",
+   "params": [
+    [
+     "Point *",
+     "pt"
+    ],
+    [
+     "const Rect *",
+     "srcr"
+    ],
+    [
+     "const Rect *",
+     "dstr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43257
+   ]
+  }
+ ],
+ "A8FA": [
+  {
+   "name": "MapRect",
+   "params": [
+    [
+     "Rect *",
+     "r"
+    ],
+    [
+     "const Rect *",
+     "srcr"
+    ],
+    [
+     "const Rect *",
+     "dstr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43258
+   ]
+  }
+ ],
+ "A8FB": [
+  {
+   "name": "MapRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rh"
+    ],
+    [
+     "const Rect *",
+     "srcr"
+    ],
+    [
+     "const Rect *",
+     "dstr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43259
+   ]
+  }
+ ],
+ "A8FC": [
+  {
+   "name": "MapPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "poly"
+    ],
+    [
+     "const Rect *",
+     "srcr"
+    ],
+    [
+     "const Rect *",
+     "dstr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43260
+   ]
+  }
+ ],
+ "A8FE": [
+  {
+   "name": "InitFonts",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43262
+   ]
+  }
+ ],
+ "A8FF": [
+  {
+   "name": "GetFontName",
+   "params": [
+    [
+     "INTEGER",
+     "fnum"
+    ],
+    [
+     "StringPtr",
+     "fnam"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43263
+   ]
+  }
+ ],
+ "A900": [
+  {
+   "name": "GetFNum",
+   "params": [
+    [
+     "ConstStringPtr",
+     "fnam"
+    ],
+    [
+     "INTEGER *",
+     "fnum"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43264
+   ]
+  }
+ ],
+ "A901": [
+  {
+   "name": "FMSwapFont",
+   "params": [
+    [
+     "FMInput *",
+     "fmip"
+    ]
+   ],
+   "regs": null,
+   "ret": "FMOutPtr",
+   "words": [
+    43265
+   ]
+  }
+ ],
+ "A902": [
+  {
+   "name": "RealFont",
+   "params": [
+    [
+     "INTEGER",
+     "fnum"
+    ],
+    [
+     "INTEGER",
+     "sz"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43266
+   ]
+  }
+ ],
+ "A903": [
+  {
+   "name": "SetFontLock",
+   "params": [
+    [
+     "Boolean",
+     "lflag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43267
+   ]
+  }
+ ],
+ "A904": [
+  {
+   "name": "DrawGrowIcon",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43268
+   ]
+  }
+ ],
+ "A905": [
+  {
+   "name": "DragGrayRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rgn"
+    ],
+    [
+     "Point",
+     "startp"
+    ],
+    [
+     "const Rect *",
+     "limit"
+    ],
+    [
+     "const Rect *",
+     "slop"
+    ],
+    [
+     "INTEGER",
+     "axis"
+    ],
+    [
+     "ProcPtr",
+     "proc"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43269
+   ]
+  }
+ ],
+ "A906": [
+  {
+   "name": "NewString",
+   "params": [
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "StringHandle",
+   "words": [
+    43270
+   ]
+  }
+ ],
+ "A907": [
+  {
+   "name": "SetString",
+   "params": [
+    [
+     "StringHandle",
+     "h"
+    ],
+    [
+     "ConstStringPtr",
+     "s"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43271
+   ]
+  }
+ ],
+ "A908": [
+  {
+   "name": "ShowHide",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "Boolean",
+     "flag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43272
+   ]
+  }
+ ],
+ "A909": [
+  {
+   "name": "CalcVis",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43273
+   ]
+  }
+ ],
+ "A90A": [
+  {
+   "name": "CalcVisBehind",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ],
+    [
+     "RgnHandle",
+     "clobbered"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43274
+   ]
+  }
+ ],
+ "A90B": [
+  {
+   "name": "ClipAbove",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43275
+   ]
+  }
+ ],
+ "A90C": [
+  {
+   "name": "PaintOne",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ],
+    [
+     "RgnHandle",
+     "clobbered"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43276
+   ]
+  }
+ ],
+ "A90D": [
+  {
+   "name": "PaintBehind",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ],
+    [
+     "RgnHandle",
+     "clobbered"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43277
+   ]
+  }
+ ],
+ "A90E": [
+  {
+   "name": "SaveOld",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43278
+   ]
+  }
+ ],
+ "A90F": [
+  {
+   "name": "DrawNew",
+   "params": [
+    [
+     "WindowPeek",
+     "w"
+    ],
+    [
+     "Boolean",
+     "flag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43279
+   ]
+  }
+ ],
+ "A910": [
+  {
+   "name": "GetWMgrPort",
+   "params": [
+    [
+     "GrafPtr *",
+     "wp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43280
+   ]
+  }
+ ],
+ "A911": [
+  {
+   "name": "CheckUpdate",
+   "params": [
+    [
+     "EventRecord *",
+     "ev"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43281
+   ]
+  }
+ ],
+ "A912": [
+  {
+   "name": "InitWindows",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43282
+   ]
+  }
+ ],
+ "A913": [
+  {
+   "name": "NewWindow",
+   "params": [
+    [
+     "void *",
+     "wst"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "ConstStringPtr",
+     "title"
+    ],
+    [
+     "Boolean",
+     "vis"
+    ],
+    [
+     "INTEGER",
+     "procid"
+    ],
+    [
+     "WindowPtr",
+     "behind"
+    ],
+    [
+     "Boolean",
+     "gaflag"
+    ],
+    [
+     "LONGINT",
+     "rc"
+    ]
+   ],
+   "regs": null,
+   "ret": "WindowPtr",
+   "words": [
+    43283
+   ]
+  }
+ ],
+ "A914": [
+  {
+   "name": "DisposeWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43284
+   ]
+  }
+ ],
+ "A915": [
+  {
+   "name": "ShowWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43285
+   ]
+  }
+ ],
+ "A916": [
+  {
+   "name": "HideWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43286
+   ]
+  }
+ ],
+ "A917": [
+  {
+   "name": "GetWRefCon",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43287
+   ]
+  }
+ ],
+ "A918": [
+  {
+   "name": "SetWRefCon",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "LONGINT",
+     "data"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43288
+   ]
+  }
+ ],
+ "A919": [
+  {
+   "name": "GetWTitle",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "StringPtr",
+     "t"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43289
+   ]
+  }
+ ],
+ "A91A": [
+  {
+   "name": "SetWTitle",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "ConstStringPtr",
+     "t"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43290
+   ]
+  }
+ ],
+ "A91B": [
+  {
+   "name": "MoveWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "wp"
+    ],
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ],
+    [
+     "Boolean",
+     "front"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43291
+   ]
+  }
+ ],
+ "A91C": [
+  {
+   "name": "HiliteWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "Boolean",
+     "flag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43292
+   ]
+  }
+ ],
+ "A91D": [
+  {
+   "name": "SizeWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "INTEGER",
+     "width"
+    ],
+    [
+     "INTEGER",
+     "height"
+    ],
+    [
+     "Boolean",
+     "flag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43293
+   ]
+  }
+ ],
+ "A91E": [
+  {
+   "name": "TrackGoAway",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43294
+   ]
+  }
+ ],
+ "A91F": [
+  {
+   "name": "SelectWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43295
+   ]
+  }
+ ],
+ "A920": [
+  {
+   "name": "BringToFront",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43296
+   ]
+  }
+ ],
+ "A921": [
+  {
+   "name": "SendBehind",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "WindowPtr",
+     "behind"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43297
+   ]
+  }
+ ],
+ "A922": [
+  {
+   "name": "BeginUpdate",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43298
+   ]
+  }
+ ],
+ "A923": [
+  {
+   "name": "EndUpdate",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43299
+   ]
+  }
+ ],
+ "A924": [
+  {
+   "name": "FrontWindow",
+   "params": [],
+   "regs": null,
+   "ret": "WindowPtr",
+   "words": [
+    43300
+   ]
+  }
+ ],
+ "A925": [
+  {
+   "name": "DragWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "wp"
+    ],
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "const Rect *",
+     "rp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43301
+   ]
+  }
+ ],
+ "A926": [
+  {
+   "name": "DragTheRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "rgn"
+    ],
+    [
+     "Point",
+     "startp"
+    ],
+    [
+     "const Rect *",
+     "limit"
+    ],
+    [
+     "const Rect *",
+     "slop"
+    ],
+    [
+     "INTEGER",
+     "axis"
+    ],
+    [
+     "ProcPtr",
+     "proc"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43302
+   ]
+  }
+ ],
+ "A927": [
+  {
+   "name": "InvalRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43303
+   ]
+  }
+ ],
+ "A928": [
+  {
+   "name": "InvalRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43304
+   ]
+  }
+ ],
+ "A929": [
+  {
+   "name": "ValidRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43305
+   ]
+  }
+ ],
+ "A92A": [
+  {
+   "name": "ValidRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43306
+   ]
+  }
+ ],
+ "A92B": [
+  {
+   "name": "GrowWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "Point",
+     "startp"
+    ],
+    [
+     "const Rect *",
+     "rp"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43307
+   ]
+  }
+ ],
+ "A92C": [
+  {
+   "name": "FindWindow",
+   "params": [
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "WindowPtr *",
+     "wpp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43308
+   ]
+  }
+ ],
+ "A92D": [
+  {
+   "name": "CloseWindow",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43309
+   ]
+  }
+ ],
+ "A92E": [
+  {
+   "name": "SetWindowPic",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "PicHandle",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43310
+   ]
+  }
+ ],
+ "A92F": [
+  {
+   "name": "GetWindowPic",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "PicHandle",
+   "words": [
+    43311
+   ]
+  }
+ ],
+ "A930": [
+  {
+   "name": "InitMenus",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43312
+   ]
+  }
+ ],
+ "A931": [
+  {
+   "name": "NewMenu",
+   "params": [
+    [
+     "INTEGER",
+     "mid"
+    ],
+    [
+     "ConstStringPtr",
+     "str"
+    ]
+   ],
+   "regs": null,
+   "ret": "MenuHandle",
+   "words": [
+    43313
+   ]
+  }
+ ],
+ "A932": [
+  {
+   "name": "DisposeMenu",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43314
+   ]
+  }
+ ],
+ "A933": [
+  {
+   "name": "AppendMenu",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "ConstStringPtr",
+     "str"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43315
+   ]
+  }
+ ],
+ "A934": [
+  {
+   "name": "ClearMenuBar",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43316
+   ]
+  }
+ ],
+ "A935": [
+  {
+   "name": "InsertMenu",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "before"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43317
+   ]
+  }
+ ],
+ "A936": [
+  {
+   "name": "DeleteMenu",
+   "params": [
+    [
+     "INTEGER",
+     "mid"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43318
+   ]
+  }
+ ],
+ "A937": [
+  {
+   "name": "DrawMenuBar",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43319
+   ]
+  }
+ ],
+ "A938": [
+  {
+   "name": "HiliteMenu",
+   "params": [
+    [
+     "INTEGER",
+     "mid"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43320
+   ]
+  }
+ ],
+ "A939": [
+  {
+   "name": "EnableItem",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43321
+   ]
+  }
+ ],
+ "A93A": [
+  {
+   "name": "DisableItem",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43322
+   ]
+  }
+ ],
+ "A93B": [
+  {
+   "name": "GetMenuBar",
+   "params": [],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43323
+   ]
+  }
+ ],
+ "A93C": [
+  {
+   "name": "SetMenuBar",
+   "params": [
+    [
+     "Handle",
+     "ml"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43324
+   ]
+  }
+ ],
+ "A93D": [
+  {
+   "name": "MenuSelect",
+   "params": [
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43325
+   ]
+  }
+ ],
+ "A93E": [
+  {
+   "name": "MenuKey",
+   "params": [
+    [
+     "CharParameter",
+     "thec"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43326
+   ]
+  }
+ ],
+ "A93F": [
+  {
+   "name": "GetItemIcon",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "INTEGER *",
+     "iconp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43327
+   ]
+  }
+ ],
+ "A940": [
+  {
+   "name": "SetItemIcon",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "Byte",
+     "icon"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43328
+   ]
+  }
+ ],
+ "A941": [
+  {
+   "name": "GetItemStyle",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "INTEGER *",
+     "stylep"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43329
+   ]
+  }
+ ],
+ "A942": [
+  {
+   "name": "SetItemStyle",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "INTEGER",
+     "style"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43330
+   ]
+  }
+ ],
+ "A943": [
+  {
+   "name": "GetItemMark",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "INTEGER *",
+     "markp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43331
+   ]
+  }
+ ],
+ "A944": [
+  {
+   "name": "SetItemMark",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "CharParameter",
+     "mark"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43332
+   ]
+  }
+ ],
+ "A945": [
+  {
+   "name": "CheckItem",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "Boolean",
+     "cflag"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43333
+   ]
+  }
+ ],
+ "A946": [
+  {
+   "name": "GetMenuItemText",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "StringPtr",
+     "str"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43334
+   ]
+  }
+ ],
+ "A947": [
+  {
+   "name": "SetMenuItemText",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ],
+    [
+     "ConstStringPtr",
+     "str"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43335
+   ]
+  }
+ ],
+ "A948": [
+  {
+   "name": "CalcMenuSize",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43336
+   ]
+  }
+ ],
+ "A949": [
+  {
+   "name": "GetMenuHandle",
+   "params": [
+    [
+     "INTEGER",
+     "mid"
+    ]
+   ],
+   "regs": null,
+   "ret": "MenuHandle",
+   "words": [
+    43337
+   ]
+  }
+ ],
+ "A94A": [
+  {
+   "name": "SetMenuFlash",
+   "params": [
+    [
+     "INTEGER",
+     "i"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43338
+   ]
+  }
+ ],
+ "A94B": [
+  {
+   "name": "PlotIcon",
+   "params": [
+    [
+     "const Rect *",
+     "rect"
+    ],
+    [
+     "Handle",
+     "icon"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43339
+   ]
+  }
+ ],
+ "A94C": [
+  {
+   "name": "FlashMenuBar",
+   "params": [
+    [
+     "INTEGER",
+     "mid"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43340
+   ]
+  }
+ ],
+ "A94D": [
+  {
+   "name": "AppendResMenu",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "ResType",
+     "restype"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43341
+   ]
+  }
+ ],
+ "A94E": [
+  {
+   "name": "PinRect",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43342
+   ]
+  }
+ ],
+ "A94F": [
+  {
+   "name": "DeltaPoint",
+   "params": [
+    [
+     "Point",
+     "a"
+    ],
+    [
+     "Point",
+     "b"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43343
+   ]
+  }
+ ],
+ "A950": [
+  {
+   "name": "CountMItems",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43344
+   ]
+  }
+ ],
+ "A951": [
+  {
+   "name": "InsertResMenu",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "ResType",
+     "restype"
+    ],
+    [
+     "INTEGER",
+     "after"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43345
+   ]
+  }
+ ],
+ "A952": [
+  {
+   "name": "DeleteMenuItem",
+   "params": [
+    [
+     "MenuHandle",
+     "mh"
+    ],
+    [
+     "INTEGER",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43346
+   ]
+  }
+ ],
+ "A953": [
+  {
+   "name": "UpdateControls",
+   "params": [
+    [
+     "WindowPtr",
+     "wp"
+    ],
+    [
+     "RgnHandle",
+     "rh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43347
+   ]
+  }
+ ],
+ "A954": [
+  {
+   "name": "NewControl",
+   "params": [
+    [
+     "WindowPtr",
+     "wst"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "ConstStringPtr",
+     "title"
+    ],
+    [
+     "Boolean",
+     "vis"
+    ],
+    [
+     "INTEGER",
+     "value"
+    ],
+    [
+     "INTEGER",
+     "min"
+    ],
+    [
+     "INTEGER",
+     "max"
+    ],
+    [
+     "INTEGER",
+     "procid"
+    ],
+    [
+     "LONGINT",
+     "rc"
+    ]
+   ],
+   "regs": null,
+   "ret": "ControlHandle",
+   "words": [
+    43348
+   ]
+  }
+ ],
+ "A955": [
+  {
+   "name": "DisposeControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43349
+   ]
+  }
+ ],
+ "A956": [
+  {
+   "name": "KillControls",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43350
+   ]
+  }
+ ],
+ "A957": [
+  {
+   "name": "ShowControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43351
+   ]
+  }
+ ],
+ "A958": [
+  {
+   "name": "HideControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43352
+   ]
+  }
+ ],
+ "A959": [
+  {
+   "name": "MoveControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43353
+   ]
+  }
+ ],
+ "A95A": [
+  {
+   "name": "GetControlReference",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43354
+   ]
+  }
+ ],
+ "A95B": [
+  {
+   "name": "SetControlReference",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "LONGINT",
+     "data"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43355
+   ]
+  }
+ ],
+ "A95C": [
+  {
+   "name": "SizeControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "width"
+    ],
+    [
+     "INTEGER",
+     "height"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43356
+   ]
+  }
+ ],
+ "A95D": [
+  {
+   "name": "HiliteControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "state"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43357
+   ]
+  }
+ ],
+ "A95E": [
+  {
+   "name": "GetControlTitle",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "StringPtr",
+     "t"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43358
+   ]
+  }
+ ],
+ "A95F": [
+  {
+   "name": "SetControlTitle",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "ConstStringPtr",
+     "t"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43359
+   ]
+  }
+ ],
+ "A960": [
+  {
+   "name": "GetControlValue",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43360
+   ]
+  }
+ ],
+ "A961": [
+  {
+   "name": "GetControlMinimum",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43361
+   ]
+  }
+ ],
+ "A962": [
+  {
+   "name": "GetControlMaximum",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43362
+   ]
+  }
+ ],
+ "A963": [
+  {
+   "name": "SetControlValue",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43363
+   ]
+  }
+ ],
+ "A964": [
+  {
+   "name": "SetControlMinimum",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43364
+   ]
+  }
+ ],
+ "A965": [
+  {
+   "name": "SetControlMaximum",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43365
+   ]
+  }
+ ],
+ "A966": [
+  {
+   "name": "TestControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "Point",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43366
+   ]
+  }
+ ],
+ "A967": [
+  {
+   "name": "DragControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "const Rect *",
+     "limit"
+    ],
+    [
+     "const Rect *",
+     "slop"
+    ],
+    [
+     "INTEGER",
+     "axis"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43367
+   ]
+  }
+ ],
+ "A968": [
+  {
+   "name": "TrackControl",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "ControlActionUPP",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43368
+   ]
+  }
+ ],
+ "A969": [
+  {
+   "name": "DrawControls",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43369
+   ]
+  }
+ ],
+ "A96A": [
+  {
+   "name": "GetControlAction",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "ControlActionUPP",
+   "words": [
+    43370
+   ]
+  }
+ ],
+ "A96B": [
+  {
+   "name": "SetControlAction",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "ControlActionUPP",
+     "a"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43371
+   ]
+  }
+ ],
+ "A96C": [
+  {
+   "name": "FindControl",
+   "params": [
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "ControlHandle *",
+     "cp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43372
+   ]
+  }
+ ],
+ "A96D": [
+  {
+   "name": "Draw1Control",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43373
+   ]
+  }
+ ],
+ "A96E": [
+  {
+   "name": "Dequeue",
+   "params": [
+    [
+     "QElemPtr",
+     "e"
+    ],
+    [
+     "QHdrPtr",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43374
+   ]
+  }
+ ],
+ "A96F": [
+  {
+   "name": "Enqueue",
+   "params": [
+    [
+     "QElemPtr",
+     "e"
+    ],
+    [
+     "QHdrPtr",
+     "h"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    43375
+   ]
+  }
+ ],
+ "A970": [
+  {
+   "name": "GetNextEvent",
+   "params": [
+    [
+     "INTEGER",
+     "em"
+    ],
+    [
+     "EventRecord *",
+     "evt"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43376
+   ]
+  }
+ ],
+ "A971": [
+  {
+   "name": "EventAvail",
+   "params": [
+    [
+     "INTEGER",
+     "em"
+    ],
+    [
+     "EventRecord *",
+     "evt"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43377
+   ]
+  }
+ ],
+ "A972": [
+  {
+   "name": "GetMouse",
+   "params": [
+    [
+     "Point *",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43378
+   ]
+  }
+ ],
+ "A973": [
+  {
+   "name": "StillDown",
+   "params": [],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43379
+   ]
+  }
+ ],
+ "A974": [
+  {
+   "name": "Button",
+   "params": [],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43380
+   ]
+  }
+ ],
+ "A975": [
+  {
+   "name": "TickCount",
+   "params": [],
+   "regs": null,
+   "ret": "ULONGINT",
+   "words": [
+    43381
+   ]
+  }
+ ],
+ "A976": [
+  {
+   "name": "GetKeys",
+   "params": [
+    [
+     "uint8_t *",
+     "keys"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43382
+   ]
+  }
+ ],
+ "A977": [
+  {
+   "name": "WaitMouseUp",
+   "params": [],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43383
+   ]
+  }
+ ],
+ "A978": [
+  {
+   "name": "UpdateDialog",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "RgnHandle",
+     "rgn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43384
+   ]
+  }
+ ],
+ "A979": [
+  {
+   "name": "CouldDialog",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43385
+   ]
+  }
+ ],
+ "A97A": [
+  {
+   "name": "FreeDialog",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43386
+   ]
+  }
+ ],
+ "A97B": [
+  {
+   "name": "InitDialogs",
+   "params": [
+    [
+     "ProcPtr",
+     "rp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43387
+   ]
+  }
+ ],
+ "A97C": [
+  {
+   "name": "GetNewDialog",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "void *",
+     "dst"
+    ],
+    [
+     "WindowPtr",
+     "behind"
+    ]
+   ],
+   "regs": null,
+   "ret": "DialogPtr",
+   "words": [
+    43388
+   ]
+  }
+ ],
+ "A97D": [
+  {
+   "name": "NewDialog",
+   "params": [
+    [
+     "void *",
+     "dst"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "ConstStringPtr",
+     "tit"
+    ],
+    [
+     "Boolean",
+     "vis"
+    ],
+    [
+     "INTEGER",
+     "procid"
+    ],
+    [
+     "WindowPtr",
+     "behind"
+    ],
+    [
+     "Boolean",
+     "gaflag"
+    ],
+    [
+     "LONGINT",
+     "rc"
+    ],
+    [
+     "Handle",
+     "items"
+    ]
+   ],
+   "regs": null,
+   "ret": "DialogPtr",
+   "words": [
+    43389
+   ]
+  }
+ ],
+ "A97E": [
+  {
+   "name": "SelectDialogItemText",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "itemno"
+    ],
+    [
+     "INTEGER",
+     "start"
+    ],
+    [
+     "INTEGER",
+     "stop"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43390
+   ]
+  }
+ ],
+ "A97F": [
+  {
+   "name": "IsDialogEvent",
+   "params": [
+    [
+     "EventRecord *",
+     "evt"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43391
+   ]
+  }
+ ],
+ "A980": [
+  {
+   "name": "DialogSelect",
+   "params": [
+    [
+     "EventRecord *",
+     "evt"
+    ],
+    [
+     "DialogPtr *",
+     "dpp"
+    ],
+    [
+     "INTEGER *",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43392
+   ]
+  }
+ ],
+ "A981": [
+  {
+   "name": "DrawDialog",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43393
+   ]
+  }
+ ],
+ "A982": [
+  {
+   "name": "CloseDialog",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43394
+   ]
+  }
+ ],
+ "A983": [
+  {
+   "name": "DisposeDialog",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43395
+   ]
+  }
+ ],
+ "A984": [
+  {
+   "name": "FindDialogItem",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "Point",
+     "pt"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43396
+   ]
+  }
+ ],
+ "A985": [
+  {
+   "name": "Alert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ModalFilterUPP",
+     "fp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43397
+   ]
+  }
+ ],
+ "A986": [
+  {
+   "name": "StopAlert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ModalFilterUPP",
+     "fp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43398
+   ]
+  }
+ ],
+ "A987": [
+  {
+   "name": "NoteAlert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ModalFilterUPP",
+     "fp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43399
+   ]
+  }
+ ],
+ "A988": [
+  {
+   "name": "CautionAlert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ModalFilterUPP",
+     "fp"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43400
+   ]
+  }
+ ],
+ "A989": [
+  {
+   "name": "CouldAlert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43401
+   ]
+  }
+ ],
+ "A98A": [
+  {
+   "name": "FreeAlert",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43402
+   ]
+  }
+ ],
+ "A98B": [
+  {
+   "name": "ParamText",
+   "params": [
+    [
+     "ConstStringPtr",
+     "p0"
+    ],
+    [
+     "ConstStringPtr",
+     "p1"
+    ],
+    [
+     "ConstStringPtr",
+     "p2"
+    ],
+    [
+     "ConstStringPtr",
+     "p3"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43403
+   ]
+  }
+ ],
+ "A98C": [
+  {
+   "name": "ErrorSound",
+   "params": [
+    [
+     "SoundUPP",
+     "sp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43404
+   ]
+  }
+ ],
+ "A98D": [
+  {
+   "name": "GetDialogItem",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "itemno"
+    ],
+    [
+     "INTEGER *",
+     "itype"
+    ],
+    [
+     "Handle *",
+     "item"
+    ],
+    [
+     "Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43405
+   ]
+  }
+ ],
+ "A98E": [
+  {
+   "name": "SetDialogItem",
+   "params": [
+    [
+     "DialogPtr",
+     "dp"
+    ],
+    [
+     "INTEGER",
+     "itemno"
+    ],
+    [
+     "INTEGER",
+     "itype"
+    ],
+    [
+     "Handle",
+     "item"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43406
+   ]
+  }
+ ],
+ "A98F": [
+  {
+   "name": "SetDialogItemText",
+   "params": [
+    [
+     "Handle",
+     "item"
+    ],
+    [
+     "ConstStringPtr",
+     "text"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43407
+   ]
+  }
+ ],
+ "A990": [
+  {
+   "name": "GetDialogItemText",
+   "params": [
+    [
+     "Handle",
+     "item"
+    ],
+    [
+     "StringPtr",
+     "text"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43408
+   ]
+  }
+ ],
+ "A991": [
+  {
+   "name": "ModalDialog",
+   "params": [
+    [
+     "ModalFilterUPP",
+     "fp"
+    ],
+    [
+     "INTEGER *",
+     "item"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43409
+   ]
+  }
+ ],
+ "A992": [
+  {
+   "name": "DetachResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43410
+   ]
+  }
+ ],
+ "A993": [
+  {
+   "name": "SetResPurge",
+   "params": [
+    [
+     "Boolean",
+     "install"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43411
+   ]
+  }
+ ],
+ "A994": [
+  {
+   "name": "CurResFile",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43412
+   ]
+  }
+ ],
+ "A995": [
+  {
+   "name": "InitResources",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43413
+   ]
+  }
+ ],
+ "A996": [
+  {
+   "name": "RsrcZoneInit",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43414
+   ]
+  }
+ ],
+ "A997": [
+  {
+   "name": "OpenResFile",
+   "params": [
+    [
+     "ConstStringPtr",
+     "fn"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43415
+   ]
+  }
+ ],
+ "A998": [
+  {
+   "name": "UseResFile",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43416
+   ]
+  }
+ ],
+ "A999": [
+  {
+   "name": "UpdateResFile",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43417
+   ]
+  }
+ ],
+ "A99A": [
+  {
+   "name": "CloseResFile",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43418
+   ]
+  }
+ ],
+ "A99B": [
+  {
+   "name": "SetResLoad",
+   "params": [
+    [
+     "Boolean",
+     "load"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43419
+   ]
+  }
+ ],
+ "A99C": [
+  {
+   "name": "CountResources",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43420
+   ]
+  }
+ ],
+ "A99D": [
+  {
+   "name": "GetIndResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "indx"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43421
+   ]
+  }
+ ],
+ "A99E": [
+  {
+   "name": "CountTypes",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43422
+   ]
+  }
+ ],
+ "A99F": [
+  {
+   "name": "GetIndType",
+   "params": [
+    [
+     "ResType *",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "indx"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43423
+   ]
+  }
+ ],
+ "A9A0": [
+  {
+   "name": "GetResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43424
+   ]
+  }
+ ],
+ "A9A1": [
+  {
+   "name": "GetNamedResource",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "ConstStringPtr",
+     "nam"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43425
+   ]
+  }
+ ],
+ "A9A2": [
+  {
+   "name": "LoadResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43426
+   ]
+  }
+ ],
+ "A9A3": [
+  {
+   "name": "ReleaseResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43427
+   ]
+  }
+ ],
+ "A9A4": [
+  {
+   "name": "HomeResFile",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43428
+   ]
+  }
+ ],
+ "A9A5": [
+  {
+   "name": "GetResourceSizeOnDisk",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43429
+   ]
+  }
+ ],
+ "A9A6": [
+  {
+   "name": "GetResAttrs",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43430
+   ]
+  }
+ ],
+ "A9A7": [
+  {
+   "name": "SetResAttrs",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ],
+    [
+     "INTEGER",
+     "attrs"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43431
+   ]
+  }
+ ],
+ "A9A8": [
+  {
+   "name": "GetResInfo",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ],
+    [
+     "INTEGER *",
+     "id1"
+    ],
+    [
+     "ResType *",
+     "typ"
+    ],
+    [
+     "StringPtr",
+     "name"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43432
+   ]
+  }
+ ],
+ "A9A9": [
+  {
+   "name": "SetResInfo",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ConstStringPtr",
+     "name"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43433
+   ]
+  }
+ ],
+ "A9AA": [
+  {
+   "name": "ChangedResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43434
+   ]
+  }
+ ],
+ "A9AB": [
+  {
+   "name": "AddResource",
+   "params": [
+    [
+     "Handle",
+     "data"
+    ],
+    [
+     "ResType",
+     "typ"
+    ],
+    [
+     "INTEGER",
+     "id"
+    ],
+    [
+     "ConstStringPtr",
+     "name"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43435
+   ]
+  }
+ ],
+ "A9AD": [
+  {
+   "name": "RemoveResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43437
+   ]
+  }
+ ],
+ "A9AF": [
+  {
+   "name": "ResError",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43439
+   ]
+  }
+ ],
+ "A9B0": [
+  {
+   "name": "WriteResource",
+   "params": [
+    [
+     "Handle",
+     "res"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43440
+   ]
+  }
+ ],
+ "A9B1": [
+  {
+   "name": "CreateResFile",
+   "params": [
+    [
+     "ConstStringPtr",
+     "fn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43441
+   ]
+  }
+ ],
+ "A9B2": [
+  {
+   "name": "SystemEvent",
+   "params": [
+    [
+     "EventRecord *",
+     "evp"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43442
+   ]
+  }
+ ],
+ "A9B3": [
+  {
+   "name": "SystemClick",
+   "params": [
+    [
+     "EventRecord *",
+     "evp"
+    ],
+    [
+     "WindowPtr",
+     "wp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43443
+   ]
+  }
+ ],
+ "A9B4": [
+  {
+   "name": "SystemTask",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43444
+   ]
+  }
+ ],
+ "A9B5": [
+  {
+   "name": "SystemMenu",
+   "params": [
+    [
+     "LONGINT",
+     "menu"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43445
+   ]
+  }
+ ],
+ "A9B6": [
+  {
+   "name": "OpenDeskAcc",
+   "params": [
+    [
+     "ConstStringPtr",
+     "acc"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43446
+   ]
+  }
+ ],
+ "A9B7": [
+  {
+   "name": "CloseDeskAcc",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43447
+   ]
+  }
+ ],
+ "A9B8": [
+  {
+   "name": "GetPattern",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "PatHandle",
+   "words": [
+    43448
+   ]
+  }
+ ],
+ "A9B9": [
+  {
+   "name": "GetCursor",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "CursHandle",
+   "words": [
+    43449
+   ]
+  }
+ ],
+ "A9BA": [
+  {
+   "name": "GetString",
+   "params": [
+    [
+     "INTEGER",
+     "i"
+    ]
+   ],
+   "regs": null,
+   "ret": "StringHandle",
+   "words": [
+    43450
+   ]
+  }
+ ],
+ "A9BB": [
+  {
+   "name": "GetIcon",
+   "params": [
+    [
+     "int16_t",
+     "icon_id"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43451
+   ]
+  }
+ ],
+ "A9BC": [
+  {
+   "name": "GetPicture",
+   "params": [
+    [
+     "INTEGER",
+     "id"
+    ]
+   ],
+   "regs": null,
+   "ret": "PicHandle",
+   "words": [
+    43452
+   ]
+  }
+ ],
+ "A9BD": [
+  {
+   "name": "GetNewWindow",
+   "params": [
+    [
+     "INTEGER",
+     "wid"
+    ],
+    [
+     "void *",
+     "wst"
+    ],
+    [
+     "WindowPtr",
+     "behind"
+    ]
+   ],
+   "regs": null,
+   "ret": "WindowPtr",
+   "words": [
+    43453
+   ]
+  }
+ ],
+ "A9BE": [
+  {
+   "name": "GetNewControl",
+   "params": [
+    [
+     "INTEGER",
+     "cid"
+    ],
+    [
+     "WindowPtr",
+     "wst"
+    ]
+   ],
+   "regs": null,
+   "ret": "ControlHandle",
+   "words": [
+    43454
+   ]
+  }
+ ],
+ "A9BF": [
+  {
+   "name": "GetMenu",
+   "params": [
+    [
+     "INTEGER",
+     "rid"
+    ]
+   ],
+   "regs": null,
+   "ret": "MenuHandle",
+   "words": [
+    43455
+   ]
+  }
+ ],
+ "A9C0": [
+  {
+   "name": "GetNewMBar",
+   "params": [
+    [
+     "INTEGER",
+     "mbarid"
+    ]
+   ],
+   "regs": null,
+   "ret": "Handle",
+   "words": [
+    43456
+   ]
+  }
+ ],
+ "A9C1": [
+  {
+   "name": "UniqueID",
+   "params": [
+    [
+     "ResType",
+     "typ"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43457
+   ]
+  }
+ ],
+ "A9C2": [
+  {
+   "name": "SystemEdit",
+   "params": [
+    [
+     "INTEGER",
+     "editcmd"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43458
+   ]
+  }
+ ],
+ "A9C3": [
+  {
+   "name": "KeyTranslate",
+   "params": [
+    [
+     "Ptr",
+     "mapp"
+    ],
+    [
+     "uint16_t",
+     "code"
+    ],
+    [
+     "uint32_t *",
+     "state"
+    ]
+   ],
+   "regs": null,
+   "ret": "uint32_t",
+   "words": [
+    43459
+   ]
+  }
+ ],
+ "A9C4": [
+  {
+   "name": "OpenRFPerm",
+   "params": [
+    [
+     "ConstStringPtr",
+     "fn"
+    ],
+    [
+     "INTEGER",
+     "vref"
+    ],
+    [
+     "Byte",
+     "perm"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43460
+   ]
+  }
+ ],
+ "A9C5": [
+  {
+   "name": "RsrcMapEntry",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43461
+   ]
+  }
+ ],
+ "A9C6": [
+  {
+   "name": "SecondsToDate",
+   "params": [
+    [
+     "ULONGINT",
+     "mactime"
+    ],
+    [
+     "DateTimeRec *",
+     "d"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "D0",
+     "A0"
+    ],
+    "ret": null
+   },
+   "ret": "void",
+   "words": [
+    43462
+   ]
+  }
+ ],
+ "A9C8": [
+  {
+   "name": "SysBeep",
+   "params": [
+    [
+     "INTEGER",
+     "i"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43464
+   ]
+  }
+ ],
+ "A9C9": [
+  {
+   "name": "SysError",
+   "params": [
+    [
+     "int16_t",
+     "errorcode"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43465
+   ]
+  }
+ ],
+ "A9CB": [
+  {
+   "name": "TEGetText",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "CharsHandle",
+   "words": [
+    43467
+   ]
+  }
+ ],
+ "A9CC": [
+  {
+   "name": "TEInit",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43468
+   ]
+  }
+ ],
+ "A9CD": [
+  {
+   "name": "TEDispose",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43469
+   ]
+  }
+ ],
+ "A9CE": [
+  {
+   "name": "TETextBox",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "LONGINT",
+     "ln"
+    ],
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "INTEGER",
+     "j"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43470
+   ]
+  }
+ ],
+ "A9CF": [
+  {
+   "name": "TESetText",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "LONGINT",
+     "ln"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43471
+   ]
+  }
+ ],
+ "A9D0": [
+  {
+   "name": "TECalText",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43472
+   ]
+  }
+ ],
+ "A9D1": [
+  {
+   "name": "TESetSelect",
+   "params": [
+    [
+     "LONGINT",
+     "start"
+    ],
+    [
+     "LONGINT",
+     "stop"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43473
+   ]
+  }
+ ],
+ "A9D2": [
+  {
+   "name": "TENew",
+   "params": [
+    [
+     "const Rect *",
+     "dst"
+    ],
+    [
+     "const Rect *",
+     "view"
+    ]
+   ],
+   "regs": null,
+   "ret": "TEHandle",
+   "words": [
+    43474
+   ]
+  }
+ ],
+ "A9D3": [
+  {
+   "name": "TEUpdate",
+   "params": [
+    [
+     "const Rect *",
+     "r"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43475
+   ]
+  }
+ ],
+ "A9D4": [
+  {
+   "name": "TEClick",
+   "params": [
+    [
+     "Point",
+     "p"
+    ],
+    [
+     "Boolean",
+     "ext"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43476
+   ]
+  }
+ ],
+ "A9D5": [
+  {
+   "name": "TECopy",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43477
+   ]
+  }
+ ],
+ "A9D6": [
+  {
+   "name": "TECut",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43478
+   ]
+  }
+ ],
+ "A9D7": [
+  {
+   "name": "TEDelete",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43479
+   ]
+  }
+ ],
+ "A9D8": [
+  {
+   "name": "TEActivate",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43480
+   ]
+  }
+ ],
+ "A9D9": [
+  {
+   "name": "TEDeactivate",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43481
+   ]
+  }
+ ],
+ "A9DA": [
+  {
+   "name": "TEIdle",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43482
+   ]
+  }
+ ],
+ "A9DB": [
+  {
+   "name": "TEPaste",
+   "params": [
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43483
+   ]
+  }
+ ],
+ "A9DC": [
+  {
+   "name": "TEKey",
+   "params": [
+    [
+     "CharParameter",
+     "thec"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43484
+   ]
+  }
+ ],
+ "A9DD": [
+  {
+   "name": "TEScroll",
+   "params": [
+    [
+     "INTEGER",
+     "dh"
+    ],
+    [
+     "INTEGER",
+     "dv"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43485
+   ]
+  }
+ ],
+ "A9DE": [
+  {
+   "name": "TEInsert",
+   "params": [
+    [
+     "Ptr",
+     "p"
+    ],
+    [
+     "LONGINT",
+     "ln"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43486
+   ]
+  }
+ ],
+ "A9DF": [
+  {
+   "name": "TESetAlignment",
+   "params": [
+    [
+     "INTEGER",
+     "j"
+    ],
+    [
+     "TEHandle",
+     "teh"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43487
+   ]
+  }
+ ],
+ "A9E0": [
+  {
+   "name": "Munger",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "LONGINT",
+     "off"
+    ],
+    [
+     "Ptr",
+     "p1"
+    ],
+    [
+     "LONGINT",
+     "len1"
+    ],
+    [
+     "Ptr",
+     "p2"
+    ],
+    [
+     "LONGINT",
+     "len2"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43488
+   ]
+  }
+ ],
+ "A9E2": [
+  {
+   "name": "PtrToXHand",
+   "params": [
+    [
+     "const void *",
+     "p"
+    ],
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "LONGINT",
+     "s"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43490
+   ]
+  }
+ ],
+ "A9E3": [
+  {
+   "name": "PtrToHand",
+   "params": [
+    [
+     "const void *",
+     "srcPtr"
+    ],
+    [
+     "LONGINT",
+     "size"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43491
+   ]
+  }
+ ],
+ "A9E4": [
+  {
+   "name": "HandAndHand",
+   "params": [
+    [
+     "Handle",
+     "h1"
+    ],
+    [
+     "Handle",
+     "h2"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43492
+   ]
+  }
+ ],
+ "A9E5": [
+  {
+   "name": "InitPack",
+   "params": [
+    [
+     "INTEGER",
+     "packid"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43493
+   ]
+  }
+ ],
+ "A9E6": [
+  {
+   "name": "InitAllPacks",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43494
+   ]
+  }
+ ],
+ "A9EF": [
+  {
+   "name": "PtrAndHand",
+   "params": [
+    [
+     "const void *",
+     "p"
+    ],
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "LONGINT",
+     "s1"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0",
+     "A1",
+     "D0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43503
+   ]
+  }
+ ],
+ "A9F1": [
+  {
+   "name": "UnloadSeg",
+   "params": [
+    [
+     "void *",
+     "addr"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43505
+   ]
+  }
+ ],
+ "A9F2": [
+  {
+   "name": "LaunchApplication",
+   "params": [
+    [
+     "LaunchParamBlockRec *",
+     "params"
+    ]
+   ],
+   "regs": {
+    "args": [
+     "A0"
+    ],
+    "ret": "D0"
+   },
+   "ret": "OSErr",
+   "words": [
+    43506
+   ]
+  }
+ ],
+ "A9F4": [
+  {
+   "name": "ExitToShell",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43508
+   ]
+  }
+ ],
+ "A9F5": [
+  {
+   "name": "GetAppParms",
+   "params": [
+    [
+     "StringPtr",
+     "namep"
+    ],
+    [
+     "INTEGER *",
+     "rnp"
+    ],
+    [
+     "Handle *",
+     "aphandp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43509
+   ]
+  }
+ ],
+ "A9F6": [
+  {
+   "name": "GetResFileAttrs",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ]
+   ],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43510
+   ]
+  }
+ ],
+ "A9F7": [
+  {
+   "name": "SetResFileAttrs",
+   "params": [
+    [
+     "INTEGER",
+     "rn"
+    ],
+    [
+     "INTEGER",
+     "attrs"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43511
+   ]
+  }
+ ],
+ "A9F9": [
+  {
+   "name": "InfoScrap",
+   "params": [],
+   "regs": null,
+   "ret": "PScrapStuff",
+   "words": [
+    43513
+   ]
+  }
+ ],
+ "A9FA": [
+  {
+   "name": "UnloadScrap",
+   "params": [],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43514
+   ]
+  }
+ ],
+ "A9FB": [
+  {
+   "name": "LoadScrap",
+   "params": [],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43515
+   ]
+  }
+ ],
+ "A9FC": [
+  {
+   "name": "ZeroScrap",
+   "params": [],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43516
+   ]
+  }
+ ],
+ "A9FD": [
+  {
+   "name": "GetScrap",
+   "params": [
+    [
+     "Handle",
+     "h"
+    ],
+    [
+     "ResType",
+     "rest"
+    ],
+    [
+     "LONGINT *",
+     "off"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43517
+   ]
+  }
+ ],
+ "A9FE": [
+  {
+   "name": "PutScrap",
+   "params": [
+    [
+     "LONGINT",
+     "len"
+    ],
+    [
+     "ResType",
+     "rest"
+    ],
+    [
+     "Ptr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43518
+   ]
+  }
+ ],
+ "A9FF": [
+  {
+   "name": "Debugger",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43519
+   ]
+  }
+ ],
+ "AA00": [
+  {
+   "name": "OpenCPort",
+   "params": [
+    [
+     "CGrafPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43520
+   ]
+  }
+ ],
+ "AA01": [
+  {
+   "name": "InitCPort",
+   "params": [
+    [
+     "CGrafPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43521
+   ]
+  }
+ ],
+ "AA02": [
+  {
+   "name": "CloseCPort",
+   "params": [
+    [
+     "CGrafPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43522
+   ]
+  }
+ ],
+ "AA03": [
+  {
+   "name": "NewPixMap",
+   "params": [],
+   "regs": null,
+   "ret": "PixMapHandle",
+   "words": [
+    43523
+   ]
+  }
+ ],
+ "AA04": [
+  {
+   "name": "DisposePixMap",
+   "params": [
+    [
+     "PixMapHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43524
+   ]
+  }
+ ],
+ "AA05": [
+  {
+   "name": "CopyPixMap",
+   "params": [
+    [
+     "PixMapHandle",
+     "arg"
+    ],
+    [
+     "PixMapHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43525
+   ]
+  }
+ ],
+ "AA06": [
+  {
+   "name": "SetPortPix",
+   "params": [
+    [
+     "PixMapHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43526
+   ]
+  }
+ ],
+ "AA07": [
+  {
+   "name": "NewPixPat",
+   "params": [],
+   "regs": null,
+   "ret": "PixPatHandle",
+   "words": [
+    43527
+   ]
+  }
+ ],
+ "AA08": [
+  {
+   "name": "DisposePixPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43528
+   ]
+  }
+ ],
+ "AA09": [
+  {
+   "name": "CopyPixPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "arg"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43529
+   ]
+  }
+ ],
+ "AA0A": [
+  {
+   "name": "PenPixPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43530
+   ]
+  }
+ ],
+ "AA0B": [
+  {
+   "name": "BackPixPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43531
+   ]
+  }
+ ],
+ "AA0C": [
+  {
+   "name": "GetPixPat",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "PixPatHandle",
+   "words": [
+    43532
+   ]
+  }
+ ],
+ "AA0D": [
+  {
+   "name": "MakeRGBPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "ph"
+    ],
+    [
+     "RGBColor *",
+     "colorp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43533
+   ]
+  }
+ ],
+ "AA0E": [
+  {
+   "name": "FillCRect",
+   "params": [
+    [
+     "const Rect*",
+     "arg0"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43534
+   ]
+  }
+ ],
+ "AA0F": [
+  {
+   "name": "FillCOval",
+   "params": [
+    [
+     "const Rect*",
+     "arg0"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43535
+   ]
+  }
+ ],
+ "AA10": [
+  {
+   "name": "FillCRoundRect",
+   "params": [
+    [
+     "const Rect*",
+     "arg0"
+    ],
+    [
+     "int16_t",
+     "arg"
+    ],
+    [
+     "int16_t",
+     "arg"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43536
+   ]
+  }
+ ],
+ "AA11": [
+  {
+   "name": "FillCArc",
+   "params": [
+    [
+     "const Rect*",
+     "arg0"
+    ],
+    [
+     "int16_t",
+     "arg"
+    ],
+    [
+     "int16_t",
+     "arg"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43537
+   ]
+  }
+ ],
+ "AA12": [
+  {
+   "name": "FillCRgn",
+   "params": [
+    [
+     "RgnHandle",
+     "arg"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43538
+   ]
+  }
+ ],
+ "AA13": [
+  {
+   "name": "FillCPoly",
+   "params": [
+    [
+     "PolyHandle",
+     "arg"
+    ],
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43539
+   ]
+  }
+ ],
+ "AA14": [
+  {
+   "name": "RGBForeColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43540
+   ]
+  }
+ ],
+ "AA15": [
+  {
+   "name": "RGBBackColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43541
+   ]
+  }
+ ],
+ "AA16": [
+  {
+   "name": "SetCPixel",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ],
+    [
+     "RGBColor *",
+     "colorp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43542
+   ]
+  }
+ ],
+ "AA17": [
+  {
+   "name": "GetCPixel",
+   "params": [
+    [
+     "INTEGER",
+     "h"
+    ],
+    [
+     "INTEGER",
+     "v"
+    ],
+    [
+     "RGBColor *",
+     "colorp"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43543
+   ]
+  }
+ ],
+ "AA18": [
+  {
+   "name": "GetCTable",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "CTabHandle",
+   "words": [
+    43544
+   ]
+  }
+ ],
+ "AA19": [
+  {
+   "name": "GetForeColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43545
+   ]
+  }
+ ],
+ "AA1A": [
+  {
+   "name": "GetBackColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43546
+   ]
+  }
+ ],
+ "AA1B": [
+  {
+   "name": "GetCCursor",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "CCrsrHandle",
+   "words": [
+    43547
+   ]
+  }
+ ],
+ "AA1C": [
+  {
+   "name": "SetCCursor",
+   "params": [
+    [
+     "CCrsrHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43548
+   ]
+  }
+ ],
+ "AA1D": [
+  {
+   "name": "AllocCursor",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43549
+   ]
+  }
+ ],
+ "AA1E": [
+  {
+   "name": "GetCIcon",
+   "params": [
+    [
+     "int16_t",
+     "icon_id"
+    ]
+   ],
+   "regs": null,
+   "ret": "CIconHandle",
+   "words": [
+    43550
+   ]
+  }
+ ],
+ "AA1F": [
+  {
+   "name": "PlotCIcon",
+   "params": [
+    [
+     "const Rect *",
+     "rect"
+    ],
+    [
+     "CIconHandle",
+     "icon"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43551
+   ]
+  }
+ ],
+ "AA20": [
+  {
+   "name": "OpenCPicture",
+   "params": [
+    [
+     "OpenCPicParams *",
+     "newheaderp"
+    ]
+   ],
+   "regs": null,
+   "ret": "PicHandle",
+   "words": [
+    43552
+   ]
+  }
+ ],
+ "AA21": [
+  {
+   "name": "OpColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43553
+   ]
+  }
+ ],
+ "AA22": [
+  {
+   "name": "HiliteColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43554
+   ]
+  }
+ ],
+ "AA23": [
+  {
+   "name": "CharExtra",
+   "params": [
+    [
+     "Fixed",
+     "Extra"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43555
+   ]
+  }
+ ],
+ "AA24": [
+  {
+   "name": "DisposeCTable",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43556
+   ]
+  }
+ ],
+ "AA25": [
+  {
+   "name": "DisposeCIcon",
+   "params": [
+    [
+     "CIconHandle",
+     "icon"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43557
+   ]
+  }
+ ],
+ "AA26": [
+  {
+   "name": "DisposeCCursor",
+   "params": [
+    [
+     "CCrsrHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43558
+   ]
+  }
+ ],
+ "AA27": [
+  {
+   "name": "GetMaxDevice",
+   "params": [
+    [
+     "const Rect*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43559
+   ]
+  }
+ ],
+ "AA28": [
+  {
+   "name": "GetCTSeed",
+   "params": [],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43560
+   ]
+  }
+ ],
+ "AA29": [
+  {
+   "name": "GetDeviceList",
+   "params": [],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43561
+   ]
+  }
+ ],
+ "AA2A": [
+  {
+   "name": "GetMainDevice",
+   "params": [],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43562
+   ]
+  }
+ ],
+ "AA2B": [
+  {
+   "name": "GetNextDevice",
+   "params": [
+    [
+     "GDHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43563
+   ]
+  }
+ ],
+ "AA2C": [
+  {
+   "name": "TestDeviceAttribute",
+   "params": [
+    [
+     "GDHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43564
+   ]
+  }
+ ],
+ "AA2D": [
+  {
+   "name": "SetDeviceAttribute",
+   "params": [
+    [
+     "GDHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43565
+   ]
+  }
+ ],
+ "AA2E": [
+  {
+   "name": "InitGDevice",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "LONGINT",
+     "arg"
+    ],
+    [
+     "GDHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43566
+   ]
+  }
+ ],
+ "AA2F": [
+  {
+   "name": "NewGDevice",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "LONGINT",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43567
+   ]
+  }
+ ],
+ "AA30": [
+  {
+   "name": "DisposeGDevice",
+   "params": [
+    [
+     "GDHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43568
+   ]
+  }
+ ],
+ "AA31": [
+  {
+   "name": "SetGDevice",
+   "params": [
+    [
+     "GDHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43569
+   ]
+  }
+ ],
+ "AA32": [
+  {
+   "name": "GetGDevice",
+   "params": [],
+   "regs": null,
+   "ret": "GDHandle",
+   "words": [
+    43570
+   ]
+  }
+ ],
+ "AA33": [
+  {
+   "name": "Color2Index",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43571
+   ]
+  }
+ ],
+ "AA34": [
+  {
+   "name": "Index2Color",
+   "params": [
+    [
+     "LONGINT",
+     "arg"
+    ],
+    [
+     "RGBColor*",
+     "arg1"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43572
+   ]
+  }
+ ],
+ "AA35": [
+  {
+   "name": "InvertColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43573
+   ]
+  }
+ ],
+ "AA36": [
+  {
+   "name": "RealColor",
+   "params": [
+    [
+     "RGBColor*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43574
+   ]
+  }
+ ],
+ "AA37": [
+  {
+   "name": "GetSubTable",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43575
+   ]
+  }
+ ],
+ "AA39": [
+  {
+   "name": "MakeITable",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "ITabHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43577
+   ]
+  }
+ ],
+ "AA3A": [
+  {
+   "name": "AddSearch",
+   "params": [
+    [
+     "ProcPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43578
+   ]
+  }
+ ],
+ "AA3B": [
+  {
+   "name": "AddComp",
+   "params": [
+    [
+     "ProcPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43579
+   ]
+  }
+ ],
+ "AA3C": [
+  {
+   "name": "SetClientID",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43580
+   ]
+  }
+ ],
+ "AA3D": [
+  {
+   "name": "ProtectEntry",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43581
+   ]
+  }
+ ],
+ "AA3E": [
+  {
+   "name": "ReserveEntry",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43582
+   ]
+  }
+ ],
+ "AA3F": [
+  {
+   "name": "SetEntries",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "ColorSpec *",
+     "cSpecArray"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43583
+   ]
+  }
+ ],
+ "AA40": [
+  {
+   "name": "QDError",
+   "params": [],
+   "regs": null,
+   "ret": "INTEGER",
+   "words": [
+    43584
+   ]
+  }
+ ],
+ "AA41": [
+  {
+   "name": "SetWinColor",
+   "params": [
+    [
+     "WindowPtr",
+     "w"
+    ],
+    [
+     "CTabHandle",
+     "new_w_ctab"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43585
+   ]
+  }
+ ],
+ "AA42": [
+  {
+   "name": "GetAuxWin",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "AuxWinHandle*",
+     "arg1"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43586
+   ]
+  }
+ ],
+ "AA43": [
+  {
+   "name": "SetControlColor",
+   "params": [
+    [
+     "ControlHandle",
+     "ctl"
+    ],
+    [
+     "CCTabHandle",
+     "ctab"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43587
+   ]
+  }
+ ],
+ "AA44": [
+  {
+   "name": "GetAuxiliaryControlRecord",
+   "params": [
+    [
+     "ControlHandle",
+     "c"
+    ],
+    [
+     "AuxCtlHandle *",
+     "acHndl"
+    ]
+   ],
+   "regs": null,
+   "ret": "Boolean",
+   "words": [
+    43588
+   ]
+  }
+ ],
+ "AA45": [
+  {
+   "name": "NewCWindow",
+   "params": [
+    [
+     "void *",
+     "storage"
+    ],
+    [
+     "const Rect*",
+     "arg1"
+    ],
+    [
+     "ConstStringPtr",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ],
+    [
+     "LONGINT",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "WindowPtr",
+   "words": [
+    43589
+   ]
+  }
+ ],
+ "AA46": [
+  {
+   "name": "GetNewCWindow",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "void*",
+     "arg1"
+    ],
+    [
+     "WindowPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "WindowPtr",
+   "words": [
+    43590
+   ]
+  }
+ ],
+ "AA47": [
+  {
+   "name": "SetDeskCPat",
+   "params": [
+    [
+     "PixPatHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43591
+   ]
+  }
+ ],
+ "AA48": [
+  {
+   "name": "GetCWMgrPort",
+   "params": [
+    [
+     "CGrafPtr*",
+     "arg0"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43592
+   ]
+  }
+ ],
+ "AA49": [
+  {
+   "name": "SaveEntries",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "ReqListRec*",
+     "arg2"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43593
+   ]
+  }
+ ],
+ "AA4A": [
+  {
+   "name": "RestoreEntries",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "ReqListRec*",
+     "arg2"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43594
+   ]
+  }
+ ],
+ "AA4B": [
+  {
+   "name": "NewColorDialog",
+   "params": [
+    [
+     "void*",
+     "arg0"
+    ],
+    [
+     "const Rect*",
+     "arg1"
+    ],
+    [
+     "ConstStringPtr",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "Boolean",
+     "arg"
+    ],
+    [
+     "LONGINT",
+     "arg"
+    ],
+    [
+     "Handle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "DialogPtr",
+   "words": [
+    43595
+   ]
+  }
+ ],
+ "AA4C": [
+  {
+   "name": "DelSearch",
+   "params": [
+    [
+     "ProcPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43596
+   ]
+  }
+ ],
+ "AA4D": [
+  {
+   "name": "DelComp",
+   "params": [
+    [
+     "ProcPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43597
+   ]
+  }
+ ],
+ "AA4E": [
+  {
+   "name": "SetStdCProcs",
+   "params": [
+    [
+     "CQDProcs *",
+     "cProcs"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43598
+   ]
+  }
+ ],
+ "AA4F": [
+  {
+   "name": "CalcCMask",
+   "params": [
+    [
+     "BitMap *",
+     "srcbp"
+    ],
+    [
+     "BitMap *",
+     "dstbp"
+    ],
+    [
+     "const Rect *",
+     "srcrp"
+    ],
+    [
+     "const Rect *",
+     "dstrp"
+    ],
+    [
+     "RGBColor *",
+     "seedrgbp"
+    ],
+    [
+     "ProcPtr",
+     "matchprocp"
+    ],
+    [
+     "LONGINT",
+     "matchdata"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43599
+   ]
+  }
+ ],
+ "AA50": [
+  {
+   "name": "SeedCFill",
+   "params": [
+    [
+     "BitMap *",
+     "srcbp"
+    ],
+    [
+     "BitMap *",
+     "dstbp"
+    ],
+    [
+     "const Rect *",
+     "srcrp"
+    ],
+    [
+     "const Rect *",
+     "dstrp"
+    ],
+    [
+     "INTEGER",
+     "seedh"
+    ],
+    [
+     "INTEGER",
+     "seedv"
+    ],
+    [
+     "ProcPtr",
+     "matchprocp"
+    ],
+    [
+     "LONGINT",
+     "matchdata"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43600
+   ]
+  }
+ ],
+ "AA51": [
+  {
+   "name": "CopyDeepMask",
+   "params": [
+    [
+     "BitMap *",
+     "srcBits"
+    ],
+    [
+     "BitMap *",
+     "maskBits"
+    ],
+    [
+     "BitMap *",
+     "dstBits"
+    ],
+    [
+     "const Rect *",
+     "srcRect"
+    ],
+    [
+     "const Rect *",
+     "maskRect"
+    ],
+    [
+     "const Rect *",
+     "dstRect"
+    ],
+    [
+     "INTEGER",
+     "mode"
+    ],
+    [
+     "RgnHandle",
+     "maskRgn"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43601
+   ]
+  }
+ ],
+ "AA60": [
+  {
+   "name": "DeleteMCEntries",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43616
+   ]
+  }
+ ],
+ "AA61": [
+  {
+   "name": "GetMCInfo",
+   "params": [],
+   "regs": null,
+   "ret": "MCTableHandle",
+   "words": [
+    43617
+   ]
+  }
+ ],
+ "AA62": [
+  {
+   "name": "SetMCInfo",
+   "params": [
+    [
+     "MCTableHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43618
+   ]
+  }
+ ],
+ "AA63": [
+  {
+   "name": "DisposeMCInfo",
+   "params": [
+    [
+     "MCTableHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43619
+   ]
+  }
+ ],
+ "AA64": [
+  {
+   "name": "GetMCEntry",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "MCEntryPtr",
+   "words": [
+    43620
+   ]
+  }
+ ],
+ "AA65": [
+  {
+   "name": "SetMCEntries",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "MCTablePtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43621
+   ]
+  }
+ ],
+ "AA66": [
+  {
+   "name": "MenuChoice",
+   "params": [],
+   "regs": null,
+   "ret": "LONGINT",
+   "words": [
+    43622
+   ]
+  }
+ ],
+ "AA90": [
+  {
+   "name": "InitPalettes",
+   "params": [],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43664
+   ]
+  }
+ ],
+ "AA91": [
+  {
+   "name": "NewPalette",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "PaletteHandle",
+   "words": [
+    43665
+   ]
+  }
+ ],
+ "AA92": [
+  {
+   "name": "GetNewPalette",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "PaletteHandle",
+   "words": [
+    43666
+   ]
+  }
+ ],
+ "AA93": [
+  {
+   "name": "DisposePalette",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43667
+   ]
+  }
+ ],
+ "AA94": [
+  {
+   "name": "ActivatePalette",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43668
+   ]
+  }
+ ],
+ "AA95": [
+  {
+   "name": "NSetPalette",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "updates"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43669
+   ]
+  }
+ ],
+ "AA96": [
+  {
+   "name": "GetPalette",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "PaletteHandle",
+   "words": [
+    43670
+   ]
+  }
+ ],
+ "AA97": [
+  {
+   "name": "PmForeColor",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43671
+   ]
+  }
+ ],
+ "AA98": [
+  {
+   "name": "PmBackColor",
+   "params": [
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43672
+   ]
+  }
+ ],
+ "AA99": [
+  {
+   "name": "AnimateEntry",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "RGBColor*",
+     "arg2"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43673
+   ]
+  }
+ ],
+ "AA9A": [
+  {
+   "name": "AnimatePalette",
+   "params": [
+    [
+     "WindowPtr",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43674
+   ]
+  }
+ ],
+ "AA9B": [
+  {
+   "name": "GetEntryColor",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "RGBColor*",
+     "arg2"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43675
+   ]
+  }
+ ],
+ "AA9C": [
+  {
+   "name": "SetEntryColor",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "RGBColor*",
+     "arg2"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43676
+   ]
+  }
+ ],
+ "AA9D": [
+  {
+   "name": "GetEntryUsage",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER*",
+     "arg2"
+    ],
+    [
+     "INTEGER*",
+     "arg3"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43677
+   ]
+  }
+ ],
+ "AA9E": [
+  {
+   "name": "SetEntryUsage",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43678
+   ]
+  }
+ ],
+ "AA9F": [
+  {
+   "name": "CTab2Palette",
+   "params": [
+    [
+     "CTabHandle",
+     "arg"
+    ],
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ],
+    [
+     "INTEGER",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43679
+   ]
+  }
+ ],
+ "AAA0": [
+  {
+   "name": "Palette2CTab",
+   "params": [
+    [
+     "PaletteHandle",
+     "arg"
+    ],
+    [
+     "CTabHandle",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43680
+   ]
+  }
+ ],
+ "AAA1": [
+  {
+   "name": "CopyPalette",
+   "params": [
+    [
+     "PaletteHandle",
+     "src_palette"
+    ],
+    [
+     "PaletteHandle",
+     "dst_palette"
+    ],
+    [
+     "int16_t",
+     "src_start"
+    ],
+    [
+     "int16_t",
+     "dst_start"
+    ],
+    [
+     "int16_t",
+     "n_entries"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43681
+   ]
+  }
+ ],
+ "ABCA": [
+  {
+   "name": "DeviceLoop",
+   "params": [
+    [
+     "RgnHandle",
+     "arg"
+    ],
+    [
+     "DeviceLoopDrawingUPP",
+     "arg"
+    ],
+    [
+     "LONGINT",
+     "arg"
+    ],
+    [
+     "DeviceLoopFlags",
+     "arg"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    43978
+   ]
+  }
+ ],
+ "ABFF": [
+  {
+   "name": "DebugStr",
+   "params": [
+    [
+     "ConstStringPtr",
+     "p"
+    ]
+   ],
+   "regs": null,
+   "ret": "void",
+   "words": [
+    44031
+   ]
+  }
+ ]
+}

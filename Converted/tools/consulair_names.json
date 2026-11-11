@@ -1,0 +1,841 @@
+{
+ "1:0": {
+  "names": [
+   "START"
+  ],
+  "module": "QSTARTLIB_GLOBALS",
+  "exported": true,
+  "primary": "START",
+  "aliases": []
+ },
+ "1:46": {
+  "names": [
+   "FINISH"
+  ],
+  "module": "QSTARTLIB_GLOBALS",
+  "exported": false,
+  "primary": "FINISH",
+  "aliases": []
+ },
+ "1:244": {
+  "names": [
+   "A5ADDR"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "A5ADDR",
+  "aliases": []
+ },
+ "1:48": {
+  "names": [
+   "SEGSTART"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "SEGSTART",
+  "aliases": []
+ },
+ "1:182": {
+  "names": [
+   "GLOBLOOP"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "GLOBLOOP",
+  "aliases": []
+ },
+ "1:216": {
+  "names": [
+   "ABSVALUE"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "ABSVALUE",
+  "aliases": []
+ },
+ "1:268": {
+  "names": [
+   "NOTTHERE"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "NOTTHERE",
+  "aliases": []
+ },
+ "1:238": {
+  "names": [
+   "STOREB"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "STOREB",
+  "aliases": []
+ },
+ "1:214": {
+  "names": [
+   "A1VALUE"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "A1VALUE",
+  "aliases": []
+ },
+ "1:52": {
+  "names": [
+   "__GetGlobals"
+  ],
+  "module": "GLOBAL",
+  "exported": true,
+  "primary": "__GetGlobals",
+  "aliases": []
+ },
+ "1:232": {
+  "names": [
+   "STOREW"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "STOREW",
+  "aliases": []
+ },
+ "1:250": {
+  "names": [
+   "WRAPUP"
+  ],
+  "module": "GLOBAL",
+  "exported": false,
+  "primary": "WRAPUP",
+  "aliases": []
+ },
+ "1:296": {
+  "names": [
+   "GOTERRSTACK"
+  ],
+  "module": "SIGNALS",
+  "exported": false,
+  "primary": "GOTERRSTACK",
+  "aliases": []
+ },
+ "1:288": {
+  "names": [
+   "localSignal"
+  ],
+  "module": "SIGNALS",
+  "exported": true,
+  "primary": "localSignal",
+  "aliases": []
+ },
+ "1:286": {
+  "names": [
+   "FINDSTACK",
+   "Signal"
+  ],
+  "module": "SIGNALS",
+  "exported": true,
+  "primary": "Signal",
+  "aliases": [
+   "FINDSTACK"
+  ]
+ },
+ "1:270": {
+  "names": [
+   "CatchSignal"
+  ],
+  "module": "SIGNALS",
+  "exported": true,
+  "primary": "CatchSignal",
+  "aliases": []
+ },
+ "1:304": {
+  "names": [
+   "LMULS"
+  ],
+  "module": "MATH",
+  "exported": true,
+  "primary": "LMULS",
+  "aliases": []
+ },
+ "1:340": {
+  "names": [
+   "LMULU"
+  ],
+  "module": "MATH",
+  "exported": true,
+  "primary": "LMULU",
+  "aliases": []
+ },
+ "1:472": {
+  "names": [
+   "UNDERFLOW"
+  ],
+  "module": "MATH",
+  "exported": false,
+  "primary": "UNDERFLOW",
+  "aliases": []
+ },
+ "1:366": {
+  "names": [
+   "LMODS",
+   "LDIVS"
+  ],
+  "module": "MATH",
+  "exported": true,
+  "primary": "LDIVS",
+  "aliases": [
+   "LMODS"
+  ]
+ },
+ "1:404": {
+  "names": [
+   "LMODU",
+   "LDIVU"
+  ],
+  "module": "MATH",
+  "exported": true,
+  "primary": "LDIVU",
+  "aliases": [
+   "LMODU"
+  ]
+ },
+ "1:462": {
+  "names": [
+   "OVERFLOW"
+  ],
+  "module": "MATH",
+  "exported": false,
+  "primary": "OVERFLOW",
+  "aliases": []
+ },
+ "1:528": {
+  "names": [
+   "MASKTB"
+  ],
+  "module": "BITFIELDS",
+  "exported": false,
+  "primary": "MASKTB",
+  "aliases": []
+ },
+ "1:478": {
+  "names": [
+   "_GETBITS"
+  ],
+  "module": "BITFIELDS",
+  "exported": true,
+  "primary": "_GETBITS",
+  "aliases": []
+ },
+ "1:632": {
+  "names": [
+   "MASKTB1"
+  ],
+  "module": "BITFIELDS",
+  "exported": false,
+  "primary": "MASKTB1",
+  "aliases": []
+ },
+ "1:536": {
+  "names": [
+   "_SETBITS"
+  ],
+  "module": "BITFIELDS",
+  "exported": true,
+  "primary": "_SETBITS",
+  "aliases": []
+ },
+ "1:668": {
+  "names": [
+   "PtoCStr"
+  ],
+  "module": "PASCALSTRINGS",
+  "exported": true,
+  "primary": "PtoCStr",
+  "aliases": []
+ },
+ "1:640": {
+  "names": [
+   "CtoPStr"
+  ],
+  "module": "PASCALSTRINGS",
+  "exported": true,
+  "primary": "CtoPStr",
+  "aliases": []
+ },
+ "1:692": {
+  "names": [
+   "pbCall"
+  ],
+  "module": "PBCALLS",
+  "exported": true,
+  "primary": "pbCall",
+  "aliases": []
+ },
+ "1:742": {
+  "names": [
+   "X2IM"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": false,
+  "primary": "X2IM",
+  "aliases": []
+ },
+ "1:754": {
+  "names": [
+   "X2LM"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": false,
+  "primary": "X2LM",
+  "aliases": []
+ },
+ "1:852": {
+  "names": [
+   "_D2C"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_D2C",
+  "aliases": []
+ },
+ "1:772": {
+  "names": [
+   "X2L_X"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": false,
+  "primary": "X2L_X",
+  "aliases": []
+ },
+ "1:858": {
+  "names": [
+   "_D2I"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_D2I",
+  "aliases": []
+ },
+ "1:834": {
+  "names": [
+   "_F2C"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_F2C",
+  "aliases": []
+ },
+ "1:864": {
+  "names": [
+   "_D2L"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_D2L",
+  "aliases": []
+ },
+ "1:840": {
+  "names": [
+   "_F2I"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_F2I",
+  "aliases": []
+ },
+ "1:846": {
+  "names": [
+   "_F2L"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_F2L",
+  "aliases": []
+ },
+ "1:870": {
+  "names": [
+   "_X2C"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_X2C",
+  "aliases": []
+ },
+ "1:878": {
+  "names": [
+   "_X2I"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_X2I",
+  "aliases": []
+ },
+ "1:886": {
+  "names": [
+   "_X2L"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_X2L",
+  "aliases": []
+ },
+ "1:722": {
+  "names": [
+   "_CP2C"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_CP2C",
+  "aliases": []
+ },
+ "1:756": {
+  "names": [
+   "X2L_COMMON"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": false,
+  "primary": "X2L_COMMON",
+  "aliases": []
+ },
+ "1:728": {
+  "names": [
+   "_CP2I"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_CP2I",
+  "aliases": []
+ },
+ "1:750": {
+  "names": [
+   "_CP2L"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": true,
+  "primary": "_CP2L",
+  "aliases": []
+ },
+ "1:734": {
+  "names": [
+   "X2CM"
+  ],
+  "module": "FLOATTOSIGNED",
+  "exported": false,
+  "primary": "X2CM",
+  "aliases": []
+ },
+ "1:902": {
+  "names": [
+   "X2U_COMMON"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": false,
+  "primary": "X2U_COMMON",
+  "aliases": []
+ },
+ "1:974": {
+  "names": [
+   "_D2U"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": true,
+  "primary": "_D2U",
+  "aliases": []
+ },
+ "1:968": {
+  "names": [
+   "_F2U"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": true,
+  "primary": "_F2U",
+  "aliases": []
+ },
+ "1:894": {
+  "names": [
+   "FLOAT232"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": false,
+  "primary": "FLOAT232",
+  "aliases": []
+ },
+ "1:980": {
+  "names": [
+   "_X2U"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": true,
+  "primary": "_X2U",
+  "aliases": []
+ },
+ "1:916": {
+  "names": [
+   "X2U_X"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": false,
+  "primary": "X2U_X",
+  "aliases": []
+ },
+ "1:898": {
+  "names": [
+   "_CP2U"
+  ],
+  "module": "FLOATTOUNSIGNED",
+  "exported": true,
+  "primary": "_CP2U",
+  "aliases": []
+ },
+ "1:1028": {
+  "names": [
+   "_D2B"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": true,
+  "primary": "_D2B",
+  "aliases": []
+ },
+ "1:1010": {
+  "names": [
+   "X2B_COMMON"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": false,
+  "primary": "X2B_COMMON",
+  "aliases": []
+ },
+ "1:996": {
+  "names": [
+   "FLOAT_ZERO"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": false,
+  "primary": "FLOAT_ZERO",
+  "aliases": []
+ },
+ "1:1022": {
+  "names": [
+   "_F2B"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": true,
+  "primary": "_F2B",
+  "aliases": []
+ },
+ "1:1034": {
+  "names": [
+   "_X2B"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": true,
+  "primary": "_X2B",
+  "aliases": []
+ },
+ "1:1006": {
+  "names": [
+   "_CP2B"
+  ],
+  "module": "FLOATTOBOOL",
+  "exported": true,
+  "primary": "_CP2B",
+  "aliases": []
+ },
+ "1:1106": {
+  "names": [
+   "_L2X"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_L2X",
+  "aliases": []
+ },
+ "1:1092": {
+  "names": [
+   "_C2D"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_C2D",
+  "aliases": []
+ },
+ "1:1082": {
+  "names": [
+   "_C2F"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_C2F",
+  "aliases": []
+ },
+ "1:1070": {
+  "names": [
+   "__2Z_COMMON"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": false,
+  "primary": "__2Z_COMMON",
+  "aliases": []
+ },
+ "1:1042": {
+  "names": [
+   "_I2CP"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_I2CP",
+  "aliases": []
+ },
+ "1:1102": {
+  "names": [
+   "_C2X"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_C2X",
+  "aliases": []
+ },
+ "1:1094": {
+  "names": [
+   "_I2D"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_I2D",
+  "aliases": []
+ },
+ "1:1040": {
+  "names": [
+   "_C2CP"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_C2CP",
+  "aliases": []
+ },
+ "1:1084": {
+  "names": [
+   "_I2F"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_I2F",
+  "aliases": []
+ },
+ "1:1044": {
+  "names": [
+   "_L2CP"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_L2CP",
+  "aliases": []
+ },
+ "1:1096": {
+  "names": [
+   "_L2D"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_L2D",
+  "aliases": []
+ },
+ "1:1048": {
+  "names": [
+   "_2Z_COMMON"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": false,
+  "primary": "_2Z_COMMON",
+  "aliases": []
+ },
+ "1:1086": {
+  "names": [
+   "_L2F"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_L2F",
+  "aliases": []
+ },
+ "1:1104": {
+  "names": [
+   "_I2X"
+  ],
+  "module": "SIGNEDTOFLOAT",
+  "exported": true,
+  "primary": "_I2X",
+  "aliases": []
+ },
+ "1:1140": {
+  "names": [
+   "_NEGD"
+  ],
+  "module": "FLOATTONEG",
+  "exported": true,
+  "primary": "_NEGD",
+  "aliases": []
+ },
+ "1:1146": {
+  "names": [
+   "_NEGF"
+  ],
+  "module": "FLOATTONEG",
+  "exported": true,
+  "primary": "_NEGF",
+  "aliases": []
+ },
+ "1:1152": {
+  "names": [
+   "_NEGX"
+  ],
+  "module": "FLOATTONEG",
+  "exported": true,
+  "primary": "_NEGX",
+  "aliases": []
+ },
+ "1:1122": {
+  "names": [
+   "_NEGCP"
+  ],
+  "module": "FLOATTONEG",
+  "exported": true,
+  "primary": "_NEGCP",
+  "aliases": []
+ },
+ "1:1126": {
+  "names": [
+   "_NEG_COMMON"
+  ],
+  "module": "FLOATTONEG",
+  "exported": false,
+  "primary": "_NEG_COMMON",
+  "aliases": []
+ },
+ "1:1158": {
+  "names": [
+   "str2dec",
+   "cstr2dec"
+  ],
+  "module": "STR2DEC",
+  "exported": true,
+  "primary": "str2dec",
+  "aliases": [
+   "cstr2dec"
+  ]
+ },
+ "9:80": {
+  "names": [
+   "SFGetFile"
+  ],
+  "module": "SFGETFILE",
+  "exported": true,
+  "primary": "SFGetFile",
+  "aliases": []
+ },
+ "9:104": {
+  "names": [
+   "SFPutFile"
+  ],
+  "module": "SFPUTFILE",
+  "exported": true,
+  "primary": "SFPutFile",
+  "aliases": []
+ },
+ "1:2662": {
+  "primary": "main",
+  "aliases": [],
+  "module": "(application)",
+  "exported": true
+ },
+ "_modules": {
+  "QSTARTLIB_GLOBALS": {
+   "seg": 1,
+   "start": 0,
+   "size": 48,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_GLOBAL": {
+   "seg": 1,
+   "start": 48,
+   "size": 222,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_SIGNALS": {
+   "seg": 1,
+   "start": 270,
+   "size": 34,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_MATH": {
+   "seg": 1,
+   "start": 304,
+   "size": 174,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_BITFIELDS": {
+   "seg": 1,
+   "start": 478,
+   "size": 162,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_PASCALSTRINGS": {
+   "seg": 1,
+   "start": 640,
+   "size": 52,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_PBCALLS": {
+   "seg": 1,
+   "start": 692,
+   "size": 30,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_FLOATTOSIGNED": {
+   "seg": 1,
+   "start": 722,
+   "size": 172,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_FLOATTOUNSIGNED": {
+   "seg": 1,
+   "start": 894,
+   "size": 102,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_FLOATTOBOOL": {
+   "seg": 1,
+   "start": 996,
+   "size": 44,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_SIGNEDTOFLOAT": {
+   "seg": 1,
+   "start": 1040,
+   "size": 82,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "_FLOATTONEG": {
+   "seg": 1,
+   "start": 1122,
+   "size": 36,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "STR2DEC": {
+   "seg": 1,
+   "start": 1158,
+   "size": 26,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "SFGETFILE": {
+   "seg": 9,
+   "start": 80,
+   "size": 24,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  },
+  "SFPUTFILE": {
+   "seg": 9,
+   "start": 104,
+   "size": 20,
+   "library": "Mac C Toolkit/Standard Library.Rel.data"
+  }
+ }
+}
