@@ -471,53 +471,51 @@ void __consulair DrawFnLineNumbers(int *p0)
 
 {
   undefined4 *puVar1;
-  Rect local_2e;
-  uint8_t auStack_26 [8];
-  short sStack_1e;
-  INTEGER IStack_1c;
-  short sStack_1a;
-  undefined4 uStack_18;
-  int iStack_14;
-  int *local_10;
+  short sVar2;
+  TEPtr tp;
+  Rect box;
+  byte numStr [8];
+  short y;
+  short x;
+  short nLines;
+  int lineHeight;
+  int lineNo;
+  TEHandle teArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_26 + 0x22;
-  savedA5 = &A5;
-  local_2e._0_4_ = *(undefined4 *)(*(int *)(*p0 + 0x52) + 0x10);
-  local_2e.bottom = (INTEGER)((uint)*(undefined4 *)(*(int *)(*p0 + 0x52) + 0x14) >> 0x10);
-  local_2e.bottom = local_2e.bottom + -0xf;
-  local_2e.right = local_2e.left + 0x20;
-  local_10 = p0;
-  _EraseRect(&local_2e);
-  _ValidRect(&local_2e);
-  puVar1 = (undefined4 *)*local_10;
-  local_2e._0_4_ = *puVar1;
-  local_2e._4_4_ = puVar1[1];
-  sStack_1a = *(short *)((int)puVar1 + 0x5e);
+  box._0_4_ = *(undefined4 *)(*(int *)(*p0 + 0x52) + 0x10);
+  box.bottom = (INTEGER)((uint)*(undefined4 *)(*(int *)(*p0 + 0x52) + 0x14) >> 0x10);
+  box.bottom = box.bottom + -0xf;
+  box.right = box.left + 0x20;
+  _EraseRect(&box);
+  _ValidRect(&box);
+  puVar1 = (undefined4 *)*p0;
+  box._0_4_ = *puVar1;
+  box._4_4_ = puVar1[1];
+  nLines = *(short *)((int)puVar1 + 0x5e);
   if (*(char *)((int)(short)(*(short *)(puVar1 + 0xf) + -1) + **(int **)((int)puVar1 + 0x3e)) ==
       '\r') {
-    sStack_1a = sStack_1a + 1;
+    nLines = nLines + 1;
   }
-  uStack_18 = (int)*(short *)(puVar1 + 6);
-  iStack_14 = 0;
-  IStack_1c = 4;
-  sStack_1e = local_2e.top + -2;
+  sVar2 = *(short *)(puVar1 + 6);
+  lineNo = 0;
+  y = box.top + -2;
   while( true ) {
-    sStack_1e = uStack_18._2_2_ + sStack_1e;
-    _MoveTo(IStack_1c,sStack_1e);
-    if (sStack_1a <= iStack_14) break;
-    if (iStack_14 == 0) {
+    y = sVar2 + y;
+    _MoveTo(4,y);
+    if (nLines <= lineNo) break;
+    if (lineNo == 0) {
       _Move(0x10,0);
       _DrawChar(0xa9);
     }
     else {
       _DrawChar(0x5b);
       NumToString();
-      _DrawString(auStack_26);
+      _DrawString(numStr);
       _DrawChar(0x5d);
     }
-    iStack_14 = iStack_14 + 1;
+    lineNo = lineNo + 1;
   }
   _Move(0x10,0);
   _DrawChar(0xa9);

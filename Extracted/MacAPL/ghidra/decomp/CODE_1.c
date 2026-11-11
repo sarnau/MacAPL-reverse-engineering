@@ -1275,15 +1275,13 @@ uint __consulair_fp _X2U(extended80 *x)
   long *plStack_1c;
   undefined2 uStack_18;
   undefined1 *puStack_16;
-  undefined4 local_12;
-  undefined4 local_e;
-  undefined2 local_a;
-  uint uStack_8;
+  extended80 xCopy;
+  uint result;
   
-  local_a = (undefined2)x->mantissa;
-  local_e = *(undefined4 *)((int)&x->mantissa + 2);
-  local_12 = *(undefined4 *)x;
-  puStack_16 = (undefined1 *)&local_12;
+  xCopy.mantissa._6_2_ = (undefined2)x->mantissa;
+  xCopy.mantissa._2_4_ = *(undefined4 *)((int)&x->mantissa + 2);
+  xCopy._0_4_ = *(undefined4 *)x;
+  puStack_16 = (undefined1 *)&xCopy;
   uStack_18 = 0x16;
   plStack_1c = (long *)0x1039c;
   _Pack4();
@@ -1294,8 +1292,8 @@ uint __consulair_fp _X2U(extended80 *x)
   if (sStack_22 == 0x401e) {
     sStack_22 = -0x3fe2;
   }
-  _Pack4(0x2810,&uStack_8,&sStack_22);
-  return uStack_8;
+  _Pack4(0x2810,&result,&sStack_22);
+  return result;
 }
 
 

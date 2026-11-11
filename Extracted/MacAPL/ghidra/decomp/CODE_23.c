@@ -321,70 +321,63 @@ APLError __consulair QuadSI_Get(APLValueHandle value)
 
 {
   Handle h;
-  int depth;
   Size length;
-  char cStack_130;
-  undefined1 local_12f [255];
-  ExecItem local_30;
-  int local_20;
-  int local_1c;
-  int local_18;
-  APLError local_14;
+  Handle fnName;
+  Str255 numStr;
+  ExecItem item;
+  int linePos;
+  int lineNo;
+  int depth;
+  APLError err;
   APLVectorHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = local_12f + 299;
-  savedA5 = &A5;
-  valueArg = (APLVectorHandle)value;
-  local_14 = SetValueCount(value,0);
-  if (local_14 == errNone) {
-    (*valueArg)->len = 0;
-    local_18 = 0;
-    local_14 = errNone;
+  err = SetValueCount(value,0);
+  if (err == errNone) {
+    (*value)[1].size = 0;
+    depth = 0;
     do {
-      depth = local_18;
-      local_12f[0] = 0;
-      local_18 = local_18 + 1;
-      local_14 = PeekExec(&local_30,depth);
-      if (local_14 != errNone) break;
-      if (local_30.code == ecQuoteQuadInput) {
-        local_14 = AppendData((APLValueHandle)valueArg,strSIQuoteQuad,1);
+      numStr[1] = 0;
+      err = PeekExec(&item,depth);
+      if (err != errNone) break;
+      if (item.code == ecQuoteQuadInput) {
+        err = AppendData(value,strSIQuoteQuad,1);
       }
-      else if (local_30.code == ecExecute) {
-        local_14 = AppendData((APLValueHandle)valueArg,strSIExecute,1);
+      else if (item.code == ecExecute) {
+        err = AppendData(value,strSIExecute,1);
       }
-      else if (local_30.code == ecQuadInput) {
-        local_14 = AppendData((APLValueHandle)valueArg,strSIQuad,1);
+      else if (item.code == ecQuadInput) {
+        err = AppendData(value,strSIQuad,1);
       }
-      else if (local_30.code == ecCallPending) {
-        h = (*local_30.handle)->name;
+      else if (item.code == ecCallPending) {
+        h = (*item.handle)->name;
         _HLock(h);
         length = _GetHandleSize(h);
-        local_14 = AppendData((APLValueHandle)valueArg,*h,length);
+        AppendData(value,*h,length);
         _HUnlock(h);
-        local_14 = AppendData((APLValueHandle)valueArg," [",2);
+        AppendData(value," [",2);
         NumToString();
-        local_14 = AppendData((APLValueHandle)valueArg,local_12f,(int)(short)cStack_130);
-        local_14 = AppendData((APLValueHandle)valueArg,"]",1);
-        if (local_20 < 0) {
-          local_14 = AppendData((APLValueHandle)valueArg," *",2);
+        AppendData(value,numStr + 1,(int)(short)(char)numStr[0]);
+        AppendData(value,"]",1);
+        if (linePos < 0) {
+          AppendData(value," *",2);
         }
-        local_14 = AppendData((APLValueHandle)valueArg,"\r",1);
+        err = AppendData(value,"\r",1);
       }
-      else if (ecImmediate < local_30.code) {
-        local_1c = (int)local_30.code;
-        local_20 = local_30.pos.n;
+      else if (ecImmediate < item.code) {
+        linePos = item.pos.n;
       }
-    } while (local_14 == errNone);
-    if (local_14 == errInternalStack) {
-      local_14 = errNone;
+      depth = depth + 1;
+    } while (err == errNone);
+    if (err == errInternalStack) {
+      err = errNone;
     }
-    if (local_14 == errInternalStack) {
-      local_14 = errNone;
+    if (err == errInternalStack) {
+      err = errNone;
     }
   }
-  return local_14;
+  return err;
 }
 
 

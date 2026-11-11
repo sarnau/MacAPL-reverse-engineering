@@ -1,231 +1,221 @@
 // ==== ScalarKernelCircle @ 001d0000  size 2028  callers: ScalarKernelCircle
 
-/* ○ type driver [high; C2_prims] */
+/* A circle B driver: for each element pair, the selector from A (int as is, float via _X2L -
+   rounded to
+    nearest with no integrality check, so 1.7 selects 2 - bits via GetBit) and B as an extended,
+   then CircleFunctionEval;
+    result always float. Char or other types: errDomain. */
 
 APLError __consulair ScalarKernelCircle(ScalarKernelArgs *args)
 
 {
-  ScalarKernelArgs *pSVar1;
-  ScalarKernelArgs *pSVar2;
-  int iVar3;
-  APLError AVar4;
-  extended80 local_3e;
-  APLError local_34;
-  int local_30;
-  int local_2c;
-  uint local_24;
-  uint local_20;
-  int local_1c;
-  BitMap *local_18;
-  BitMap *local_14;
-  ScalarKernelArgs *local_10;
+  BitMap *pBVar1;
+  BitMap *bits;
+  int iVar2;
+  APLError AVar3;
+  extended80 rightX;
+  APLError err;
+  int selector;
+  int count;
+  int rightIndex;
+  int leftIndex;
+  extended80 *dst;
+  void *rightP;
+  void *leftP;
+  ScalarKernelArgs *argsSave;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)register_SP + -4);
-  savedA5 = &A5;
-  local_2c = args->count;
+  count = args->count;
   if (args->resultType == 3) {
-    local_10 = args;
-    local_1c = LMULS(10,args->dstIndex);
-    pSVar1 = local_10;
-    local_1c = local_1c + (int)args->dst;
-    iVar3 = local_10->leftType;
-    if (iVar3 == 2) {
-      local_14 = (BitMap *)(local_10->leftIndex * 4 + (int)local_10->leftData);
-      iVar3 = local_10->rightType;
-      if (iVar3 == 2) {
-        local_18 = (BitMap *)(local_10->rightIndex * 4 + (int)local_10->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = *(int *)local_14;
-          _L2X(*(int *)local_18,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+    LMULS(10,args->dstIndex);
+    iVar2 = args->leftType;
+    if (iVar2 == 2) {
+      iVar2 = args->rightType;
+      if (iVar2 == 2) {
+        rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          _L2X(*(int *)rightP,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_14 = (BitMap *)((int)local_14 + local_10->leftStep * 4);
-          local_18 = (BitMap *)((int)local_18 + local_10->rightStep * 4);
+          LMULS(10,args->unknown0C);
+          rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
       }
-      else if (iVar3 == 3) {
-        iVar3 = LMULS(10,local_10->rightIndex);
-        local_18 = (BitMap *)(iVar3 + (int)pSVar1->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = *(int *)local_14;
-          local_3e._0_4_ = local_18->baseAddr;
-          local_3e.mantissa._2_4_ = *(undefined4 *)((int)local_18 + 4);
-          local_3e.mantissa._6_2_ = *(undefined2 *)((int)local_18 + 8);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+      else if (iVar2 == 3) {
+        iVar2 = LMULS(10,args->rightIndex);
+        rightP = (void *)(iVar2 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          rightX._0_4_ = *(undefined4 *)rightP;
+          rightX.mantissa._2_4_ = *(undefined4 *)((int)rightP + 4);
+          rightX.mantissa._6_2_ = *(undefined2 *)((int)rightP + 8);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_14 = (BitMap *)((int)local_14 + local_10->leftStep * 4);
-          iVar3 = LMULS(10,local_10->rightStep);
-          local_18 = (BitMap *)(iVar3 + (int)local_18);
+          LMULS(10,args->unknown0C);
+          iVar2 = LMULS(10,args->rightStep);
+          rightP = (void *)(iVar2 + (int)rightP);
         }
       }
       else {
-        if ((iVar3 != 0xd) && (iVar3 != 0xe)) {
+        if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
           return errDomain;
         }
-        local_18 = local_10->rightData;
-        local_24 = local_10->rightIndex;
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = *(int *)local_14;
-          iVar3 = GetBit(local_18,local_24);
-          _L2X(iVar3,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+        pBVar1 = args->rightData;
+        rightIndex = args->rightIndex;
+        while (count = count + -1, count != -1) {
+          iVar2 = GetBit(pBVar1,rightIndex);
+          _L2X(iVar2,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_14 = (BitMap *)((int)local_14 + local_10->leftStep * 4);
-          local_24 = local_10->rightStep + local_24;
+          LMULS(10,args->unknown0C);
+          rightIndex = args->rightStep + rightIndex;
         }
       }
     }
-    else if (iVar3 == 3) {
-      iVar3 = LMULS(10,local_10->leftIndex);
-      pSVar2 = local_10;
-      local_14 = (BitMap *)(iVar3 + (int)pSVar1->leftData);
-      iVar3 = local_10->rightType;
-      if (iVar3 == 2) {
-        local_18 = (BitMap *)(local_10->rightIndex * 4 + (int)local_10->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = _X2L((extended80 *)local_14);
-          _L2X(*(int *)local_18,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+    else if (iVar2 == 3) {
+      iVar2 = LMULS(10,args->leftIndex);
+      leftP = (void *)(iVar2 + (int)args->leftData);
+      iVar2 = args->rightType;
+      if (iVar2 == 2) {
+        rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          _X2L(leftP);
+          _L2X(*(int *)rightP,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          iVar3 = LMULS(10,local_10->leftStep);
-          local_14 = (BitMap *)((int)&local_14->baseAddr + iVar3);
-          local_18 = (BitMap *)((int)local_18 + local_10->rightStep * 4);
+          LMULS(10,args->unknown0C);
+          iVar2 = LMULS(10,args->leftStep);
+          leftP = (void *)(iVar2 + (int)leftP);
+          rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
       }
-      else if (iVar3 == 3) {
-        iVar3 = LMULS(10,local_10->rightIndex);
-        local_18 = (BitMap *)(iVar3 + (int)pSVar2->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = _X2L((extended80 *)local_14);
-          local_3e._0_4_ = local_18->baseAddr;
-          local_3e.mantissa._2_4_ = *(undefined4 *)((int)local_18 + 4);
-          local_3e.mantissa._6_2_ = *(undefined2 *)((int)local_18 + 8);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+      else if (iVar2 == 3) {
+        iVar2 = LMULS(10,args->rightIndex);
+        rightP = (void *)(iVar2 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          _X2L(leftP);
+          rightX._0_4_ = *(undefined4 *)rightP;
+          rightX.mantissa._2_4_ = *(undefined4 *)((int)rightP + 4);
+          rightX.mantissa._6_2_ = *(undefined2 *)((int)rightP + 8);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          iVar3 = LMULS(10,local_10->leftStep);
-          local_14 = (BitMap *)((int)&local_14->baseAddr + iVar3);
-          iVar3 = LMULS(10,local_10->rightStep);
-          local_18 = (BitMap *)(iVar3 + (int)local_18);
+          LMULS(10,args->unknown0C);
+          iVar2 = LMULS(10,args->leftStep);
+          leftP = (void *)(iVar2 + (int)leftP);
+          iVar2 = LMULS(10,args->rightStep);
+          rightP = (void *)(iVar2 + (int)rightP);
         }
       }
       else {
-        if ((iVar3 != 0xd) && (iVar3 != 0xe)) {
+        if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
           return errDomain;
         }
-        local_18 = local_10->rightData;
-        local_24 = local_10->rightIndex;
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = _X2L((extended80 *)local_14);
-          iVar3 = GetBit(local_18,local_24);
-          _L2X(iVar3,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+        pBVar1 = args->rightData;
+        rightIndex = args->rightIndex;
+        while (count = count + -1, count != -1) {
+          _X2L(leftP);
+          iVar2 = GetBit(pBVar1,rightIndex);
+          _L2X(iVar2,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          iVar3 = LMULS(10,local_10->leftStep);
-          local_14 = (BitMap *)((int)&local_14->baseAddr + iVar3);
-          local_24 = local_10->rightStep + local_24;
+          LMULS(10,args->unknown0C);
+          iVar2 = LMULS(10,args->leftStep);
+          leftP = (void *)(iVar2 + (int)leftP);
+          rightIndex = args->rightStep + rightIndex;
         }
       }
     }
     else {
-      if ((iVar3 != 0xd) && (iVar3 != 0xe)) {
+      if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
         return errDomain;
       }
-      local_14 = local_10->leftData;
-      local_20 = local_10->leftIndex;
-      iVar3 = local_10->rightType;
-      if (iVar3 == 2) {
-        local_18 = (BitMap *)(local_10->rightIndex * 4 + (int)local_10->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = GetBit(local_14,local_20);
-          _L2X(*(int *)local_18,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+      pBVar1 = args->leftData;
+      leftIndex = args->leftIndex;
+      iVar2 = args->rightType;
+      if (iVar2 == 2) {
+        rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          GetBit(pBVar1,leftIndex);
+          _L2X(*(int *)rightP,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_20 = local_10->leftStep + local_20;
-          local_18 = (BitMap *)((int)local_18 + local_10->rightStep * 4);
+          LMULS(10,args->unknown0C);
+          leftIndex = args->leftStep + leftIndex;
+          rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
       }
-      else if (iVar3 == 3) {
-        iVar3 = LMULS(10,local_10->rightIndex);
-        local_18 = (BitMap *)(iVar3 + (int)pSVar1->rightData);
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = GetBit(local_14,local_20);
-          local_3e._0_4_ = local_18->baseAddr;
-          local_3e.mantissa._2_4_ = *(undefined4 *)((int)local_18 + 4);
-          local_3e.mantissa._6_2_ = *(undefined2 *)((int)local_18 + 8);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+      else if (iVar2 == 3) {
+        iVar2 = LMULS(10,args->rightIndex);
+        rightP = (void *)(iVar2 + (int)args->rightData);
+        while (count = count + -1, count != -1) {
+          GetBit(pBVar1,leftIndex);
+          rightX._0_4_ = *(undefined4 *)rightP;
+          rightX.mantissa._2_4_ = *(undefined4 *)((int)rightP + 4);
+          rightX.mantissa._6_2_ = *(undefined2 *)((int)rightP + 8);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_20 = local_10->leftStep + local_20;
-          iVar3 = LMULS(10,local_10->rightStep);
-          local_18 = (BitMap *)(iVar3 + (int)local_18);
+          LMULS(10,args->unknown0C);
+          leftIndex = args->leftStep + leftIndex;
+          iVar2 = LMULS(10,args->rightStep);
+          rightP = (void *)(iVar2 + (int)rightP);
         }
       }
       else {
-        if ((iVar3 != 0xd) && (iVar3 != 0xe)) {
+        if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
           return errDomain;
         }
-        local_18 = local_10->rightData;
-        local_24 = local_10->rightIndex;
-        while (local_2c = local_2c + -1, local_2c != -1) {
-          local_30 = GetBit(local_14,local_20);
-          iVar3 = GetBit(local_18,local_24);
-          _L2X(iVar3,&local_3e);
-          local_34 = CircleFunctionEval();
-          if (local_34 != errNone) {
-            return local_34;
+        bits = args->rightData;
+        rightIndex = args->rightIndex;
+        while (count = count + -1, count != -1) {
+          GetBit(pBVar1,leftIndex);
+          iVar2 = GetBit(bits,rightIndex);
+          _L2X(iVar2,&rightX);
+          AVar3 = CircleFunctionEval();
+          if (AVar3 != errNone) {
+            return AVar3;
           }
-          iVar3 = LMULS(10,local_10->unknown0C);
-          local_1c = iVar3 + local_1c;
-          local_20 = local_10->leftStep + local_20;
-          local_24 = local_10->rightStep + local_24;
+          LMULS(10,args->unknown0C);
+          leftIndex = args->leftStep + leftIndex;
+          rightIndex = args->rightStep + rightIndex;
         }
       }
     }
-    AVar4 = errNone;
+    AVar3 = errNone;
   }
   else {
-    AVar4 = errDomain;
+    AVar3 = errDomain;
   }
-  return AVar4;
+  return AVar3;
 }
 
 
 // ==== CircleFunctionEval @ 001d0800  size 2992  callers: ScalarKernelCircle
 
-/* sel○x switch [high; C2_prims] */
+/* sel circle x on SANE extended (selector and x on the stack). Jump table at $1D13B0 for -7..7:
+    0 sqrt(1-x^2) | 1 sin | 2 cos | 3 tan | 4 sqrt(1+x^2) | 5 sinh (Exp1X) | 6 cosh (ExpX,
+   (e+1/e)/2) | 7 tanh (Exp1X(-2|x|))
+    -1 asin = atan(x/sqrt(1-x^2)) | -2 acos = 2 atan(sqrt((1-x)/(1+x))) | -3 atan | -4 sqrt(x^2-1) |
+   -5 asinh, -6 acosh,
+    -7 atanh (Ln1X forms). 2^-33 (ScalbX) is the small-|x| threshold. Only an unknown selector gives
+   errDomain: arguments
+    outside a function's domain (-1 circle 2, -6 circle 0.5, -7 circle 2, 0 circle 2) return SANE
+   NaN instead. */
 
 APLError __consulair CircleFunctionEval(void)
 

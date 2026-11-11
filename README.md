@@ -7,7 +7,7 @@ The repository holds:
 - every resource extracted from it;
 - an annotated disassembly;
 - a fully typed and commented Ghidra project, with the scripts that rebuild it;
-- a written analysis of how the interpreter works and of 127 bugs found along the way.
+- a written analysis of how the interpreter works and of 148 bugs found along the way.
 
 ## Start here
 
@@ -66,21 +66,22 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-127 findings. 61 are confirmed instruction by instruction in the 68000 code; the rest were read from the decompiled code. A few examples:
+148 findings. 89 are confirmed instruction by instruction in the 68000 code; the rest were read from the decompiled code or found by a single pass over the asm. A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.
-  - `2<2.0`, `1.5<1.5` and `2>2.0` give 1, and `≤ ≥ > ≠` compare characters for equality.
+  - `2<2.0`, `1.5<1.5` and `2>2.0` give 1, `(6÷2)=3` gives 0, and `≤ ≥ > ≠` compare characters for equality.
   - `⎕CT` is used as an absolute tolerance, and `⍳`/`∊` ignore it.
   - Negative floats can't be used as integers.
   - `2147483647+1` wraps, `1÷0` gives INF, `0|5` gives 0, `5!20` is wrong.
-  - `⍪` scrambles matrices.
+  - `⍪` scrambles matrices, `2↓1 2 3 4 5` gives `1 2 3`, `⌈¯2.0` gives ¯1, and `f.g` folds left to right (`1 2 3-.×1 1 1` is ¯4).
 - **Memory corruption and hangs.**
   - Allocation failures are never detected (the code tests `ResErr` instead of `MemErr`).
   - Indexing checks the wrong bound (`V[1+⍴V]←X` writes past the data).
   - `5⍴1 2 3` overruns its result, and `3⍴''` hangs.
   - `V=0` builds a broken bitmap.
   - Assigning a nested value frees its elements.
+  - `⌽5` writes past its value, and `↑` on bitmaps uses a GrafPort outside its stack frame.
 - **The interpreter.** Functions of 128+ lines return after line 1, recursion doesn't work, and errors discard the operands of suspended lines.
 
 None of this has been run in an emulator yet. Entries marked *inferred* have their mechanism confirmed in the code, but the visible effect has not been observed.

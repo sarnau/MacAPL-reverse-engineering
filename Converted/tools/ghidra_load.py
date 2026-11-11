@@ -36,8 +36,10 @@ runs the scripts in tools/ghidra/ in this order:
   MacAPLWorkspace NewWorkspace comment (system names and defaults), quad-CT constant; NewWorkspaceTask typed
   MacAPLLeftovers names for the last FUN_/JTnnn functions, thunks, A5 globals and code constants
   MacAPLTypePass  return types from how callers use D0 (void/int/short/char/APLError), param_N named by type
-  MacAPLDeclFix   declaration audit: parameters from the Consulair prologue, NetOpen, trap prototypes (run last)
-  MacAPLPrims     primitives and conversions analysed one by one (PrimReshape, ObjToPackedBool, ObjToByteBool, ObjToInteger, ObjToFloatInPlace, CatenateAlongAxis, CatenateBitMatrices, PrimCatenate/PrimCatenateFirst, CallDyadicPrim, ScalarDyadic/SelectScalarKernel, DyEqual, ScalarKernelLess)
+  MacAPLDeclFix   declaration audit: parameters from the Consulair prologue, NetOpen, trap prototypes (last signature pass)
+  MacAPLLocals*   stack locals named and typed: Math (CODE 18/19), Bool (CODE 20), Kernels (scalar dyadic kernels),
+                  Struct (conversions, structural primitives), Misc (system names, operators, UI)
+  MacAPLPrims     primitives and conversions analysed one by one (PrimReshape, ObjToPackedBool, ObjToByteBool, ObjToInteger, ObjToFloatInPlace, CatenateAlongAxis, CatenateBitMatrices, PrimCatenate/PrimCatenateFirst, CallDyadicPrim, ScalarDyadic/SelectScalarKernel, DyEqual, ScalarKernelLess, circle, DyLogarithm, DyPower, MonFactorial, MonReciprocal, QuadQuad_Set)
 with auto-analysis in between ("Non-Returning Functions - Discovered" and
 "Shared Return Calls" are turned off).
 """
@@ -103,4 +105,6 @@ script('MacAPLPrims')
 script('MacAPLLeftovers')
 script('MacAPLTypePass')
 script('MacAPLDeclFix')
+for g in ('Math', 'Bool', 'Kernels', 'Struct', 'Misc'):
+    script('MacAPLLocals' + g)
 print(call('save_program', None, PROG))

@@ -7,171 +7,175 @@ APLError __consulair OpInnerProduct(void)
 {
   uint uVar1;
   int iVar2;
-  code *pcStack_e8;
-  code *pcStack_e4;
-  uint local_e0;
-  int iStack_dc;
-  uint local_d8;
-  int local_d4;
-  int iStack_d0;
-  int local_cc;
-  int local_c8;
-  uint local_c4;
-  uint local_c0;
-  APLError local_bc;
-  ScalarKernelArgs SStack_b8;
-  ScalarKernelArgs local_84;
-  ScalarKernelArgs local_50;
-  APLValueHandle local_1c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  void *gKernel;
+  void *fKernel;
+  int leftRows;
+  int innerLen;
+  uint resultCount;
+  int resultRank;
+  int row;
+  int j;
+  int i_or_elemSize;
+  int rightRank;
+  int leftRank;
+  APLError err;
+  ScalarKernelArgs copyArgs;
+  ScalarKernelArgs gArgs;
+  ScalarKernelArgs fArgs;
+  APLValueHandle tmp;
+  APLValueHandle result;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_bc = PeekValue(local_10,0);
-  if ((local_bc == errNone) && (local_bc = PeekValue(&local_14,1), local_bc == errNone)) {
-    local_c0 = (uint)(*local_10[0])->rank;
-    local_c4 = (uint)(*local_14)->rank;
-    uVar1 = local_c0;
-    if (local_c0 < 2) {
-      uVar1 = local_c4;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  err = PeekValue(&left,0);
+  if ((err == errNone) && (err = PeekValue(&right,1), err == errNone)) {
+    leftRank = (int)(*left)->rank;
+    rightRank = (int)(*right)->rank;
+    uVar1 = leftRank;
+    if ((uint)leftRank < 2) {
+      uVar1 = rightRank;
     }
     if (uVar1 < 2) {
-      local_bc = ScalarDyadic(gCurItem.pos.op.right);
-      if (local_bc == errNone) {
+      err = ScalarDyadic(gCurItem.pos.op.right);
+      if (err == errNone) {
         gCurItem.pos.n = gCurItem.pos.n & 0xff;
-        local_bc = OpReduce();
+        err = OpReduce();
       }
     }
-    else if (local_c0 == 0 || local_c4 == 0) {
-      local_bc = errNotInThisVersion;
+    else if (leftRank == 0 || rightRank == 0) {
+      err = errNotInThisVersion;
     }
     else {
-      uVar1 = local_c0;
-      if (local_c0 < 3) {
-        uVar1 = local_c4;
+      uVar1 = leftRank;
+      if ((uint)leftRank < 3) {
+        uVar1 = rightRank;
       }
       if (uVar1 < 3) {
-        if (*(int *)(&(*local_10[0])->type + local_c0 * 4) == (*local_14)[1].size) {
-          local_84.leftType = (int)(*local_10[0])->type;
-          local_84.rightType = (int)(*local_14)->type;
-          local_bc = SelectScalarKernel(&local_84,&pcStack_e8,&local_c8,gCurItem.pos.op.right);
-          if (local_bc == errNone) {
-            local_50.rightType = local_84.resultType;
-            local_50.leftType = local_84.resultType;
-            local_bc = SelectScalarKernel(&local_50,&pcStack_e4,&local_c8,gCurItem.pos.op.left);
-            if (local_bc == errNone) {
-              local_50.leftType = local_50.resultType;
-              local_bc = SelectScalarKernel(&local_50,&pcStack_e4,&local_c8,gCurItem.pos.op.left);
-              if (local_bc == errNone) {
-                local_d4 = local_c4 + (local_c0 - 2);
-                local_d8 = 1;
-                local_bc = 0;
-                for (local_c8 = 0; local_c8 < (int)(local_c0 - 1); local_c8 = local_c8 + 1) {
-                  gScalarExtent = (&(*local_10[0])[1].size)[local_c8];
-                  local_d8 = LMULS((&(*local_10[0])[1].size)[local_c8],local_d8);
+        if (*(int *)(&(*left)->type + leftRank * 4) == (*right)[1].size) {
+          gArgs.leftType = (int)(*left)->type;
+          gArgs.rightType = (int)(*right)->type;
+          err = SelectScalarKernel(&gArgs,&gKernel,&i_or_elemSize,gCurItem.pos.op.right);
+          if (err == errNone) {
+            fArgs.rightType = gArgs.resultType;
+            fArgs.leftType = gArgs.resultType;
+            err = SelectScalarKernel(&fArgs,&fKernel,&i_or_elemSize,gCurItem.pos.op.left);
+            if (err == errNone) {
+              fArgs.leftType = fArgs.resultType;
+              err = SelectScalarKernel(&fArgs,&fKernel,&i_or_elemSize,gCurItem.pos.op.left);
+              if (err == errNone) {
+                resultRank = rightRank + leftRank + -2;
+                resultCount = 1;
+                err = errNone;
+                for (i_or_elemSize = 0; i_or_elemSize < leftRank + -1;
+                    i_or_elemSize = i_or_elemSize + 1) {
+                  gScalarExtent = (&(*left)[1].size)[i_or_elemSize];
+                  resultCount = LMULS((&(*left)[1].size)[i_or_elemSize],resultCount);
                 }
-                if (local_c0 == 1) {
-                  local_e0 = 1;
+                if (leftRank == 1) {
+                  leftRows = 1;
                 }
                 else {
-                  local_e0 = local_d8;
+                  leftRows = resultCount;
                 }
-                for (local_c8 = 1; local_c8 < (int)local_c4; local_c8 = local_c8 + 1) {
-                  gScalarExtent = (&(*local_14)[1].size)[local_c8];
-                  local_d8 = LMULS((&(*local_14)[1].size)[local_c8],local_d8);
+                for (i_or_elemSize = 1; i_or_elemSize < rightRank; i_or_elemSize = i_or_elemSize + 1
+                    ) {
+                  gScalarExtent = (&(*right)[1].size)[i_or_elemSize];
+                  resultCount = LMULS((&(*right)[1].size)[i_or_elemSize],resultCount);
                 }
-                if (local_c4 == 1) {
+                if (rightRank == 1) {
                   gScalarExtent = 1;
                 }
-                local_bc = NewValue(&local_18,(char *)0x0,(APLType)local_50.resultType,
-                                    (byte)local_d4,local_d8);
-                if (local_bc == errNone) {
-                  local_cc = 0;
-                  for (local_c8 = 0; local_c8 < (int)(local_c0 - 1); local_c8 = local_c8 + 1) {
-                    (&(*local_18)[1].size)[local_cc] = (&(*local_10[0])[1].size)[local_c8];
-                    local_cc = local_cc + 1;
+                err = NewValue(&result,(char *)0x0,(APLType)fArgs.resultType,(byte)resultRank,
+                               resultCount);
+                if (err == errNone) {
+                  j = 0;
+                  for (i_or_elemSize = 0; i_or_elemSize < leftRank + -1;
+                      i_or_elemSize = i_or_elemSize + 1) {
+                    (&(*result)[1].size)[j] = (&(*left)[1].size)[i_or_elemSize];
+                    j = j + 1;
                   }
-                  for (local_c8 = 1; local_c8 < (int)local_c4; local_c8 = local_c8 + 1) {
-                    (&(*local_18)[1].size)[local_cc] = (&(*local_14)[1].size)[local_c8];
-                    local_cc = local_cc + 1;
+                  for (i_or_elemSize = 1; i_or_elemSize < rightRank;
+                      i_or_elemSize = i_or_elemSize + 1) {
+                    (&(*result)[1].size)[j] = (&(*right)[1].size)[i_or_elemSize];
+                    j = j + 1;
                   }
-                  local_1c = (APLValueHandle)0x0;
-                  local_c8 = gScalarExtent;
+                  tmp = (APLValueHandle)0x0;
+                  i_or_elemSize = gScalarExtent;
                   gScalarExtent = 1;
-                  local_bc = NewValue(&local_1c,(char *)0x0,(APLType)local_84.resultType,0,1);
-                  if (local_bc == errNone) {
-                    gScalarExtent = local_c8;
-                    _HLock((Handle)local_10[0]);
-                    _HLock((Handle)local_14);
-                    _HLock((Handle)local_18);
-                    _HLock((Handle)local_1c);
-                    local_84.leftData =
-                         (void *)((int)&(*local_10[0])[1].size +
-                                 (uint)(byte)((*local_10[0])->rank << 2));
-                    local_84.rightData =
-                         (void *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-                    SStack_b8.leftData =
-                         (void *)((int)&(*local_1c)[1].size + (uint)(byte)((*local_1c)->rank << 2));
-                    local_84.count = 1;
-                    local_84.dstIndex = 0;
-                    local_84.rightIndex = 0;
-                    local_84.leftIndex = 0;
-                    SStack_b8.dst =
-                         (void *)((int)&(*local_18)[1].size + (uint)(byte)((*local_18)->rank << 2));
-                    local_50.count = 1;
-                    local_50.dstIndex = 0;
-                    local_50.rightIndex = 0;
-                    local_50.leftIndex = 0;
-                    SStack_b8.count = 1;
-                    SStack_b8.dstIndex = 0;
-                    SStack_b8.leftIndex = 0;
-                    SStack_b8.leftType = local_84.resultType;
-                    SStack_b8.resultType = local_50.leftType;
-                    iStack_dc = *(int *)(&(*local_10[0])->type + local_c0 * 4);
-                    local_84.dst = SStack_b8.leftData;
-                    local_50.dst = SStack_b8.dst;
-                    local_50.leftData = SStack_b8.dst;
-                    local_50.rightData = SStack_b8.leftData;
-                    for (iStack_d0 = 0; iStack_d0 < (int)local_e0; iStack_d0 = iStack_d0 + 1) {
-                      for (local_cc = 0; local_cc < gScalarExtent; local_cc = local_cc + 1) {
-                        for (local_c8 = 0; local_c8 < iStack_dc; local_c8 = local_c8 + 1) {
-                          local_bc = (*pcStack_e8)(&local_84);
-                          if (local_bc != errNone) goto LAB_001a05b0;
-                          if (local_c8 == 0) {
-                            local_bc = CopyScalarConvert(&SStack_b8);
+                  err = NewValue(&tmp,(char *)0x0,(APLType)gArgs.resultType,0,1);
+                  if (err == errNone) {
+                    gScalarExtent = i_or_elemSize;
+                    _HLock((Handle)left);
+                    _HLock((Handle)right);
+                    _HLock((Handle)result);
+                    _HLock((Handle)tmp);
+                    gArgs.leftData =
+                         (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                    gArgs.rightData =
+                         (void *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+                    copyArgs.leftData =
+                         (void *)((int)&(*tmp)[1].size + (uint)(byte)((*tmp)->rank << 2));
+                    gArgs.count = 1;
+                    gArgs.dstIndex = 0;
+                    gArgs.rightIndex = 0;
+                    gArgs.leftIndex = 0;
+                    copyArgs.dst = (void *)((int)&(*result)[1].size +
+                                           (uint)(byte)((*result)->rank << 2));
+                    fArgs.count = 1;
+                    fArgs.dstIndex = 0;
+                    fArgs.rightIndex = 0;
+                    fArgs.leftIndex = 0;
+                    copyArgs.count = 1;
+                    copyArgs.dstIndex = 0;
+                    copyArgs.leftIndex = 0;
+                    copyArgs.leftType = gArgs.resultType;
+                    copyArgs.resultType = fArgs.leftType;
+                    innerLen = *(int *)(&(*left)->type + leftRank * 4);
+                    gArgs.dst = copyArgs.leftData;
+                    fArgs.dst = copyArgs.dst;
+                    fArgs.leftData = copyArgs.dst;
+                    fArgs.rightData = copyArgs.leftData;
+                    for (row = 0; row < leftRows; row = row + 1) {
+                      for (j = 0; j < gScalarExtent; j = j + 1) {
+                        for (i_or_elemSize = 0; i_or_elemSize < innerLen;
+                            i_or_elemSize = i_or_elemSize + 1) {
+                          err = (*gKernel)(&gArgs);
+                          if (err != errNone) goto LAB_001a05b0;
+                          if (i_or_elemSize == 0) {
+                            err = CopyScalarConvert(&copyArgs);
                           }
                           else {
-                            local_bc = (*pcStack_e4)(&local_50);
+                            err = (*fKernel)(&fArgs);
                           }
-                          if (local_bc != errNone) goto LAB_001a05b0;
-                          local_84.leftIndex = local_84.leftIndex + 1;
-                          local_84.rightIndex = gScalarExtent + local_84.rightIndex;
+                          if (err != errNone) goto LAB_001a05b0;
+                          gArgs.leftIndex = gArgs.leftIndex + 1;
+                          gArgs.rightIndex = gScalarExtent + gArgs.rightIndex;
                         }
-                        local_84.leftIndex = local_84.leftIndex - iStack_dc;
-                        iVar2 = LMULS(iStack_dc,gScalarExtent);
-                        local_84.rightIndex = local_84.rightIndex - (iVar2 + -1);
-                        SStack_b8.dstIndex = SStack_b8.dstIndex + 1;
-                        local_50.leftIndex = local_50.leftIndex + 1;
-                        local_50.dstIndex = local_50.dstIndex + 1;
+                        gArgs.leftIndex = gArgs.leftIndex - innerLen;
+                        iVar2 = LMULS(innerLen,gScalarExtent);
+                        gArgs.rightIndex = gArgs.rightIndex - (iVar2 + -1);
+                        copyArgs.dstIndex = copyArgs.dstIndex + 1;
+                        fArgs.leftIndex = fArgs.leftIndex + 1;
+                        fArgs.dstIndex = fArgs.dstIndex + 1;
                       }
-                      local_84.leftIndex = iStack_dc + local_84.leftIndex;
-                      local_84.rightIndex = local_84.rightIndex - gScalarExtent;
+                      gArgs.leftIndex = innerLen + gArgs.leftIndex;
+                      gArgs.rightIndex = gArgs.rightIndex - gScalarExtent;
                     }
                     PopAndDispose();
                     PopAndDispose();
-                    local_bc = PushValue(local_18);
-                    _HUnlock((Handle)local_18);
+                    err = PushValue(result);
+                    _HUnlock((Handle)result);
                   }
 LAB_001a05b0:
-                  _HUnlock((Handle)local_10[0]);
-                  _HUnlock((Handle)local_14);
-                  if (local_1c != (APLValueHandle)0x0) {
-                    DisposeValue(local_1c);
+                  _HUnlock((Handle)left);
+                  _HUnlock((Handle)right);
+                  if (tmp != (APLValueHandle)0x0) {
+                    DisposeValue(tmp);
                   }
-                  if (local_bc != errNone) {
-                    DisposeValue(local_18);
+                  if (err != errNone) {
+                    DisposeValue(result);
                   }
                 }
               }
@@ -179,15 +183,15 @@ LAB_001a05b0:
           }
         }
         else {
-          local_bc = errLength;
+          err = errLength;
         }
       }
       else {
-        local_bc = errNotInThisVersion;
+        err = errNotInThisVersion;
       }
     }
   }
-  return local_bc;
+  return err;
 }
 
 
@@ -199,87 +203,85 @@ APLError __consulair OpOuterProduct(void)
 
 {
   uint count;
-  code *pcStack_68;
-  int local_64;
-  uint local_60;
-  uint local_5c;
-  int local_58;
-  int local_54;
-  APLError local_50;
-  ScalarKernelArgs local_4c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  void *kernel;
+  int i_or_elemSize;
+  int rightRank;
+  int leftRank;
+  int rightCount;
+  int leftCount;
+  APLError err;
+  ScalarKernelArgs args;
+  APLValueHandle result;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_50 = PeekValue(local_10,0);
-  if ((local_50 == errNone) && (local_50 = PeekValue(&local_14,1), local_50 == errNone)) {
-    local_4c.leftType = (int)(*local_10[0])->type;
-    local_4c.rightType = (int)(*local_14)->type;
-    local_50 = SelectScalarKernel(&local_4c,&pcStack_68,&local_64,gCurItem.pos.op.right);
-    if (local_50 == errNone) {
-      local_54 = ValueCount(local_10[0]);
-      local_58 = ValueCount(local_14);
-      local_5c = (uint)(*local_10[0])->rank;
-      local_60 = (uint)(*local_14)->rank;
-      if (local_60 == 0) {
-        if (local_5c == 0) {
+  frameMarker = (undefined *)((int)register_SP + -4);
+  err = PeekValue(&left,0);
+  if ((err == errNone) && (err = PeekValue(&right,1), err == errNone)) {
+    args.leftType = (int)(*left)->type;
+    args.rightType = (int)(*right)->type;
+    err = SelectScalarKernel(&args,&kernel,&i_or_elemSize,gCurItem.pos.op.right);
+    if (err == errNone) {
+      leftCount = ValueCount(left);
+      rightCount = ValueCount(right);
+      leftRank = (int)(*left)->rank;
+      rightRank = (int)(*right)->rank;
+      if (rightRank == 0) {
+        if (leftRank == 0) {
           gScalarExtent = 1;
         }
         else {
-          gScalarExtent = *(int *)(&(*local_10[0])->type + local_5c * 4);
+          gScalarExtent = *(int *)(&(*left)->type + leftRank * 4);
         }
       }
       else {
-        gScalarExtent = *(int *)(&(*local_14)->type + local_60 * 4);
+        gScalarExtent = *(int *)(&(*right)->type + rightRank * 4);
       }
-      count = LMULS(local_54,local_58);
-      local_50 = NewValue(&local_18,(char *)0x0,(APLType)local_4c.resultType,
-                          (char)local_60 + (char)local_5c,count);
-      if (local_50 == errNone) {
-        for (local_64 = 0; local_64 < (int)local_5c; local_64 = local_64 + 1) {
-          (&(*local_18)[1].size)[local_64] = (&(*local_10[0])[1].size)[local_64];
+      count = LMULS(leftCount,rightCount);
+      err = NewValue(&result,(char *)0x0,(APLType)args.resultType,(char)rightRank + (char)leftRank,
+                     count);
+      if (err == errNone) {
+        for (i_or_elemSize = 0; i_or_elemSize < leftRank; i_or_elemSize = i_or_elemSize + 1) {
+          (&(*result)[1].size)[i_or_elemSize] = (&(*left)[1].size)[i_or_elemSize];
         }
-        for (local_64 = 0; local_64 < (int)local_60; local_64 = local_64 + 1) {
-          (&(*local_18)[1].size)[local_5c + local_64] = (&(*local_14)[1].size)[local_64];
+        for (i_or_elemSize = 0; i_or_elemSize < rightRank; i_or_elemSize = i_or_elemSize + 1) {
+          (&(*result)[1].size)[leftRank + i_or_elemSize] = (&(*right)[1].size)[i_or_elemSize];
         }
-        _HLock((Handle)local_10[0]);
-        _HLock((Handle)local_14);
-        _HLock((Handle)local_18);
-        local_4c.leftData =
-             (void *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-        local_4c.rightData =
-             (void *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-        local_4c.dst = (void *)((int)&(*local_18)[1].size + (uint)(byte)((*local_18)->rank << 2));
-        local_4c.dstIndex = 0;
-        local_4c.rightIndex = 0;
-        local_4c.leftIndex = 0;
-        local_4c.leftStep = 0;
-        local_4c.unknown0C = 1;
-        local_4c.rightStep = 1;
-        local_4c.count = local_58;
-        while (local_54 = local_54 + -1, local_54 != -1) {
-          local_50 = (*pcStack_68)(&local_4c);
-          if (local_50 != errNone) {
-            DisposeValue(local_18);
+        _HLock((Handle)left);
+        _HLock((Handle)right);
+        _HLock((Handle)result);
+        args.leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+        args.rightData = (void *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+        args.dst = (void *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+        args.dstIndex = 0;
+        args.rightIndex = 0;
+        args.leftIndex = 0;
+        args.leftStep = 0;
+        args.unknown0C = 1;
+        args.rightStep = 1;
+        args.count = rightCount;
+        while (leftCount = leftCount + -1, leftCount != -1) {
+          err = (*kernel)(&args);
+          if (err != errNone) {
+            DisposeValue(result);
             goto LAB_001a08d0;
           }
-          local_4c.leftIndex = local_4c.leftIndex + 1;
-          local_4c.dstIndex = local_58 + local_4c.dstIndex;
-          local_50 = errNone;
+          args.leftIndex = args.leftIndex + 1;
+          args.dstIndex = rightCount + args.dstIndex;
+          err = errNone;
         }
         PopAndDispose();
         PopAndDispose();
-        local_50 = PushValue(local_18);
-        _HUnlock((Handle)local_18);
+        err = PushValue(result);
+        _HUnlock((Handle)result);
 LAB_001a08d0:
-        _HUnlock((Handle)local_10[0]);
-        _HUnlock((Handle)local_14);
+        _HUnlock((Handle)left);
+        _HUnlock((Handle)right);
       }
     }
   }
-  return local_50;
+  return err;
 }
 
 

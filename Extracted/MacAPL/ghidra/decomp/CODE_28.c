@@ -9,298 +9,297 @@
 APLError __consulair PrimDyadicTake(void)
 
 {
-  bool bVar1;
-  undefined2 uVar2;
-  int iVar3;
-  uint uVar4;
-  byte bVar5;
-  GrafPort GStack_104;
-  int iStack_70;
-  BitMap *pBStack_6c;
-  BitMap *pBStack_68;
-  uint uStack_64;
-  uint uStack_60;
-  int local_5c;
-  uint local_58;
-  int iStack_54;
-  int iStack_50;
-  uint uStack_4c;
-  int iStack_48;
-  int iStack_44;
-  int iStack_40;
-  int iStack_3c;
-  int iStack_38;
-  uint uStack_34;
-  uint uStack_30;
-  uint uStack_28;
-  APLError local_24;
-  APLValueHandle appAStack_20 [2];
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  APLValue *pAVar1;
+  bool bVar2;
+  APLError AVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  byte bVar8;
+  int iVar7;
+  uint uVar9;
+  uint cnt;
+  int iVar10;
+  BitMap *bits;
+  GrafPort port;
+  int *counts;
+  void *dst;
+  void *src;
+  uint srcBit;
+  uint dstBit;
+  int isBits;
+  uint rightRank;
+  int rows;
+  int gap;
+  uint rowBytes;
+  int resultRank;
+  int elemSize;
+  int leftCount;
+  int len_or_offset;
+  int n_or_axis;
+  uint i;
+  uint stride;
+  uint resultCount;
+  APLError err;
+  APLValueHandle result;
+  APLValueHandle leftOrig;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_5c = 0;
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0018;
-  local_24 = PeekValue(local_10,0);
-  if (local_24 != errNone) {
-    return local_24;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  isBits = 0;
+  port.grafProcs = (QDProcsPtr)0x1c0018;
+  AVar3 = PeekValue(&left,0);
+  if (AVar3 != errNone) {
+    return AVar3;
   }
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0038;
-  local_24 = PeekValue(&local_14,1);
-  if (local_24 != errNone) {
-    return local_24;
+  port.grafProcs = (QDProcsPtr)0x1c0038;
+  AVar3 = PeekValue(&right,1);
+  if (AVar3 != errNone) {
+    return AVar3;
   }
-  if (1 < (*local_10[0])->rank) {
+  if (1 < (*left)->rank) {
     return errRank;
   }
-  local_58 = (uint)(*local_14)->rank;
-  GStack_104.grafProcs = (QDProcsPtr)0x1c007a;
-  iVar3 = ValueCount(local_14);
-  if (1 < iVar3) {
-    GStack_104.grafProcs = (QDProcsPtr)0x1c008c;
-    uVar4 = ValueCount(local_10[0]);
-    if (uVar4 != local_58) {
+  bVar8 = (*right)->rank;
+  port.grafProcs = (QDProcsPtr)0x1c007a;
+  iVar4 = ValueCount(right);
+  if (1 < iVar4) {
+    port.grafProcs = (QDProcsPtr)0x1c008c;
+    uVar5 = ValueCount(left);
+    if (uVar5 != bVar8) {
       return errRank;
     }
   }
-  local_18 = local_10[0];
-  GStack_104.grafProcs = (QDProcsPtr)0x1c00a8;
-  local_24 = ObjToInteger(local_10);
-  if (local_24 != errNone) {
-    return local_24;
+  leftOrig = left;
+  port.grafProcs = (QDProcsPtr)0x1c00a8;
+  AVar3 = ObjToInteger(&left);
+  if (AVar3 != errNone) {
+    return AVar3;
   }
-  GStack_104.grafProcs = (QDProcsPtr)0x1c00c2;
-  _HLock((Handle)local_10[0]);
-  iStack_70 = (int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2);
-  uStack_28 = 1;
-  GStack_104.grafProcs = (QDProcsPtr)0x1c00fa;
-  iStack_40 = ValueCount(local_10[0]);
-  for (uStack_34 = 0; (int)uStack_34 < iStack_40; uStack_34 = uStack_34 + 1) {
-    iStack_38 = *(int *)(uStack_34 * 4 + iStack_70);
-    if (iStack_38 < 0) {
-      iStack_38 = -iStack_38;
+  port.grafProcs = (QDProcsPtr)0x1c00c2;
+  _HLock((Handle)left);
+  pAVar1 = *left;
+  uVar5 = (uint)(byte)((*left)->rank << 2);
+  resultCount = 1;
+  port.grafProcs = (QDProcsPtr)0x1c00fa;
+  iVar4 = ValueCount(left);
+  for (i = 0; (int)i < iVar4; i = i + 1) {
+    n_or_axis = *(int *)((int)&pAVar1[1].size + i * 4 + uVar5);
+    if (n_or_axis < 0) {
+      n_or_axis = -n_or_axis;
     }
-    GStack_104.grafProcs = (QDProcsPtr)0x1c013c;
-    uStack_28 = LMULS(iStack_38,uStack_28);
+    port.grafProcs = (QDProcsPtr)0x1c013c;
+    resultCount = LMULS(n_or_axis,resultCount);
   }
-  iStack_54 = 1;
-  for (uStack_34 = 0; (int)uStack_34 < (int)(local_58 - 1); uStack_34 = uStack_34 + 1) {
-    iStack_38 = *(int *)(uStack_34 * 4 + iStack_70);
-    if (iStack_38 < 0) {
-      iStack_38 = -iStack_38;
+  rows = 1;
+  for (i = 0; (int)i < (int)(bVar8 - 1); i = i + 1) {
+    n_or_axis = *(int *)((int)&pAVar1[1].size + i * 4 + uVar5);
+    if (n_or_axis < 0) {
+      n_or_axis = -n_or_axis;
     }
-    if ((*local_14)->rank == 0) {
-      iStack_3c = 1;
+    if ((*right)->rank == 0) {
+      iVar4 = 1;
     }
     else {
-      iStack_3c = (&(*local_14)[1].size)[uStack_34];
+      iVar4 = (&(*right)[1].size)[i];
     }
-    if (iStack_3c < iStack_38) {
-      iVar3 = iStack_3c;
+    if (iVar4 < n_or_axis) {
+      n_or_axis = iVar4;
     }
-    else {
-      iVar3 = iStack_38;
-    }
-    GStack_104.grafProcs = (QDProcsPtr)0x1c01c4;
-    iStack_54 = LMULS(iVar3,iStack_54);
+    port.grafProcs = (QDProcsPtr)0x1c01c4;
+    rows = LMULS(n_or_axis,rows);
   }
-  GStack_104.grafProcs = (QDProcsPtr)0x1c01d6;
-  iStack_48 = ValueCount(local_10[0]);
-  if (iStack_48 == 0) {
+  port.grafProcs = (QDProcsPtr)0x1c01d6;
+  iVar4 = ValueCount(left);
+  if (iVar4 == 0) {
     gScalarExtent = 1;
   }
   else {
-    gScalarExtent = *(int *)((iStack_48 + -1) * 4 + iStack_70);
+    gScalarExtent = *(int *)(&pAVar1->type + iVar4 * 4 + uVar5);
     if (gScalarExtent < 0) {
       gScalarExtent = -gScalarExtent;
     }
   }
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0236;
-  local_24 = NewValue(appAStack_20,(char *)0x0,(*local_14)->type,(byte)iStack_48,uStack_28);
-  if (local_24 != errNone) goto LAB_001c06d0;
-  GStack_104.grafProcs = (QDProcsPtr)0x1c024c;
-  _HLock((Handle)local_14);
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0252;
-  _HLock((Handle)appAStack_20[0]);
-  for (uStack_34 = 0; (int)uStack_34 < iStack_48; uStack_34 = uStack_34 + 1) {
-    iStack_38 = *(int *)(uStack_34 * 4 + iStack_70);
-    if (iStack_38 < 0) {
-      iStack_38 = -iStack_38;
+  port.grafProcs = (QDProcsPtr)0x1c0236;
+  err = NewValue(&result,(char *)0x0,(*right)->type,(byte)iVar4,resultCount);
+  if (err != errNone) goto LAB_001c06d0;
+  port.grafProcs = (QDProcsPtr)0x1c024c;
+  _HLock((Handle)right);
+  port.grafProcs = (QDProcsPtr)0x1c0252;
+  _HLock((Handle)result);
+  for (i = 0; (int)i < iVar4; i = i + 1) {
+    n_or_axis = *(int *)((int)&pAVar1[1].size + i * 4 + uVar5);
+    if (n_or_axis < 0) {
+      n_or_axis = -n_or_axis;
     }
-    (&(*appAStack_20[0])[1].size)[uStack_34] = iStack_38;
+    (&(*result)[1].size)[i] = n_or_axis;
   }
-  if (uStack_28 == 0) goto LAB_001c06d0;
-  iStack_44 = (int)(short)(char)gElemSize[(*appAStack_20[0])->type];
-  uStack_34 = uStack_28;
-  bVar5 = (*appAStack_20[0])->rank << 2;
-  pBStack_6c = (BitMap *)((int)&(*appAStack_20[0])[1].size + (uint)bVar5);
-  switch((*local_14)->type) {
+  if (resultCount == 0) goto LAB_001c06d0;
+  iVar6 = (int)(short)(char)gElemSize[(*result)->type];
+  i = resultCount;
+  bVar8 = (*result)->rank << 2;
+  dst = (void *)((int)&(*result)[1].size + (uint)bVar8);
+  switch((*right)->type) {
   case tChar:
-    while (uStack_34 = uStack_34 - 1, uStack_34 != 0xffffffff) {
-      *(undefined1 *)&pBStack_6c->baseAddr = 0x20;
-      pBStack_6c = (BitMap *)((int)&pBStack_6c->baseAddr + 1);
+    while (i = i - 1, i != 0xffffffff) {
+      *(undefined1 *)dst = 0x20;
+      dst = (void *)((int)dst + 1);
     }
     break;
   case tInt:
-    while (uStack_34 = uStack_34 - 1, uStack_34 != 0xffffffff) {
-      pBStack_6c->baseAddr = (Ptr)0x0;
-      pBStack_6c = (BitMap *)&pBStack_6c->rowBytes;
+    while (i = i - 1, i != 0xffffffff) {
+      *(undefined4 *)dst = 0;
+      dst = (void *)((int)dst + 4);
     }
     break;
   case tFloat:
-    while (uStack_34 = uStack_34 - 1, uStack_34 != 0xffffffff) {
-      pBStack_6c->baseAddr = (Ptr)kZeroX_1C0C44._0_4_;
-      uVar2 = kZeroX_1C0C44.mantissa._4_2_;
-      pBStack_6c->rowBytes = kZeroX_1C0C44.mantissa._2_2_;
-      (pBStack_6c->bounds).top = uVar2;
-      (pBStack_6c->bounds).left = kZeroX_1C0C44.mantissa._6_2_;
-      pBStack_6c = (BitMap *)&(pBStack_6c->bounds).bottom;
+    while (i = i - 1, i != 0xffffffff) {
+      *(undefined4 *)dst = kZeroX_1C0C44._0_4_;
+      *(undefined4 *)((int)dst + 4) = kZeroX_1C0C44.mantissa._2_4_;
+      *(undefined2 *)((int)dst + 8) = kZeroX_1C0C44.mantissa._6_2_;
+      dst = (void *)((int)dst + 10);
     }
     break;
   case tByteBool:
-    while (uStack_34 = uStack_34 - 1, uStack_34 != 0xffffffff) {
-      *(undefined1 *)&pBStack_6c->baseAddr = 0;
-      pBStack_6c = (BitMap *)((int)&pBStack_6c->baseAddr + 1);
+    while (i = i - 1, i != 0xffffffff) {
+      *(undefined1 *)dst = 0;
+      dst = (void *)((int)dst + 1);
     }
     break;
   default:
-    local_24 = errDomain;
+    err = errDomain;
     goto LAB_001c06d0;
   case tNested:
-    local_24 = errNotInThisVersion;
+    err = errNotInThisVersion;
     goto LAB_001c06d0;
   case tBits:
   case tPictureBits:
-    local_5c = -1;
-    pBStack_6c->baseAddr = (Ptr)((int)&(*appAStack_20[0])[1].sysId + (uint)bVar5);
-    _OpenPort(&GStack_104);
-    _SetPortBits(pBStack_6c);
-    _EraseRect(&GStack_104.portRect);
-    _ClosePort(&GStack_104);
+    isBits = -1;
+    ((BitMap *)dst)->baseAddr = (Ptr)((int)&(*result)[1].sysId + (uint)bVar8);
+    _OpenPort(&port);
+    _SetPortBits(dst);
+    _EraseRect(&port.portRect);
+    _ClosePort(&port);
   }
-  iStack_3c = 0;
-  for (iStack_38 = 0; iStack_38 < iStack_48; iStack_38 = iStack_38 + 1) {
-    uStack_30 = 1;
-    uVar4 = iStack_38;
-    while (uStack_34 = uVar4 + 1, (int)uStack_34 < iStack_48) {
-      GStack_104.grafProcs = (QDProcsPtr)0x1c0478;
-      uStack_30 = LMULU(*(uint *)(&(*local_14)[1].flags + uVar4 * 4),uStack_30);
-      uVar4 = uStack_34;
+  len_or_offset = 0;
+  for (n_or_axis = 0; n_or_axis < iVar4; n_or_axis = n_or_axis + 1) {
+    stride = 1;
+    uVar9 = n_or_axis;
+    while (i = uVar9 + 1, (int)i < iVar4) {
+      port.grafProcs = (QDProcsPtr)0x1c0478;
+      stride = LMULU(*(uint *)(&(*right)[1].flags + uVar9 * 4),stride);
+      uVar9 = i;
     }
-    uStack_34 = *(int *)(iStack_38 * 4 + iStack_70);
-    if ((int)uStack_34 < 0) {
-      if ((*local_14)->rank == 0) {
-        iVar3 = 1;
+    iVar10 = *(int *)((int)&pAVar1[1].size + n_or_axis * 4 + uVar5);
+    if (iVar10 < 0) {
+      if ((*right)->rank == 0) {
+        iVar7 = 1;
       }
       else {
-        iVar3 = (&(*local_14)[1].size)[iStack_38];
+        iVar7 = (&(*right)[1].size)[n_or_axis];
       }
-      GStack_104.grafProcs = (QDProcsPtr)0x1c04ce;
-      uVar4 = LMULU(uStack_30,iVar3 + uStack_34);
-      iStack_3c = uVar4 + iStack_3c;
+      port.grafProcs = (QDProcsPtr)0x1c04ce;
+      uVar9 = LMULU(stride,iVar7 + iVar10);
+      len_or_offset = uVar9 + len_or_offset;
     }
   }
-  uStack_4c = *(uint *)(&(*appAStack_20[0])->type + iStack_48 * 4);
-  if ((*local_14)->rank == 0) {
-    uStack_34 = 1;
+  uVar5 = *(uint *)(&(*result)->type + iVar4 * 4);
+  if ((*right)->rank == 0) {
+    uVar9 = 1;
   }
   else {
-    uStack_34 = *(uint *)(&(*local_14)->type + iStack_48 * 4);
+    uVar9 = *(uint *)(&(*right)->type + iVar4 * 4);
   }
-  iStack_50 = uStack_34 - uStack_4c;
-  if ((int)uStack_34 < (int)uStack_4c) {
-    uStack_4c = uStack_34;
+  rowBytes = uVar5;
+  if ((int)uVar9 < (int)uVar5) {
+    rowBytes = uVar9;
   }
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0544;
-  uStack_4c = LMULS(iStack_44,uStack_4c);
-  GStack_104.grafProcs = (QDProcsPtr)0x1c0554;
-  iStack_50 = LMULS(iStack_44,iStack_50);
-  pBStack_6c = (BitMap *)
-               ((int)&(*appAStack_20[0])[1].size + (uint)(byte)((*appAStack_20[0])->rank << 2));
-  pBStack_68 = (BitMap *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-  if (local_5c == 0) {
-    if (iStack_3c < 0) {
-      GStack_104.grafProcs = (QDProcsPtr)0x1c05c6;
-      iVar3 = LMULS(-iStack_3c,iStack_44);
-      pBStack_6c = (BitMap *)((int)&pBStack_6c->baseAddr + iVar3);
-      iStack_3c = 0;
+  port.grafProcs = (QDProcsPtr)0x1c0544;
+  cnt = LMULS(iVar6,rowBytes);
+  port.grafProcs = (QDProcsPtr)0x1c0554;
+  iVar4 = LMULS(iVar6,uVar9 - uVar5);
+  dst = (void *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+  bits = (BitMap *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+  if (isBits == 0) {
+    if (len_or_offset < 0) {
+      port.grafProcs = (QDProcsPtr)0x1c05c6;
+      iVar10 = LMULS(-len_or_offset,iVar6);
+      dst = (void *)((int)&((BitMap *)dst)->baseAddr + iVar10);
+      len_or_offset = 0;
     }
-    GStack_104.grafProcs = (QDProcsPtr)0x1c05da;
-    iVar3 = LMULS(iStack_44,iStack_3c);
-    pBStack_68 = (BitMap *)((int)&pBStack_68->baseAddr + iVar3);
-    while (iStack_54 = iStack_54 + -1, iStack_54 != -1) {
-      GStack_104.grafProcs = (QDProcsPtr)0x1c05fc;
-      _BlockMove(pBStack_68,pBStack_6c,uStack_4c);
-      pBStack_68 = (BitMap *)((int)&pBStack_68->baseAddr + uStack_4c);
-      pBStack_6c = (BitMap *)((int)&pBStack_6c->baseAddr + uStack_4c);
-      if (iStack_50 < 1) {
-        pBStack_6c = (BitMap *)((int)pBStack_6c - iStack_50);
+    port.grafProcs = (QDProcsPtr)0x1c05da;
+    iVar6 = LMULS(iVar6,len_or_offset);
+    src = (void *)((int)&bits->baseAddr + iVar6);
+    while (rows = rows + -1, rows != -1) {
+      port.grafProcs = (QDProcsPtr)0x1c05fc;
+      _BlockMove(src,dst,cnt);
+      src = (void *)(cnt + (int)src);
+      dst = (void *)(cnt + (int)dst);
+      if (iVar4 < 1) {
+        dst = (void *)((int)dst - iVar4);
       }
       else {
-        pBStack_68 = (BitMap *)((int)&pBStack_68->baseAddr + iStack_50);
+        src = (void *)(iVar4 + (int)src);
       }
     }
-    iStack_54 = -1;
   }
   else {
-    if (iStack_3c < 0) {
-      GStack_104.grafProcs = (QDProcsPtr)0x1c0644;
-      uStack_60 = LMULS(-iStack_3c,iStack_44);
-      iStack_3c = 0;
+    if (len_or_offset < 0) {
+      port.grafProcs = (QDProcsPtr)0x1c0644;
+      dstBit = LMULS(-len_or_offset,iVar6);
+      len_or_offset = 0;
     }
     else {
-      uStack_60 = 0;
+      dstBit = 0;
     }
-    GStack_104.grafProcs = (QDProcsPtr)0x1c0660;
-    uStack_64 = LMULS(iStack_44,iStack_3c);
-    while (iStack_54 = iStack_54 + -1, iStack_54 != -1) {
-      uStack_30 = uStack_4c;
-      while (uVar4 = uStack_64, uStack_30 = uStack_30 + -1, uStack_30 != -1) {
-        uStack_64 = uStack_64 + 1;
-        GStack_104.grafProcs = (QDProcsPtr)0x1c069c;
-        iVar3 = GetBit(pBStack_68,uVar4);
-        uVar4 = uStack_60;
-        uStack_60 = uStack_60 + 1;
-        GStack_104.grafProcs = (QDProcsPtr)0x1c06b0;
-        SetBit(pBStack_6c,uVar4,iVar3);
+    port.grafProcs = (QDProcsPtr)0x1c0660;
+    srcBit = LMULS(iVar6,len_or_offset);
+    while (rows = rows + -1, rows != -1) {
+      stride = cnt;
+      while (stride = stride - 1, stride != 0xffffffff) {
+        port.grafProcs = (QDProcsPtr)0x1c069c;
+        iVar6 = GetBit(bits,srcBit);
+        port.grafProcs = (QDProcsPtr)0x1c06b0;
+        SetBit(dst,dstBit,iVar6);
+        srcBit = srcBit + 1;
+        dstBit = dstBit + 1;
       }
-      if (iStack_50 < 1) {
-        uStack_60 = uStack_60 - iStack_50;
+      if (iVar4 < 1) {
+        dstBit = dstBit - iVar4;
       }
       else {
-        uStack_64 = iStack_50 + uStack_64;
+        srcBit = iVar4 + srcBit;
       }
-      uStack_30 = 0xffffffff;
     }
   }
 LAB_001c06d0:
-  GStack_104.grafProcs = (QDProcsPtr)0x1c06d6;
-  _HUnlock((Handle)local_10[0]);
-  GStack_104.grafProcs = (QDProcsPtr)0x1c06dc;
-  _HUnlock((Handle)local_14);
-  GStack_104.grafProcs = (QDProcsPtr)0x1c06e2;
-  _HUnlock((Handle)appAStack_20[0]);
-  if (local_10[0] != local_18) {
-    GStack_104.grafProcs = (QDProcsPtr)0x1c06f6;
-    DisposeValue(local_10[0]);
+  port.grafProcs = (QDProcsPtr)0x1c06d6;
+  _HUnlock((Handle)left);
+  port.grafProcs = (QDProcsPtr)0x1c06dc;
+  _HUnlock((Handle)right);
+  port.grafProcs = (QDProcsPtr)0x1c06e2;
+  _HUnlock((Handle)result);
+  if (left != leftOrig) {
+    port.grafProcs = (QDProcsPtr)0x1c06f6;
+    DisposeValue(left);
   }
-  if ((local_24 == errNone) && (appAStack_20[0] != (APLValueHandle)0x0)) {
-    bVar1 = true;
+  if ((err == errNone) && (result != (APLValueHandle)0x0)) {
+    bVar2 = true;
   }
   else {
-    bVar1 = false;
+    bVar2 = false;
   }
-  if (bVar1) {
-    GStack_104.grafProcs = (QDProcsPtr)0x1c0714;
+  if (bVar2) {
+    port.grafProcs = (QDProcsPtr)0x1c0714;
     PopAndDispose();
-    GStack_104.grafProcs = (QDProcsPtr)0x1c0718;
+    port.grafProcs = (QDProcsPtr)0x1c0718;
     PopAndDispose();
-    GStack_104.grafProcs = (QDProcsPtr)0x1c0720;
-    local_24 = PushValue(appAStack_20[0]);
+    port.grafProcs = (QDProcsPtr)0x1c0720;
+    err = PushValue(result);
   }
-  return local_24;
+  return err;
 }
 
 
@@ -318,144 +317,144 @@ APLError __consulair PrimDyadicDrop(void)
   uint uVar5;
   int iVar6;
   uint uVar7;
-  int iVar8;
+  uint cnt;
   BitMap *bits;
-  DivResult DVar9;
-  uint uStack_68;
-  uint uStack_64;
-  int *piStack_60;
-  BitMap *pBStack_5c;
-  void *pvStack_58;
-  int iStack_54;
-  uint uStack_50;
-  int iStack_3c;
-  int iStack_38;
-  int iStack_34;
-  uint uStack_30;
-  uint uStack_28;
-  APLError local_24;
-  APLValueHandle appAStack_20 [2];
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  DivResult DVar8;
+  uint dstBit;
+  uint srcBit;
+  int *counts;
+  void *dst;
+  void *src;
+  int rows;
+  uint skipBytes;
+  int rowBytes;
+  uint rank;
+  int elemSize;
+  int leftCount;
+  int offset;
+  int n_or_axis;
+  int j;
+  uint stride_or_n;
+  uint resultCount;
+  APLError err;
+  APLValueHandle result;
+  APLValueHandle leftOrig;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar4 = PeekValue(local_10,0);
-  if ((AVar4 == errNone) && (AVar4 = PeekValue(&local_14,1), AVar4 == errNone)) {
-    if ((*local_10[0])->rank < 2) {
-      uVar5 = ValueCount(local_10[0]);
-      if ((*local_14)->rank == uVar5) {
-        local_18 = local_10[0];
-        AVar4 = ObjToInteger(local_10);
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar4 = PeekValue(&left,0);
+  if ((AVar4 == errNone) && (AVar4 = PeekValue(&right,1), AVar4 == errNone)) {
+    if ((*left)->rank < 2) {
+      uVar5 = ValueCount(left);
+      if ((*right)->rank == uVar5) {
+        leftOrig = left;
+        AVar4 = ObjToInteger(&left);
         if (AVar4 == errNone) {
-          _HLock((Handle)local_10[0]);
-          pAVar1 = *local_10[0];
-          bVar2 = (*local_10[0])->rank;
-          uStack_28 = 1;
-          iVar6 = ValueCount(local_10[0]);
-          piStack_60 = (int *)((int)&pAVar1[1].size + (uint)(byte)(bVar2 << 2));
-          for (iStack_34 = 0; iStack_34 < iVar6; iStack_34 = iStack_34 + 1) {
-            iStack_38 = *piStack_60;
-            if (iStack_38 < 0) {
-              iStack_38 = -iStack_38;
+          _HLock((Handle)left);
+          pAVar1 = *left;
+          bVar2 = (*left)->rank;
+          resultCount = 1;
+          iVar6 = ValueCount(left);
+          counts = (int *)((int)&pAVar1[1].size + (uint)(byte)(bVar2 << 2));
+          for (j = 0; j < iVar6; j = j + 1) {
+            n_or_axis = *counts;
+            if (n_or_axis < 0) {
+              n_or_axis = -n_or_axis;
             }
-            iStack_38 = (&(*local_14)[1].size)[iStack_34] - iStack_38;
-            if (iStack_38 < 0) {
-              iStack_38 = 0;
+            n_or_axis = (&(*right)[1].size)[j] - n_or_axis;
+            if (n_or_axis < 0) {
+              n_or_axis = 0;
             }
-            uStack_28 = LMULS(iStack_38,uStack_28);
-            piStack_60 = piStack_60 + 1;
+            resultCount = LMULS(n_or_axis,resultCount);
+            counts = counts + 1;
           }
-          uVar5 = (uint)(*local_14)->rank;
+          uVar5 = (uint)(*right)->rank;
           if (uVar5 == 0) {
             gScalarExtent = 1;
           }
           else {
-            gScalarExtent = iStack_38;
+            gScalarExtent = n_or_axis;
           }
-          AVar4 = NewValue(appAStack_20,(char *)0x0,(*local_14)->type,(*local_14)->rank,uStack_28);
+          AVar4 = NewValue(&result,(char *)0x0,(*right)->type,(*right)->rank,resultCount);
           if (AVar4 == errNone) {
-            _HLock((Handle)local_14);
-            _HLock((Handle)appAStack_20[0]);
-            piStack_60 = (int *)((int)&(*local_10[0])[1].size +
-                                (uint)(byte)((*local_10[0])->rank << 2));
-            for (iStack_34 = 0; iStack_34 < iVar6; iStack_34 = iStack_34 + 1) {
-              iStack_38 = *piStack_60;
-              if (iStack_38 < 0) {
-                iStack_38 = -iStack_38;
+            _HLock((Handle)right);
+            _HLock((Handle)result);
+            counts = (int *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+            for (j = 0; j < iVar6; j = j + 1) {
+              n_or_axis = *counts;
+              if (n_or_axis < 0) {
+                n_or_axis = -n_or_axis;
               }
-              iStack_38 = (&(*local_14)[1].size)[iStack_34] - iStack_38;
-              if (iStack_38 < 0) {
-                iStack_38 = 0;
+              n_or_axis = (&(*right)[1].size)[j] - n_or_axis;
+              if (n_or_axis < 0) {
+                n_or_axis = 0;
               }
-              (&(*appAStack_20[0])[1].size)[iStack_34] = iStack_38;
-              piStack_60 = piStack_60 + 1;
+              (&(*result)[1].size)[j] = n_or_axis;
+              counts = counts + 1;
             }
-            if (uStack_28 != 0) {
-              pAVar1 = *local_10[0];
-              uVar7 = (uint)(byte)((*local_10[0])->rank << 2);
-              iStack_3c = 0;
-              for (iStack_38 = 0; iStack_38 < (int)uVar5; iStack_38 = iStack_38 + 1) {
-                uStack_30 = 1;
-                iVar6 = iStack_38;
-                while (iStack_34 = iVar6 + 1, iStack_34 < (int)uVar5) {
-                  uStack_30 = LMULU(*(uint *)(&(*local_14)[1].flags + iVar6 * 4),uStack_30);
-                  iVar6 = iStack_34;
+            if (resultCount != 0) {
+              pAVar1 = *left;
+              uVar7 = (uint)(byte)((*left)->rank << 2);
+              offset = 0;
+              for (n_or_axis = 0; n_or_axis < (int)uVar5; n_or_axis = n_or_axis + 1) {
+                stride_or_n = 1;
+                iVar6 = n_or_axis;
+                while (j = iVar6 + 1, j < (int)uVar5) {
+                  stride_or_n = LMULU(*(uint *)(&(*right)[1].flags + iVar6 * 4),stride_or_n);
+                  iVar6 = j;
                 }
-                if (*(int *)((int)&pAVar1[1].size + iStack_38 * 4 + uVar7) < 1) {
-                  iVar6 = *(int *)((int)&pAVar1[1].size + iStack_38 * 4 + uVar7);
+                if (*(int *)((int)&pAVar1[1].size + n_or_axis * 4 + uVar7) < 1) {
+                  iVar6 = *(int *)((int)&pAVar1[1].size + n_or_axis * 4 + uVar7);
                 }
                 else {
                   iVar6 = 0;
                 }
-                iVar6 = LMULS(iVar6,uStack_30);
-                iStack_3c = iVar6 + iStack_3c;
+                iVar6 = LMULS(iVar6,stride_or_n);
+                offset = iVar6 + offset;
               }
-              uVar7 = (uint)(short)(char)gElemSize[(*appAStack_20[0])->type];
-              iVar6 = *(int *)(&(*appAStack_20[0])->type + uVar5 * 4);
-              DVar9 = LDIVS(iVar6,uStack_28);
-              iStack_54 = DVar9.quot;
-              iVar6 = LMULS(uVar7,iVar6);
+              uVar7 = (uint)(short)(char)gElemSize[(*result)->type];
+              iVar6 = *(int *)(&(*result)->type + uVar5 * 4);
+              DVar8 = LDIVS(iVar6,resultCount);
+              rows = DVar8.quot;
+              cnt = LMULS(uVar7,iVar6);
               if (1 < uVar5) {
-                uStack_50 = LMULU((uint)(&(*appAStack_20[0])->name)[uVar5],uVar7);
+                skipBytes = LMULU((uint)(&(*result)->name)[uVar5],uVar7);
               }
-              bits = (BitMap *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-              pBStack_5c = (BitMap *)
-                           ((int)&(*appAStack_20[0])[1].size +
-                           (uint)(byte)((*appAStack_20[0])->rank << 2));
-              if (((*appAStack_20[0])->type == tBits) || ((*appAStack_20[0])->type == tPictureBits))
-              {
-                uStack_68 = 0;
-                uStack_64 = LMULS(uVar7,iStack_3c);
-                while (iStack_54 = iStack_54 + -1, iStack_54 != -1) {
-                  uStack_30 = iVar6;
-                  while (uStack_30 = uStack_30 + -1, uStack_30 != -1) {
-                    iVar8 = GetBit(bits,uStack_64);
-                    SetBit(pBStack_5c,uStack_68,iVar8);
-                    uStack_68 = uStack_68 + 1;
-                    uStack_64 = uStack_64 + 1;
+              bits = (BitMap *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+              dst = (void *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+              if (((*result)->type == tBits) || ((*result)->type == tPictureBits)) {
+                dstBit = 0;
+                srcBit = LMULS(uVar7,offset);
+                while (rows = rows + -1, rows != -1) {
+                  stride_or_n = cnt;
+                  while (stride_or_n = stride_or_n - 1, stride_or_n != 0xffffffff) {
+                    iVar6 = GetBit(bits,srcBit);
+                    SetBit(dst,dstBit,iVar6);
+                    dstBit = dstBit + 1;
+                    srcBit = srcBit + 1;
                   }
                 }
               }
               else {
-                iVar8 = LMULS(uVar7,iStack_3c);
-                pvStack_58 = (void *)((int)&bits->baseAddr + iVar8);
-                while (iStack_54 = iStack_54 + -1, iStack_54 != -1) {
-                  _BlockMove(pvStack_58,pBStack_5c,iVar6);
-                  pvStack_58 = (void *)(uStack_50 + iVar6 + (int)pvStack_58);
-                  pBStack_5c = (BitMap *)((int)&pBStack_5c->baseAddr + iVar6);
+                iVar6 = LMULS(uVar7,offset);
+                src = (void *)((int)&bits->baseAddr + iVar6);
+                while (rows = rows + -1, rows != -1) {
+                  _BlockMove(src,dst,cnt);
+                  src = (void *)(skipBytes + cnt + (int)src);
+                  dst = (void *)(cnt + (int)dst);
                 }
               }
             }
           }
-          _HUnlock((Handle)local_10[0]);
-          _HUnlock((Handle)local_14);
-          _HUnlock((Handle)appAStack_20[0]);
-          if (local_10[0] != local_18) {
-            DisposeValue(local_10[0]);
+          _HUnlock((Handle)left);
+          _HUnlock((Handle)right);
+          _HUnlock((Handle)result);
+          if (left != leftOrig) {
+            DisposeValue(left);
           }
-          if ((AVar4 == errNone) && (appAStack_20[0] != (APLValueHandle)0x0)) {
+          if ((AVar4 == errNone) && (result != (APLValueHandle)0x0)) {
             bVar3 = true;
           }
           else {
@@ -464,7 +463,7 @@ APLError __consulair PrimDyadicDrop(void)
           if (bVar3) {
             PopAndDispose();
             PopAndDispose();
-            AVar4 = PushValue(appAStack_20[0]);
+            AVar4 = PushValue(result);
           }
         }
       }

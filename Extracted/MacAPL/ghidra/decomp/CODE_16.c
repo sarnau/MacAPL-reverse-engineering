@@ -197,17 +197,10 @@ APLError __consulair ObjToInteger(APLValueHandle *value)
   char cVar10;
   bool bVar11;
   char cVar12;
-  undefined4 uStack_9e;
-  undefined4 uStack_9a;
-  undefined2 uStack_96;
-  undefined4 uStack_84;
-  undefined2 uStack_80;
-  undefined4 uStack_7e;
-  int iStack_7a;
-  extended80 aeStack_76 [4];
-  undefined4 uStack_4e;
-  undefined4 uStack_4a;
-  undefined2 uStack_46;
+  extended80 xPlusTol;
+  extended80 rintArg;
+  extended80 tmpX;
+  extended80 x;
   extended80 rounded;
   extended80 tolerance;
   int *dstData;
@@ -222,52 +215,47 @@ APLError __consulair ObjToInteger(APLValueHandle *value)
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)((int)&aeStack_76[0xb].mantissa + 2);
+  frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   src = *value;
   if ((*src)->type == tInt) {
     AVar4 = errNone;
   }
   else {
-    iStack_7a = 0x1003cc;
     valueArg = value;
     _HLock((Handle)src);
     pAVar1 = *src;
-    iStack_7a = 0x1003dc;
     count = ValueCount(src);
     srcData = (byte *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2));
-    iStack_7a = 0x100424;
     AVar4 = NewValue(&result,(char *)0x0,tInt,pAVar1->rank,count);
     if (AVar4 == errNone) {
       (*result)->flags = (*result)->flags | vfTemporary;
       for (i = 0; i < pAVar1->rank; i = i + 1) {
         (&(*result)[1].size)[i] = (&pAVar1[1].size)[i];
       }
-      iStack_7a = 0x10048e;
       _HLock((Handle)result);
-      peVar9 = aeStack_76;
-      peVar8 = aeStack_76;
+      peVar9 = &tmpX;
+      peVar8 = &tmpX;
       dstData = (int *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
       AVar2 = pAVar1->type;
       if (AVar2 == tFloat) {
-        aeStack_76[0]._0_4_ = kOneX_10230E._0_4_;
-        aeStack_76[0].mantissa._2_4_ = kOneX_10230E.mantissa._2_4_;
-        aeStack_76[0].mantissa._6_2_ = kOneX_10230E.mantissa._6_2_;
-        iStack_7a = gCurTask * 0x19a + 0x7ff272;
-        uStack_7e = aeStack_76;
-        uStack_80 = 2;
-        uStack_84 = 0x1004f0;
+        tmpX._0_4_ = kOneX_10230E._0_4_;
+        tmpX.mantissa._2_4_ = kOneX_10230E.mantissa._2_4_;
+        tmpX.mantissa._6_2_ = kOneX_10230E.mantissa._6_2_;
+        rintArg.mantissa._4_4_ = &tmpX;
+        rintArg.mantissa._2_2_ = 2;
+        rintArg._0_4_ = 0x1004f0;
         _Pack4();
-        peVar9 = (extended80 *)&uStack_80;
-        tolerance._0_4_ = aeStack_76[0]._0_4_;
-        tolerance.mantissa._2_4_ = aeStack_76[0].mantissa._2_4_;
-        tolerance.mantissa._6_2_ = aeStack_76[0].mantissa._6_2_;
+        peVar9 = (extended80 *)((int)&rintArg.mantissa + 2);
+        tolerance._0_4_ = tmpX._0_4_;
+        tolerance.mantissa._2_4_ = tmpX.mantissa._2_4_;
+        tolerance.mantissa._6_2_ = tmpX.mantissa._6_2_;
         while (count != 0) {
-          uStack_4e = *(undefined4 *)srcData;
-          uStack_4a = *(undefined4 *)(srcData + 4);
-          uStack_46 = *(undefined2 *)(srcData + 8);
+          x._0_4_ = *(undefined4 *)srcData;
+          x.mantissa._2_4_ = *(undefined4 *)(srcData + 4);
+          x.mantissa._6_2_ = *(undefined2 *)(srcData + 8);
           *(extended80 **)((int)peVar9 + -4) = &kMaxLongX;
-          *(undefined4 **)((int)peVar9 + -8) = &uStack_4e;
+          *(extended80 **)((int)peVar9 + -8) = &x;
           *(undefined2 *)((int)peVar9 + -10) = 10;
           cVar10 = '\0';
           bVar11 = false;
@@ -277,9 +265,9 @@ APLError __consulair ObjToInteger(APLValueHandle *value)
           puVar6 = (undefined1 *)((int)peVar9 + -10);
           if (bVar11 || cVar12 != cVar10) {
             *(undefined4 *)((int)peVar9 + -0xe) = 0x100542;
-            _NEGX(&kMaxLongX,aeStack_76);
-            *(extended80 **)((int)peVar9 + -0xe) = aeStack_76;
-            *(undefined4 **)((int)peVar9 + -0x12) = &uStack_4e;
+            _NEGX(&kMaxLongX,&tmpX);
+            *(extended80 **)((int)peVar9 + -0xe) = &tmpX;
+            *(extended80 **)((int)peVar9 + -0x12) = &x;
             *(undefined2 *)((int)peVar9 + -0x14) = 10;
             bVar11 = false;
             *(undefined4 *)((int)peVar9 + -0x18) = 0x10054e;
@@ -297,24 +285,24 @@ LAB_00100550:
           peVar8 = (extended80 *)puVar7;
           if (bVar11) goto LAB_0010066a;
           *(extended80 **)(puVar7 + -4) = &rounded;
-          uStack_84 = uStack_4e;
-          uStack_80 = (undefined2)((uint)uStack_4a >> 0x10);
-          uStack_7e._0_2_ = (undefined2)uStack_4a;
-          uStack_7e._2_2_ = uStack_46;
+          rintArg._0_4_ = x._0_4_;
+          rintArg.mantissa._2_2_ = (undefined2)((uint)x.mantissa._2_4_ >> 0x10);
+          rintArg.mantissa._4_2_ = (undefined2)x.mantissa._2_4_;
+          rintArg.mantissa._6_2_ = x.mantissa._6_2_;
           *(undefined4 *)(puVar7 + -0x12) = 0x100580;
           RintX(*(extended80 *)(puVar7 + -0xe),*(extended80 **)(puVar7 + -4));
-          *(extended80 **)(puVar7 + -0x2c) = aeStack_76;
-          uStack_9e = uStack_4e;
-          uStack_9a = uStack_4a;
-          uStack_96 = uStack_46;
+          *(extended80 **)(puVar7 + -0x2c) = &tmpX;
+          xPlusTol._0_4_ = x._0_4_;
+          xPlusTol.mantissa._2_4_ = x.mantissa._2_4_;
+          xPlusTol.mantissa._6_2_ = x.mantissa._6_2_;
           *(extended80 **)(puVar7 + -0x3a) = &tolerance;
-          *(undefined4 **)(puVar7 + -0x3e) = &uStack_9e;
+          *(extended80 **)(puVar7 + -0x3e) = &xPlusTol;
           *(undefined2 *)(puVar7 + -0x40) = 0;
           *(undefined4 *)(puVar7 + -0x44) = 0x1005ae;
           _Pack4();
           *(undefined4 *)(puVar7 + -0x44) = 0x1005c4;
           TruncX(*(extended80 *)(puVar7 + -0x40),*(extended80 **)(puVar7 + -0x36));
-          *(extended80 **)(puVar7 + -0xe) = aeStack_76;
+          *(extended80 **)(puVar7 + -0xe) = &tmpX;
           *(extended80 **)(puVar7 + -0x12) = &rounded;
           *(undefined2 *)(puVar7 + -0x14) = 8;
           bVar11 = false;
@@ -350,14 +338,12 @@ LAB_0010066a:
           DisposeValue(result);
           return errDomain;
         }
-        iStack_7a = 0x100634;
         SetWatchCursor();
-        peVar9 = aeStack_76;
+        peVar9 = &tmpX;
         i = 0;
         while( true ) {
           count = count - 1;
           if (count == 0xffffffff) break;
-          iStack_7a = 0x10065a;
           iVar5 = GetBit((BitMap *)srcData,i);
           *dstData = iVar5;
           dstData = dstData + 1;
@@ -373,7 +359,6 @@ LAB_0010066a:
       *valueArg = result;
     }
     else {
-      iStack_7a = 0x100436;
       _HUnlock((Handle)src);
     }
   }
@@ -452,14 +437,10 @@ APLError __consulair ObjToByteBool(APLValueHandle *value)
   char cVar12;
   char cVar13;
   bool bVar14;
-  undefined4 uStack_9e;
-  undefined4 uStack_9a;
-  undefined2 uStack_96;
-  undefined4 uStack_84;
-  undefined2 uStack_80;
-  undefined4 uStack_7e;
-  int iStack_7a;
+  extended80 xPlusTol;
+  extended80 rintArg;
   extended80 oneMinusCT;
+  extended80 x;
   extended80 r;
   extended80 tolerance;
   byte *dst;
@@ -481,21 +462,17 @@ APLError __consulair ObjToByteBool(APLValueHandle *value)
     err = errNone;
   }
   else {
-    iStack_7a = 0x100782;
     valueArg = value;
     _HLock((Handle)src);
     pAVar1 = *src;
-    iStack_7a = 0x100792;
     count = ValueCount(src);
     srcData = (void *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2));
-    iStack_7a = 0x1007da;
     err = NewValue(&bools,(char *)0x0,tByteBool,pAVar1->rank,count);
     if (err == errNone) {
       (*bools)->flags = (*bools)->flags | vfTemporary;
       for (i_or_elem = 0; i_or_elem < pAVar1->rank; i_or_elem = i_or_elem + 1) {
         (&(*bools)[1].size)[i_or_elem] = (&pAVar1[1].size)[i_or_elem];
       }
-      iStack_7a = 0x100844;
       _HLock((Handle)bools);
       peVar8 = &oneMinusCT;
       dst = (byte *)((int)&(*bools)[1].size + (uint)(byte)((*bools)->rank << 2));
@@ -503,9 +480,7 @@ APLError __consulair ObjToByteBool(APLValueHandle *value)
       if (AVar5 == tInt) {
         while (count = count - 1, count != 0xffffffff) {
           if ((*(int *)srcData != 0) && (*(int *)srcData != 1)) {
-            iStack_7a = 0x1008e2;
             _HUnlock((Handle)src);
-            iStack_7a = 0x1008ea;
             DisposeValue(bools);
             return errDomain;
           }
@@ -519,12 +494,11 @@ APLError __consulair ObjToByteBool(APLValueHandle *value)
         oneMinusCT._0_4_ = kOneX_10230E._0_4_;
         oneMinusCT.mantissa._2_4_ = kOneX_10230E.mantissa._2_4_;
         oneMinusCT.mantissa._6_2_ = kOneX_10230E.mantissa._6_2_;
-        iStack_7a = gCurTask * 0x19a + 0x7ff272;
-        uStack_7e = &oneMinusCT;
-        uStack_80 = 2;
-        uStack_84 = 0x10093a;
+        rintArg.mantissa._4_4_ = &oneMinusCT;
+        rintArg.mantissa._2_2_ = 2;
+        rintArg._0_4_ = 0x10093a;
         _Pack4();
-        peVar8 = (extended80 *)&uStack_80;
+        peVar8 = (extended80 *)((int)&rintArg.mantissa + 2);
         tolerance._0_4_ = oneMinusCT._0_4_;
         tolerance.mantissa._2_4_ = oneMinusCT.mantissa._2_4_;
         tolerance.mantissa._6_2_ = oneMinusCT.mantissa._6_2_;
@@ -533,11 +507,11 @@ APLError __consulair ObjToByteBool(APLValueHandle *value)
           uVar3 = *(undefined4 *)((int)srcData + 4);
           uVar4 = *(undefined2 *)((int)srcData + 8);
           *(extended80 **)((int)peVar8 + -4) = &r;
-          uStack_84 = uVar2;
-          uStack_80 = (undefined2)((uint)uVar3 >> 0x10);
-          uStack_7e._0_2_ = (undefined2)uVar3;
+          rintArg._0_4_ = uVar2;
+          rintArg.mantissa._2_2_ = (undefined2)((uint)uVar3 >> 0x10);
+          rintArg.mantissa._4_2_ = (undefined2)uVar3;
           *(undefined4 *)((int)peVar8 + -0x12) = 0x10098e;
-          uStack_7e._2_2_ = uVar4;
+          rintArg.mantissa._6_2_ = uVar4;
           RintX(*(extended80 *)((int)peVar8 + -0xe),*(extended80 **)((int)peVar8 + -4));
           *(extended80 **)((int)peVar8 + -4) = &kZeroX_102322;
           *(extended80 **)((int)peVar8 + -8) = &r;
@@ -574,12 +548,12 @@ LAB_00100a12:
           else {
             *(extended80 **)(puVar10 + -0x2c) = &oneMinusCT;
             *(extended80 **)(puVar10 + -0x3a) = &tolerance;
-            *(undefined4 **)(puVar10 + -0x3e) = &uStack_9e;
+            *(extended80 **)(puVar10 + -0x3e) = &xPlusTol;
             *(undefined2 *)(puVar10 + -0x40) = 0;
             *(undefined4 *)(puVar10 + -0x44) = 0x1009e8;
-            uStack_9e = uVar2;
-            uStack_9a = uVar3;
-            uStack_96 = uVar4;
+            xPlusTol._0_4_ = uVar2;
+            xPlusTol.mantissa._2_4_ = uVar3;
+            xPlusTol.mantissa._6_2_ = uVar4;
             _Pack4();
             *(undefined4 *)(puVar10 + -0x44) = 0x1009fe;
             TruncX(*(extended80 *)(puVar10 + -0x40),*(extended80 **)(puVar10 + -0x36));
@@ -611,17 +585,16 @@ LAB_00100a12:
       else if (AVar5 == tNested) {
         err = errNotInThisVersion;
         peVar8 = &oneMinusCT;
-        uStack_7e = (extended80 *)CONCAT22(uStack_7e._0_2_,uStack_7e._2_2_);
+        rintArg.mantissa._4_4_ =
+             (extended80 *)CONCAT22(rintArg.mantissa._4_2_,rintArg.mantissa._6_2_);
       }
       else if ((AVar5 == tBits) || (AVar5 == tPictureBits)) {
-        iStack_7a = 0x10087c;
         SetWatchCursor();
         peVar8 = &oneMinusCT;
         i_or_elem = 0;
         while( true ) {
           count = count - 1;
           if (count == 0xffffffff) break;
-          iStack_7a = 0x1008a2;
           iVar7 = GetBit(srcData,i_or_elem);
           *dst = (byte)iVar7;
           dst = dst + 1;
@@ -631,7 +604,8 @@ LAB_00100a12:
       else {
         err = errDomain;
         peVar8 = &oneMinusCT;
-        uStack_7e = (extended80 *)CONCAT22(uStack_7e._0_2_,uStack_7e._2_2_);
+        rintArg.mantissa._4_4_ =
+             (extended80 *)CONCAT22(rintArg.mantissa._4_2_,rintArg.mantissa._6_2_);
       }
       ppAVar6 = src;
       *(undefined4 *)((int)peVar8 + -4) = 0x100a9a;
@@ -642,7 +616,6 @@ LAB_00100a12:
       *valueArg = bools;
     }
     else {
-      iStack_7a = 0x1007ec;
       _HUnlock((Handle)src);
     }
   }
@@ -921,114 +894,116 @@ LAB_00101252:
 APLError __consulair ParseNumericLiteral(byte *p0,int n1)
 
 {
+  APLValueHandle value;
   APLError AVar1;
   APLType type;
   byte *pbVar2;
   bool bVar3;
-  char local_88;
-  char local_86;
-  Decimal DStack_80;
-  byte *pbStack_66;
-  undefined4 *puStack_62;
-  byte *pbStack_5e;
-  byte local_5a;
-  byte abStack_58 [30];
-  extended80 eStack_3a;
-  undefined4 uStack_30;
-  int local_2c;
-  uint local_28;
-  int local_24;
-  APLError local_20;
-  APLValueHandle ppAStack_1c;
-  APLValueHandle local_18;
-  byte *local_14;
-  int local_10;
+  char inBlank;
+  char isFloat;
+  short parseIndex;
+  char validPrefix;
+  Decimal dec;
+  byte *end;
+  void *dst;
+  byte *cur;
+  byte ch;
+  byte buf [30];
+  extended80 x;
+  int intVal;
+  int tokenLen;
+  uint count;
+  int i;
+  APLError err;
+  APLValueHandle intResult;
+  APLValueHandle result;
+  byte *text;
+  int textLen;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = abStack_58 + 0x54;
+  frameMarker = buf + 0x54;
   savedA5 = &A5;
-  local_86 = '\0';
-  local_88 = -1;
-  local_28 = 0;
-  for (local_24 = 0; local_24 < n1; local_24 = local_24 + 1) {
-    local_5a = p0[local_24];
-    bVar3 = local_5a == 0x2e || local_5a == 0x65;
-    if (local_5a != 0x2e && local_5a != 0x65) {
-      bVar3 = local_5a == 0x45;
+  isFloat = '\0';
+  inBlank = -1;
+  count = 0;
+  for (i = 0; i < n1; i = i + 1) {
+    ch = p0[i];
+    bVar3 = ch == 0x2e || ch == 0x65;
+    if (ch != 0x2e && ch != 0x65) {
+      bVar3 = ch == 0x45;
     }
     if (bVar3) {
-      local_86 = -1;
+      isFloat = -1;
     }
-    if (local_88 == '\0') {
-      if ((gCharClass[local_5a] & ccBlank) != ccNone) {
-        local_88 = -1;
+    if (inBlank == '\0') {
+      if ((gCharClass[ch] & ccBlank) != ccNone) {
+        inBlank = -1;
       }
-      local_2c = local_2c + 1;
-      if (8 < local_2c) {
-        local_86 = -1;
+      tokenLen = tokenLen + 1;
+      if (8 < tokenLen) {
+        isFloat = -1;
       }
     }
-    else if ((gCharClass[local_5a] & ccBlank) == ccNone) {
-      local_28 = local_28 + 1;
-      local_88 = '\0';
-      local_2c = 0;
+    else if ((gCharClass[ch] & ccBlank) == ccNone) {
+      count = count + 1;
+      inBlank = '\0';
+      tokenLen = 0;
     }
   }
-  if (local_86 == '\0') {
+  if (isFloat == '\0') {
     type = tInt;
   }
   else {
     type = tFloat;
   }
-  local_14 = p0;
-  local_10 = n1;
-  local_20 = NewValue(&local_18,(char *)0x0,type,1 < (int)local_28,local_28);
-  if (1 < (int)local_28) {
-    (*local_18)[1].size = local_28;
+  text = p0;
+  textLen = n1;
+  NewValue(&result,(char *)0x0,type,1 < (int)count,count);
+  if (1 < (int)count) {
+    (*result)[1].size = count;
   }
-  _HLock((Handle)local_18);
-  ElementPtr(*local_18,&puStack_62,0);
-  pbStack_5e = local_14;
-  pbStack_66 = local_14 + local_10;
-  while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-    while ((gCharClass[*pbStack_5e] & ccBlank) != ccNone) {
-      pbStack_5e = pbStack_5e + 1;
+  _HLock((Handle)result);
+  ElementPtr(*result,&dst,0);
+  cur = text;
+  pbVar2 = text + textLen;
+  while (count = count - 1, count != 0xffffffff) {
+    while ((gCharClass[*cur] & ccBlank) != ccNone) {
+      cur = cur + 1;
     }
-    local_2c = 0;
-    while ((((gCharClass[*pbStack_5e] & ccNumberChar) != ccNone && (pbStack_5e < pbStack_66)) &&
-           ((gCharClass[*pbStack_5e] & ccBlank) == ccNone))) {
-      local_5a = *pbStack_5e;
-      if (local_5a == 0xaa) {
-        local_5a = 0x2d;
+    tokenLen = 0;
+    while ((((gCharClass[*cur] & ccNumberChar) != ccNone && (cur < pbVar2)) &&
+           ((gCharClass[*cur] & ccBlank) == ccNone))) {
+      ch = *cur;
+      if (ch == 0xaa) {
+        ch = 0x2d;
       }
-      pbVar2 = abStack_58 + local_2c;
-      local_2c = local_2c + 1;
-      *pbVar2 = local_5a;
-      pbStack_5e = pbStack_5e + 1;
+      buf[tokenLen] = ch;
+      cur = cur + 1;
+      tokenLen = tokenLen + 1;
     }
-    abStack_58[local_2c] = 0;
-    if (local_86 == '\0') {
-      CtoPStr((char *)abStack_58);
+    buf[tokenLen] = 0;
+    if (isFloat == '\0') {
+      CtoPStr((char *)buf);
       StringToNum();
-      *puStack_62 = uStack_30;
-      puStack_62 = puStack_62 + 1;
+      *(int *)dst = intVal;
+      dst = (void *)((int)dst + 4);
     }
     else {
       str2dec();
-      Dec2X(&DStack_80,&eStack_3a);
-      *puStack_62 = eStack_3a._0_4_;
-      puStack_62[1] = eStack_3a.mantissa._2_4_;
-      *(undefined2 *)(puStack_62 + 2) = eStack_3a.mantissa._6_2_;
-      puStack_62 = (undefined4 *)((int)puStack_62 + 10);
+      Dec2X(&dec,&x);
+      *(undefined4 *)dst = x._0_4_;
+      *(undefined4 *)((int)dst + 4) = x.mantissa._2_4_;
+      *(undefined2 *)((int)dst + 8) = x.mantissa._6_2_;
+      dst = (void *)((int)dst + 10);
     }
   }
-  _HUnlock((Handle)local_18);
-  ppAStack_1c = local_18;
-  if ((local_86 == '\0') && (local_20 = ObjToPackedBool(&local_18), local_20 == errNone)) {
-    DisposeValue(ppAStack_1c);
+  _HUnlock((Handle)result);
+  value = result;
+  if ((isFloat == '\0') && (AVar1 = ObjToPackedBool(&result), AVar1 == errNone)) {
+    DisposeValue(value);
   }
-  AVar1 = PushValue(local_18);
+  AVar1 = PushValue(result);
   return AVar1;
 }
 

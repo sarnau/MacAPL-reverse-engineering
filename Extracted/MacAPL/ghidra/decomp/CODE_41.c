@@ -9,334 +9,330 @@ APLError __consulair PrimIndexOf(void)
 
 {
   int iVar1;
-  char cVar2;
-  APLType AVar3;
-  int *piVar4;
+  int iVar2;
+  char cVar3;
+  byte rank;
+  APLType AVar4;
   APLValueHandle ppAVar5;
-  extended80 *peVar6;
-  undefined1 *puVar7;
-  extended80 *peVar8;
-  undefined1 *puVar9;
-  extended80 *peVar10;
-  undefined1 *puVar11;
-  extended80 *peVar12;
-  undefined1 *puVar13;
-  extended80 *peVar14;
-  undefined1 *puVar15;
-  extended80 *peVar16;
-  bool bVar17;
-  extended80 aeStack_60 [4];
-  int *piStack_38;
-  int *piStack_34;
-  int *piStack_30;
-  uint local_2c;
-  uint local_28;
-  int iStack_24;
-  int local_20;
-  APLError local_1c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  int iVar6;
+  extended80 *peVar7;
+  undefined1 *puVar8;
+  extended80 *peVar9;
+  undefined1 *puVar10;
+  extended80 *peVar11;
+  undefined1 *puVar12;
+  extended80 *peVar13;
+  undefined1 *puVar14;
+  extended80 *peVar15;
+  undefined1 *puVar16;
+  extended80 *peVar17;
+  bool bVar18;
+  extended80 tmpX;
+  void *leftData;
+  void *rightData;
+  int *dst;
+  uint rank_or_io;
+  uint count;
+  int leftCount;
+  int i;
+  APLError err;
+  APLValueHandle result;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_1c = PeekValue(local_10,0);
-  if ((local_1c == errNone) && (local_1c = PeekValue(&local_14,1), local_1c == errNone)) {
-    if ((*local_10[0])->rank < 2) {
-      local_18 = (APLValueHandle)0x0;
-      local_28 = ValueCount(local_14);
-      local_2c = (uint)(*local_14)->rank;
-      local_1c = NewValue(&local_18,(char *)0x0,tInt,(*local_14)->rank,local_28);
-      peVar16 = aeStack_60;
-      if (local_1c == errNone) {
-        for (local_20 = 0; local_20 < (int)local_2c; local_20 = local_20 + 1) {
-          (&(*local_18)[1].size)[local_20] = (&(*local_14)[1].size)[local_20];
+  frameMarker = (undefined *)((int)register_SP + -4);
+  err = PeekValue(&left,0);
+  if ((err == errNone) && (err = PeekValue(&right,1), err == errNone)) {
+    if ((*left)->rank < 2) {
+      result = (APLValueHandle)0x0;
+      count = ValueCount(right);
+      rank = (*right)->rank;
+      err = NewValue(&result,(char *)0x0,tInt,rank,count);
+      peVar17 = &tmpX;
+      if (err == errNone) {
+        for (i = 0; i < (int)(uint)rank; i = i + 1) {
+          (&(*result)[1].size)[i] = (&(*right)[1].size)[i];
         }
-        _HLock((Handle)local_10[0]);
-        _HLock((Handle)local_14);
-        _HLock((Handle)local_18);
-        piStack_30 = (int *)((int)&(*local_18)[1].size + (uint)(byte)((*local_18)->rank << 2));
-        piStack_34 = (int *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-        iStack_24 = ValueCount(local_10[0]);
-        peVar6 = aeStack_60;
-        peVar10 = aeStack_60;
-        peVar14 = aeStack_60;
-        peVar12 = aeStack_60;
-        peVar8 = aeStack_60;
-        peVar16 = aeStack_60;
-        local_2c = gTasks[gCurTask].quadIO;
-        AVar3 = (*local_14)->type;
-        if (AVar3 == tChar) {
-          if ((*local_10[0])->type == tChar) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              local_20 = 0;
-              for (piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                       (uint)(byte)((*local_10[0])->rank << 2));
-                  (local_20 < iStack_24 && (*(char *)piStack_38 != *(char *)piStack_34));
-                  piStack_38 = (int *)((int)piStack_38 + 1)) {
-                local_20 = local_20 + 1;
+        _HLock((Handle)left);
+        _HLock((Handle)right);
+        _HLock((Handle)result);
+        dst = (int *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
+        rightData = (void *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+        iVar6 = ValueCount(left);
+        peVar7 = &tmpX;
+        peVar11 = &tmpX;
+        peVar15 = &tmpX;
+        peVar13 = &tmpX;
+        peVar9 = &tmpX;
+        peVar17 = &tmpX;
+        iVar2 = gTasks[gCurTask].quadIO;
+        AVar4 = (*right)->type;
+        if (AVar4 == tChar) {
+          if ((*left)->type == tChar) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = &tmpX;
+              if (count == 0xffffffff) break;
+              i = 0;
+              for (leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                  (i < iVar6 && (*(char *)leftData != *(char *)rightData));
+                  leftData = (void *)((int)leftData + 1)) {
+                i = i + 1;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 1);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 1);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = aeStack_60;
           }
           else {
-            local_1c = errDomain;
-            peVar16 = aeStack_60;
+            err = errDomain;
+            peVar17 = &tmpX;
           }
         }
-        else if (AVar3 == tInt) {
-          AVar3 = (*local_10[0])->type;
-          if (AVar3 == tInt) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              local_20 = 0;
-              for (piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                       (uint)(byte)((*local_10[0])->rank << 2));
-                  (local_20 < iStack_24 && (*piStack_38 != *piStack_34));
-                  piStack_38 = piStack_38 + 1) {
-                local_20 = local_20 + 1;
+        else if (AVar4 == tInt) {
+          AVar4 = (*left)->type;
+          if (AVar4 == tInt) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = &tmpX;
+              if (count == 0xffffffff) break;
+              i = 0;
+              for (leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                  (i < iVar6 && (*(int *)leftData != *(int *)rightData));
+                  leftData = (void *)((int)leftData + 4)) {
+                i = i + 1;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = piStack_34 + 1;
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 4);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = aeStack_60;
           }
-          else if (AVar3 == tFloat) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                  (uint)(byte)((*local_10[0])->rank << 2));
-              for (local_20 = 0; piVar4 = piStack_38, local_20 < iStack_24; local_20 = local_20 + 1)
-              {
-                iVar1 = *piStack_34;
-                *(undefined4 *)((int)peVar6 + -4) = 0x290384;
-                _L2X(iVar1,aeStack_60);
-                *(extended80 **)((int)peVar6 + -4) = aeStack_60;
-                *(int **)((int)peVar6 + -8) = piVar4;
-                *(undefined2 *)((int)peVar6 + -10) = 8;
-                bVar17 = false;
-                *(undefined4 *)((int)peVar6 + -0xe) = 0x29038e;
+          else if (AVar4 == tFloat) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = peVar7;
+              if (count == 0xffffffff) break;
+              leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+              for (i = 0; i < iVar6; i = i + 1) {
+                iVar1 = *(int *)rightData;
+                *(undefined4 *)((int)peVar7 + -4) = 0x290384;
+                _L2X(iVar1,&tmpX);
+                *(extended80 **)((int)peVar7 + -4) = &tmpX;
+                *(void **)((int)peVar7 + -8) = leftData;
+                *(undefined2 *)((int)peVar7 + -10) = 8;
+                bVar18 = false;
+                *(undefined4 *)((int)peVar7 + -0xe) = 0x29038e;
                 _Pack4();
-                puVar7 = (undefined1 *)((int)peVar6 + -10);
-                peVar6 = (extended80 *)((int)peVar6 + -10);
-                if (bVar17) break;
-                piStack_38 = (int *)((int)piStack_38 + 10);
-                peVar6 = (extended80 *)puVar7;
+                puVar8 = (undefined1 *)((int)peVar7 + -10);
+                peVar7 = (extended80 *)((int)peVar7 + -10);
+                if (bVar18) break;
+                leftData = (void *)((int)leftData + 10);
+                peVar7 = (extended80 *)puVar8;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = piStack_34 + 1;
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 4);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = peVar6;
           }
-          else if (AVar3 == tByteBool) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              local_20 = 0;
-              for (piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                       (uint)(byte)((*local_10[0])->rank << 2));
-                  (local_20 < iStack_24 && ((int)(short)*(char *)piStack_38 != *piStack_34));
-                  piStack_38 = (int *)((int)piStack_38 + 1)) {
-                local_20 = local_20 + 1;
+          else if (AVar4 == tByteBool) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = &tmpX;
+              if (count == 0xffffffff) break;
+              i = 0;
+              for (leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                  (i < iVar6 && ((int)(short)*(char *)leftData != *(int *)rightData));
+                  leftData = (void *)((int)leftData + 1)) {
+                i = i + 1;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = piStack_34 + 1;
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 4);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = aeStack_60;
           }
           else {
-            local_1c = errDomain;
-            peVar16 = aeStack_60;
+            err = errDomain;
+            peVar17 = &tmpX;
           }
         }
-        else if (AVar3 == tFloat) {
-          AVar3 = (*local_10[0])->type;
-          if (AVar3 == tInt) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                  (uint)(byte)((*local_10[0])->rank << 2));
-              for (local_20 = 0; piVar4 = piStack_34, local_20 < iStack_24; local_20 = local_20 + 1)
-              {
-                iVar1 = *piStack_38;
-                *(undefined4 *)((int)peVar10 + -4) = 0x290638;
-                _L2X(iVar1,aeStack_60);
-                *(extended80 **)((int)peVar10 + -4) = aeStack_60;
-                *(int **)((int)peVar10 + -8) = piVar4;
-                *(undefined2 *)((int)peVar10 + -10) = 8;
-                bVar17 = false;
-                *(undefined4 *)((int)peVar10 + -0xe) = 0x290642;
+        else if (AVar4 == tFloat) {
+          AVar4 = (*left)->type;
+          if (AVar4 == tInt) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = peVar11;
+              if (count == 0xffffffff) break;
+              leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+              for (i = 0; i < iVar6; i = i + 1) {
+                iVar1 = *(int *)leftData;
+                *(undefined4 *)((int)peVar11 + -4) = 0x290638;
+                _L2X(iVar1,&tmpX);
+                *(extended80 **)((int)peVar11 + -4) = &tmpX;
+                *(void **)((int)peVar11 + -8) = rightData;
+                *(undefined2 *)((int)peVar11 + -10) = 8;
+                bVar18 = false;
+                *(undefined4 *)((int)peVar11 + -0xe) = 0x290642;
                 _Pack4();
-                puVar11 = (undefined1 *)((int)peVar10 + -10);
-                peVar10 = (extended80 *)((int)peVar10 + -10);
-                if (bVar17) break;
-                piStack_38 = piStack_38 + 1;
-                peVar10 = (extended80 *)puVar11;
+                puVar12 = (undefined1 *)((int)peVar11 + -10);
+                peVar11 = (extended80 *)((int)peVar11 + -10);
+                if (bVar18) break;
+                leftData = (void *)((int)leftData + 4);
+                peVar11 = (extended80 *)puVar12;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 10);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 10);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = peVar10;
           }
-          else if (AVar3 == tFloat) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                  (uint)(byte)((*local_10[0])->rank << 2));
-              for (local_20 = 0; local_20 < iStack_24; local_20 = local_20 + 1) {
-                *(int **)((int)peVar14 + -4) = piStack_34;
-                *(int **)((int)peVar14 + -8) = piStack_38;
-                *(undefined2 *)((int)peVar14 + -10) = 8;
-                bVar17 = false;
-                *(undefined4 *)((int)peVar14 + -0xe) = 0x29076c;
+          else if (AVar4 == tFloat) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = peVar15;
+              if (count == 0xffffffff) break;
+              leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+              for (i = 0; i < iVar6; i = i + 1) {
+                *(void **)((int)peVar15 + -4) = rightData;
+                *(void **)((int)peVar15 + -8) = leftData;
+                *(undefined2 *)((int)peVar15 + -10) = 8;
+                bVar18 = false;
+                *(undefined4 *)((int)peVar15 + -0xe) = 0x29076c;
                 _Pack4();
-                puVar15 = (undefined1 *)((int)peVar14 + -10);
-                peVar14 = (extended80 *)((int)peVar14 + -10);
-                if (bVar17) break;
-                piStack_38 = (int *)((int)piStack_38 + 10);
-                peVar14 = (extended80 *)puVar15;
+                puVar16 = (undefined1 *)((int)peVar15 + -10);
+                peVar15 = (extended80 *)((int)peVar15 + -10);
+                if (bVar18) break;
+                leftData = (void *)((int)leftData + 10);
+                peVar15 = (extended80 *)puVar16;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 10);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 10);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = peVar14;
           }
-          else if (AVar3 == tByteBool) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                  (uint)(byte)((*local_10[0])->rank << 2));
-              for (local_20 = 0; piVar4 = piStack_34, local_20 < iStack_24; local_20 = local_20 + 1)
-              {
-                cVar2 = *(char *)piStack_38;
-                *(undefined4 *)((int)peVar12 + -4) = 0x2906d2;
-                _C2X(cVar2,aeStack_60);
-                *(extended80 **)((int)peVar12 + -4) = aeStack_60;
-                *(int **)((int)peVar12 + -8) = piVar4;
-                *(undefined2 *)((int)peVar12 + -10) = 8;
-                bVar17 = false;
-                *(undefined4 *)((int)peVar12 + -0xe) = 0x2906dc;
+          else if (AVar4 == tByteBool) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = peVar13;
+              if (count == 0xffffffff) break;
+              leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+              for (i = 0; i < iVar6; i = i + 1) {
+                cVar3 = *(char *)leftData;
+                *(undefined4 *)((int)peVar13 + -4) = 0x2906d2;
+                _C2X(cVar3,&tmpX);
+                *(extended80 **)((int)peVar13 + -4) = &tmpX;
+                *(void **)((int)peVar13 + -8) = rightData;
+                *(undefined2 *)((int)peVar13 + -10) = 8;
+                bVar18 = false;
+                *(undefined4 *)((int)peVar13 + -0xe) = 0x2906dc;
                 _Pack4();
-                puVar13 = (undefined1 *)((int)peVar12 + -10);
-                peVar12 = (extended80 *)((int)peVar12 + -10);
-                if (bVar17) break;
-                piStack_38 = (int *)((int)piStack_38 + 1);
-                peVar12 = (extended80 *)puVar13;
+                puVar14 = (undefined1 *)((int)peVar13 + -10);
+                peVar13 = (extended80 *)((int)peVar13 + -10);
+                if (bVar18) break;
+                leftData = (void *)((int)leftData + 1);
+                peVar13 = (extended80 *)puVar14;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 10);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 10);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = peVar12;
           }
           else {
-            local_1c = errDomain;
-            peVar16 = aeStack_60;
+            err = errDomain;
+            peVar17 = &tmpX;
           }
         }
-        else if (AVar3 == tByteBool) {
-          AVar3 = (*local_10[0])->type;
-          if (AVar3 == tInt) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              local_20 = 0;
-              for (piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                       (uint)(byte)((*local_10[0])->rank << 2));
-                  (local_20 < iStack_24 && ((int)(short)*(char *)piStack_34 != *piStack_38));
-                  piStack_38 = piStack_38 + 1) {
-                local_20 = local_20 + 1;
+        else if (AVar4 == tByteBool) {
+          AVar4 = (*left)->type;
+          if (AVar4 == tInt) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = &tmpX;
+              if (count == 0xffffffff) break;
+              i = 0;
+              for (leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                  (i < iVar6 && ((int)(short)*(char *)rightData != *(int *)leftData));
+                  leftData = (void *)((int)leftData + 4)) {
+                i = i + 1;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 1);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 1);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
           }
-          else if (AVar3 == tFloat) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                  (uint)(byte)((*local_10[0])->rank << 2));
-              for (local_20 = 0; piVar4 = piStack_38, local_20 < iStack_24; local_20 = local_20 + 1)
-              {
-                cVar2 = *(char *)piStack_34;
-                *(undefined4 *)((int)peVar8 + -4) = 0x290566;
-                _C2X(cVar2,aeStack_60);
-                *(extended80 **)((int)peVar8 + -4) = aeStack_60;
-                *(int **)((int)peVar8 + -8) = piVar4;
-                *(undefined2 *)((int)peVar8 + -10) = 8;
-                bVar17 = false;
-                *(undefined4 *)((int)peVar8 + -0xe) = 0x290570;
+          else if (AVar4 == tFloat) {
+            while( true ) {
+              count = count - 1;
+              peVar17 = peVar9;
+              if (count == 0xffffffff) break;
+              leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+              for (i = 0; i < iVar6; i = i + 1) {
+                cVar3 = *(char *)rightData;
+                *(undefined4 *)((int)peVar9 + -4) = 0x290566;
+                _C2X(cVar3,&tmpX);
+                *(extended80 **)((int)peVar9 + -4) = &tmpX;
+                *(void **)((int)peVar9 + -8) = leftData;
+                *(undefined2 *)((int)peVar9 + -10) = 8;
+                bVar18 = false;
+                *(undefined4 *)((int)peVar9 + -0xe) = 0x290570;
                 _Pack4();
-                puVar9 = (undefined1 *)((int)peVar8 + -10);
-                peVar8 = (extended80 *)((int)peVar8 + -10);
-                if (bVar17) break;
-                piStack_38 = (int *)((int)piStack_38 + 10);
-                peVar8 = (extended80 *)puVar9;
+                puVar10 = (undefined1 *)((int)peVar9 + -10);
+                peVar9 = (extended80 *)((int)peVar9 + -10);
+                if (bVar18) break;
+                leftData = (void *)((int)leftData + 10);
+                peVar9 = (extended80 *)puVar10;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 1);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 1);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = peVar8;
           }
-          else if (AVar3 == tByteBool) {
-            while (local_28 = local_28 - 1, local_28 != 0xffffffff) {
-              local_20 = 0;
-              for (piStack_38 = (int *)((int)&(*local_10[0])[1].size +
-                                       (uint)(byte)((*local_10[0])->rank << 2));
-                  (local_20 < iStack_24 && (*(char *)piStack_38 != *(char *)piStack_34));
-                  piStack_38 = (int *)((int)piStack_38 + 1)) {
-                local_20 = local_20 + 1;
+          else if (AVar4 == tByteBool) {
+            while (count = count - 1, count != 0xffffffff) {
+              i = 0;
+              for (leftData = (void *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+                  (i < iVar6 && (*(char *)leftData != *(char *)rightData));
+                  leftData = (void *)((int)leftData + 1)) {
+                i = i + 1;
               }
-              *piStack_30 = local_2c + local_20;
-              piStack_34 = (int *)((int)piStack_34 + 1);
-              piStack_30 = piStack_30 + 1;
+              *dst = iVar2 + i;
+              rightData = (void *)((int)rightData + 1);
+              dst = dst + 1;
             }
-            local_28 = 0xffffffff;
-            peVar16 = aeStack_60;
           }
           else {
-            local_1c = errDomain;
-            peVar16 = aeStack_60;
+            err = errDomain;
+            peVar17 = &tmpX;
           }
         }
         else {
-          local_1c = errDomain;
-          peVar16 = aeStack_60;
+          err = errDomain;
+          peVar17 = &tmpX;
         }
       }
-      *(undefined4 *)((int)peVar16 + -4) = 0x290804;
-      _HUnlock((Handle)local_10[0]);
-      *(undefined4 *)((int)peVar16 + -4) = 0x29080a;
-      _HUnlock((Handle)local_14);
-      ppAVar5 = local_18;
-      if (local_18 != (APLValueHandle)0x0) {
-        *(undefined4 *)((int)peVar16 + -4) = 0x290818;
+      *(undefined4 *)((int)peVar17 + -4) = 0x290804;
+      _HUnlock((Handle)left);
+      *(undefined4 *)((int)peVar17 + -4) = 0x29080a;
+      _HUnlock((Handle)right);
+      ppAVar5 = result;
+      if (result != (APLValueHandle)0x0) {
+        *(undefined4 *)((int)peVar17 + -4) = 0x290818;
         _HUnlock((Handle)ppAVar5);
-        if (local_1c == errNone) {
-          *(undefined4 *)((int)peVar16 + -4) = 0x290824;
+        if (err == errNone) {
+          *(undefined4 *)((int)peVar17 + -4) = 0x290824;
           PopAndDispose();
-          *(undefined4 *)((int)peVar16 + -4) = 0x290828;
+          *(undefined4 *)((int)peVar17 + -4) = 0x290828;
           PopAndDispose();
-          ppAVar5 = local_18;
-          *(undefined4 *)((int)peVar16 + -4) = 0x290830;
-          local_1c = PushValue(ppAVar5);
+          ppAVar5 = result;
+          *(undefined4 *)((int)peVar17 + -4) = 0x290830;
+          err = PushValue(ppAVar5);
         }
       }
     }
     else {
-      local_1c = errRank;
+      err = errRank;
     }
   }
-  return local_1c;
+  return err;
 }
 
 

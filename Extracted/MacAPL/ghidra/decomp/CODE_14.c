@@ -731,174 +731,164 @@ LAB_000e0b80:
 void __consulair CmdCopyObjects(void)
 
 {
+  APLValue *pAVar1;
+  SymbolTableHandle value;
+  int iVar2;
   Size len;
-  APLError AVar1;
-  short sVar2;
+  APLError AVar3;
+  short sVar4;
   ListHandle extraout_A0;
-  INTEGER IVar3;
-  char cStack_1a8;
-  uint8_t auStack_19e [64];
-  int iStack_15e;
-  undefined4 *puStack_15a;
-  SymbolTableHandle ppSStack_156;
-  undefined4 uStack_152;
-  int iStack_14e;
-  int iStack_14a;
-  short sStack_146;
-  undefined2 uStack_144;
-  ControlHandle ppCStack_142;
-  ControlHandle ppCStack_13e;
-  int iStack_13a;
-  Handle appcStack_136 [2];
-  Rect RStack_12e;
-  Rect RStack_126;
-  Byte aBStack_11e [256];
-  StringHandle ppBStack_1e;
-  undefined2 uStack_18;
-  short sStack_16;
-  WindowPtr pWStack_14;
-  DialogPtr pDStack_10;
+  INTEGER IVar5;
+  StringHandle h;
+  Point where;
+  SFReply reply;
+  APLValue *v;
+  SymEntry *entry;
+  SymbolTableHandle symtab;
+  OSType typeList;
+  int i;
+  int count;
+  Cell cell;
+  ControlHandle okButton;
+  ControlHandle checkBox;
+  int skipExisting;
+  Handle itemH;
+  Rect dataBounds;
+  Rect box;
+  Str255 name;
+  StringHandle msg;
+  short itemType_or_len;
+  short itemHit;
+  WindowPtr front;
+  DialogPtr dlg;
   undefined *frameMarker;
   
-  frameMarker = aBStack_11e + 0x11a;
-  pWStack_14 = _FrontWindow();
-  if (pWStack_14->windowKind == kMacAPLSession) {
+  frameMarker = name + 0x11a;
+  front = _FrontWindow();
+  if (front->windowKind == kMacAPLSession) {
     _InitCursor();
-    uStack_152 = 0x41504c77;
-    pDStack_10 = _GetNewDialog(0x15a,(void *)0x0,(WindowPtr)0xffffffff);
-    _DrawDialog(pDStack_10);
+    dlg = _GetNewDialog(0x15a,(void *)0x0,(WindowPtr)0xffffffff);
+    _DrawDialog(dlg);
     SFGetFile();
-    _DisposeDialog(pDStack_10);
-    if (cStack_1a8 != '\0') {
+    _DisposeDialog(dlg);
+    if (reply.good != 0) {
       SetWatchCursor();
-      _GetWTitle(gTasks[gCurTask].window,aBStack_11e);
-      _ParamText(auStack_19e,aBStack_11e,&strEmptyP_E1E44,&strEmptyP_E1E44);
+      _GetWTitle(gTasks[gCurTask].window,name);
+      _ParamText(reply.fName,name,&strEmptyP_E1E44,&strEmptyP_E1E44);
       _InitCursor();
-      pDStack_10 = _GetNewDialog(0x159,(void *)0x0,(WindowPtr)0xffffffff);
-      _GetDialogItem(pDStack_10,3,&uStack_18,(Handle *)&ppCStack_13e,&RStack_126);
-      _GetDialogItem(pDStack_10,1,&uStack_18,(Handle *)&ppCStack_142,&RStack_126);
-      IVar3 = _GetControlValue(ppCStack_13e);
-      if (IVar3 == 0) {
-        iStack_13a = 0;
+      dlg = _GetNewDialog(0x159,(void *)0x0,(WindowPtr)0xffffffff);
+      _GetDialogItem(dlg,3,&itemType_or_len,(Handle *)&checkBox,&box);
+      _GetDialogItem(dlg,1,&itemType_or_len,(Handle *)&okButton,&box);
+      IVar5 = _GetControlValue(checkBox);
+      if (IVar5 == 0) {
+        skipExisting = 0;
       }
       else {
-        iStack_13a = -1;
+        skipExisting = -1;
       }
-      _SetPort((GrafPtr)pDStack_10);
-      _GetDialogItem(pDStack_10,4,&uStack_18,appcStack_136,&RStack_126);
-      RStack_126.right = RStack_126.right + -0xf;
-      _SetRect(&RStack_12e,0,0,1,0);
-      uStack_144 = 200;
-      sStack_146 = 0x10;
+      _SetPort((GrafPtr)dlg);
+      _GetDialogItem(dlg,4,&itemType_or_len,&itemH,&box);
+      box.right = box.right + -0xf;
+      _SetRect(&dataBounds,0,0,1,0);
       LNewGlue();
       gDlgList = extraout_A0;
       (*extraout_A0)->selFlags = (*extraout_A0)->selFlags | 0x54;
-      _GetDialogItem(pDStack_10,1,&uStack_18,appcStack_136,&RStack_126);
-      _InsetRect(&RStack_126,-4,-4);
+      _GetDialogItem(dlg,1,&itemType_or_len,&itemH,&box);
+      _InsetRect(&box,-4,-4);
       _PenSize(3,3);
-      _FrameRoundRect(&RStack_126,0x10,0x10);
+      _FrameRoundRect(&box,0x10,0x10);
       _PenNormal();
-      _GetDialogItem(pDStack_10,4,&uStack_18,appcStack_136,&RStack_126);
-      _InsetRect(&RStack_126,-1,-1);
-      _FrameRect(&RStack_126);
-      _HiliteControl(ppCStack_142,0xff);
-      _GetDialogItem(pDStack_10,4,&uStack_18,appcStack_136,&RStack_126);
-      _GetDialogItem(pDStack_10,4,&uStack_18,appcStack_136,&RStack_126);
+      _GetDialogItem(dlg,4,&itemType_or_len,&itemH,&box);
+      _InsetRect(&box,-1,-1);
+      _FrameRect(&box);
+      _HiliteControl(okButton,0xff);
+      _GetDialogItem(dlg,4,&itemType_or_len,&itemH,&box);
+      _GetDialogItem(dlg,4,&itemType_or_len,&itemH,&box);
 LAB_000e11e4:
       SetWatchCursor();
       LDelRowGlue();
       LDoDrawGlue();
-      ppSStack_156 = (*gTasks[gCurTask].wsRoot)->symbols;
-      iStack_14a = ValueCount((APLValueHandle)ppSStack_156);
-      _HLock((Handle)ppSStack_156);
-      puStack_15a = (undefined4 *)
-                    ((int)&(*ppSStack_156)->count + (uint)(byte)(((*ppSStack_156)->hdr).rank << 2));
-      sStack_146 = 0;
-      uStack_144 = 0;
-      for (iStack_14e = 0; iStack_14e < iStack_14a; iStack_14e = iStack_14e + 1) {
-        iStack_15e = *(int *)*puStack_15a;
-        if ((((*(byte *)(iStack_15e + 4) & 0x10) == 0) && ((*(byte *)(iStack_15e + 5) & 2) == 0)) &&
-           ((*(char *)(iStack_15e + 0xc) != '\b' || (*(short *)(iStack_15e + 0xe) == 0)))) {
-          if (iStack_13a != 0) {
-            _HLock(*(Handle *)(iStack_15e + 8));
-            len = _GetHandleSize(*(Handle *)(iStack_15e + 8));
-            AVar1 = LookupName((HandleVectorHandle)0x0,(char *)**(undefined4 **)(iStack_15e + 8),len
-                               ,(APLValueHandle *)0x0,(SymbolTableHandle *)0x0,(int *)0x0);
-            if (AVar1 == errNone) {
-              _HUnlock(*(Handle *)(iStack_15e + 8));
+      value = (*gTasks[gCurTask].wsRoot)->symbols;
+      iVar2 = ValueCount((APLValueHandle)value);
+      _HLock((Handle)value);
+      entry = (SymEntry *)((int)&(*value)->count + (uint)(byte)(((*value)->hdr).rank << 2));
+      for (i = 0; i < iVar2; i = i + 1) {
+        pAVar1 = *entry->value;
+        if ((((pAVar1->flags & vfHidden) == vfNone) && ((pAVar1->flags2 & vf2NoValue) == vf2None))
+           && ((pAVar1->type != tFunction || (pAVar1->sysId == sidNone)))) {
+          if (skipExisting != 0) {
+            _HLock(pAVar1->name);
+            len = _GetHandleSize(pAVar1->name);
+            AVar3 = LookupName((HandleVectorHandle)0x0,*pAVar1->name,len,(APLValueHandle *)0x0,
+                               (SymbolTableHandle *)0x0,(int *)0x0);
+            if (AVar3 == errNone) {
+              _HUnlock(pAVar1->name);
               goto LAB_000e139a;
             }
-            _HUnlock(*(Handle *)(iStack_15e + 8));
+            _HUnlock(pAVar1->name);
           }
-          _HLock((Handle)*puStack_15a);
+          _HLock((Handle)entry->value);
           LAddRowGlue();
-          _HLock(*(Handle *)(iStack_15e + 8));
-          if (*(char *)(iStack_15e + 0xc) == '\b') {
+          _HLock(pAVar1->name);
+          if (pAVar1->type == tFunction) {
             LAddToCellGlue();
           }
           else {
             LAddToCellGlue();
           }
-          _GetHandleSize(*(Handle *)(iStack_15e + 8));
+          _GetHandleSize(pAVar1->name);
           LAddToCellGlue();
-          _HUnlock(*(Handle *)(iStack_15e + 8));
-          sStack_146 = sStack_146 + 1;
-          _HUnlock((Handle)*puStack_15a);
+          _HUnlock(pAVar1->name);
+          _HUnlock((Handle)entry->value);
         }
 LAB_000e139a:
-        puStack_15a = puStack_15a + 2;
+        entry = entry + 1;
       }
-      _HUnlock((Handle)ppSStack_156);
+      _HUnlock((Handle)value);
       LDoDrawGlue();
-      _InvalRect(&RStack_126);
-      sStack_146 = 0;
-      uStack_144 = 0;
+      _InvalRect(&box);
       LDrawGlue();
       LUpdateGlue();
-      if (sStack_146 == 0) {
-        ppBStack_1e = _GetString(0x154);
-        _HLock((Handle)ppBStack_1e);
-        _MoveTo(RStack_126.left + 4,RStack_126.top + 0x10);
-        _DrawString(*ppBStack_1e);
-        _HUnlock((Handle)ppBStack_1e);
-        _HPurge((Handle)ppBStack_1e);
-      }
+      h = _GetString(0x154);
+      _HLock((Handle)h);
+      _MoveTo(box.left + 4,box.top + 0x10);
+      _DrawString(*h);
+      _HUnlock((Handle)h);
+      _HPurge((Handle)h);
       _InitCursor();
       do {
-        _ModalDialog((ModalFilterUPP)&LAB_000e154c,&sStack_16);
-        if (sStack_16 != 1) {
-          if (sStack_16 == 2) {
+        _ModalDialog((ModalFilterUPP)&LAB_000e154c,&itemHit);
+        if (itemHit != 1) {
+          if (itemHit == 2) {
             LDisposeGlue();
-            _DisposeDialog(pDStack_10);
+            _DisposeDialog(dlg);
             return;
           }
-          if (sStack_16 == 3) {
-            IVar3 = _GetControlValue(ppCStack_13e);
-            if (IVar3 == 0) {
-              iStack_13a = -1;
-              _SetControlValue(ppCStack_13e,1);
+          if (itemHit == 3) {
+            IVar5 = _GetControlValue(checkBox);
+            if (IVar5 == 0) {
+              skipExisting = -1;
+              _SetControlValue(checkBox,1);
             }
             else {
-              iStack_13a = 0;
-              _SetControlValue(ppCStack_13e,0);
+              skipExisting = 0;
+              _SetControlValue(checkBox,0);
             }
             goto LAB_000e11e4;
           }
-          if ((sStack_16 != 5) && (sStack_16 == 0x28)) goto LAB_000e148c;
+          if ((itemHit != 5) && (itemHit == 0x28)) goto LAB_000e148c;
         }
-        if (sStack_16 != 0) {
-          sStack_146 = 0;
-          uStack_144 = 0;
-          aBStack_11e[0] = 0;
-          sVar2 = LGetSelectGlue();
-          if (sVar2 != 0) {
-            uStack_18 = 0;
+        if (itemHit != 0) {
+          name[0] = 0;
+          sVar4 = LGetSelectGlue();
+          if (sVar4 != 0) {
+            itemType_or_len = 0;
             LGetCellGlue();
-            aBStack_11e[0] = (Byte)uStack_18;
+            name[0] = (Byte)itemType_or_len;
           }
-          uStack_18 = _GetControlValue(ppCStack_13e);
+          itemType_or_len = _GetControlValue(checkBox);
           LDisposeGlue();
-          _DisposeDialog(pDStack_10);
+          _DisposeDialog(dlg);
           return;
         }
       } while( true );
@@ -909,13 +899,13 @@ LAB_000e139a:
   }
   return;
 LAB_000e148c:
-  if (iStack_13a == 0) {
-    iStack_13a = -1;
-    _SetControlValue(ppCStack_13e,1);
+  if (skipExisting == 0) {
+    skipExisting = -1;
+    _SetControlValue(checkBox,1);
   }
   else {
-    iStack_13a = 0;
-    _SetControlValue(ppCStack_13e,0);
+    skipExisting = 0;
+    _SetControlValue(checkBox,0);
   }
   goto LAB_000e11e4;
 }

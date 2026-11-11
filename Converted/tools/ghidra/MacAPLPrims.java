@@ -181,6 +181,13 @@ public class MacAPLPrims extends GhidraScript {
             + "instead of DOMAIN ERROR and 1; bits/bits via LDIVS, whose zero divisor gives 2147483647.");
         kc.put("DyResidue", "A|B. int: r = B rem A (LDIVS), then r += A if r is outside [0,A) (A>0) or (A,0] (A<=0). A=0: the remainder of a "
             + "zero divisor is 0, so 0|B gives 0 instead of B. Floats via FOREM with sign fix-ups; bits/bits integer.");
+        kc.put("DyLogarithm", "A log B = ln B / ln A for every type pair (ints and bits converted with L2X / GetBit, LnX twice, FODIV with "
+            + "ln A as divisor), result float. No domain or zero checks: A or B <= 0 gives NaN or -INF, 1 log B gives +-INF (ln 1 = 0) and "
+            + "1 log 1 gives NAN, all without DOMAIN ERROR. Char or other types: errDomain.");
+        kc.put("DyPower", "A*B, result float. Integer or boolean B: XpwrI (SANE FOXPWRI), which reads only the low 16 bits of the exponent as a "
+            + "signed INTEGER (the glue passes the address of the long's low word), so 2*65536 = 1, 2*40000 = 0 and 1.0001*70000 = about 1.56. "
+            + "Float B: XpwrY (FOXPWRY). No domain checks: a negative base with a non-integral exponent gives NaN, 0*negative gives INF, "
+            + "instead of DOMAIN ERROR. Char or other types: errDomain.");
         kc.put("DyBinomialInt", "A!B = B! / (A! x (B-A)!) with IntFactorial (32-bit) and LMULS/LDIVS: wrong as soon as B > 12 (13! overflows), "
             + "e.g. 5!20. Non-integral floats -> errDomain.");
         for (String n : kernels) {
@@ -207,6 +214,37 @@ public class MacAPLPrims extends GhidraScript {
                 + " floats rejected, see ObjToInteger); |count| per axis, a negative count takes from the end; over-take fills with\n"
                 + " blanks (char) or 0; bits/pict handled as bitmaps."}};
         for (Object[] x : st2) getFunctionAt(toAddr((Long) x[0])).setComment((String) x[1]);
+        // MonFactorial (CODE 19 $130B24)
+        getFunctionAt(toAddr(0x130B24L)).setComment("!B, result float of B's shape. B goes through ObjToInteger (its loose float test rounds 2.7 to 3, so !2.7\n"
+            + " gives 6; other non-integers and every negative float -> errNotInThisVersion: no gamma function). Per element n: n < 1 ->\n"
+            + " errDomain (so !0 fails, APL gives 1), the result is disposed but B and the result stay locked (the HUnlocks are skipped);\n"
+            + " n <= 12: exact 32-bit product, L2X; n > 12: kFactorialLimitX (12!) times n, n-1, ..., 13 with FOMUL. Stored at $130D48.");
+        // MonReciprocal (CODE 19 $13172C)
+        getFunctionAt(toAddr(0x13172CL)).setComment("divide B: float result of B's shape (NewValue tFloat, shape copied after the loop). tInt: _L2X, then FODIV of a\n"
+            + " copy of 1.0 ($131DA4) by it; tFloat: FODIV of 1.0 by each element. No zero check: 1/0 gives +INF (SANE, no halt).\n"
+            + " BUG: tByteBool, tPict, tBits, tPictureBits store the constant 1.0 in every element without reading B (so divide 0 1 0\n"
+            + " gives 1 1 1). Other types: result disposed, B unlocked, errDomain. Then HUnlock, PopAndDispose, PushValue(result).");
+        locals(0x13172CL, new Object[][] {{-0x10, H, "value"}, {-0x14, H, "result"}, {-0x18, APLError, "err"}, {-0x1C, lg, "count_or_axis"},
+            {-0x24, ulg, "rank"}, {-0x28, new PointerDataType(VoidDataType.dataType, dtm), "src"}, {-0x2C, new PointerDataType(X, dtm), "dst"},
+            {-0x4A, X, "srcX"}, {-0x54, X, "quotient"}});
+        // QuadQuad_Set (CODE 23 $17055A): the decompiler can't structure this function ("Could not finish collapsing block
+        // structure", with every option tried), so its C is given in the comment, from the asm
+        getFunctionAt(toAddr(0x17055AL)).setComment("assign quad (quad <- X): display X on its own line. From the asm (the decompiler fails here):\n"
+            + "   err = PushValue(value); if (err) return err;\n"
+            + "   err = DisplayValueLine();      // print the top of the value stack and end the line\n"
+            + "   PopValue(&value);              // pop it back into the parameter's frame slot; result ignored\n"
+            + "   return err;                    // both branches after PopValue return err\n"
+            + " The caller (CallSystemName) still owns value. [JT253]");
+        locals(0x17055AL, new Object[][] {{-0x10, H, "valueSlot"}, {-0x14, APLError, "err"}});
+        // circle functions (CODE 29)
+        getFunctionAt(toAddr(0x1D0000L)).setComment("A circle B driver: for each element pair, the selector from A (int as is, float via _X2L - rounded to\n"
+            + " nearest with no integrality check, so 1.7 selects 2 - bits via GetBit) and B as an extended, then CircleFunctionEval;\n"
+            + " result always float. Char or other types: errDomain.");
+        getFunctionAt(toAddr(0x1D0800L)).setComment("sel circle x on SANE extended (selector and x on the stack). Jump table at $1D13B0 for -7..7:\n"
+            + " 0 sqrt(1-x^2) | 1 sin | 2 cos | 3 tan | 4 sqrt(1+x^2) | 5 sinh (Exp1X) | 6 cosh (ExpX, (e+1/e)/2) | 7 tanh (Exp1X(-2|x|))\n"
+            + " -1 asin = atan(x/sqrt(1-x^2)) | -2 acos = 2 atan(sqrt((1-x)/(1+x))) | -3 atan | -4 sqrt(x^2-1) | -5 asinh, -6 acosh,\n"
+            + " -7 atanh (Ln1X forms). 2^-33 (ScalbX) is the small-|x| threshold. Only an unknown selector gives errDomain: arguments\n"
+            + " outside a function's domain (-1 circle 2, -6 circle 0.5, -7 circle 2, 0 circle 2) return SANE NaN instead.");
         // CallDyadicPrim (CODE 8 $80520), called only by InterpStep for ecPendingDyadic items
         getFunctionAt(toAddr(0x80520L)).setComment("Apply the dyadic primitive prim to the top two values. gCharClass[prim] & ccScalar -> ScalarDyadic(prim).\n"
             + " Otherwise by character, through the jump table (handler = the A5 slot in A4, called and then UnloadSeg'd):\n"

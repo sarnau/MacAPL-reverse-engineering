@@ -259,67 +259,64 @@ int __consulair NetClose(void)
 APLError __consulair QuadPORTS_Get(APLValueHandle value)
 
 {
-  char *pcVar1;
-  OSErr OVar2;
+  byte *pbVar1;
+  APLError AVar2;
+  OSErr OVar3;
   short selector;
-  undefined4 p;
-  undefined4 uStack_50;
-  undefined1 auStack_48 [30];
-  char *pcStack_2a;
-  undefined4 uStack_26;
-  undefined2 uStack_22;
-  undefined2 uStack_20;
-  undefined2 uStack_1e;
-  undefined4 uStack_18;
-  undefined4 local_14;
-  APLValueHandle local_10;
+  byte *p_00;
+  byte *p;
+  Ptr buf;
+  byte nbpPB [44];
+  int count;
+  APLError err;
+  APLValueHandle valueArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_48 + 0x44;
-  savedA5 = &A5;
-  local_10 = value;
-  local_14 = NetOpen(0);
-  if (local_14 == errNone) {
-    p = _NewPtr(0x400);
-    auStack_48._24_2_ = -10;
-    auStack_48._26_2_ = 0xfb;
-    auStack_48[0x1c] = 5;
-    auStack_48[0x1d] = 3;
-    pcStack_2a = "\x01=\x06MacAPL\x01=";
-    uStack_22 = 0x400;
-    uStack_20 = 0xde;
-    uStack_26 = p;
-    OVar2 = pbCall((ParmBlkPtr)auStack_48,0,0xa004,selector);
-    local_14 = SEXT24(OVar2);
-    if (local_14 == 0) {
-      uStack_18 = SEXT24((short)uStack_1e);
-      _SetHandleSize((Handle)local_10,0x14);
-      (*local_10)->size = 0x14;
-      (*local_10)->rank = 1;
-      (*local_10)[1].size = 0;
-      uStack_50 = p;
-      while (uStack_18 = uStack_18 + -1, uStack_18 != -1) {
-        pcVar1 = (char *)(uStack_50 + 5);
-        AppendData(local_10,(char *)(uStack_50 + 6),(int)(short)*pcVar1);
-        pcVar1 = pcVar1 + (byte)(*pcVar1 + 1) + (byte)(pcVar1[(byte)(*pcVar1 + 1)] + 1);
-        if (pcVar1[1] != '*') {
-          AppendData(local_10,"@",1);
-          AppendData(local_10,pcVar1 + 1,(int)(short)*pcVar1);
+  AVar2 = NetOpen(0);
+  if (AVar2 == errNone) {
+    p_00 = (byte *)_NewPtr(0x400);
+    nbpPB[0x18] = 0xff;
+    nbpPB[0x19] = 0xf6;
+    nbpPB[0x1a] = 0;
+    nbpPB[0x1b] = 0xfb;
+    nbpPB[0x1c] = 5;
+    nbpPB[0x1d] = 3;
+    nbpPB._30_4_ = s___MacAPL___002e0546;
+    nbpPB[0x26] = 4;
+    nbpPB[0x27] = 0;
+    nbpPB[0x28] = 0;
+    nbpPB[0x29] = 0xde;
+    nbpPB._34_4_ = p_00;
+    OVar3 = pbCall((ParmBlkPtr)nbpPB,0,0xa004,selector);
+    if (OVar3 == noErr) {
+      count = (int)(short)nbpPB._42_2_;
+      _SetHandleSize((Handle)value,0x14);
+      (*value)->size = 0x14;
+      (*value)->rank = 1;
+      (*value)[1].size = 0;
+      p = p_00;
+      while (count = count + -1, count != -1) {
+        pbVar1 = p + 5;
+        AppendData(value,p + 6,(int)(short)(char)*pbVar1);
+        pbVar1 = pbVar1 + (byte)(*pbVar1 + 1) + (byte)(pbVar1[(byte)(*pbVar1 + 1)] + 1);
+        if (pbVar1[1] != 0x2a) {
+          AppendData(value,"@",1);
+          AppendData(value,pbVar1 + 1,(int)(short)(char)*pbVar1);
         }
-        uStack_50 = (uint)(byte)(*pcVar1 + 1) + (int)pcVar1;
-        if (uStack_18 != 0) {
-          AppendData(local_10,"\r",1);
+        p = pbVar1 + (byte)(*pbVar1 + 1);
+        if (count != 0) {
+          AppendData(value,"\r",1);
         }
       }
-      local_14 = TextToCharMatrix(local_10);
-      _DisposePtr((Ptr)p);
+      AVar2 = TextToCharMatrix(value);
+      _DisposePtr((Ptr)p_00);
     }
     else {
-      local_14 = errNetError;
+      AVar2 = errNetError;
     }
   }
-  return local_14;
+  return AVar2;
 }
 
 

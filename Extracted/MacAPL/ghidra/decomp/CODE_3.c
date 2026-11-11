@@ -129,109 +129,109 @@ void __consulair TEShowCaret(TEHandle tE0)
   short sVar6;
   short sVar7;
   short sVar8;
-  short sVar9;
-  int iVar10;
-  TEPtr pTVar11;
-  undefined2 uVar12;
-  LONGINT LVar13;
-  INTEGER IVar14;
-  undefined2 uVar15;
-  ControlHandle ppCStack_32;
-  ControlHandle ppCStack_2e;
-  INTEGER IStack_28;
-  INTEGER IStack_24;
-  short sStack_22;
-  short sStack_20;
-  short sStack_1e;
-  short sStack_1c;
-  short local_1a;
-  short local_18;
-  short local_12;
+  int iVar9;
+  TEPtr pTVar10;
+  undefined2 uVar11;
+  LONGINT LVar12;
+  short sVar13;
+  short sVar14;
+  INTEGER IVar15;
+  undefined2 uVar16;
+  ControlHandle hBar;
+  ControlHandle vBar;
+  int hDelta;
+  int index_or_delta;
+  Rect view;
+  short caretV;
+  short caretH;
+  short nLines;
+  short textLen;
+  TEHandle teArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  pTVar11 = *tE0;
-  local_12 = pTVar11->teLength;
-  if (20000 < local_12) {
+  pTVar10 = *tE0;
+  textLen = pTVar10->teLength;
+  if (20000 < textLen) {
     _TESetSelect(0,8000,tE0);
-    local_12 = local_12 + -8000;
+    textLen = textLen + -8000;
     _TEDelete(tE0);
     _TESetSelect(32000,32000,tE0);
-    pTVar11 = *tE0;
+    pTVar10 = *tE0;
   }
-  sVar6 = pTVar11->nLines;
-  sVar7 = pTVar11->lineHeight;
-  sVar8 = pTVar11->lineStarts[(short)(sVar6 + -1)];
-  sVar9 = pTVar11->inPort[1].device;
-  if (sVar9 == 0x80) {
-    LVar13 = _GetWRefCon((WindowPtr)pTVar11->inPort);
-    iVar10 = LMULS(LVar13,0x19a);
-    ppCStack_2e = *(ControlHandle *)(gTasks[0].wsName + iVar10 + 0x5c);
-    local_1a = _GetControlValue(ppCStack_2e);
-    iVar10 = LMULS(LVar13,0x19a);
-    ppCStack_32 = *(ControlHandle *)(gTasks[0].wsName + iVar10 + 0x58);
-    local_18 = _GetControlValue(ppCStack_32);
+  sVar6 = pTVar10->nLines;
+  sVar7 = pTVar10->lineHeight;
+  sVar8 = pTVar10->lineStarts[(short)(sVar6 + -1)];
+  sVar13 = pTVar10->inPort[1].device;
+  if (sVar13 == 0x80) {
+    LVar12 = _GetWRefCon((WindowPtr)pTVar10->inPort);
+    iVar9 = LMULS(LVar12,0x19a);
+    vBar = *(ControlHandle *)(gTasks[0].wsName + iVar9 + 0x5c);
+    sVar13 = _GetControlValue(vBar);
+    iVar9 = LMULS(LVar12,0x19a);
+    hBar = *(ControlHandle *)(gTasks[0].wsName + iVar9 + 0x58);
+    sVar14 = _GetControlValue(hBar);
   }
   else {
-    if ((sVar9 != 0x84) && (sVar9 != 0x85)) {
+    if ((sVar13 != 0x84) && (sVar13 != 0x85)) {
       return;
     }
-    LVar13 = _GetWRefCon((WindowPtr)pTVar11->inPort);
-    iVar10 = LMULS(LVar13,0xd2);
-    ppCStack_2e = *(ControlHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar10 + 0x18);
-    local_1a = _GetControlValue(ppCStack_2e);
-    iVar10 = LMULS(LVar13,0xd2);
-    ppCStack_32 = *(ControlHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar10 + 0x14);
-    local_18 = _GetControlValue(ppCStack_32);
+    LVar12 = _GetWRefCon((WindowPtr)pTVar10->inPort);
+    iVar9 = LMULS(LVar12,0xd2);
+    vBar = *(ControlHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar9 + 0x18);
+    sVar13 = _GetControlValue(vBar);
+    iVar9 = LMULS(LVar12,0xd2);
+    hBar = *(ControlHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar9 + 0x14);
+    sVar14 = _GetControlValue(hBar);
   }
-  local_18 = (local_12 - sVar8) * 6 - local_18;
-  local_1a = sVar6 * sVar7 - local_1a;
-  pGVar3 = pTVar11->inPort;
+  caretH = (textLen - sVar8) * 6 - sVar14;
+  caretV = sVar6 * sVar7 - sVar13;
+  pGVar3 = pTVar10->inPort;
   uVar1 = (pGVar3->portRect).top;
   uVar4 = (pGVar3->portRect).left;
   uVar2 = (pGVar3->portRect).bottom;
   uVar5 = (pGVar3->portRect).right;
-  sVar6 = local_1a - (uVar2 + -0x10);
-  uVar15 = SUB42(ppCStack_2e,0);
-  uVar12 = (undefined2)((uint)ppCStack_2e >> 0x10);
+  sVar6 = caretV - (uVar2 + -0x10);
+  uVar16 = SUB42(vBar,0);
+  uVar11 = (undefined2)((uint)vBar >> 0x10);
   if (sVar6 < 1) {
-    if ((short)(local_1a - uVar1) < 0) {
-      sVar6 = (local_1a - uVar1) - pTVar11->lineHeight;
+    if ((short)(caretV - uVar1) < 0) {
+      sVar6 = (caretV - uVar1) - pTVar10->lineHeight;
       _TEScroll(0,-sVar6,tE0);
-      IVar14 = _GetControlValue(ppCStack_2e);
-      _SetControlValue((ControlHandle)CONCAT22(uVar12,uVar15),sVar6 + IVar14);
+      IVar15 = _GetControlValue(vBar);
+      _SetControlValue((ControlHandle)CONCAT22(uVar11,uVar16),sVar6 + IVar15);
     }
   }
   else {
     _TEScroll(0,-sVar6,tE0);
-    IVar14 = _GetControlValue(ppCStack_2e);
-    iVar10 = (int)IVar14 + (int)sVar6;
-    IVar14 = _GetControlMaximum(ppCStack_2e);
-    IStack_24 = (INTEGER)iVar10;
-    if (IVar14 < iVar10) {
-      _SetControlMaximum(ppCStack_2e,IStack_24);
+    IVar15 = _GetControlValue(vBar);
+    iVar9 = (int)IVar15 + (int)sVar6;
+    IVar15 = _GetControlMaximum(vBar);
+    index_or_delta._2_2_ = (INTEGER)iVar9;
+    if (IVar15 < iVar9) {
+      _SetControlMaximum(vBar,index_or_delta._2_2_);
     }
-    _SetControlValue(ppCStack_2e,IStack_24);
+    _SetControlValue(vBar,index_or_delta._2_2_);
   }
-  iVar10 = (int)(short)(local_18 - (uVar5 + -0x14));
-  if (iVar10 < -3) {
-    if ((short)(local_18 - uVar4) < 0) {
-      IVar14 = _GetControlValue(ppCStack_32);
-      _TEScroll(IVar14,0,tE0);
-      _SetControlValue(ppCStack_32,0);
+  iVar9 = (int)(short)(caretH - (uVar5 + -0x14));
+  if (iVar9 < -3) {
+    if ((short)(caretH - uVar4) < 0) {
+      IVar15 = _GetControlValue(hBar);
+      _TEScroll(IVar15,0,tE0);
+      _SetControlValue(hBar,0);
     }
   }
   else {
-    IVar14 = _GetControlValue(ppCStack_32);
-    if (local_18 < (short)(IVar14 + (pTVar11->destRect).right)) {
-      iVar10 = iVar10 + 0x24;
-      _TEScroll(-(short)iVar10,0,tE0);
-      IVar14 = _GetControlValue(ppCStack_32);
-      iVar10 = IVar14 + iVar10;
-      IVar14 = _GetControlMaximum(ppCStack_32);
-      if (iVar10 <= IVar14) {
-        IStack_28 = (INTEGER)iVar10;
-        _SetControlValue(ppCStack_32,IStack_28);
+    IVar15 = _GetControlValue(hBar);
+    if (caretH < (short)(IVar15 + (pTVar10->destRect).right)) {
+      iVar9 = iVar9 + 0x24;
+      _TEScroll(-(short)iVar9,0,tE0);
+      IVar15 = _GetControlValue(hBar);
+      iVar9 = IVar15 + iVar9;
+      IVar15 = _GetControlMaximum(hBar);
+      if (iVar9 <= IVar15) {
+        hDelta._2_2_ = (INTEGER)iVar9;
+        _SetControlValue(hBar,hDelta._2_2_);
       }
     }
   }

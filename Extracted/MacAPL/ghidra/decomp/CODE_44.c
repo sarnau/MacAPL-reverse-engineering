@@ -484,81 +484,73 @@ APLError __consulair QuadLoadCommon(int n0)
 
 {
   int iVar1;
-  APLValueHandle local_72;
-  APLValueHandle local_6e;
-  undefined4 local_6a;
-  undefined4 local_66;
-  APLError local_62;
-  undefined2 local_5e;
-  undefined2 local_5c;
-  char local_5a [6];
-  undefined2 local_54;
-  char local_50;
-  undefined1 auStack_4f [63];
-  int local_10;
+  APLValueHandle name;
+  APLValueHandle result;
+  int savedTask;
+  OSType typeList;
+  APLError err;
+  Point where;
+  SFReply reply;
+  int modeArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = auStack_4f + 0x4b;
-  savedA5 = &A5;
-  local_6a = (int)gCurTask;
-  local_10 = n0;
-  local_62 = PeekValue(&local_72,0);
-  if (local_62 == errNone) {
-    iVar1 = ValueCount(local_72);
+  savedTask = (int)gCurTask;
+  err = PeekValue(&name,0);
+  if (err == errNone) {
+    iVar1 = ValueCount(name);
     if (iVar1 == 0) {
-      local_5c = 0x3c;
-      local_5e = 0x50;
-      local_66 = 0x41504c77;
+      where.h = 0x3c;
+      where.v = 0x50;
+      typeList = 0x41504c77;
       SFGetFile();
-      if (local_5a[0] != '\0') {
-        local_62 = LoadWorkspaceFile(local_5a,local_10);
+      if (reply.good != 0) {
+        err = LoadWorkspaceFile(&reply,n0);
       }
-      gCurTask = local_6a._2_2_;
-      if ((local_62 == errNone) &&
-         (local_62 = NewValue(&local_6e,(char *)0x0,tInt,0,1), local_62 == errNone)) {
-        local_62 = (APLError)(local_5a[0] != '\0');
-        (*local_6e)[1].size = local_62;
+      gCurTask = savedTask._2_2_;
+      if ((err == errNone) && (err = NewValue(&result,(char *)0x0,tInt,0,1), err == errNone)) {
+        err = (APLError)(reply.good != 0);
+        (*result)[1].size = err;
         PopAndDispose();
-        PushValue(local_6e);
-        local_62 = errNone;
+        PushValue(result);
+        err = errNone;
       }
     }
-    else if ((*local_72)->type == tChar) {
-      if ((*local_72)->rank == 1) {
-        if ((uint)(*local_72)[1].size < 0x40) {
-          local_62 = NewValue(&local_6e,(char *)0x0,tInt,0,1);
-          if (local_62 == errNone) {
-            local_54 = 0;
-            local_50 = (char)(*local_72)[1].size;
-            _BlockMove((void *)((int)&(*local_72)[1].size + (uint)(byte)((*local_72)->rank << 2)),
-                       auStack_4f,(int)(short)local_50);
-            local_62 = LoadWorkspaceFile(local_5a,local_10);
-            gCurTask = local_6a._2_2_;
-            if (local_62 == errNone) {
-              (*local_6e)[1].size = 1;
+    else if ((*name)->type == tChar) {
+      if ((*name)->rank == 1) {
+        if ((uint)(*name)[1].size < 0x40) {
+          err = NewValue(&result,(char *)0x0,tInt,0,1);
+          if (err == errNone) {
+            reply.vRefNum = 0;
+            reply.fName[0] = (Byte)(*name)[1].size;
+            _BlockMove((void *)((int)&(*name)[1].size + (uint)(byte)((*name)->rank << 2)),
+                       reply.fName + 1,(int)(short)(char)reply.fName[0]);
+            err = LoadWorkspaceFile(&reply,n0);
+            gCurTask = savedTask._2_2_;
+            if (err == errNone) {
+              (*result)[1].size = 1;
               PopAndDispose();
-              PushValue(local_6e);
-              local_62 = errNone;
+              PushValue(result);
+              err = errNone;
             }
             else {
-              DisposeValue(local_6e);
+              DisposeValue(result);
             }
           }
         }
         else {
-          local_62 = errLength;
+          err = errLength;
         }
       }
       else {
-        local_62 = errRank;
+        err = errRank;
       }
     }
     else {
-      local_62 = errDomain;
+      err = errDomain;
     }
   }
-  return local_62;
+  return err;
 }
 
 

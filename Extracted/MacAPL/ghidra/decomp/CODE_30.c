@@ -8,261 +8,251 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
 
 {
   BitMap *pBVar1;
-  undefined1 auVar2 [4];
-  undefined1 auVar3 [4];
+  BitMap *bits;
   int dividend;
-  int iVar4;
-  undefined4 *puVar5;
+  int iVar2;
+  undefined4 *puVar3;
+  extended80 *peVar4;
+  extended80 *peVar5;
   extended80 *peVar6;
   extended80 *peVar7;
   extended80 *peVar8;
   extended80 *peVar9;
-  extended80 *peVar10;
-  extended80 *peVar11;
-  DivResult DVar12;
-  extended80 local_5e;
-  extended80 aeStack_54 [3];
-  extended80 eStack_36;
-  int local_2c;
-  uint local_24;
-  uint local_20;
-  extended80 *local_1c;
-  BitMap *local_18;
-  BitMap *local_14;
-  undefined1 local_10 [4];
+  DivResult DVar10;
+  extended80 leftX;
+  extended80 rightX;
+  extended80 tmpX;
+  int count;
+  int rightIndex;
+  int leftIndex;
+  extended80 *dst;
+  void *rightP;
+  void *leftP;
+  ScalarKernelArgs *argsSave;
   undefined *savedA5;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(aeStack_54 + 8);
-  savedA5 = &A5;
-  local_2c = args->count;
+  count = args->count;
   if (args->resultType != 3) {
     return errDomain;
   }
-  local_10 = (undefined1  [4])args;
-  iVar4 = LMULS(10,args->dstIndex);
-  auVar2 = local_10;
-  peVar6 = &local_5e;
-  local_1c = (extended80 *)(iVar4 + (int)args->dst);
-  iVar4 = *(int *)((int)local_10 + 0x10);
-  if (iVar4 == 2) {
-    local_14 = (BitMap *)
-               (*(int *)((int)local_10 + 0x18) * 4 + (int)*(void **)((int)local_10 + 0x14));
-    if (*(int *)((int)local_10 + 0x20) == 2) {
-      local_18 = (BitMap *)
-                 (*(int *)((int)local_10 + 0x28) * 4 + (int)*(void **)((int)local_10 + 0x24));
-      while (local_2c = local_2c + -1, local_2c != -1) {
-        iVar4 = *(int *)local_18;
-        *(undefined4 *)((int)peVar6 + -4) = 0x1e00a0;
-        _L2X(iVar4,&eStack_36);
-        iVar4 = *(int *)local_14;
-        *(undefined4 *)((int)peVar6 + -4) = 0x1e00ae;
-        _L2X(iVar4,&local_5e);
-        *(extended80 **)((int)peVar6 + -4) = &eStack_36;
-        *(extended80 **)((int)peVar6 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar6 + -10) = 6;
-        *(undefined4 *)((int)peVar6 + -0xe) = 0x1e00ba;
-        puVar5 = (undefined4 *)_Pack4();
-        *(undefined4 *)local_1c = *puVar5;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = puVar5[1];
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = *(undefined2 *)(puVar5 + 2);
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar6 + -0xe) = 0x1e00da;
-        iVar4 = LMULS(10,iVar4);
-        peVar6 = (extended80 *)((int)peVar6 + -10);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        local_14 = (BitMap *)((int)local_14 + *(int *)((int)local_10 + 0x1c) * 4);
-        local_18 = (BitMap *)((int)local_18 + *(int *)((int)local_10 + 0x2c) * 4);
+  iVar2 = LMULS(10,args->dstIndex);
+  peVar4 = &leftX;
+  dst = (extended80 *)(iVar2 + (int)args->dst);
+  iVar2 = args->leftType;
+  if (iVar2 == 2) {
+    leftP = (void *)(args->leftIndex * 4 + (int)args->leftData);
+    if (args->rightType == 2) {
+      rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
+      while (count = count + -1, count != -1) {
+        iVar2 = *(int *)rightP;
+        *(undefined4 *)((int)peVar4 + -4) = 0x1e00a0;
+        _L2X(iVar2,&tmpX);
+        iVar2 = *(int *)leftP;
+        *(undefined4 *)((int)peVar4 + -4) = 0x1e00ae;
+        _L2X(iVar2,&leftX);
+        *(extended80 **)((int)peVar4 + -4) = &tmpX;
+        *(extended80 **)((int)peVar4 + -8) = &leftX;
+        *(undefined2 *)((int)peVar4 + -10) = 6;
+        *(undefined4 *)((int)peVar4 + -0xe) = 0x1e00ba;
+        puVar3 = (undefined4 *)_Pack4();
+        *(undefined4 *)dst = *puVar3;
+        *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
+        *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar4 + -0xe) = 0x1e00da;
+        iVar2 = LMULS(10,iVar2);
+        peVar4 = (extended80 *)((int)peVar4 + -10);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        leftP = (void *)(args->leftStep * 4 + (int)leftP);
+        rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
     }
     else {
-      if (*(int *)((int)local_10 + 0x20) != 3) {
+      if (args->rightType != 3) {
         return errDomain;
       }
-      iVar4 = LMULS(10,*(int *)((int)local_10 + 0x28));
-      peVar7 = &local_5e;
-      local_18 = (BitMap *)(iVar4 + (int)*(void **)((int)auVar2 + 0x24));
-      while (pBVar1 = local_18, local_2c = local_2c + -1, local_2c != -1) {
-        iVar4 = *(int *)local_14;
-        *(undefined4 *)((int)peVar7 + -4) = 0x1e013e;
-        _L2X(iVar4,&local_5e);
-        *(BitMap **)((int)peVar7 + -4) = pBVar1;
-        *(extended80 **)((int)peVar7 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar7 + -10) = 6;
-        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e0148;
-        puVar5 = (undefined4 *)_Pack4();
-        *(undefined4 *)local_1c = *puVar5;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = puVar5[1];
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = *(undefined2 *)(puVar5 + 2);
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e0168;
-        iVar4 = LMULS(10,iVar4);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        local_14 = (BitMap *)((int)local_14 + *(int *)((int)local_10 + 0x1c) * 4);
-        iVar4 = *(int *)((int)local_10 + 0x2c);
-        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e0188;
-        iVar4 = LMULS(10,iVar4);
-        peVar7 = (extended80 *)((int)peVar7 + -10);
-        local_18 = (BitMap *)(iVar4 + (int)local_18);
+      iVar2 = LMULS(10,args->rightIndex);
+      peVar5 = &leftX;
+      rightP = (void *)(iVar2 + (int)args->rightData);
+      while (count = count + -1, count != -1) {
+        iVar2 = *(int *)leftP;
+        *(undefined4 *)((int)peVar5 + -4) = 0x1e013e;
+        _L2X(iVar2,&leftX);
+        *(void **)((int)peVar5 + -4) = rightP;
+        *(extended80 **)((int)peVar5 + -8) = &leftX;
+        *(undefined2 *)((int)peVar5 + -10) = 6;
+        *(undefined4 *)((int)peVar5 + -0xe) = 0x1e0148;
+        puVar3 = (undefined4 *)_Pack4();
+        *(undefined4 *)dst = *puVar3;
+        *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
+        *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar5 + -0xe) = 0x1e0168;
+        iVar2 = LMULS(10,iVar2);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        leftP = (void *)(args->leftStep * 4 + (int)leftP);
+        iVar2 = args->rightStep;
+        *(undefined4 *)((int)peVar5 + -0xe) = 0x1e0188;
+        iVar2 = LMULS(10,iVar2);
+        peVar5 = (extended80 *)((int)peVar5 + -10);
+        rightP = (void *)(iVar2 + (int)rightP);
       }
     }
   }
-  else if (iVar4 == 3) {
-    iVar4 = LMULS(10,*(int *)((int)local_10 + 0x18));
-    auVar3 = local_10;
-    peVar8 = &local_5e;
-    peVar10 = &local_5e;
-    local_14 = (BitMap *)(iVar4 + (int)*(void **)((int)auVar2 + 0x14));
-    iVar4 = *(int *)((int)local_10 + 0x20);
-    if (iVar4 == 2) {
-      local_18 = (BitMap *)
-                 (*(int *)((int)local_10 + 0x28) * 4 + (int)*(void **)((int)local_10 + 0x24));
-      while (local_2c = local_2c + -1, local_2c != -1) {
-        local_5e._0_4_ = local_14->baseAddr;
-        local_5e.mantissa._2_4_ = *(undefined4 *)((int)local_14 + 4);
-        local_5e.mantissa._6_2_ = *(undefined2 *)((int)local_14 + 8);
-        iVar4 = *(int *)local_18;
-        *(undefined4 *)((int)peVar8 + -4) = 0x1e0224;
-        _L2X(iVar4,aeStack_54);
-        *(extended80 **)((int)peVar8 + -4) = aeStack_54;
-        *(extended80 **)((int)peVar8 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar8 + -10) = 6;
-        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0230;
+  else if (iVar2 == 3) {
+    iVar2 = LMULS(10,args->leftIndex);
+    peVar6 = &leftX;
+    peVar8 = &leftX;
+    leftP = (void *)(iVar2 + (int)args->leftData);
+    iVar2 = args->rightType;
+    if (iVar2 == 2) {
+      rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
+      while (count = count + -1, count != -1) {
+        leftX._0_4_ = *(undefined4 *)leftP;
+        leftX.mantissa._2_4_ = *(undefined4 *)((int)leftP + 4);
+        leftX.mantissa._6_2_ = *(undefined2 *)((int)leftP + 8);
+        iVar2 = *(int *)rightP;
+        *(undefined4 *)((int)peVar6 + -4) = 0x1e0224;
+        _L2X(iVar2,&rightX);
+        *(extended80 **)((int)peVar6 + -4) = &rightX;
+        *(extended80 **)((int)peVar6 + -8) = &leftX;
+        *(undefined2 *)((int)peVar6 + -10) = 6;
+        *(undefined4 *)((int)peVar6 + -0xe) = 0x1e0230;
         _Pack4();
-        *(undefined4 *)local_1c = local_5e._0_4_;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = local_5e.mantissa._2_4_;
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = local_5e.mantissa._6_2_;
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0252;
-        iVar4 = LMULS(10,iVar4);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        iVar4 = *(int *)((int)local_10 + 0x1c);
-        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0264;
-        iVar4 = LMULS(10,iVar4);
-        peVar8 = (extended80 *)((int)peVar8 + -10);
-        local_14 = (BitMap *)(iVar4 + (int)local_14);
-        local_18 = (BitMap *)((int)local_18 + *(int *)((int)local_10 + 0x2c) * 4);
+        *(undefined4 *)dst = leftX._0_4_;
+        *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
+        *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar6 + -0xe) = 0x1e0252;
+        iVar2 = LMULS(10,iVar2);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        iVar2 = args->leftStep;
+        *(undefined4 *)((int)peVar6 + -0xe) = 0x1e0264;
+        iVar2 = LMULS(10,iVar2);
+        peVar6 = (extended80 *)((int)peVar6 + -10);
+        leftP = (void *)(iVar2 + (int)leftP);
+        rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
     }
-    else if (iVar4 == 3) {
-      iVar4 = LMULS(10,*(int *)((int)local_10 + 0x28));
-      peVar9 = &local_5e;
-      local_18 = (BitMap *)(iVar4 + (int)*(void **)((int)auVar3 + 0x24));
-      while (local_2c != 0) {
-        local_5e._0_4_ = local_14->baseAddr;
-        local_5e.mantissa._2_4_ = *(undefined4 *)((int)local_14 + 4);
-        local_5e.mantissa._6_2_ = *(undefined2 *)((int)local_14 + 8);
-        *(BitMap **)((int)peVar9 + -4) = local_18;
-        *(extended80 **)((int)peVar9 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar9 + -10) = 6;
-        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e02ce;
-        local_2c = local_2c + -1;
+    else if (iVar2 == 3) {
+      iVar2 = LMULS(10,args->rightIndex);
+      peVar7 = &leftX;
+      rightP = (void *)(iVar2 + (int)args->rightData);
+      while (count != 0) {
+        leftX._0_4_ = *(undefined4 *)leftP;
+        leftX.mantissa._2_4_ = *(undefined4 *)((int)leftP + 4);
+        leftX.mantissa._6_2_ = *(undefined2 *)((int)leftP + 8);
+        *(void **)((int)peVar7 + -4) = rightP;
+        *(extended80 **)((int)peVar7 + -8) = &leftX;
+        *(undefined2 *)((int)peVar7 + -10) = 6;
+        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e02ce;
         _Pack4();
-        *(undefined4 *)local_1c = local_5e._0_4_;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = local_5e.mantissa._2_4_;
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = local_5e.mantissa._6_2_;
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e02f0;
-        iVar4 = LMULS(10,iVar4);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        iVar4 = *(int *)((int)local_10 + 0x1c);
-        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e0302;
-        iVar4 = LMULS(10,iVar4);
-        local_14 = (BitMap *)(iVar4 + (int)local_14);
-        iVar4 = *(int *)((int)local_10 + 0x2c);
-        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e0314;
-        iVar4 = LMULS(10,iVar4);
-        peVar9 = (extended80 *)((int)peVar9 + -10);
-        local_18 = (BitMap *)(iVar4 + (int)local_18);
+        *(undefined4 *)dst = leftX._0_4_;
+        *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
+        *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e02f0;
+        iVar2 = LMULS(10,iVar2);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        iVar2 = args->leftStep;
+        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e0302;
+        iVar2 = LMULS(10,iVar2);
+        leftP = (void *)(iVar2 + (int)leftP);
+        iVar2 = args->rightStep;
+        *(undefined4 *)((int)peVar7 + -0xe) = 0x1e0314;
+        iVar2 = LMULS(10,iVar2);
+        peVar7 = (extended80 *)((int)peVar7 + -10);
+        rightP = (void *)(iVar2 + (int)rightP);
+        count = count + -1;
       }
     }
     else {
-      if ((iVar4 != 0xd) && (iVar4 != 0xe)) {
+      if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
         return errDomain;
       }
-      local_18 = *(void **)((int)local_10 + 0x24);
-      local_24 = *(int *)((int)local_10 + 0x28);
-      while (local_2c = local_2c + -1, local_2c != -1) {
-        *(undefined4 *)((int)peVar10 + -4) = 0x1e034e;
-        iVar4 = GetBit(local_18,local_24);
-        local_5e._0_4_ = local_14->baseAddr;
-        local_5e.mantissa._2_4_ = *(undefined4 *)((int)local_14 + 4);
-        local_5e.mantissa._6_2_ = *(undefined2 *)((int)local_14 + 8);
-        *(undefined4 *)((int)peVar10 + -4) = 0x1e036a;
-        _L2X(iVar4,aeStack_54);
-        *(extended80 **)((int)peVar10 + -4) = aeStack_54;
-        *(extended80 **)((int)peVar10 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar10 + -10) = 6;
-        *(undefined4 *)((int)peVar10 + -0xe) = 0x1e0376;
+      pBVar1 = args->rightData;
+      rightIndex = args->rightIndex;
+      while (count = count + -1, count != -1) {
+        *(undefined4 *)((int)peVar8 + -4) = 0x1e034e;
+        iVar2 = GetBit(pBVar1,rightIndex);
+        leftX._0_4_ = *(undefined4 *)leftP;
+        leftX.mantissa._2_4_ = *(undefined4 *)((int)leftP + 4);
+        leftX.mantissa._6_2_ = *(undefined2 *)((int)leftP + 8);
+        *(undefined4 *)((int)peVar8 + -4) = 0x1e036a;
+        _L2X(iVar2,&rightX);
+        *(extended80 **)((int)peVar8 + -4) = &rightX;
+        *(extended80 **)((int)peVar8 + -8) = &leftX;
+        *(undefined2 *)((int)peVar8 + -10) = 6;
+        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0376;
         _Pack4();
-        *(undefined4 *)local_1c = local_5e._0_4_;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = local_5e.mantissa._2_4_;
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = local_5e.mantissa._6_2_;
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar10 + -0xe) = 0x1e0398;
-        iVar4 = LMULS(10,iVar4);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        iVar4 = *(int *)((int)local_10 + 0x1c);
-        *(undefined4 *)((int)peVar10 + -0xe) = 0x1e03aa;
-        iVar4 = LMULS(10,iVar4);
-        peVar10 = (extended80 *)((int)peVar10 + -10);
-        local_14 = (BitMap *)(iVar4 + (int)local_14);
-        local_24 = *(int *)((int)local_10 + 0x2c) + local_24;
+        *(undefined4 *)dst = leftX._0_4_;
+        *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
+        *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0398;
+        iVar2 = LMULS(10,iVar2);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        iVar2 = args->leftStep;
+        *(undefined4 *)((int)peVar8 + -0xe) = 0x1e03aa;
+        iVar2 = LMULS(10,iVar2);
+        peVar8 = (extended80 *)((int)peVar8 + -10);
+        leftP = (void *)(iVar2 + (int)leftP);
+        rightIndex = args->rightStep + rightIndex;
       }
     }
   }
   else {
-    if ((iVar4 != 0xd) && (iVar4 != 0xe)) {
+    if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
       return errDomain;
     }
-    local_14 = *(void **)((int)local_10 + 0x14);
-    local_20 = *(int *)((int)local_10 + 0x18);
-    iVar4 = *(int *)((int)local_10 + 0x20);
-    if (iVar4 == 3) {
-      iVar4 = LMULS(10,*(int *)((int)local_10 + 0x28));
-      peVar11 = &local_5e;
-      local_18 = (BitMap *)(iVar4 + (int)*(void **)((int)auVar2 + 0x24));
-      while (local_2c = local_2c + -1, local_2c != -1) {
-        *(undefined4 *)((int)peVar11 + -4) = 0x1e044a;
-        iVar4 = GetBit(local_14,local_20);
-        pBVar1 = local_18;
-        *(undefined4 *)((int)peVar11 + -4) = 0x1e0458;
-        _L2X(iVar4,&local_5e);
-        *(BitMap **)((int)peVar11 + -4) = pBVar1;
-        *(extended80 **)((int)peVar11 + -8) = &local_5e;
-        *(undefined2 *)((int)peVar11 + -10) = 6;
-        *(undefined4 *)((int)peVar11 + -0xe) = 0x1e0462;
-        puVar5 = (undefined4 *)_Pack4();
-        *(undefined4 *)local_1c = *puVar5;
-        *(undefined4 *)((int)&local_1c->mantissa + 2) = puVar5[1];
-        *(undefined2 *)((int)&local_1c->mantissa + 6) = *(undefined2 *)(puVar5 + 2);
-        iVar4 = *(int *)((int)local_10 + 0xc);
-        *(undefined4 *)((int)peVar11 + -0xe) = 0x1e0482;
-        iVar4 = LMULS(10,iVar4);
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        local_20 = *(int *)((int)local_10 + 0x1c) + local_20;
-        iVar4 = *(int *)((int)local_10 + 0x2c);
-        *(undefined4 *)((int)peVar11 + -0xe) = 0x1e04a0;
-        iVar4 = LMULS(10,iVar4);
-        peVar11 = (extended80 *)((int)peVar11 + -10);
-        local_18 = (BitMap *)(iVar4 + (int)local_18);
+    pBVar1 = args->leftData;
+    leftIndex = args->leftIndex;
+    iVar2 = args->rightType;
+    if (iVar2 == 3) {
+      iVar2 = LMULS(10,args->rightIndex);
+      peVar9 = &leftX;
+      rightP = (void *)(iVar2 + (int)args->rightData);
+      while (count = count + -1, count != -1) {
+        *(undefined4 *)((int)peVar9 + -4) = 0x1e044a;
+        iVar2 = GetBit(pBVar1,leftIndex);
+        *(undefined4 *)((int)peVar9 + -4) = 0x1e0458;
+        _L2X(iVar2,&leftX);
+        *(void **)((int)peVar9 + -4) = rightP;
+        *(extended80 **)((int)peVar9 + -8) = &leftX;
+        *(undefined2 *)((int)peVar9 + -10) = 6;
+        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e0462;
+        puVar3 = (undefined4 *)_Pack4();
+        *(undefined4 *)dst = *puVar3;
+        *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
+        *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
+        iVar2 = args->unknown0C;
+        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e0482;
+        iVar2 = LMULS(10,iVar2);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        leftIndex = args->leftStep + leftIndex;
+        iVar2 = args->rightStep;
+        *(undefined4 *)((int)peVar9 + -0xe) = 0x1e04a0;
+        iVar2 = LMULS(10,iVar2);
+        peVar9 = (extended80 *)((int)peVar9 + -10);
+        rightP = (void *)(iVar2 + (int)rightP);
       }
     }
     else {
-      if ((iVar4 != 0xd) && (iVar4 != 0xe)) {
+      if ((iVar2 != 0xd) && (iVar2 != 0xe)) {
         return errDomain;
       }
-      local_18 = *(void **)((int)local_10 + 0x24);
-      local_24 = *(int *)((int)local_10 + 0x28);
-      while (local_2c = local_2c + -1, local_2c != -1) {
-        iVar4 = GetBit(local_18,local_24);
-        dividend = GetBit(local_14,local_20);
-        DVar12 = LDIVS(iVar4,dividend);
-        _L2X(DVar12.quot,local_1c);
-        iVar4 = LMULS(10,*(int *)((int)local_10 + 0xc));
-        local_1c = (extended80 *)((int)&local_1c->sgn_and_exp + iVar4);
-        local_20 = *(int *)((int)local_10 + 0x1c) + local_20;
-        local_24 = *(int *)((int)local_10 + 0x2c) + local_24;
+      bits = args->rightData;
+      rightIndex = args->rightIndex;
+      while (count = count + -1, count != -1) {
+        iVar2 = GetBit(bits,rightIndex);
+        dividend = GetBit(pBVar1,leftIndex);
+        DVar10 = LDIVS(iVar2,dividend);
+        _L2X(DVar10.quot,dst);
+        iVar2 = LMULS(10,args->unknown0C);
+        dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
+        leftIndex = args->leftStep + leftIndex;
+        rightIndex = args->rightStep + rightIndex;
       }
     }
   }

@@ -5,121 +5,120 @@
 APLError __consulair PrimDyadicDeal_Dead(void)
 
 {
-  bool bVar1;
-  int iVar2;
-  DivResult DVar3;
-  extended80 aeStack_64 [4];
-  int *piStack_3c;
-  int *piStack_38;
-  int iStack_34;
-  int iStack_30;
-  int iStack_2c;
-  uint uStack_28;
-  APLError local_24;
-  APLValueHandle local_20;
-  APLValueHandle local_1c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  int iVar1;
+  bool bVar2;
+  int iVar3;
+  int iVar4;
+  DivResult DVar5;
+  extended80 rnd;
+  int *scan;
+  int *dst;
+  int pick;
+  int io;
+  int range;
+  uint count;
+  APLError err;
+  APLValueHandle result;
+  APLValueHandle rightOrig;
+  APLValueHandle leftOrig;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_24 = PeekValue(local_10,0);
-  if ((local_24 == errNone) && (local_24 = PeekValue(&local_14,1), local_24 == errNone)) {
-    iVar2 = ValueCount(local_10[0]);
-    if (iVar2 == 1) {
-      iVar2 = ValueCount(local_14);
-      if (iVar2 == 1) {
-        local_18 = local_10[0];
-        local_1c = local_14;
-        local_24 = ObjToInteger(local_10);
-        if (local_24 == errNone) {
-          local_24 = ObjToInteger(&local_14);
-          local_20 = (APLValueHandle)0x0;
-          if (local_24 == errNone) {
-            _HLock((Handle)local_10[0]);
-            _HLock((Handle)local_14);
-            uStack_28 = *(uint *)((int)&(*local_10[0])[1].size +
-                                 (uint)(byte)((*local_10[0])->rank << 2));
-            iStack_2c = *(int *)((int)&(*local_14)[1].size + (uint)(byte)((*local_14)->rank << 2));
-            _HUnlock((Handle)local_10[0]);
-            _HUnlock((Handle)local_14);
-            iStack_30 = gTasks[gCurTask].quadIO;
-            if ((iStack_2c < (int)uStack_28) || ((int)uStack_28 < 0)) {
-              bVar1 = true;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  err = PeekValue(&left,0);
+  if ((err == errNone) && (err = PeekValue(&right,1), err == errNone)) {
+    iVar3 = ValueCount(left);
+    if (iVar3 == 1) {
+      iVar3 = ValueCount(right);
+      if (iVar3 == 1) {
+        leftOrig = left;
+        rightOrig = right;
+        err = ObjToInteger(&left);
+        if (err == errNone) {
+          err = ObjToInteger(&right);
+          result = (APLValueHandle)0x0;
+          if (err == errNone) {
+            _HLock((Handle)left);
+            _HLock((Handle)right);
+            count = *(uint *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+            iVar3 = *(int *)((int)&(*right)[1].size + (uint)(byte)((*right)->rank << 2));
+            _HUnlock((Handle)left);
+            _HUnlock((Handle)right);
+            iVar1 = gTasks[gCurTask].quadIO;
+            if ((iVar3 < (int)count) || ((int)count < 0)) {
+              bVar2 = true;
             }
             else {
-              bVar1 = false;
+              bVar2 = false;
             }
-            if ((bVar1) || (iStack_2c < iStack_30)) {
-              bVar1 = true;
-            }
-            else {
-              bVar1 = false;
-            }
-            if (bVar1) {
-              local_24 = errDomain;
+            if ((bVar2) || (iVar3 < iVar1)) {
+              bVar2 = true;
             }
             else {
-              local_24 = NewValue(&local_20,(char *)0x0,tInt,1,uStack_28);
-              if (local_24 == errNone) {
-                (*local_20)[1].size = uStack_28;
-                _HLock((Handle)local_20);
-                piStack_38 = (int *)((int)&(*local_20)[1].size +
-                                    (uint)(byte)((*local_20)->rank << 2));
+              bVar2 = false;
+            }
+            if (bVar2) {
+              err = errDomain;
+            }
+            else {
+              err = NewValue(&result,(char *)0x0,tInt,1,count);
+              if (err == errNone) {
+                (*result)[1].size = count;
+                _HLock((Handle)result);
+                dst = (int *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
 LAB_001101d2:
-                uStack_28 = uStack_28 - 1;
-                if (uStack_28 != 0xffffffff) {
+                count = count - 1;
+                if (count != 0xffffffff) {
                   do {
-                    RandomX(&gTasks[gCurTask].quadRL,aeStack_64);
-                    iStack_34 = _X2L(aeStack_64);
-                    DVar3 = LDIVS(iStack_2c,iStack_34 + -1);
-                    iStack_34 = iStack_30 + DVar3.rem;
-                    *piStack_38 = iStack_34;
-                    piStack_3c = (int *)((int)&(*local_20)[1].size +
-                                        (uint)(byte)((*local_20)->rank << 2));
+                    RandomX(&gTasks[gCurTask].quadRL,&rnd);
+                    iVar4 = _X2L(&rnd);
+                    DVar5 = LDIVS(iVar3,iVar4 + -1);
+                    iVar4 = iVar1 + DVar5.rem;
+                    *dst = iVar4;
+                    scan = (int *)((int)&(*result)[1].size + (uint)(byte)((*result)->rank << 2));
                     while( true ) {
-                      if (piStack_38 <= piStack_3c) {
-                        piStack_38 = piStack_38 + 1;
+                      if (dst <= scan) {
+                        dst = dst + 1;
                         goto LAB_001101d2;
                       }
-                      if (iStack_34 == *piStack_3c) break;
-                      piStack_3c = piStack_3c + 1;
+                      if (iVar4 == *scan) break;
+                      scan = scan + 1;
                     }
                   } while( true );
                 }
-                _HUnlock((Handle)local_20);
+                _HUnlock((Handle)result);
               }
             }
           }
-          if (local_10[0] != local_18) {
-            DisposeValue(local_10[0]);
+          if (left != leftOrig) {
+            DisposeValue(left);
           }
-          if (local_14 != local_1c) {
-            DisposeValue(local_14);
+          if (right != rightOrig) {
+            DisposeValue(right);
           }
-          if ((local_24 == errNone) && (local_20 != (APLValueHandle)0x0)) {
-            bVar1 = true;
+          if ((err == errNone) && (result != (APLValueHandle)0x0)) {
+            bVar2 = true;
           }
           else {
-            bVar1 = false;
+            bVar2 = false;
           }
-          if (bVar1) {
+          if (bVar2) {
             PopAndDispose();
             PopAndDispose();
-            local_24 = PushValue(local_20);
+            err = PushValue(result);
           }
         }
       }
       else {
-        local_24 = errDomain;
+        err = errDomain;
       }
     }
     else {
-      local_24 = errDomain;
+      err = errDomain;
     }
   }
-  return local_24;
+  return err;
 }
 
 
@@ -183,184 +182,189 @@ APLError __consulair PrimDyadicRotate(void)
 
 {
   int divisor;
-  APLType AVar1;
-  byte bVar2;
+  byte bVar1;
   APLValueHandle value;
-  APLError AVar3;
+  APLError AVar2;
+  int iVar3;
   int iVar4;
-  uint uVar5;
-  int a;
+  int iVar5;
   int iVar6;
-  int iVar7;
   Ptr p;
-  DivResult DVar8;
-  int iStack_5c;
-  int local_58;
-  int iStack_54;
-  int local_4c;
-  int local_44;
-  uint local_38;
-  APLError local_34;
-  Ptr pcStack_2c;
-  int *piStack_24;
-  APLValueHandle local_1c;
-  APLValueHandle local_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  DivResult DVar7;
+  uint origType;
+  int leftward;
+  int leftStep;
+  int shift;
+  uint rank;
+  int rows;
+  int rowLen;
+  int i_or_rowBytes;
+  uint leftCount;
+  int count;
+  int prod_or_elemSize;
+  APLError err;
+  void *tmp;
+  void *row;
+  int *amounts;
+  APLValueHandle unpacked;
+  APLValueHandle copy;
+  APLValueHandle leftOrig;
+  APLValueHandle right;
+  APLValueHandle left;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  AVar3 = PeekValue(local_10,0);
-  if (AVar3 != errNone) {
-    return AVar3;
+  frameMarker = (undefined *)((int)register_SP + -4);
+  AVar2 = PeekValue(&left,0);
+  if (AVar2 != errNone) {
+    return AVar2;
   }
-  AVar3 = PeekValue(&local_14,1);
-  if (AVar3 != errNone) {
-    return AVar3;
+  AVar2 = PeekValue(&right,1);
+  if (AVar2 != errNone) {
+    return AVar2;
   }
-  if (1 < (*local_10[0])->rank) {
+  if (1 < (*left)->rank) {
     return errRank;
   }
-  local_18 = local_10[0];
-  AVar3 = ObjToInteger(local_10);
-  if (AVar3 != errNone) {
-    return AVar3;
+  leftOrig = left;
+  AVar2 = ObjToInteger(&left);
+  if (AVar2 != errNone) {
+    return AVar2;
   }
-  AVar1 = (*local_14)->type;
-  if (AVar1 != tByteBool) {
-    if (AVar1 == tPict) {
-      AVar3 = ObjToPackedBool(&local_14);
-      if (AVar3 != errNone) {
-        return AVar3;
+  origType = (uint)(*right)->type;
+  if (origType != 4) {
+    if (origType == 0xc) {
+      AVar2 = ObjToPackedBool(&right);
+      if (AVar2 != errNone) {
+        return AVar2;
       }
-      PopValue(local_10);
+      PopValue(&left);
       PopAndDispose();
-      PushValue(local_14);
-      PushValue(local_10[0]);
+      PushValue(right);
+      PushValue(left);
     }
-    else if ((AVar1 != tBits) && (AVar1 != tPictureBits)) {
-      AVar1 = tNone;
+    else if ((origType != 0xd) && (origType != 0xe)) {
+      origType = 0;
       goto LAB_00110460;
     }
-    AVar3 = ObjToByteBool(&local_14);
-    if (AVar3 != errNone) {
-      return AVar3;
+    AVar2 = ObjToByteBool(&right);
+    if (AVar2 != errNone) {
+      return AVar2;
     }
-    PopValue(local_10);
+    PopValue(&left);
     PopAndDispose();
-    PushValue(local_14);
-    PushValue(local_10[0]);
+    PushValue(right);
+    PushValue(left);
   }
 LAB_00110460:
-  iVar4 = ValueCount(local_14);
-  if (iVar4 < 2) {
-    local_34 = PopAndDispose();
+  iVar3 = ValueCount(right);
+  if (iVar3 < 2) {
+    err = PopAndDispose();
     goto LAB_0011081e;
   }
-  local_1c = local_14;
-  local_34 = ObjDeepCopy(&local_1c);
-  bVar2 = (*local_1c)->rank;
-  divisor = *(int *)(&(*local_1c)->type + (uint)bVar2 * 4);
-  uVar5 = ValueCount(local_10[0]);
-  if ((int)uVar5 < 1) {
-    local_34 = errLength;
+  copy = right;
+  err = ObjDeepCopy(&copy);
+  bVar1 = (*copy)->rank;
+  divisor = *(int *)(&(*copy)->type + (uint)bVar1 * 4);
+  iVar4 = ValueCount(left);
+  if (iVar4 < 1) {
+    err = errLength;
     goto LAB_0011081e;
   }
-  if (uVar5 == 1) {
-    local_58 = 0;
+  if (iVar4 == 1) {
+    leftStep = 0;
   }
   else {
-    local_58 = 1;
-    local_38 = 1;
-    for (local_44 = 0; local_44 < (int)(bVar2 - 1); local_44 = local_44 + 1) {
-      local_38 = LMULU((&(*local_1c)[1].size)[local_44],local_38);
+    leftStep = 1;
+    prod_or_elemSize = 1;
+    for (i_or_rowBytes = 0; i_or_rowBytes < (int)(bVar1 - 1); i_or_rowBytes = i_or_rowBytes + 1) {
+      prod_or_elemSize = LMULU((&(*copy)[1].size)[i_or_rowBytes],prod_or_elemSize);
     }
-    if (uVar5 != local_38) {
-      local_34 = errLength;
+    if (iVar4 != prod_or_elemSize) {
+      err = errLength;
       goto LAB_0011081e;
     }
   }
-  a = (int)(short)(char)gElemSize[(*local_1c)->type];
-  DVar8 = LDIVS(divisor,iVar4);
-  local_4c = DVar8.quot;
-  iVar4 = LMULS(a,divisor);
-  _HLock((Handle)local_10[0]);
-  _HLock((Handle)local_1c);
-  piStack_24 = (int *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-  pcStack_2c = (Ptr)((int)&(*local_1c)[1].size + (uint)(byte)((*local_1c)->rank << 2));
-  while (local_4c = local_4c + -1, local_4c != -1) {
-    DVar8 = LDIVS(divisor,*piStack_24);
-    iStack_54 = DVar8.rem;
-    if (iStack_54 != 0) {
-      if (iStack_54 < 1) {
-        iStack_5c = 0;
-        iStack_54 = -iStack_54;
+  iVar4 = (int)(short)(char)gElemSize[(*copy)->type];
+  DVar7 = LDIVS(divisor,iVar3);
+  rows = DVar7.quot;
+  iVar3 = LMULS(iVar4,divisor);
+  _HLock((Handle)left);
+  _HLock((Handle)copy);
+  amounts = (int *)((int)&(*left)[1].size + (uint)(byte)((*left)->rank << 2));
+  row = (void *)((int)&(*copy)[1].size + (uint)(byte)((*copy)->rank << 2));
+  while (rows = rows + -1, rows != -1) {
+    DVar7 = LDIVS(divisor,*amounts);
+    shift = DVar7.rem;
+    if (shift != 0) {
+      if (shift < 1) {
+        leftward = 0;
+        shift = -shift;
       }
       else {
-        iStack_5c = -1;
+        leftward = -1;
       }
-      iVar6 = LMULS(a,iStack_54);
-      p = _NewPtr(iVar6);
+      iVar5 = LMULS(iVar4,shift);
+      p = _NewPtr(iVar5);
       if (p == (Ptr)0x0) {
-        local_34 = errWSFull;
-        DisposeValue(local_1c);
-        _HUnlock((Handle)local_10[0]);
+        err = errWSFull;
+        DisposeValue(copy);
+        _HUnlock((Handle)left);
         goto LAB_0011081e;
       }
-      if (iStack_5c == 0) {
-        iVar6 = LMULS(divisor - iStack_54,a);
-        iVar7 = LMULS(a,iStack_54);
-        _BlockMove(pcStack_2c + iVar6,p,iVar7);
-        iVar6 = LMULS(a,iStack_54);
-        iVar7 = LMULS(divisor - iStack_54,a);
-        _BlockMove(pcStack_2c,pcStack_2c + iVar6,iVar7);
-        iVar6 = LMULS(a,iStack_54);
-        _BlockMove(p,pcStack_2c,iVar6);
+      if (leftward == 0) {
+        iVar5 = LMULS(divisor - shift,iVar4);
+        iVar6 = LMULS(iVar4,shift);
+        _BlockMove((void *)(iVar5 + (int)row),p,iVar6);
+        iVar5 = LMULS(iVar4,shift);
+        iVar6 = LMULS(divisor - shift,iVar4);
+        _BlockMove(row,(void *)(iVar5 + (int)row),iVar6);
+        iVar5 = LMULS(iVar4,shift);
+        _BlockMove(p,row,iVar5);
       }
       else {
-        iVar6 = LMULS(a,iStack_54);
-        _BlockMove(pcStack_2c,p,iVar6);
-        iVar6 = LMULS(a,iStack_54);
-        iVar7 = LMULS(divisor - iStack_54,a);
-        _BlockMove(pcStack_2c + iVar6,pcStack_2c,iVar7);
-        iVar6 = LMULS(divisor - iStack_54,a);
-        iVar7 = LMULS(a,iStack_54);
-        _BlockMove(p,pcStack_2c + iVar6,iVar7);
+        iVar5 = LMULS(iVar4,shift);
+        _BlockMove(row,p,iVar5);
+        iVar5 = LMULS(iVar4,shift);
+        iVar6 = LMULS(divisor - shift,iVar4);
+        _BlockMove((void *)(iVar5 + (int)row),row,iVar6);
+        iVar5 = LMULS(divisor - shift,iVar4);
+        iVar6 = LMULS(iVar4,shift);
+        _BlockMove(p,(void *)(iVar5 + (int)row),iVar6);
       }
       _DisposePtr(p);
     }
-    piStack_24 = piStack_24 + local_58;
-    pcStack_2c = pcStack_2c + iVar4;
+    amounts = amounts + leftStep;
+    row = (void *)(iVar3 + (int)row);
   }
-  _HUnlock((Handle)local_10[0]);
-  _HUnlock((Handle)local_1c);
+  _HUnlock((Handle)left);
+  _HUnlock((Handle)copy);
   PopAndDispose();
-  value = local_1c;
-  if (AVar1 == tByteBool) {
+  value = copy;
+  if (origType == 4) {
 LAB_001107a2:
-    local_34 = ObjToPackedBool(&local_1c);
-    if (local_34 != errNone) goto LAB_0011081e;
+    err = ObjToPackedBool(&copy);
+    if (err != errNone) goto LAB_0011081e;
     DisposeValue(value);
   }
-  else if (AVar1 == tPict) {
+  else if (origType == 0xc) {
 LAB_001107c8:
-    local_34 = ObjToPictureBitmap(&local_1c);
-    if (local_34 != errNone) goto LAB_0011081e;
+    err = ObjToPictureBitmap(&copy);
+    if (err != errNone) goto LAB_0011081e;
     DisposeValue(value);
   }
   else {
-    if (AVar1 == tBits) goto LAB_001107a2;
-    if (AVar1 == tPictureBits) goto LAB_001107c8;
+    if (origType == 0xd) goto LAB_001107a2;
+    if (origType == 0xe) goto LAB_001107c8;
   }
-  if (local_14 != local_1c) {
+  if (right != copy) {
     PopAndDispose();
-    local_34 = PushValue(local_1c);
+    err = PushValue(copy);
   }
 LAB_0011081e:
-  if (local_10[0] != local_18) {
-    local_34 = DisposeValue(local_10[0]);
+  if (left != leftOrig) {
+    err = DisposeValue(left);
   }
-  return local_34;
+  return err;
 }
 
 
@@ -564,108 +568,115 @@ APLError __consulair PrimRavel(void)
 APLError __consulair PrimReverse(void)
 
 {
-  int iVar1;
-  void *pvStack_4a;
-  void *pvStack_46;
-  void *pvStack_42;
-  undefined1 auStack_3e [10];
-  APLError local_34;
-  int local_30;
-  uint local_2c;
-  int local_28;
-  int local_24;
-  uint local_20;
-  APLError local_1c;
-  APLValueHandle ppAStack_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  byte bVar1;
+  APLValueHandle ppAVar2;
+  APLValueHandle value_00;
+  APLError AVar3;
+  int iVar4;
+  int b;
+  int iVar5;
+  void *hi;
+  void *lo;
+  void *row;
+  byte tmpElem [10];
+  uint origType;
+  int elemSize;
+  uint rank;
+  int i;
+  int lastIndex;
+  uint rows;
+  APLError err;
+  APLValueHandle unpacked;
+  APLValueHandle orig;
+  APLValueHandle value;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_1c = PeekValue(local_10,0);
-  if (local_1c != errNone) {
-    return local_1c;
+  frameMarker = tmpElem + 0x3a;
+  AVar3 = PeekValue(&value,0);
+  if (AVar3 != errNone) {
+    return AVar3;
   }
-  iVar1 = ValueCount(local_10[0]);
-  if (iVar1 < 1) {
+  iVar4 = ValueCount(value);
+  if (iVar4 < 1) {
     return errNone;
   }
-  local_34 = (APLError)(*local_10[0])->type;
-  if (local_34 != errDefn) {
-    if (local_34 == errDomain) {
-      local_1c = ObjToPackedBool(local_10);
-      if (local_1c != errNone) {
-        return local_1c;
+  origType = (uint)(*value)->type;
+  if (origType != 4) {
+    if (origType == 0xc) {
+      AVar3 = ObjToPackedBool(&value);
+      if (AVar3 != errNone) {
+        return AVar3;
       }
       PopAndDispose();
-      PushValue(local_10[0]);
+      PushValue(value);
     }
-    else if ((local_34 != errAttention) && (local_34 != errEndOfFile)) {
-      local_34 = errNone;
+    else if ((origType != 0xd) && (origType != 0xe)) {
+      origType = 0;
       goto LAB_00110d88;
     }
-    local_1c = ObjToByteBool(local_10);
-    if (local_1c != errNone) {
-      return local_1c;
+    AVar3 = ObjToByteBool(&value);
+    if (AVar3 != errNone) {
+      return AVar3;
     }
     PopAndDispose();
-    PushValue(local_10[0]);
+    PushValue(value);
   }
 LAB_00110d88:
-  local_14 = local_10[0];
-  local_1c = ObjDeepCopy(local_10);
-  local_2c = (uint)(*local_10[0])->rank;
-  local_20 = 1;
-  for (local_28 = 0; local_28 < (int)(local_2c - 1); local_28 = local_28 + 1) {
-    local_20 = LMULU((&(*local_10[0])[1].size)[local_28],local_20);
+  ppAVar2 = value;
+  err = ObjDeepCopy(&value);
+  bVar1 = (*value)->rank;
+  rows = 1;
+  for (i = 0; i < (int)(bVar1 - 1); i = i + 1) {
+    rows = LMULU((&(*value)[1].size)[i],rows);
   }
-  local_24 = (&(*local_10[0])[1].size)[local_28] + -1;
-  local_30 = (int)(short)(char)gElemSize[(*local_10[0])->type];
-  _HLock((Handle)local_10[0]);
-  pvStack_42 = (void *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-  while (local_20 = local_20 - 1, local_20 != 0xffffffff) {
-    pvStack_46 = pvStack_42;
-    iVar1 = LMULS(local_24,local_30);
-    pvStack_4a = (void *)(iVar1 + (int)pvStack_42);
-    for (; pvStack_46 < (void *)(local_30 + (int)pvStack_4a);
-        pvStack_46 = (void *)(local_30 + (int)pvStack_46)) {
-      _BlockMove(pvStack_46,auStack_3e,local_30);
-      _BlockMove(pvStack_4a,pvStack_46,local_30);
-      _BlockMove(auStack_3e,pvStack_4a,local_30);
-      pvStack_4a = (void *)((int)pvStack_4a - local_30);
+  iVar4 = (&(*value)[1].size)[i];
+  b = (int)(short)(char)gElemSize[(*value)->type];
+  _HLock((Handle)value);
+  row = (void *)((int)&(*value)[1].size + (uint)(byte)((*value)->rank << 2));
+  while (rows = rows - 1, rows != 0xffffffff) {
+    lo = row;
+    iVar5 = LMULS(iVar4 + -1,b);
+    hi = (void *)(iVar5 + (int)row);
+    for (; lo < (void *)(b + (int)hi); lo = (void *)(b + (int)lo)) {
+      _BlockMove(lo,tmpElem,b);
+      _BlockMove(hi,lo,b);
+      _BlockMove(tmpElem,hi,b);
+      hi = (void *)((int)hi - b);
     }
-    iVar1 = LMULS(local_24 + 1,local_30);
-    pvStack_42 = (void *)(iVar1 + (int)pvStack_42);
+    iVar5 = LMULS(iVar4,b);
+    row = (void *)(iVar5 + (int)row);
   }
-  _HUnlock((Handle)local_10[0]);
-  ppAStack_18 = local_10[0];
-  if (local_34 == errDefn) {
+  _HUnlock((Handle)value);
+  value_00 = value;
+  if (origType == 4) {
 LAB_00110efc:
-    local_1c = ObjToPackedBool(local_10);
-    if (local_1c != errNone) goto LAB_0011081e;
-    DisposeValue(ppAStack_18);
+    AVar3 = ObjToPackedBool(&value);
+    if (AVar3 != errNone) goto LAB_0011081e;
+    DisposeValue(value_00);
+    err = errNone;
   }
   else {
-    if (local_34 != errDomain) {
-      if (local_34 == errAttention) goto LAB_00110efc;
-      if (local_34 != errEndOfFile) goto LAB_00110f5c;
+    if (origType != 0xc) {
+      if (origType == 0xd) goto LAB_00110efc;
+      if (origType != 0xe) goto LAB_00110f5c;
     }
-    local_1c = ObjToPictureBitmap(local_10);
-    if (local_1c != errNone) {
+    AVar3 = ObjToPictureBitmap(&value);
+    if (AVar3 != errNone) {
 LAB_0011081e:
-      if (local_10[0] != ppAStack_18) {
-        local_34 = DisposeValue(local_10[0]);
+      if (value != value_00) {
+        origType = DisposeValue(value);
       }
-      return local_34;
+      return origType;
     }
-    DisposeValue(ppAStack_18);
+    DisposeValue(value_00);
+    err = errNone;
   }
 LAB_00110f5c:
-  if (local_10[0] != local_14) {
+  if (value != ppAVar2) {
     PopAndDispose();
-    local_1c = PushValue(local_10[0]);
+    err = PushValue(value);
   }
-  return local_1c;
+  return err;
 }
 
 
@@ -676,116 +687,122 @@ LAB_00110f5c:
 APLError __consulair PrimReverseFirst(void)
 
 {
-  int iVar1;
-  APLError AVar2;
-  void *local_4a;
-  void *local_46;
-  void *local_42;
-  undefined1 auStack_3e [10];
-  APLError local_34;
-  int local_30;
-  uint local_2c;
-  int local_28;
-  int local_24;
-  uint local_20;
-  APLError local_1c;
-  APLValueHandle ppAStack_18;
-  APLValueHandle local_14;
-  APLValueHandle local_10 [2];
+  byte bVar1;
+  APLValueHandle ppAVar2;
+  APLValueHandle value_00;
+  APLError AVar3;
+  int iVar4;
+  int b;
+  int iVar5;
+  void *hi;
+  void *lo;
+  void *row;
+  byte tmpElem [10];
+  uint origType;
+  int elemSize;
+  uint rank;
+  int i;
+  int lastIndex;
+  uint rows;
+  APLError err;
+  APLValueHandle unpacked;
+  APLValueHandle orig;
+  APLValueHandle value;
   undefined *frameMarker;
   
-  frameMarker = (undefined *)(local_10 + 3);
-  local_1c = PeekValue(local_10,0);
-  if (local_1c != errNone) {
-    return local_1c;
+  frameMarker = tmpElem + 0x3a;
+  AVar3 = PeekValue(&value,0);
+  if (AVar3 != errNone) {
+    return AVar3;
   }
-  iVar1 = ValueCount(local_10[0]);
-  if (iVar1 < 1) {
+  iVar4 = ValueCount(value);
+  if (iVar4 < 1) {
     return errNone;
   }
-  local_34 = (APLError)(*local_10[0])->type;
-  if (local_34 != errDefn) {
-    if (local_34 == errDomain) {
-      local_1c = ObjToPackedBool(local_10);
-      if (local_1c != errNone) {
-        return local_1c;
+  origType = (uint)(*value)->type;
+  if (origType != 4) {
+    if (origType == 0xc) {
+      AVar3 = ObjToPackedBool(&value);
+      if (AVar3 != errNone) {
+        return AVar3;
       }
       PopAndDispose();
-      PushValue(local_10[0]);
+      PushValue(value);
     }
-    else if ((local_34 != errAttention) && (local_34 != errEndOfFile)) {
-      local_34 = errNone;
+    else if ((origType != 0xd) && (origType != 0xe)) {
+      origType = 0;
       goto LAB_0011106e;
     }
-    if ((*local_10[0])->rank == 2) {
-      AVar2 = BitmapFlipVertical((Handle)local_10[0]);
-      return AVar2;
+    if ((*value)->rank == 2) {
+      AVar3 = BitmapFlipVertical((Handle)value);
+      return AVar3;
     }
-    local_1c = ObjToByteBool(local_10);
-    if (local_1c != errNone) {
-      return local_1c;
+    AVar3 = ObjToByteBool(&value);
+    if (AVar3 != errNone) {
+      return AVar3;
     }
     PopAndDispose();
-    PushValue(local_10[0]);
+    PushValue(value);
   }
 LAB_0011106e:
-  if (1 < (*local_10[0])->rank) {
+  ppAVar2 = value;
+  if (1 < (*value)->rank) {
     return errNotInThisVersion;
   }
-  local_14 = local_10[0];
-  local_1c = ObjDeepCopy(local_10);
-  local_2c = (uint)(*local_10[0])->rank;
-  local_20 = 1;
-  for (local_28 = 0; local_28 < (int)(local_2c - 1); local_28 = local_28 + 1) {
-    local_20 = LMULU((&(*local_10[0])[1].size)[local_28],local_20);
+  err = ObjDeepCopy(&value);
+  bVar1 = (*value)->rank;
+  rows = 1;
+  for (i = 0; i < (int)(bVar1 - 1); i = i + 1) {
+    rows = LMULU((&(*value)[1].size)[i],rows);
   }
-  local_24 = (&(*local_10[0])[1].size)[local_28] + -1;
-  local_30 = (int)(short)(char)gElemSize[(*local_10[0])->type];
-  _HLock((Handle)local_10[0]);
-  local_42 = (void *)((int)&(*local_10[0])[1].size + (uint)(byte)((*local_10[0])->rank << 2));
-  while (local_20 = local_20 - 1, local_20 != 0xffffffff) {
-    local_46 = local_42;
-    iVar1 = LMULS(local_24,local_30);
-    local_4a = (void *)(iVar1 + (int)local_42);
-    for (; local_46 < (void *)(local_30 + (int)local_4a);
-        local_46 = (void *)(local_30 + (int)local_46)) {
-      _BlockMove(local_46,auStack_3e,local_30);
-      _BlockMove(local_4a,local_46,local_30);
-      _BlockMove(auStack_3e,local_4a,local_30);
-      local_4a = (void *)((int)local_4a - local_30);
+  iVar4 = (&(*value)[1].size)[i];
+  b = (int)(short)(char)gElemSize[(*value)->type];
+  _HLock((Handle)value);
+  row = (void *)((int)&(*value)[1].size + (uint)(byte)((*value)->rank << 2));
+  while (rows = rows - 1, rows != 0xffffffff) {
+    lo = row;
+    iVar5 = LMULS(iVar4 + -1,b);
+    hi = (void *)(iVar5 + (int)row);
+    for (; lo < (void *)(b + (int)hi); lo = (void *)(b + (int)lo)) {
+      _BlockMove(lo,tmpElem,b);
+      _BlockMove(hi,lo,b);
+      _BlockMove(tmpElem,hi,b);
+      hi = (void *)((int)hi - b);
     }
-    iVar1 = LMULS(local_24 + 1,local_30);
-    local_42 = (void *)(iVar1 + (int)local_42);
+    iVar5 = LMULS(iVar4,b);
+    row = (void *)(iVar5 + (int)row);
   }
-  _HUnlock((Handle)local_10[0]);
-  ppAStack_18 = local_10[0];
-  if (local_34 == errDefn) {
+  _HUnlock((Handle)value);
+  value_00 = value;
+  if (origType == 4) {
 LAB_001111f8:
-    local_1c = ObjToPackedBool(local_10);
-    if (local_1c != errNone) goto LAB_0011081e;
-    DisposeValue(ppAStack_18);
+    AVar3 = ObjToPackedBool(&value);
+    if (AVar3 != errNone) goto LAB_0011081e;
+    DisposeValue(value_00);
+    err = errNone;
   }
   else {
-    if (local_34 != errDomain) {
-      if (local_34 == errAttention) goto LAB_001111f8;
-      if (local_34 != errEndOfFile) goto LAB_00111258;
+    if (origType != 0xc) {
+      if (origType == 0xd) goto LAB_001111f8;
+      if (origType != 0xe) goto LAB_00111258;
     }
-    local_1c = ObjToPictureBitmap(local_10);
-    if (local_1c != errNone) {
+    AVar3 = ObjToPictureBitmap(&value);
+    if (AVar3 != errNone) {
 LAB_0011081e:
-      if (local_10[0] != ppAStack_18) {
-        local_34 = DisposeValue(local_10[0]);
+      if (value != value_00) {
+        origType = DisposeValue(value);
       }
-      return local_34;
+      return origType;
     }
-    DisposeValue(ppAStack_18);
+    DisposeValue(value_00);
+    err = errNone;
   }
 LAB_00111258:
-  if (local_10[0] != local_14) {
+  if (value != ppAVar2) {
     PopAndDispose();
-    local_1c = PushValue(local_10[0]);
+    err = PushValue(value);
   }
-  return local_1c;
+  return err;
 }
 
 
