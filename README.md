@@ -7,7 +7,7 @@ The repository holds:
 - every resource extracted from it;
 - an annotated disassembly;
 - a fully typed and commented Ghidra project, with the scripts that rebuild it;
-- a written analysis of how the interpreter works and of 168 bugs found along the way;
+- a written analysis of how the interpreter works and of 169 bugs found along the way;
 - C source for the whole interpreter, reconstructed from the binary.
 
 ## Start here
@@ -74,7 +74,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-168 findings in the 68000 code: 155 checked instruction by instruction, and 13 more found while reconstructing the C source (one of them for Apple's List Manager, PACK 0). A few examples:
+169 findings in the 68000 code: 156 checked instruction by instruction, and 13 more found while reconstructing the C source (one of them for Apple's List Manager, PACK 0). A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.

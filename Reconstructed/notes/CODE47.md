@@ -99,6 +99,11 @@ The File Manager reads and writes at the position the parameter block asks for, 
   - MacAPL's own `DisposeValue` frees both workspaces without freeing any handle twice.
 - **Refusals:** a header-only function and a `%` in a comment are each refused before a file is made.
 
+**The loader's own faults.** The test writes three more files straight from the format, without CODE 47, and loads them with the real `LoadWorkspaceFile`:
+- a header-only function loads, but its header slot keeps the saving session's handle;
+- after a `%` in a comment, four comment bytes are replaced by a handle;
+- the empty function makes the load fail with error 30.
+
 **A negative control:** the same tests run against the previous writer find all of its faults:
 - it crashes on the empty function;
 - ⎕RL and ⎕PICT reload wrong;

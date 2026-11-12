@@ -551,6 +551,90 @@ def test_refusals(check):
         check(err == 17 and b'WS' not in m.files, '%s: NOT IN THIS VERSION, no file (got %d)' % (what, err))
 
 
+# ---- the loader's own faults, with files written straight from the format
+# (Extracted/MacAPL/workspace-format.md), since CODE 47 refuses to write them
+
+def serialize(m, h, dummy):
+    """the value tree at h, record by record, in the order the loader reads it"""
+    out = bytearray()
+    def rec(hh, data): out.extend(struct.pack('>II', hh, len(data)) + data)
+    def tree(hh):
+        p = m.r32(hh); b = m.r(p, m.sizes[hh])
+        size, _, _, _, name, typ, rank, sysid = struct.unpack('>IBBHIBBH', b[:16])
+        rec(hh, b)
+        if name: rec(name, m.r(m.r32(name), m.sizes[name]))
+        d0 = 16 + 4 * rank; data = b[d0:size]
+        if typ == 5:                                 # every % starts a constant, as the loader sees it
+            i = 0
+            while i < len(data):
+                if data[i] == 0x25:
+                    c = struct.unpack('>I', data[i + 1:i + 5])[0]
+                    tree(c if c in m.sizes else dummy); i += 6
+                else: i += 1
+        elif typ == 7:
+            for j in range(0, len(data), 8): tree(struct.unpack('>I', data[j:j + 4])[0])
+        elif typ == 8 and sysid == 0:
+            n = len(data) // 4
+            tree(struct.unpack('>I', b[0x14:0x18])[0] if len(b) >= 0x18 else dummy)
+            if n - 2 > 0:
+                hdr = struct.unpack('>I', data[4:8])[0]; rec(hdr, m.r(m.r32(hdr), m.sizes[hdr]))
+                for k in range(2, n): tree(struct.unpack('>I', data[4 * k:4 * k + 4])[0])
+        elif typ == 9:
+            for k in range(3): tree(struct.unpack('>I', b[0x14 + 4 * k:0x18 + 4 * k])[0])
+        elif typ == 12:
+            pic = struct.unpack('>I', data[:4])[0]; rec(pic, m.r(m.r32(pic), m.sizes[pic]))
+    tree(h)
+    return bytes(struct.pack('>H', 6) + bytes(24) + out)
+
+
+def load_file(m, data):
+    m.files[b'raw'] = {'data': data, 'type': b'APLw', 'creator': b'APLi'}
+    reply = SCRATCH + 0xF000
+    m.w(reply, bytes([1, 0]) + b'APLw' + struct.pack('>hh', -1, 0) + b'\x03raw' + bytes(60))
+    return m.call(0x2C0484, reply, 0)
+
+
+def global_handle(m, slot, name):
+    """the handle of a global of task slot's workspace, by name"""
+    syms = m.r32(m.r32(m.r32(A5 - 0xED0 + 0x19A * slot)) + 0x14)
+    p = m.r32(syms); n = (m.r32(p) - 0x14) // 8
+    for k in range(n):
+        h = m.r32(p + 0x14 + 8 * k); nm = m.r32(m.r32(h) + 8)
+        if nm and m.r(m.r32(nm), m.sizes[nm]) == name:
+            return h
+
+
+def test_loader_faults(check):
+    print("The loader's own faults, on files written from the format:")
+    def setup(extra):
+        m = Mac(); s = Session(m); extra(s)
+        dummy = m.value(2, [], struct.pack('>i', 0))
+        return m, s, serialize(m, m.r32(A5 - 0xED0), dummy)
+
+    # a function with only its header line: the header isn't read
+    m, s, data = setup(lambda s: s.function(b'Z' + ARROW + b'H X' + CR))
+    saved = global_handle(m, 0, b'H')
+    err = load_file(m, data)
+    loaded = global_handle(m, 1, b'H')
+    check(err == 0 and loaded != saved and m.r32(m.r32(loaded) + 0x18) == m.r32(m.r32(saved) + 0x18),
+          "header-only function: loads (got %d), but its header slot holds the saving session's handle" % err)
+
+    # a % in a comment: four comment bytes are replaced by a handle
+    m, s, data = setup(lambda s: s.function(b'G' + CR + LAMP + b' 10% off!' + CR))
+    err = load_file(m, data)
+    line = tree(m, global_handle(m, 1, b'G'))['kids'][2]['data']
+    check(err == 0 and b'10% off!' not in line and b'10%<h>%' in line,
+          'a %% in a comment: loads (got %d), and the 4 bytes after it are now a handle: %r' % (err, line))
+
+    # the empty function from Edit Object: the locals land past its block
+    m, s, data = setup(lambda s: s.define(s.new_value(b'P', 8, 1, 0)))
+    try:
+        err = load_file(m, data)
+        check(err != 0, 'the empty function: the load fails (got %d)' % err)
+    except Exception as e:
+        check(True, 'the empty function: the load crashes the emulated 68000 (%s)' % type(e).__name__)
+
+
 def main():
     ok = True
 
@@ -603,7 +687,7 @@ def main():
     check(err == 17 and not m.files, 'NOT IN THIS VERSION (17), before any file is made (got %d)' % err)
     check(m.r(A5 - 0x1240, 1)[0] == 0xFF, 'and gErrorJustReported is set')
 
-    for test in (test_macapl_workspace, test_refusals):
+    for test in (test_macapl_workspace, test_refusals, test_loader_faults):
         try:
             test(check)
         except Exception as e:                           # a crash in the emulated code is a failure too

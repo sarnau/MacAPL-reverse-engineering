@@ -74,6 +74,7 @@ ol.bugs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .pill.code { color: var(--accent); }
 .pill.inf { color: var(--high); }
 .pill.rec { color: var(--accent); }
+.pill.run { color: var(--ok); border-style: dashed; }
 code, .ex { font-family: var(--apl); font-size: 13.5px; background: var(--code-bg); border-radius: 3px; padding: 0 4px; }
 .ex { display: inline-block; }
 .fine { font-size: 13px; color: var(--muted); max-width: 70ch; margin: 0; }
@@ -86,10 +87,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>168 findings</strong> in total: 155 checked instruction by instruction in the 68000 code, and 13 more found while reconstructing the C source. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>169 findings</strong> in total: 156 checked instruction by instruction in the 68000 code, and 13 more found while reconstructing the C source. The four workspace-loading items marked <em>run</em> were also reproduced on an emulated 68000 with MacAPL’s own loader; nothing else has been run, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
+      <li><span class="pill run">run</span> also run on an emulated 68000, with MacAPL’s own loader</li>
       <li><span class="pill rec">reconstruction</span> found in the asm while rebuilding the C source, not traced a second time</li>
     </ul>
   </header>
@@ -99,7 +101,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
     <a href="#results" data-sev="high"><span class="n">31</span><span class="l">Wrong results without an error</span></a>
     <a href="#functions" data-sev="high"><span class="n">9</span><span class="l">User functions and the interpreter</span></a>
     <a href="#features" data-sev="med"><span class="n">8</span><span class="l">Missing or refused features</span></a>
-    <a href="#leaks" data-sev="med"><span class="n">13</span><span class="l">Leaks, printing, editor, workspaces</span></a>
+    <a href="#leaks" data-sev="med"><span class="n">17</span><span class="l">Leaks, printing, editor, workspaces</span></a>
   </nav>
 
   <section id="memory">
@@ -344,7 +346,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="leaks">
     <div class="sec-head">
-      <h2>Leaks, printing, the editor and workspaces <span class="count">13 headline items</span></h2>
+      <h2>Leaks, printing, the editor and workspaces <span class="count">17 headline items</span></h2>
       <p>Memory that’s never returned, and object-editor and workspace bugs that show up with more than one workspace open.</p>
     </div>
     <ol class="bugs">
@@ -387,11 +389,23 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="med"><h3>Loading a workspace</h3>
         <p>Every error after the file is opened returns without closing it, and nested arrays come back with the saving session’s stale element handles (the loader has no nested case).</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 44 LoadWorkspaceFile $2C0508, WS_ReadValueTree</span></div></li>
+      <li class="bug" data-sev="high"><h3>A function with only its header line loads with a stale header</h3>
+        <p>The loader reads a function’s header only when the function has at least one line. A function defined as just <span class="ex">Z←F X</span> comes back holding the saving session’s handle. Displaying it reads through that handle, and erasing or redefining it frees it.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 WS_ReadValueTree $2C02A6</span></div></li>
+      <li class="bug" data-sev="high"><h3>An empty new function can’t be loaded</h3>
+        <p>Edit Object defines a new function before anything is typed, with no room for its locals. The loader reads every user function’s locals into that missing slot, writing past the block, then reads the header record over the function’s own size. On the emulated 68000 the load then fails with a disk I/O error.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 WS_ReadValueTree $2C025E, CODE 14</span></div></li>
+      <li class="bug" data-sev="high"><h3>A <code>%</code> in a comment is overwritten on load</h3>
+        <p>The loader treats every <code>%</code> byte in a line as a constant, reads a value there, and stores its handle over the next four comment characters, or past the end of the line.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 WS_ReadValueTree $2C03D2</span></div></li>
+      <li class="bug" data-sev="med"><h3><code>⎕RL</code>, <code>⎕PICT</code> and <code>⎕TT</code> don’t come back as they were</h3>
+        <p>After a load the settings are copied from the variables, but the session uses its own copies. <code>?</code> advances only the session’s seed, so <code>⎕RL</code> returns to the last value assigned. <code>⎕PICT</code> is read raw, so a float assignment comes back as garbage. <code>⎕TT</code> isn’t restored at all.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 LoadWorkspaceFile $2C0814, $2C09A0</span></div></li>
     </ol>
   </section>
 
   <footer>
-    <p class="fine">This page lists the 81 items with the most user-visible impact. The full table of 168 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 85 items with the most user-visible impact. The full table of 169 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>
