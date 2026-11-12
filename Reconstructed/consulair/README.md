@@ -54,6 +54,8 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE07.c` | CODE 7, printing (3594 bytes) | 13 | identical; 257 fields consistent |
 | `CODE19.c` | CODE 19, the monadic scalar functions (7598 bytes) | 5 | identical; 282 fields consistent |
 | `CODE43.c` | CODE 43, a new workspace's 48 system names (6648 bytes) | 4 | identical; 391 fields consistent |
+| `CODE17.c` | CODE 17, structural primitives (6780 bytes) | 13 | identical; 360 fields consistent |
+| `CODE45.c` | CODE 45, value display and number formatting (5748 bytes) | 12 | identical; 350 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -115,6 +117,12 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   (to `extended` through `_L2X`/`_C2X`, into its own temporary in the fixed frame area).
 - **Labels are file-scoped:** a second `done:` anywhere in the file is a compile error
   ("Label used more than once"); later functions use other names (`out:`, `cleanup:`).
+  A `goto` to a label in another function compiles without a word: CODE 17's jump into
+  `PrimDyadicRotate`'s exit, which runs on the wrong frame, is such a `goto`.
+- **0/1 values:** a bare comparison used as a value compiles to `seq`/`neg`; MacAPL's
+  branch-and-move form comes from `cond ? 1 : 0`.
+- **Library code inside a segment:** CODE 45 `$00C2` is Consulair's `strncpy` (`StdStr.Asm`)
+  and `$00B4` a FOB2D glue, both written as `#asm`.
 - **Chained assignments** are common (`total *= s->dim[i] = ...`, `a = b = c = f()`) and
   compile differently from separate statements (the stored address is reused).
 - **Signedness shows:** a counter that is `unsigned` multiplies through `LMULU`, a signed one
@@ -134,7 +142,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 11 segments (about 80
+work folder (`CONSULAIR_WORK`). The remaining work is the other 9 segments (about 70
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and

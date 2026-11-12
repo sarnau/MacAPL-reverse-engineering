@@ -1,4 +1,55 @@
-/* CODE 45 draft */
+/* CODE 45 (value display: UIntToRadixStr, FormatExtended, DisplayValue, DisplayValueLine,
+ * PrintFunctionLine, DumpSymbolTable) in the form Consulair Mac C 5.02 compiles into
+ * MacAPL's exact bytes: all 5748 bytes of the segment (six functions, the two pieces of
+ * library assembly between the first two, and the nine string literals), the compiler's
+ * bytes identical and the 815 bytes in 350 fields the linker fills in consistent.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE45.c 45
+ *
+ * Same behaviour as src/CODE45_display.c, bugs included. What the exact form showed:
+ *  - $00B4 and $00C2 are not compiled C: $00C2 is word for word Consulair's strncpy from
+ *    StdStr.Asm (MOVE.L D0,A1 ... SUB #1,D2 / BLT with a word displacement), $00B4 a
+ *    7-instruction FOB2D glue taking (x, &dec, &form) in D0-D2. They sit inside
+ *    the segment between UIntToRadixStr and FormatExtended, so they are written here as an
+ *    #asm block after UIntToRadixStr's last statement (its epilogue comes after the first
+ *    return, so nothing follows the final bra);
+ *  - UIntToRadixStr tests value >= 0 && value < (unsigned short)radix (the never-taken
+ *    bcs after move.l is the unsigned ">= 0");
+ *  - FormatExtended's keepZeros is a short (src/: long, cast at each use); there is a local
+ *    copy of pp (A6-$30), and the recursive call gets the copy; locals from A6-$28 are
+ *    point, p, the copy, sign, i, pos, pointPos, dec, form (src/ lists them in reverse);
+ *  - Leptonic's decimal record is 24 bytes: the sign is tested as a 16-bit word,
+ *    dec.sgn & 0xFF00, and the digit count is a signed char (ext.w), text[19];
+ *  - the formatting after num2dec is the default case of the switch on the first digit:
+ *    the bodies are in the order '?', 'N'/'n', 'I'/'i', '0' (which falls into default),
+ *    default; the special cases break out of the switch (no goto), and the last case has
+ *    no break (a break adds a second jmp); "if (general) if (exp <= digits && exp >= -3)"
+ *    is two ifs; the comparisons are written (pointPos = -dec.exp) >= dec.sig.length and
+ *    p - point < digits (the other order swaps the cmp operands);
+ *  - DisplayValue keeps data in a register (A4; the compiler saves it around every call
+ *    and trap, and reads it back from the saved slot for arguments), and the header
+ *    pointer s of src/ is the same variable; the case bodies are in the source order
+ *    tBits, tNested, tChar, tTokens, tInt, tByteBool, tFloat, tFunction, tSymbolTable,
+ *    tPict/tPictureBits, default (err = 17, no break);
+ *  - one signed long (col) is the column counter and the number width, one (pad) the
+ *    padding counter of both the integer and the float loops; numbering doubles as the
+ *    picture width and scratch as its height (SizeWindow reads their low words); count,
+ *    rank, row and colWidth are signed, cols and rowsPerPlane unsigned; the frame has an
+ *    unused long after rank, 30 unused bytes after sign and two unused longs at the end;
+ *  - the 0/1 values are conditionals, numbering = gPrintPortOrVRFlag ? 1 : 0,
+ *    (sign == '-' ? 1 : 0), (*constant)->type == 1 ? 1 : 0 (a bare comparison compiles to
+ *    seq/neg); the float padding is pad = colWidth - (...); pad -= CStrLen(numStr);
+ *  - the header flags are bit fields at +4 (btst #2/#1/#0); GetNewWindow takes -1L (a
+ *    plain -1 is pea -1.w); VData is (unsigned char *)p + 0x10 + ...: casting a char *
+ *    result instead adds a movea through A0;
+ *  - PrintFunctionLine's tok is a register long (D6) and also holds the "constant is
+ *    characters" flag; caretPos itself counts down (no caretLeft copy); the delimiter test
+ *    is two nested ifs, each with a || pair; DisposHandle is the trap spelling.
+ * The declarations below are only what CODE 45 needs, with the binary's offsets
+ * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tTokens 5, tNested 6, tSymbolTable 7,
+ * tFunction 8, tPict 12, tBits 13, tPictureBits 14, errAttention 13,
+ * errNotInThisVersion 17).
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef char *WindowPtr;

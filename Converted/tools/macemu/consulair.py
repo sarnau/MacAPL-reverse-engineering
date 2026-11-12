@@ -8,6 +8,9 @@
   consulair.py compare-segment FILE.c SEG
                                          compile, then compare all of the object's code with
                                          the whole of CODE SEG, and check the linker-filled fields
+  consulair.py compare-range FILE.c SEG START
+                                         the same against CODE SEG from offset START (hex) on:
+                                         for CODE 1, whose first $A04 bytes are Consulair's runtime
 
 The work volume (Reconstructed/build/consulair/) gets what the compiler expects to find
 around it: the compiler itself (its data fork holds the keyword table), the Consulair
@@ -237,12 +240,14 @@ def main():
             'differences at ' + ' '.join('%X' % i for i in diff[:20]) if diff else
             ('lengths differ' if len(mine) != len(mac) else 'no difference')))
         sys.exit(0 if same else 1)
-    elif len(sys.argv) == 4 and sys.argv[1] == 'compare-segment':
+    elif len(sys.argv) in (4, 5) and sys.argv[1] in ('compare-segment', 'compare-range'):
         rel, errs, why = compile_c(sys.argv[2])
         if not rel:
             print(errs); sys.exit(1)
         seg = int(sys.argv[3])
         mac = open(os.path.join(RAW, '%d.bin' % seg), 'rb').read()[4:]
+        if sys.argv[1] == 'compare-range':          # the segment's code from START (hex) to its end
+            mac = mac[int(sys.argv[4], 16):]
         refs = []
         mine = code(rel, refs)
         diff = [i for i, (a, b) in enumerate(zip(mine, mac)) if a is not None and a != b]

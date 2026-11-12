@@ -33,8 +33,9 @@ char *UIntToRadixStr(char *dst, unsigned long value, short radix)
     return UIntToRadixStr(dst, value % (unsigned short)radix, radix);
 }
 
-/* strncpy: copy n bytes of src, NUL-padding after its end. (hand-written
-   asm in the binary) ($2D00C2) */
+/* strncpy: copy n bytes of src, NUL-padding after its end. ($2D00C2) Not
+   Leptonic's code: it is the strncpy of Consulair's library (StdStr.Asm),
+   instruction for instruction, in this segment (see consulair/CODE45.c). */
 char *StrNCopy(char *dst, char *src, short n)
 {
     char *d = dst;
