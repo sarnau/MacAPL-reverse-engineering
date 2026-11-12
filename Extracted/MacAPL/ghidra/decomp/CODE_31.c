@@ -57,7 +57,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
         iVar4 = GetBit(pBVar1,rightIndex);
         iVar4 = LMULS(iVar4,*(int *)leftP);
         *(int *)dst = iVar4;
-        dst = (void *)(args->unknown0C * 4 + (int)dst);
+        dst = (void *)(args->dstStep * 4 + (int)dst);
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightIndex = args->rightStep + rightIndex;
       }
@@ -75,7 +75,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           iVar4 = GetBit(pBVar1,leftIndex);
           iVar4 = LMULS(iVar4,*(int *)rightP);
           *(int *)dst = iVar4;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
@@ -90,7 +90,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           iVar4 = GetBit(pBVar2,rightIndex);
           iVar3 = GetBit(pBVar1,leftIndex);
           *(int *)dst = iVar4 + iVar3;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightIndex = args->rightStep + rightIndex;
         }
@@ -127,7 +127,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = accX._0_4_;
           *(undefined4 *)((int)dst + 4) = accX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = accX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar6 + -0xe) = 0x1f0320;
           iVar4 = LMULS(10,iVar4);
           peVar6 = (extended80 *)((int)peVar6 + -10);
@@ -158,7 +158,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar5;
           *(undefined4 *)((int)dst + 4) = puVar5[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar5 + 2);
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar7 + -0xe) = 0x1f03c2;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -197,7 +197,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = accX._0_4_;
           *(undefined4 *)((int)dst + 4) = accX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = accX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -0xe) = 0x1f04c0;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -228,7 +228,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = accX._0_4_;
           *(undefined4 *)((int)dst + 4) = accX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = accX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar9 + -0xe) = 0x1f0570;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -266,7 +266,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = accX._0_4_;
           *(undefined4 *)((int)dst + 4) = accX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = accX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar10 + -0xe) = 0x1f061a;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -303,7 +303,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar5;
           *(undefined4 *)((int)dst + 4) = puVar5[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar5 + 2);
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar11 + -0xe) = 0x1f0704;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -332,7 +332,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           }
           bVar12 = false;
           if (bVar13) {
-            bVar12 = args->unknown0C == 1;
+            bVar12 = args->dstStep == 1;
           }
           if (bVar12) {
             wordCount = LMULS((int)(pBVar1->bounds).bottom,(int)pBVar1->rowBytes >> 1);
@@ -354,7 +354,7 @@ APLError __consulair ScalarKernelMultiply(ScalarKernelArgs *args)
           iVar3 = GetBit(pBVar1,leftIndex);
           iVar4 = LMULS(iVar3,iVar4);
           _L2X(iVar4,dst);
-          iVar4 = LMULS(10,args->unknown0C);
+          iVar4 = LMULS(10,args->dstStep);
           dst = (void *)(iVar4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightIndex = args->rightStep + rightIndex;

@@ -64,7 +64,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
       rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
       while (count = count + -1, count != -1) {
         SetBit(bits,dstIndex,(int)(short)(*(int *)rightP <= *(int *)leftP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -94,7 +94,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         _Pack4();
         *(undefined4 *)((int)peVar6 + -0x18) = 0x2201e6;
         SetBit(bits,dstIndex,(int)(short)(bVar13 || bVar12));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar6 + -0x18) = 0x22020e;
         iVar2 = LMULS(10,iVar2);
@@ -112,7 +112,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,rightIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 <= *(int *)leftP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightIndex = args->rightStep + rightIndex;
       }
@@ -147,7 +147,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         _Pack4();
         *(undefined4 *)((int)peVar7 + -0x18) = 0x22036a;
         SetBit(bits,dstIndex,(int)(short)(cVar14 == cVar11));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar7 + -0x18) = 0x220384;
         iVar2 = LMULS(10,iVar2);
@@ -179,7 +179,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         _Pack4();
         *(undefined4 *)((int)peVar8 + -0x18) = 0x220418;
         SetBit(bits,dstIndex,(int)(short)(cVar14 == cVar11));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar8 + -0x18) = 0x220432;
         LMULS(10,iVar2);
@@ -211,7 +211,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         _Pack4();
         *(undefined4 *)((int)peVar9 + -0xe) = 0x2204ae;
         SetBit(bits,dstIndex,(int)(short)(cVar14 == cVar11));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar9 + -0xe) = 0x2204c8;
         iVar2 = LMULS(10,iVar2);
@@ -233,7 +233,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(*(int *)rightP <= iVar2));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -256,7 +256,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         _Pack4();
         *(undefined4 *)((int)peVar10 + -0xe) = 0x220610;
         SetBit(bits,dstIndex,(int)(short)(bVar13 || bVar12));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar10 + -0xe) = 0x220636;
@@ -282,7 +282,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         }
         bVar12 = false;
         if (bVar13) {
-          bVar12 = args->unknown0C == 1;
+          bVar12 = args->dstStep == 1;
         }
         if (bVar12) {
           bit_or_wordCount = LMULS((int)(pBVar1->bounds).bottom,(int)pBVar1->rowBytes >> 1);
@@ -303,7 +303,7 @@ APLError __consulair ScalarKernelGreaterEq(ScalarKernelArgs *args)
         iVar2 = GetBit(bits_00,rightIndex);
         iVar3 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 <= iVar3));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightIndex = args->rightStep + rightIndex;
       }

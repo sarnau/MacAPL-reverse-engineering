@@ -3147,7 +3147,7 @@ LAB_00010bdc:
                     gLeftArg = gRightArg;
                     gLastError = PopValue(&gLeftArg);
                   }
-                  gLocalsList = (*gCallFn)->locals;
+                  gLocalsList = (LocalsListHandle)(*gCallFn)->locals;
                   _HLock((Handle)gLocalsList);
                   gLocalsIter = (LocalEntry *)
                                 ((int)(*gLocalsList)->entries +
@@ -4260,7 +4260,7 @@ APLError __consulair DoMouseDown(void)
                   IVar8 = _GetControlValue(gHitControl);
                   _TEScroll(CONCAT11(uVar3,uVar4),CONCAT11(uVar7,uVar9) - IVar8,gScrollTE);
                   if (gEventWindow->windowKind == kMacAPLFunctionEditor) {
-                    DrawFnLineNumbers((int *)gScrollTE);
+                    DrawFnLineNumbers(gScrollTE);
                   }
                 }
               }
@@ -4435,7 +4435,7 @@ void __consulair VScrollAction(ControlHandle control0,short w1)
   if (delta != 0) {
     _TEScroll(0,delta._2_2_,gScrollTE);
     if (gEventWindow->windowKind == kMacAPLFunctionEditor) {
-      DrawFnLineNumbers((int *)gScrollTE);
+      DrawFnLineNumbers(gScrollTE);
     }
     _SetControlValue(control0,newValue._2_2_);
     if (gEventWindow == gClipWindow) {
@@ -4616,7 +4616,7 @@ int __consulair DoKeyDown(void)
       _TEKey(uVar7,*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
       if (c1 == 0xd || c1 == 8) {
         iVar4 = LMULS(LVar5,0xd2);
-        DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar4));
+        DrawFnLineNumbers(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
       }
       iVar4 = LMULS(LVar5,0xd2);
       pbVar2 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar4 + 0x1c);

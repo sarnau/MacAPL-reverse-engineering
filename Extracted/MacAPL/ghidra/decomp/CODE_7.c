@@ -125,7 +125,7 @@ int __consulair PrintBegin(void)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /*  [high; E_ui] */
 
-void __consulair PrintEnd(void)
+short __consulair PrintEnd(void)
 
 {
   OSErr OVar1;
@@ -140,7 +140,7 @@ void __consulair PrintEnd(void)
   PrClose();
   _DisposeDialog(gPrintProgressDlg);
   OVar1 = PrintErr;
-  return;
+  return OVar1;
 }
 
 
@@ -149,7 +149,7 @@ void __consulair PrintEnd(void)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /*  [high; E_ui] */
 
-void __consulair PrintStartPage(void)
+short __consulair PrintStartPage(void)
 
 {
   OSErr OVar1;
@@ -202,6 +202,7 @@ void __consulair PrintStartPage(void)
     IVar3 = 0;
     sVar2 = FontLineHeight();
     _MoveTo(IVar3,sVar2 * 2 + 4);
+    OVar1 = noErr;
   }
   else {
     OVar1 = PrintErr;
@@ -209,7 +210,7 @@ void __consulair PrintStartPage(void)
     PrCloseDocGlue();
     PrClose();
   }
-  return;
+  return OVar1;
 }
 
 
@@ -218,11 +219,11 @@ void __consulair PrintStartPage(void)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /*  [high; E_ui] */
 
-void __consulair PrintEndPage(void)
+short __consulair PrintEndPage(void)
 
 {
-  OSErr OVar1;
-  short sVar2;
+  short sVar1;
+  OSErr OVar2;
   INTEGER dh;
   OSErr prErr;
   Str255 dateStr;
@@ -230,12 +231,12 @@ void __consulair PrintEndPage(void)
   
   _MoveTo(0,(gPrintPortOrVRFlag->portRect).bottom + -10);
   dh = 0;
-  sVar2 = FontLineHeight();
-  _Move(dh,-(sVar2 + 4));
+  sVar1 = FontLineHeight();
+  _Move(dh,-(sVar1 + 4));
   _Line((gPrintPortOrVRFlag->portRect).right,0);
   if ((gPrintFlags._0_1_ & 0x10) != 0) {
-    sVar2 = FontCharWidth();
-    _MoveTo((gPrintPortOrVRFlag->portRect).right + sVar2 * -0x14,
+    sVar1 = FontCharWidth();
+    _MoveTo((gPrintPortOrVRFlag->portRect).right + sVar1 * -0x14,
             (gPrintPortOrVRFlag->portRect).bottom + -10);
     FormatDateTime(gPrintTime,dateStr);
     _DrawString(dateStr);
@@ -245,16 +246,16 @@ void __consulair PrintEndPage(void)
     _DrawText((Ptr)(gTasks[gCurTask].wsName + 1),0,(short)(char)gTasks[gCurTask].wsName[0]);
   }
   PrClosePageGlue();
-  OVar1 = PrintErr;
-  if (OVar1 == noErr) {
-    OVar1 = PrintErr;
+  OVar2 = PrintErr;
+  if (OVar2 == noErr) {
+    OVar2 = PrintErr;
   }
   else {
-    OVar1 = PrintErr;
+    OVar2 = PrintErr;
     PrCloseDocGlue();
     PrClose();
   }
-  return;
+  return OVar2;
 }
 
 
@@ -263,7 +264,7 @@ void __consulair PrintEndPage(void)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /*  [high; E_ui] */
 
-void __consulair PrintNewLine(void)
+short __consulair PrintNewLine(void)
 
 {
   OSErr OVar1;
@@ -286,8 +287,9 @@ void __consulair PrintNewLine(void)
     _Move(-(gPrintPortOrVRFlag->pnLoc).h,0);
     _Move(0,0xe);
     gPrintColumn = 0;
+    OVar1 = noErr;
   }
-  return;
+  return OVar1;
 }
 
 
@@ -298,14 +300,12 @@ void __consulair PrintNewLine(void)
 short __consulair PrintChar(byte c0)
 
 {
-  short extraout_D0w;
   short sVar1;
   undefined *savedA5;
   undefined *frameMarker;
   
   if (c0 == 0xd) {
-    PrintNewLine();
-    sVar1 = extraout_D0w;
+    sVar1 = PrintNewLine();
   }
   else {
     _DrawChar((ushort)c0);
@@ -326,7 +326,7 @@ short __consulair PrintChar(byte c0)
 
 /*  [high; E_ui] */
 
-short __consulair PrintBuffer(int n0,int n1,int n2)
+short __consulair PrintBuffer(char *buf,int offset,int count)
 
 {
   short sVar1;
@@ -338,8 +338,8 @@ short __consulair PrintBuffer(int n0,int n1,int n2)
   undefined *savedA5;
   undefined *frameMarker;
   
-  cursor = (byte *)(n1 + n0);
-  remaining = n2;
+  cursor = (byte *)(buf + offset);
+  remaining = count;
   do {
     remaining = remaining + -1;
     if (remaining == -1) {
@@ -357,13 +357,14 @@ short __consulair PrintBuffer(int n0,int n1,int n2)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /*  [medium; E_ui] */
 
-int __consulair PrintPicture(Handle h0)
+int __consulair PrintPicture(APLValueHandle value)
 
 {
-  Ptr pcVar1;
+  APLValue *pAVar1;
   OSErr OVar2;
   ushort uVar3;
   byte bVar4;
+  BitMap *src_bitmap;
   UDivResult UVar5;
   Ptr pictPtr;
   Rect dstRect;
@@ -373,7 +374,7 @@ int __consulair PrintPicture(Handle h0)
   undefined *frameMarker;
   
   uVar3 = FontLineHeight();
-  UVar5 = LDIVU((uint)uVar3,*(uint *)(*h0 + 0x10));
+  UVar5 = LDIVU((uint)uVar3,(*value)[1].size);
   lines = UVar5.quot + 1;
   if ((int)gLinesPerPage < lines + gPrintLine) {
     PrintEndPage();
@@ -389,16 +390,17 @@ int __consulair PrintPicture(Handle h0)
       return (int)OVar2;
     }
   }
-  _HLock(h0);
-  pcVar1 = *h0;
-  bVar4 = (*h0)[0xd] << 2;
-  ((BitMap *)(pcVar1 + bVar4 + 0x10))->baseAddr = pcVar1 + bVar4 + 0x1e;
-  dstRect._0_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x16);
-  dstRect._4_4_ = *(undefined4 *)(pcVar1 + bVar4 + 0x1a);
+  _HLock((Handle)value);
+  pAVar1 = *value;
+  bVar4 = (*value)->rank << 2;
+  src_bitmap = (BitMap *)((int)&pAVar1[1].size + (uint)bVar4);
+  src_bitmap->baseAddr = (Ptr)((int)&pAVar1[1].sysId + (uint)bVar4);
+  dstRect._0_4_ = *(undefined4 *)((int)&pAVar1[1].reserved + (uint)bVar4);
+  dstRect._4_4_ = *(undefined4 *)((int)&pAVar1[1].name + bVar4 + 2);
   _OffsetRect(&dstRect,8,(gPrintPortOrVRFlag->pnLoc).v + (gPrintPortOrVRFlag->portBits).bounds.top);
-  _CopyBits((BitMap *)(pcVar1 + bVar4 + 0x10),&gPrintPortOrVRFlag->portBits,
-            (Rect *)(pcVar1 + bVar4 + 0x16),&dstRect,0,(RgnHandle)0x0);
-  _HUnlock(h0);
+  _CopyBits(src_bitmap,&gPrintPortOrVRFlag->portBits,
+            (Rect *)((int)&pAVar1[1].reserved + (uint)bVar4),&dstRect,0,(RgnHandle)0x0);
+  _HUnlock((Handle)value);
   while (lines = lines + -1, lines != -1) {
     PrintNewLine();
   }
@@ -462,7 +464,7 @@ int __consulair CmdPrintText(void)
     iVar2 = PrintBegin();
     if ((short)iVar2 == 0) {
       _HLock(h);
-      PrintBuffer((int)*h,selStart,selLen);
+      PrintBuffer(*h,selStart,selLen);
       _HUnlock(h);
       PrintEnd();
     }
@@ -604,7 +606,7 @@ int __consulair CmdPrintObjects(void)
         PutChar(tokCR);
         if ((gPrintFlags._0_1_ & 0x40) != 0) {
           if (((*value)->type == tPict) || ((*value)->type == tPictureBits)) {
-            item_or_err = PrintPicture((Handle)value);
+            item_or_err = PrintPicture(value);
           }
           else {
             item_or_err = PushValue(value);
@@ -640,7 +642,7 @@ LAB_00070c8a:
 
 /*  [high; E_ui] */
 
-short __consulair ListDialogFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2)
+short __consulair ListDialogFilter(DialogPtr dialog,EventRecord *event,short *itemHit)
 
 {
   uint uVar1;
@@ -662,11 +664,11 @@ short __consulair ListDialogFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  dlgArg = dialogPtr0;
-  eventArg = (EventRecord *)p1;
-  itemHitArg = p2;
-  if (*p1 == 1) {
-    where = *(Point *)(p1 + 5);
+  dlgArg = dialog;
+  eventArg = event;
+  itemHitArg = itemHit;
+  if (event->what == mouseDown) {
+    where = event->where;
     _GlobalToLocal(&where);
     _GetDialogItem(dlgArg,3,&itemType,&item,&itemRect);
     BVar5 = _PtInRect(where,&itemRect);
@@ -686,11 +688,11 @@ short __consulair ListDialogFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2
       _HiliteControl((ControlHandle)CONCAT31(CONCAT21(uVar4,uVar6),uVar7),(short)cVar3);
     }
   }
-  else if (*p1 == 3) {
-    uVar1 = *(uint *)(p1 + 1) & 0xff;
+  else if (event->what == keyDown) {
+    uVar1 = event->message & 0xff;
     if (uVar1 != 3) {
       if (uVar1 == 9) {
-        *p2 = 0x28;
+        *itemHit = 0x28;
         return -1;
       }
       if (uVar1 != 0xd) {

@@ -273,7 +273,7 @@ Pointers are fixed up by position (the stored old handle is only a consistency c
 | $2e038e | JT332 | Quad_PORTS_Read | high | NBP lookup of "=:MacAPL@=" |
 | $2e052c | JT331 | Quad_PORTS_Assign | high | no-op |
 | $80c06 (CODE 8) | JT94 | SysHandlerDispatch | high | switch(code+isAssign) over the ⎕ handlers |
-| $161068 (CODE 22) | JT230 | Quad_MAC | high | JSR into the argument's data |
+| $161068 (CODE 22) | JT230 | Quad_MAC | high | meant to JSR into the argument's data; uses unset A4 |
 | $160f62 (CODE 22) | JT231 | Quad_DUMP_Disabled | high | always returns 23 |
 | $16263e/$16264e/$16265e/$16266e | JT236/233/240/239 | Quad_SVO/SVC/SVR/SVQ_Stub | high | return 17 |
 | $161f62 (CODE 22) | JT226 | Quad_VR | high | ⎕VR/⎕DEF via captured DisplayValue |
@@ -301,8 +301,8 @@ Pointers are fixed up by position (the stored old handle is only a consistency c
 
 **⎕MAC** (`JT230`, CODE 22 $1068) [V]
 - **There is no validation at all.** There is no type, rank or length check, and no check for a trailing RTS.
-- It locks the argument handle, computes `A0 = *h + 0x10 + rank*4` (the first data byte), does `movem.l d1-d7/a0-a6,-(sp)` / `jsr (a0)` / `movem.l (sp)+,…`, and returns D0 as a new int scalar (`JT78(type 2, rank 0)`).
-- Any value type works. A char vector gives raw bytes; an int vector gives 4-byte big-endian words, which is handy for opcodes. A float or picture would jump into its data too.
+- It was meant to lock the argument and jump to its first data byte. In fact it peeks the argument into a stack slot (A6−$40) and locks that, but computes the address from register A4, which it never loads: `A0 = *A4 + $10 + (byte)(rank(A4)·4)` (`$1610A8`–`$1610C4`). Then `movem.l d1-d7/a0-a6,-(sp)` / `jsr (a0)` / `movem.l (sp)+,…`, and D0 becomes a new int scalar. The source must have used a `register` variable it never assigned. [V, found during the reconstruction]
+- So `⎕MAC` jumps through whatever A4 holds on entry, not to its argument, and almost certainly crashes. Had it worked, any value type would do: a char vector gives raw bytes, an int vector 4-byte words.
 - The code runs with the interpreter's A5, so it can call traps and the jump table freely. It can also corrupt anything.
 
 **⎕DUMP** (`JT231`) [V]

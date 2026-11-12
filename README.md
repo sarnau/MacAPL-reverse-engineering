@@ -7,7 +7,8 @@ The repository holds:
 - every resource extracted from it;
 - an annotated disassembly;
 - a fully typed and commented Ghidra project, with the scripts that rebuild it;
-- a written analysis of how the interpreter works and of 155 bugs found along the way.
+- a written analysis of how the interpreter works and of 167 bugs found along the way;
+- C source for the whole interpreter, reconstructed from the binary.
 
 ## Start here
 
@@ -17,7 +18,8 @@ The repository holds:
 | All findings, with addresses and reasoning | [`Extracted/MacAPL/ANALYSIS.md`](Extracted/MacAPL/ANALYSIS.md) |
 | How the interpreter works, area by area | [`Extracted/MacAPL/analysis/`](Extracted/MacAPL/analysis/) — core interpreter, values and parser, scalar math, primitives, system/workspace/network, user interface |
 | What is in the Ghidra project and how it was typed | [`Extracted/MacAPL/ghidra/README.md`](Extracted/MacAPL/ghidra/README.md) |
-| The resources (menus, dialogs, strings, fonts, icons) | [`Extracted/MacAPL/INDEX.md`](Extracted/MacAPL/INDEX.md) |
+| C source reconstructed from the binary, one file per segment | [`Reconstructed/`](Reconstructed/README.md) |
+| The resources (menus, dialogs, strings, fonts, icons) | [`Extracted/MacAPL/INDEX.md`](Extracted/MacAPL/INDEX.md); as Rez source in [`Extracted/MacAPL/rez/`](Extracted/MacAPL/rez/MacAPL.r) |
 | The original manual and reference card, as text | [`Converted/`](Converted/README.md) |
 
 ## Repository layout
@@ -28,11 +30,13 @@ MacAPL/                    its contents: the application, the APL font, the summ
 MacAPL.gpr, MacAPL.rep/    the Ghidra project (program "MacAPL")
 Converted/
   MacAPL Summary.md, Reference.txt, images/   the documents converted to Unicode/Markdown
-  tools/                   Python tools: resource decoder, 68000 disassembler, Consulair runtime matcher,
+  tools/                   Python tools: resource decoder, Rez decompiler (derez.py), 68000 disassembler, Consulair runtime matcher,
                            Ghidra preparation and loader (ghidra_load.py)
   tools/ghidra/            the Ghidra Java scripts that build and type the program, in load order
+Reconstructed/             C source rebuilt from the binary (include/, src/, check/, tools/)
 Extracted/MacAPL/
   MacAPL.rsrc, raw/, decoded.json, images/    the resource fork, each resource, structured decodes, icons and fonts
+  rez/                     every resource as Rez source (.r), which recompiles to the identical resources
   disasm/                  annotated disassembly of every CODE segment
   ghidra/                  Ghidra inputs (symbols, segments, A5 world), the decompiled C (decomp/), README
   analysis/                the per-area analysis notes
@@ -66,14 +70,14 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-155 findings, every one checked instruction by instruction in the 68000 code. A few examples:
+167 findings in the 68000 code: 155 checked instruction by instruction, and 12 more found while reconstructing the C source. A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.
   - `2<2.0`, `1.5<1.5` and `2>2.0` give 1, `(6÷2)=3` gives 0, and `≤ ≥ > ≠` compare characters for equality.
   - `⎕CT` is used as an absolute tolerance, and `⍳`/`∊` ignore it.
   - Negative floats can't be used as integers.
-  - `2147483647+1` wraps, `1÷0` gives INF, `0|5` gives 0, `5!20` is wrong.
+  - `2147483647+1` wraps, `1÷0` gives INF, `5!20` is wrong, `2.0!5.0` gives 7, and `5○¯1` loses its sign.
   - `⍪` scrambles matrices, `2↓1 2 3 4 5` gives `1 2 3`, `⌈¯2.0` gives ¯1, and `f.g` folds left to right (`1 2 3-.×1 1 1` is ¯4).
 - **Memory corruption and hangs.**
   - Allocation failures are never detected (the code tests `ResErr` instead of `MemErr`).
@@ -81,8 +85,9 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
   - `5⍴1 2 3` overruns its result, and `3⍴''` hangs.
   - `V=0` builds a broken bitmap.
   - Assigning a nested value frees its elements.
-  - `⌽5` writes past its value, and `↑` on bitmaps uses a GrafPort outside its stack frame.
+  - `⌽5` writes past its value, converting floats to bits writes into low memory, and `(,1)/V` copies past its result.
 - **The interpreter.** Functions of 128+ lines return after line 1, recursion doesn't work, errors discard the operands of suspended lines, and `→N` tests line N−1's stop bit and reads past the function when N is large (`→100`).
+- **The user interface.** Print Text stops at the first over-long line (`return PrintNewLine;` without the call), and typing in a second edit window can report an error.
 
 None of this has been run in an emulator yet. Entries marked *inferred* have their mechanism confirmed in the code, but the visible effect has not been observed.
 

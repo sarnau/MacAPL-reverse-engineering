@@ -2,9 +2,10 @@
 
 /*  [high; E_ui] */
 
-void __consulair EditUndo(void)
+APLError __consulair EditUndo(void)
 
 {
+  undefined2 extraout_D0u;
   WindowPtr pWVar1;
   INTEGER IVar3;
   LONGINT LVar2;
@@ -15,24 +16,27 @@ void __consulair EditUndo(void)
      ) {
     _InitCursor();
     IVar3 = _CautionAlert(0x148,(ModalFilterUPP)0x0);
-    if ((IVar3 != 1) &&
-       (PeekExec(&gCurItem,0), gCurItem.code == ecWaitFnEditor || gCurItem.code == ecWaitVarEditor))
-    {
-      pWVar1 = _FrontWindow();
-      LVar2 = _GetWRefCon(pWVar1);
-      gCurEdit = (short)LVar2;
-      PopExec(&gCurItem);
-      _CloseWindow(gEdits[gCurEdit].window);
-      _HUnlock((Handle)gEdits[gCurEdit].te);
-      _TEDispose(gEdits[gCurEdit].te);
-      gEdits[gCurEdit].value = (Handle)0x0;
-      gTasks[gCurTask].editWindowIndex = -1;
+    if (IVar3 == 1) {
+      return CONCAT22(extraout_D0u,IVar3);
     }
+    PeekExec(&gCurItem,0);
+    if (gCurItem.code != ecWaitFnEditor && gCurItem.code != ecWaitVarEditor) {
+      return errInternalStack;
+    }
+    pWVar1 = _FrontWindow();
+    LVar2 = _GetWRefCon(pWVar1);
+    gCurEdit = (short)LVar2;
+    PopExec(&gCurItem);
+    _CloseWindow(gEdits[gCurEdit].window);
+    _HUnlock((Handle)gEdits[gCurEdit].te);
+    _TEDispose(gEdits[gCurEdit].te);
+    gEdits[gCurEdit].value = (Handle)0x0;
+    gTasks[gCurTask].editWindowIndex = -1;
   }
   else {
     _SysBeep(1);
   }
-  return;
+  return errNone;
 }
 
 
@@ -60,7 +64,7 @@ APLError __consulair EditCut(void)
     iVar3 = LMULS(a,0xd2);
     _TECut(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar3));
     iVar3 = LMULS(a,0xd2);
-    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar3));
+    DrawFnLineNumbers(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar3));
     iVar3 = LMULS(a,0xd2);
     pbVar2 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar3 + 0x1c);
     *pbVar2 = *pbVar2 | 0x80;
@@ -122,13 +126,19 @@ void __consulair EditCopy(void)
 
 /*  [high; E_ui] */
 
-void __consulair EditPaste(void)
+APLError __consulair EditPaste(void)
 
 {
   Handle ppcVar1;
   WindowKind WVar2;
   byte *pbVar3;
-  int iVar4;
+  APLError AVar4;
+  APLError extraout_D0;
+  APLError extraout_D0_00;
+  APLError extraout_D0_01;
+  APLError extraout_D0_02;
+  APLError extraout_D0_03;
+  int iVar5;
   WindowPtr w;
   LONGINT a;
   char *src;
@@ -144,52 +154,57 @@ void __consulair EditPaste(void)
     gClipboardState = csText;
   }
   else if (gClipboardState == csPicture) {
-    return;
+    return errNotInThisVersion;
   }
   w = _FrontWindow();
   a = _GetWRefCon(w);
   WVar2 = w->windowKind;
   if (WVar2 == kMacAPLSession) {
-    iVar4 = LMULS(a,0x19a);
-    if (*(int *)(gTasks[0].wsName + iVar4 + -0x36) == 1) {
+    iVar5 = LMULS(a,0x19a);
+    if (*(int *)(gTasks[0].wsName + iVar5 + -0x36) == 1) {
       remaining = TEScrpLength;
       ppcVar1 = TEScrpHandle;
       _HLock(ppcVar1);
       ppcVar1 = TEScrpHandle;
       src = *ppcVar1;
-      iVar4 = LMULS(a,0x19a);
-      ppcVar1 = *(Handle *)(gTasks[0].wsName + iVar4 + -0x2e);
+      iVar5 = LMULS(a,0x19a);
+      ppcVar1 = *(Handle *)(gTasks[0].wsName + iVar5 + -0x2e);
       while (remaining = remaining + -1, remaining != -1) {
         CharQueueAppend(ppcVar1,*src);
         src = src + 1;
       }
       ppcVar1 = TEScrpHandle;
       _HUnlock(ppcVar1);
+      AVar4 = extraout_D0_00;
     }
     else {
       _SysBeep(1);
+      AVar4 = extraout_D0;
     }
   }
   else if (WVar2 == kMacAPLFunctionEditor) {
-    iVar4 = LMULS(a,0xd2);
-    _TEPaste(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
-    iVar4 = LMULS(a,0xd2);
-    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar4));
-    iVar4 = LMULS(a,0xd2);
-    pbVar3 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar4 + 0x1c);
+    iVar5 = LMULS(a,0xd2);
+    _TEPaste(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar5));
+    iVar5 = LMULS(a,0xd2);
+    DrawFnLineNumbers(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar5));
+    iVar5 = LMULS(a,0xd2);
+    pbVar3 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar5 + 0x1c);
     *pbVar3 = *pbVar3 | 0x80;
+    AVar4 = extraout_D0_01;
   }
   else if (WVar2 == kMacAPLVariableEditor) {
-    iVar4 = LMULS(a,0xd2);
-    _TEPaste(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
-    iVar4 = LMULS(a,0xd2);
-    pbVar3 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar4 + 0x1c);
+    iVar5 = LMULS(a,0xd2);
+    _TEPaste(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar5));
+    iVar5 = LMULS(a,0xd2);
+    pbVar3 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar5 + 0x1c);
     *pbVar3 = *pbVar3 | 0x80;
+    AVar4 = extraout_D0_02;
   }
   else {
     _SysBeep(1);
+    AVar4 = extraout_D0_03;
   }
-  return;
+  return AVar4;
 }
 
 
@@ -212,7 +227,7 @@ void __consulair EditClear(void)
     iVar2 = LMULS(a,0xd2);
     _TEDelete(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar2));
     iVar2 = LMULS(a,0xd2);
-    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar2));
+    DrawFnLineNumbers(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar2));
     iVar2 = LMULS(a,0xd2);
     pbVar1 = (byte *)((int)(&gEdits[0].windowRecord + 1) + iVar2 + 0x1c);
     *pbVar1 = *pbVar1 | 0x80;

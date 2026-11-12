@@ -1,0 +1,74 @@
+# MacAPL 2.11, reconstructed C source
+
+This is C source for MacAPL 2.11, rebuilt from the 68000 binary by way of the Ghidra project. It covers every function Leptonic wrote, one file per CODE segment. It is meant to be read: the code follows the binary instruction for instruction, bugs included, but is written as ordinary C, the way it could have been written for Consulair Mac C 5.x in 1986.
+
+It is not the original source, which is lost. Names, local variables, comments and the split into files are the reconstruction's. Where the binary's behaviour is wrong, the code says so in a `/* BUG: … */` comment that matches [`Extracted/MacAPL/ANALYSIS.md`](../Extracted/MacAPL/ANALYSIS.md).
+
+## In numbers
+
+- **322 functions** in 44 segment files, about 20,000 lines. That is every function MacAPL's own code has: CODE 1 from `$10A04`, CODE 2–8, 10, 11 and 13–46.
+- **About 400 `BUG` comments.** They cover every bug in ANALYSIS.md that falls in a reconstructed function, plus 62 new ones the reconstruction found. The new ones are in ANALYSIS.md too, marked *reconstruction*.
+- **77 globals** with their initial values, and **171 checked struct offsets**.
+
+## How it was made, and how far to trust it
+
+Each segment was rewritten from the typed Ghidra decompile and checked against the disassembly function by function. Where the two disagreed, the asm won: on signedness, widths, which stack slot is meant, and code paths the decompile dropped. Floating point is written as Consulair's native `extended` arithmetic, so the compiler's `_L2X`/`Pack4` sequences become ordinary expressions. A few places the binary's behaviour can't be written in C, and they keep the binary's behaviour with a comment:
+- a jump into another function's exit code;
+- a register variable that is read but never set;
+- uninitialized locals, kept with `x = x`.
+
+What has not been done:
+- **The objects haven't been linked or run.** `make check` proves the source is well-formed C and the layouts match, nothing more.
+- **The code hasn't been compared instruction by instruction with a recompile.** That would need Consulair Mac C itself.
+- **Bugs marked *reconstruction* in ANALYSIS.md were found once and not traced a second time.** The exceptions are the ones whose status says *asm (reconstruction)*: those were rechecked in the asm.
+
+The reconstruction also showed that the original was written **without prototypes**. Two bugs only happen that way:
+- `ObjToPackedBool` calls `SetBit` with an `extended` argument. Consulair then passes all the arguments on the stack while `SetBit` takes them in registers, so the bits land in low memory.
+- `CopyScalarConvert` calls `SetBit` with the bit index left out.
+
+The reconstruction uses ANSI prototypes so that it can be checked, so here both calls are written complete. Their comments say what the binary does instead.
+
+## Layout
+
+```
+include/
+  MacAPL.h          the one header every file includes
+  Consulair.h       the Consulair environment: extended, the SANE library, CtoPStr, CatchSignal
+  MacAPLTypes.h     values, tasks, execution items, symbol tables, enums  (generated)
+  MacAPLGlobals.h   the A5-world globals and the low-memory globals used    (generated)
+  MacAPLProto.h     prototypes of every reconstructed function, by segment (generated)
+  MacAPLMacros.h    VShape / VData / CurTask
+  MacAPLDefs.h      window kinds, editor flags, the character-queue record, the CODE 47 entry points
+src/
+  CODEnn_<area>.c   one file per CODE segment, functions in address order
+  globals.c         every global, with its initial value from CODE 255     (generated)
+check/
+  layout_check.c    asserts every struct field offset and size against the binary (generated)
+notes/              per-segment notes from the reconstruction
+tools/              the generators (see below)
+CONVENTIONS.md      the rules the source follows
+```
+
+## What is not here
+
+- **The Consulair runtime and SANE glue** (CODE 1 below `$10A04`). This is `START`, `__GetGlobals`, `CatchSignal`/`Signal`, `LMULS`/`LDIVS`, the float conversions and the SANE wrappers. It matches the compiler's `Standard Library.Rel` byte for byte. The source uses it implicitly (`*`, `/` and `extended` arithmetic) or by name (`sqrt`, `log`, `CatchSignal`).
+- **The Toolbox package glue of CODE 9** (List Manager, Standard File, `GetIndString`, `NumToString`, …) **and the Print Manager library of CODE 12.** The source calls the Toolbox routines directly.
+- **Jump-table thunks and branch islands.**
+- **CODE 47, the workspace saver.** It is not in the release; it comes with the "MacAPL Key" file.
+- **The resources** (menus, dialogs, strings, fonts). They are in [`Extracted/MacAPL/`](../Extracted/MacAPL/INDEX.md).
+
+## Checking it
+
+The source compiles with Retro68's `m68k-apple-macos-gcc`, against its `Multiverse.h` Toolbox interfaces:
+
+```
+make check
+```
+
+This compiles every file with `-Wall -Wextra` and checks the struct layouts against the binary. The objects are not linked into an application. In Consulair Mac C, `extended` is the 10-byte SANE type; for the compile check it is `long double`, and only `check/layout_check.c` uses the 10-byte form.
+
+## Regenerating the headers
+
+1. In Ghidra, with the "MacAPL" program open, run `tools/MacAPLGenHeaders.java`. It writes `tools/gen/`.
+2. Run `python3 tools/make_headers.py` (writes `include/` and `check/`).
+3. Run `python3 tools/make_globals.py` (writes `src/globals.c`).

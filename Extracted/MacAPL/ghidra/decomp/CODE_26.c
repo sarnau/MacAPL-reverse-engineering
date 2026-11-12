@@ -268,7 +268,7 @@ APLError __consulair OpOuterProduct(void)
         args.rightIndex = 0;
         args.leftIndex = 0;
         args.leftStep = 0;
-        args.unknown0C = 1;
+        args.dstStep = 1;
         args.rightStep = 1;
         args.count = rightCount;
         while (leftCount = leftCount + -1, leftCount != -1) {

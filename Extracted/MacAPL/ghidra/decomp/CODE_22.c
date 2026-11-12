@@ -21,7 +21,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
 
 {
   Ptr p_00;
-  HandleVectorHandle context;
+  SymbolTableHandle table;
   Handle h;
   ValueFlags *pVVar1;
   int iVar2;
@@ -99,7 +99,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
     width._1_1_ = t[1].flags2;
     width._2_2_ = t[1].reserved;
   }
-  context = (HandleVectorHandle)(*fn)->locals;
+  table = (*fn)->locals;
   end = (TokenByte *)((int)&t->size + t->size);
   lineNo = 0;
   start = (TokenByte *)((int)&t[1].size + (uint)(byte)(t->rank << 2));
@@ -201,7 +201,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
         p = p + 1;
         left = left + -1;
       }
-      err = DefineName(context,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0);
+      err = DefineName(table,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0);
       if (err != errNone) goto LAB_00160b1c;
       (*var_or_tokens)->flags2 = (*var_or_tokens)->flags2 | vf2NoValue;
       (*var_or_tokens)->flags = (*var_or_tokens)->flags | vfSystem;
@@ -245,7 +245,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
         err = NewValue(&var_or_tokens,(char *)resultName,tChar,0,1);
         resultName[resultLen] = ch;
         if ((err != errNone) ||
-           (err = DefineName(context,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
+           (err = DefineName(table,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
            err != errNone)) goto LAB_00160b1c;
         (*var_or_tokens)->flags2 = (*var_or_tokens)->flags2 | vf2NoValue;
         (*var_or_tokens)->flags = (*var_or_tokens)->flags | vfSystem;
@@ -279,7 +279,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
         err = NewValue(&var_or_tokens,(char *)leftName,tChar,0,1);
         leftName[leftLen] = ch;
         if ((err != errNone) ||
-           (err = DefineName(context,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
+           (err = DefineName(table,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
            err != errNone)) goto LAB_00160b1c;
         (*var_or_tokens)->flags2 = (*var_or_tokens)->flags2 | vf2NoValue;
         (*var_or_tokens)->flags = (*var_or_tokens)->flags | vfSystem;
@@ -313,7 +313,7 @@ CompileFunctionText(APLValueHandle text,APLFunctionHandle *fnOut,int *errLine,in
         err = NewValue(&var_or_tokens,(char *)rightName,tChar,0,1);
         rightName[rightLen] = ch;
         if ((err != errNone) ||
-           (err = DefineName(context,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
+           (err = DefineName(table,var_or_tokens,(SymbolTableHandle *)0x0,(int *)0x0),
            err != errNone)) goto LAB_00160b1c;
         (*var_or_tokens)->flags2 = (*var_or_tokens)->flags2 | vf2NoValue;
         (*var_or_tokens)->flags = (*var_or_tokens)->flags | vfSystem;
@@ -381,7 +381,7 @@ LAB_001608aa:
       *p = ch;
       if (err != errNone) goto LAB_00160b1c;
       (*lineText_or_label)[1].size = lineNo;
-      err = DefineName(context,lineText_or_label,(SymbolTableHandle *)0x0,(int *)0x0);
+      err = DefineName(table,lineText_or_label,(SymbolTableHandle *)0x0,(int *)0x0);
       if (err != errNone) goto LAB_00160b1c;
       (*lineText_or_label)->flags = (*lineText_or_label)->flags | vfLocked;
       (*lineText_or_label)->flags = (*lineText_or_label)->flags | vfSystem;
@@ -453,8 +453,8 @@ APLError __consulair SysFX(APLValueHandle value)
       if ((*arg)->rank == 2) {
         err = CompileFunctionText(arg,&fn,&errLine,&nameLen);
         if (err == errNone) {
-          err = DefineName((HandleVectorHandle)(*gTasks[gCurTask].wsRoot)->symbols,
-                           (APLValueHandle)fn,(SymbolTableHandle *)0x0,(int *)0x0);
+          err = DefineName((*gTasks[gCurTask].wsRoot)->symbols,(APLValueHandle)fn,
+                           (SymbolTableHandle *)0x0,(int *)0x0);
           if (err != errNone) {
             DisposeValue((APLValueHandle)fn);
             return err;
@@ -1268,7 +1268,7 @@ APLError __consulair SysEX(APLValueHandle value)
           }
           if (((*entry)->flags & vfSystem) == vfNone) {
             if ((*entry)->sysId == sidNone) {
-              err = RemoveName((HandleVectorHandle)symtab,entry,0);
+              err = RemoveName(symtab,entry,0);
               if (err == errNone) {
                 err = DisposeValue(entry);
                 if (err == errNone) {
@@ -1565,7 +1565,7 @@ LAB_0016232a:
   if (i_or_size == -1) goto LAB_0016238e;
   fn = item->handle;
   if ((((*fn)->flags & vfHasChildren) != vfNone) &&
-     (err_or_class = NLCollectFromSymtab(result,*(APLValueHandle *)&(*fn)[1].flags,classes),
+     (err_or_class = NLCollectFromSymtab(result,*(SymbolTableHandle *)&(*fn)[1].flags,classes),
      err_or_class != errNone)) {
     _HUnlock((Handle)execStack);
     goto LAB_0016241c;
@@ -1574,8 +1574,7 @@ LAB_0016232a:
   goto LAB_0016232a;
 LAB_0016238e:
   _HUnlock((Handle)execStack);
-  err_or_class = NLCollectFromSymtab(result,(APLValueHandle)(*gTasks[gCurTask].wsRoot)->symbols,
-                                     classes);
+  err_or_class = NLCollectFromSymtab(result,(*gTasks[gCurTask].wsRoot)->symbols,classes);
   if (err_or_class == errNone) {
     if ((*result)[1].size != 0) {
       (*result)[1].size = (*result)[1].size + -1;
@@ -1598,12 +1597,12 @@ LAB_0016238e:
 
 /* ⎕NL helper [high; B_objects] */
 
-int __consulair
-NLCollectFromSymtab(APLValueHandle aPLValue0,APLValueHandle aPLValue1,APLValueHandle aPLValue2)
+APLError __consulair
+NLCollectFromSymtab(APLValueHandle result,SymbolTableHandle table,APLValueHandle classesIn)
 
 {
   APLValue *pAVar1;
-  APLValue *pAVar2;
+  SymbolTable *pSVar2;
   APLValueHandle ppAVar3;
   Handle h;
   byte bVar4;
@@ -1630,15 +1629,15 @@ NLCollectFromSymtab(APLValueHandle aPLValue0,APLValueHandle aPLValue1,APLValueHa
   undefined *savedA5;
   undefined *frameMarker;
   
-  _HLock((Handle)aPLValue2);
-  pAVar1 = *aPLValue2;
-  bVar4 = (*aPLValue2)->rank;
-  iVar10 = ValueCount(aPLValue2);
-  _HLock((Handle)aPLValue1);
-  pAVar2 = *aPLValue1;
-  bVar5 = (*aPLValue1)->rank;
-  count = ValueCount(aPLValue1);
-  sym = (SymEntry *)((int)&pAVar2[1].size + (uint)(byte)(bVar5 << 2));
+  _HLock((Handle)classesIn);
+  pAVar1 = *classesIn;
+  bVar4 = (*classesIn)->rank;
+  iVar10 = ValueCount(classesIn);
+  _HLock((Handle)table);
+  pSVar2 = *table;
+  bVar5 = ((*table)->hdr).rank;
+  count = ValueCount((APLValueHandle)table);
+  sym = (SymEntry *)((int)pSVar2->entries + ((byte)(bVar5 << 2) - 4));
   while (iVar8 = count + -1, count != 0) {
     pSVar7 = sym + 1;
     ppAVar3 = sym->value;
@@ -1679,16 +1678,15 @@ LAB_00162546:
       if ((cls == 99) && (h = (*ppAVar3)->name, h != (Handle)0x0)) {
         _HLock(h);
         length = _GetHandleSize(h);
-        AVar11 = AppendData(aPLValue0,*h,length);
+        AVar11 = AppendData(result,*h,length);
         _HUnlock(h);
-        if ((AVar11 != errNone) || (AVar11 = AppendData(aPLValue0,"\r",1), AVar11 != errNone))
-        break;
+        if ((AVar11 != errNone) || (AVar11 = AppendData(result,"\r",1), AVar11 != errNone)) break;
       }
     }
   }
-  _HUnlock((Handle)aPLValue2);
-  _HUnlock((Handle)aPLValue1);
-  return 0;
+  _HUnlock((Handle)classesIn);
+  _HUnlock((Handle)table);
+  return errNone;
 }
 
 

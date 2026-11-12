@@ -356,7 +356,7 @@ LAB_000e055c:
           }
           itemHandle_or_err = (Handle)NewValue(&obj,(char *)objName,type,1,0);
           itemHandle_or_err =
-               (Handle)DefineName((HandleVectorHandle)0x0,obj,(SymbolTableHandle *)0x0,(int *)0x0);
+               (Handle)DefineName((SymbolTableHandle)0x0,obj,(SymbolTableHandle *)0x0,(int *)0x0);
         }
         if (itemHandle_or_err != (Handle)0x0) {
           LDisposeGlue();
@@ -411,8 +411,8 @@ LAB_000e084e:
 void EditObjectDlgFilterGlue(void)
 
 {
-  undefined2 *in_stack_00000004;
-  short *in_stack_00000008;
+  short *in_stack_00000004;
+  EventRecord *in_stack_00000008;
   DialogPtr in_stack_0000000c;
   
   EditObjectDlgFilter(in_stack_0000000c,in_stack_00000008,in_stack_00000004);
@@ -429,7 +429,7 @@ void EditObjectDlgFilterGlue(void)
     a name over 53 characters overwrites the locals and saved argument registers, ~90 reach the
    saved A6/return. */
 
-short __consulair EditObjectDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2)
+short __consulair EditObjectDlgFilter(DialogPtr dialog,EventRecord *event,short *itemHit)
 
 {
   uint uVar1;
@@ -450,11 +450,11 @@ short __consulair EditObjectDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 
   
   frameMarker = itemText + 0x5c;
   savedA5 = &A5;
-  dlgArg = dialogPtr0;
-  eventArg = (EventRecord *)p1;
-  itemHitArg = p2;
-  if (*p1 == 1) {
-    where_or_cell = *(Point *)(p1 + 5);
+  dlgArg = dialog;
+  eventArg = event;
+  itemHitArg = itemHit;
+  if (event->what == mouseDown) {
+    where_or_cell = event->where;
     _GlobalToLocal(&where_or_cell);
     _GetDialogItem(dlgArg,5,&itemType_or_hilite,(Handle *)&item,&itemRect);
     BVar5 = _PtInRect(where_or_cell,&itemRect);
@@ -472,11 +472,11 @@ short __consulair EditObjectDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 
   }
   else {
     frameMarker = itemText + 0x5c;
-    if (*p1 == 3) {
-      uVar1 = *(uint *)(p1 + 1) & 0xff;
+    if (event->what == keyDown) {
+      uVar1 = event->message & 0xff;
       if (uVar1 != 3) {
         if (uVar1 == 9) {
-          *p2 = 0x28;
+          *itemHit = 0x28;
           return -1;
         }
         if (uVar1 != 0xd) {
@@ -927,7 +927,7 @@ LAB_000e148c:
 
 /*  [high; E_ui] */
 
-short __consulair CopyObjectsDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2)
+short __consulair CopyObjectsDlgFilter(DialogPtr dialog,EventRecord *event,short *itemHit)
 
 {
   uint uVar1;
@@ -949,11 +949,11 @@ short __consulair CopyObjectsDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  dlgArg = dialogPtr0;
-  eventArg = (EventRecord *)p1;
-  itemHitArg = p2;
-  if (*p1 == 1) {
-    where = *(Point *)(p1 + 5);
+  dlgArg = dialog;
+  eventArg = event;
+  itemHitArg = itemHit;
+  if (event->what == mouseDown) {
+    where = event->where;
     _GlobalToLocal(&where);
     _GetDialogItem(dlgArg,4,&itemType_or_dblClick,&item,&itemRect);
     BVar5 = _PtInRect(where,&itemRect);
@@ -973,11 +973,11 @@ short __consulair CopyObjectsDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2
       _HiliteControl((ControlHandle)CONCAT31(CONCAT21(uVar4,uVar6),uVar7),(short)cVar3);
     }
   }
-  else if (*p1 == 3) {
-    uVar1 = *(uint *)(p1 + 1) & 0xff;
+  else if (event->what == keyDown) {
+    uVar1 = event->message & 0xff;
     if (uVar1 != 3) {
       if (uVar1 == 9) {
-        *p2 = 0x28;
+        *itemHit = 0x28;
         return -1;
       }
       if (uVar1 != 0xd) {
@@ -1005,7 +1005,7 @@ short __consulair CopyObjectsDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2
 
 /*  [high; E_ui] */
 
-int __consulair FillObjectList(undefined4 n0,undefined4 n1)
+int __consulair FillObjectList(ListHandle list,int kind)
 
 {
   APLValue *pAVar1;
@@ -1037,7 +1037,7 @@ int __consulair FillObjectList(undefined4 n0,undefined4 n1)
     }
     pAVar1 = *entry->value;
     if ((pAVar1->flags2 & vf2NoValue) == vf2None) {
-      switch(n1) {
+      switch(kind) {
       case 0:
         if (((pAVar1->sysId != sidNone) || ((pAVar1->flags & vfHidden) == vfNone)) &&
            ((pAVar1->flags2 & vf2Permanent) == vf2None)) {
@@ -1198,7 +1198,7 @@ void __consulair ObjectListCommand(int n0)
                                (SymbolTableHandle *)0x0,(int *)0x0);
       _HUnlock((Handle)(*gDlgList)->cells);
       if (command == 3) {
-        item_or_err = RemoveName((HandleVectorHandle)0x0,value,0);
+        item_or_err = RemoveName((SymbolTableHandle)0x0,value,0);
         if (item_or_err == errNone) {
           item_or_err = DisposeValue(value);
         }
@@ -1231,8 +1231,8 @@ LAB_000e1cde:
 void ObjectListDlgFilterGlue(void)
 
 {
-  short *in_D1;
-  undefined2 *in_D2;
+  EventRecord *in_D1;
+  short *in_D2;
   DialogPtr in_stack_00000000;
   
   ObjectListDlgFilter(in_stack_00000000,in_D1,in_D2);
@@ -1246,7 +1246,7 @@ void ObjectListDlgFilterGlue(void)
    re-hilite OK (item 1) by ListHasSelection; Return/Enter = OK when something is selected (else
    beep), Tab -> item $28 (toggle), other keys beep */
 
-short __consulair ObjectListDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 *p2)
+short __consulair ObjectListDlgFilter(DialogPtr dialog,EventRecord *event,short *itemHit)
 
 {
   uint uVar1;
@@ -1268,11 +1268,11 @@ short __consulair ObjectListDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  dlgArg = dialogPtr0;
-  eventArg = (EventRecord *)p1;
-  itemHitArg = p2;
-  if (*p1 == 1) {
-    where = *(Point *)(p1 + 5);
+  dlgArg = dialog;
+  eventArg = event;
+  itemHitArg = itemHit;
+  if (event->what == mouseDown) {
+    where = event->where;
     _GlobalToLocal(&where);
     _GetDialogItem(dlgArg,3,&itemType_or_dblClick,&item,&itemRect);
     BVar5 = _PtInRect(where,&itemRect);
@@ -1292,11 +1292,11 @@ short __consulair ObjectListDlgFilter(DialogPtr dialogPtr0,short *p1,undefined2 
       _HiliteControl((ControlHandle)CONCAT31(CONCAT21(uVar4,uVar6),uVar7),(short)cVar3);
     }
   }
-  else if (*p1 == 3) {
-    uVar1 = *(uint *)(p1 + 1) & 0xff;
+  else if (event->what == keyDown) {
+    uVar1 = event->message & 0xff;
     if (uVar1 != 3) {
       if (uVar1 == 9) {
-        *p2 = 0x28;
+        *itemHit = 0x28;
         return -1;
       }
       if (uVar1 != 0xd) {

@@ -62,7 +62,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = *puVar3;
         *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
         *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar4 + -0xe) = 0x1e00da;
         iVar2 = LMULS(10,iVar2);
         peVar4 = (extended80 *)((int)peVar4 + -10);
@@ -90,7 +90,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = *puVar3;
         *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
         *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar5 + -0xe) = 0x1e0168;
         iVar2 = LMULS(10,iVar2);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
@@ -126,7 +126,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = leftX._0_4_;
         *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
         *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar6 + -0xe) = 0x1e0252;
         iVar2 = LMULS(10,iVar2);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
@@ -154,7 +154,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = leftX._0_4_;
         *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
         *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar7 + -0xe) = 0x1e02f0;
         iVar2 = LMULS(10,iVar2);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
@@ -192,7 +192,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = leftX._0_4_;
         *(undefined4 *)((int)&dst->mantissa + 2) = leftX.mantissa._2_4_;
         *(undefined2 *)((int)&dst->mantissa + 6) = leftX.mantissa._6_2_;
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar8 + -0xe) = 0x1e0398;
         iVar2 = LMULS(10,iVar2);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
@@ -229,7 +229,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         *(undefined4 *)dst = *puVar3;
         *(undefined4 *)((int)&dst->mantissa + 2) = puVar3[1];
         *(undefined2 *)((int)&dst->mantissa + 6) = *(undefined2 *)(puVar3 + 2);
-        iVar2 = args->unknown0C;
+        iVar2 = args->dstStep;
         *(undefined4 *)((int)peVar9 + -0xe) = 0x1e0482;
         iVar2 = LMULS(10,iVar2);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
@@ -252,7 +252,7 @@ APLError __consulair ScalarKernelDivide(ScalarKernelArgs *args)
         dividend = GetBit(pBVar1,leftIndex);
         DVar10 = LDIVS(iVar2,dividend);
         _L2X(DVar10.quot,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         leftIndex = args->leftStep + leftIndex;
         rightIndex = args->rightStep + rightIndex;

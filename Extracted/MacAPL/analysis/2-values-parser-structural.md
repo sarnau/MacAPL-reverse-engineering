@@ -135,7 +135,7 @@ Results are written with JT85. Inputs may be int, float (tested against 0/1 usin
 | JT242 $0D2E | ⎕NC | Returns 0 (undefined), 3 (type 8) or 2 (anything else). It **never returns 1 for labels**, though the manual says it should. Rank ≥2 → **17**. |
 | JT229 $0E66 | `A ⎕EDIT B` | B (text) must be char of rank <2, else **17**. Calls the editor JT159, then `SetWTitle(FrontWindow, A)`. |
 | JT231 $0F62 | ⎕DUMP (undocumented) | Resolves a name, or `1` = the global symbol table, and then **always returns 23**. The rest is dead code (`$1058`). |
-| JT230 $1068 | ⎕MAC | **JSR to the first data byte of the argument** and returns D0 as an integer scalar [V]. |
+| JT230 $1068 | ⎕MAC | Meant to JSR to the argument's first data byte, but takes the address from the never-loaded register A4, so it jumps to an arbitrary place; returns D0 as an integer scalar [V]. |
 | JT234 $1146 | ⎕DL | Seconds (int/float/bool) ×60 + `Ticks` (`$016A`). Pushes an SI item with code **0xFFC4 (−60)** holding the wake-up tick, which the scheduler waits on. |
 | JT235 $12AA | ⎕RESET | Pops the whole operand stack and SI stack; task flag +$198 &= ~4. |
 | JT227 $12EC | `A ⎕STOP B` | B = function name. A locked function → **25**. Sets or clears line flag +5 bit 3 for each line in A. Returns a byte-bool vector of the lines that matched. **Bug:** it locks the name (A6−$14, $145C) but unlocks A6−$10 ($14A2), so the name stays locked; a VALUE ERROR still pops and pushes. |
@@ -436,7 +436,7 @@ JT83/JT76 call JT158 on task+$12E when code > −10 [V]. That is probably a ⎕S
 
 * **Dead Deal [V]:** `A?B` is fully implemented at `$110000` but unreferenced. JT99 has no `?` case, so it ends in error 6 [I: user-visible result]. The manual documents Deal.
 * **⎕VERSION [V]:** `APLi` resource 0 holds `MacAPL ©1987 Leptonic Systems Co.` followed by longs 2, 11, **31415**, so ⎕VERSION = `2 11 31415`. The "serial number" is the digits of π, a generic value. No serial check or copy protection appears in these segments.
-* **⎕MAC [V]:** calls the argument bytes directly (`jsr (a0)` on the locked handle's data). This is an arbitrary-code hook, as documented.
+* **⎕MAC [V]:** meant to call the argument bytes directly, but the address comes from register A4, which is never loaded (`$1610A8`), so it jumps to an arbitrary address. See ANALYSIS.md.
 * **⎕DUMP [V]:** undocumented. It resolves its argument, then always returns 23; the dump body was removed.
 * **⎕DEF [V]:** shares system id 0x30 with ⎕VR (CODE 43 `$01C2` and `$14B4`), so it behaves exactly like ⎕VR.
 * **⎕CLIPBOARD←'text' [V]:** after setting `TEScrpHandle`/`TEScrpLength` it always returns 12 (`$0FDC`). This is probably a bug: assigning text to the clipboard would report DOMAIN ERROR.

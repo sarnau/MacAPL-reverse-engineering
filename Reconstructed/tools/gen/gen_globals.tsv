@@ -1,0 +1,74 @@
+7fed7a	gNoKeyFile	short gNoKeyFile	2	−1 if "MacAPL Key" is missing (runtime/free mode) [A_core]
+7fed7c	gEvent	EventRecord gEvent	16	EventRecord (what, then message −$1282, when −$127E, where −$127A, modifiers −$1276) [A_core]
+7fed8c	gPrevEvent	EventRecord gPrevEvent	16	copy of the previous event
+7fed9c	gEventWindow	WindowPtr gEventWindow	4	Window from `FindWindow`/update; also the current task window in JT130 [A_core]
+7feda0	gHitControl	ControlHandle gHitControl	4	FindControl result
+7feda4	gHitPart	short gHitPart	2	FindControl/TrackControl part code; also 'display needs a final CR' for DisplayValue/DisplayValueLine
+7feda8	gCurItem	struct ExecItem gCurItem	12	Current control-stack frame (12 bytes: −$1258 h, −$1254 code, −$1252 pos, −$124E A, −$124D B) [A_core]
+7fedb8	gTmpValue	APLValueHandle gTmpValue	4	Scratch value handle (JT64 peek) [A_core]
+7fedbc	gScrollTE	TEHandle gScrollTE	4	TE the scroll procs act on
+7fedc0	gErrorJustReported	unsigned char gErrorJustReported	1	$FF after ReportAPLError
+7fedc2	gDlgList	ListHandle gDlgList	4	list in the current object-list dialog
+7fedc6	gPrintProgressDlg	DialogPtr gPrintProgressDlg	4	DLOG 340
+7fedca	gArgCount	short gArgCount	2	valence of the call being set up: 0, 1 or 2
+7fedcc	gScalarExtent	long gScalarExtent	4	also the picture width (cols) in QuadCLIPBOARD_Get
+7fedd0	gInBackground	short gInBackground	2	Suspend/resume (MultiFinder/Switcher) [A_core]
+7fedd2	gPrintRec	THPrint gPrintRec	4	`NewHandle(120)`, a THPrint [I] [A_core]
+7fedd6	gPrintPortOrVRFlag	GrafPtr gPrintPortOrVRFlag	4	dual use: the TPPrPort while printing (PrintBegin..), 1 while quad-VR formats; DisplayValue numbers function lines whenever it is non-zero (so printed functions come out numbered)
+7fedda	gPageNo	short gPageNo	2	print position [E_ui]
+7feddc	gPrintLine	short gPrintLine	2	line on the current printed page: 1 at a new page, +1 per line, 0 at PrintBegin
+7fedde	gPrintColumn	short gPrintColumn	2	column on the current printed line; PrintChar wraps at gPrintCharsPerLine
+7fede0	gLinesPerPage	short gLinesPerPage	2	 [E_ui]
+7fede2	gPrintCharsPerLine	short gPrintCharsPerLine	2	printer port width / FontCharWidth (PrintStartPage)
+7fede4	gPrintTime	unsigned long gPrintTime	4	Time at the start of the job [E_ui]
+7fede8	gListingHeader	StringHandle gListingHeader	4	STR 336 "MacAPL Listing" (detached) [A_core]
+7fedec	gPrintFlags	unsigned short gPrintFlags	2	Option bits (bits 2, 4–7 set, bit 3 clear) [I] [A_core]
+7fedee	gDragRect	Rect gDragRect	8	screen bounds, top + 38
+7fedf6	gZoomRect	Rect gZoomRect	8	full-screen rect for zoom
+7fedfe	gGrowLimits	Rect gGrowLimits	8	min 72x144, max from the screen
+7fee06	gMenus	MenuHandle gMenus[4]	16	MENU 317 Apple, 318 File, 319 Edit, 320 Commands
+7fee16	gMenuChoice	long gMenuChoice	4	MenuSelect/MenuKey result [A_core]
+7fee1e	gDAMenuState	unsigned char gDAMenuState	1	Commands menu disabled while a DA is in front [A_core]
+7fee20	gScrapInfo	PScrapStuff gScrapInfo	4	InfoScrap
+7fee26	gPrivScrap	PicHandle gPrivScrap	4	clipboard PICT read with GetScrap('PICT')
+7fee2a	gClipboardState	ClipboardState gClipboardState	2	Cleared at init; 2 = clipboard shown? [I] [A_core]
+7fee2c	gClipFlag	unsigned char gClipFlag	1	cleared by RelayoutWindow for the clipboard window, never read
+7fee36	gClipWindow	WindowPtr gClipWindow	4	Clipboard window [A_core]
+7fee42	gClipHScroll	ControlHandle gClipHScroll	4	 [E_ui]
+7fee46	gClipVScroll	ControlHandle gClipVScroll	4	clipboard window vertical scroll bar
+7fee4a	gClipTE	TEHandle gClipTE	4	clipboard window text
+7fee4e	gNetKind	long gNetKind	4	0 none, 1 AppleTalk (2..4 serial, unsupported) [D_system]
+7ff0b8	gNBPEntry	NamesTableEntry gNBPEntry	108	NBP names-table entry registered as <name>:MacAPL@*
+7ff12e	gCurTask	short gCurTask	2	Current task index 0..3 (word) [A_core]
+7ff130	gTasks	struct TaskRecord gTasks[4]	1640	Task records (0x19A each) [A_core]
+7ff798	gOpenWSCount	long gOpenWSCount	4	⎕UL value [B_objects]
+7ff79c	gCurEdit	short gCurEdit	2	Current edit-window index (word) [A_core]
+7ff79e	gEdits	struct EditRecord gEdits[4]	840	edit-window records
+7ffaea	gRefWindow	WindowPtr gRefWindow	4	APL Reference window
+7ffaee	gRefScroll	ControlHandle gRefScroll	4	APL Reference window scroll bar
+7ffaf2	gRefTE	TEHandle gRefTE	4	APL Reference window text
+7ffaf6	gRefFindStr	Handle gRefFindStr	4	Find string, position [A_core]
+7ffafa	gRefFindPos	long gRefFindPos	4	APL Reference window: position of the last find
+7ffafe	gPictWindow	WindowPtr gPictWindow	4	picture window (WIND 328, kind kMacAPLPicture), 0 = not open; placed by quad-PICT
+7ffb02	gPictWindowRec	WindowRecord gPictWindowRec	156	picture window storage; its port.portRect is the update rect
+7ffb9e	gPictBitmap	APLValueHandle gPictBitmap	4	Bitmap for the kind-134 window [A_core]
+7ffba2	gElemSize	unsigned char gElemSize[16]	16	bytes per element by APLType: none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0
+7ffbb2	gCharClass	CharClass gCharClass[256]	512	CharClass of each APL-font byte
+7ffdb2	gKeyMap	unsigned char gKeyMap[256]	256	typed byte -> APL-font byte (e.g. ^ -> $E9 iota)
+7ffeb6	gScratchByte	TokenByte gScratchByte	1	current token byte in InterpStep; also the scheduler's task-try counter
+7ffebc	gMasterCount	long gMasterCount	4	MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1)
+7ffec0	gLastError	APLError gLastError	4	Error code carried to the next step [A_core]
+7ffec4	gTmpErr	APLError gTmpErr	4	Scratch error code [A_core]
+7ffec8	gScanCount	long gScanCount	4	name length / locals count while scanning
+7ffecc	gCurCharClass	unsigned long gCurCharClass	4	gCharClass[current char], zero-extended
+7ffed0	gFrameDepth	long gFrameDepth	4	depth of the exec item being worked on (0 = top)
+7ffed4	gTmpHandle	APLValueHandle gTmpHandle	4	looked-up name / constant / function being entered
+7ffed8	gCallFn	APLFunctionHandle gCallFn	4	function being entered (the ecCallPending item's handle)
+7ffedc	gLeftArg	APLValueHandle gLeftArg	4	second value popped at function entry (actually the right operand, see ANALYSIS.md)
+7ffee0	gRightArg	APLValueHandle gRightArg	4	first value popped at function entry (the top: actually the left operand); at return the current local
+7ffee4	gLocalsList	LocalsListHandle gLocalsList	4	locals list of the function being entered or left
+7ffee8	gErrFrame	struct ExecItem gErrFrame	12	12-byte frame for the error report (−$114 code, −$112 pos) [A_core]
+7ffef4	gScanPtr	TokenByte *gScanPtr	4	InterpStep's cursor into the tokenized line (scans right to left)
+7ffef8	gLocalsIter	struct LocalEntry *gLocalsIter	4	iterator over gLocalsList entries
+7ffefc	gQD	QDGlobals *gQD	4	set to &qd in START
+7fff32	qd	QDGlobals qd	206	QuickDraw globals; thePort = A5-4 (InitGraf(&qd.thePort))

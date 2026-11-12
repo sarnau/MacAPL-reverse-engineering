@@ -1437,7 +1437,7 @@ LookupName(HandleVectorHandle context,char *name,int len,APLValueHandle *found,
    else errNone; *table/*index = where it went. */
 
 APLError __consulair
-DefineName(HandleVectorHandle context,APLValueHandle value,SymbolTableHandle *table,int *index)
+DefineName(SymbolTableHandle table,APLValueHandle value,SymbolTableHandle *tableOut,int *indexOut)
 
 {
   APLValue *pAVar1;
@@ -1468,10 +1468,10 @@ DefineName(HandleVectorHandle context,APLValueHandle value,SymbolTableHandle *ta
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   nameH = (*value)->name;
-  ctxArg = context;
+  ctxArg = (HandleVectorHandle)table;
   valueArg = value;
-  tableArg = table;
-  indexArg = index;
+  tableArg = tableOut;
+  indexArg = indexOut;
   _HLock(nameH);
   namePtr = *nameH;
   nameLen = _GetHandleSize(nameH);
@@ -1545,7 +1545,7 @@ LAB_0005202e:
 
 /* Remove the entry for value's name (only when LookupName returns errNone). */
 
-APLError __consulair RemoveName(HandleVectorHandle context,APLValueHandle value,int unused)
+APLError __consulair RemoveName(SymbolTableHandle tableArg,APLValueHandle value,int unused)
 
 {
   int index_00;
@@ -1566,7 +1566,7 @@ APLError __consulair RemoveName(HandleVectorHandle context,APLValueHandle value,
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
   nameH = (*value)->name;
-  ctxArg = context;
+  ctxArg = (HandleVectorHandle)tableArg;
   valueArg = value;
   unusedArg = unused;
   _HLock(nameH);

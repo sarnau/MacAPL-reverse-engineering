@@ -261,9 +261,9 @@ void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
     LVar4 = _GetWRefCon(windowPtr0);
     sVar1 = (short)LVar4;
     gTasks[sVar1].flags = gTasks[sVar1].flags & ~TF_ZOOMED;
-    PlaceVScrollBar((int)windowPtr0,gTasks[sVar1].vScroll);
-    PlaceHScrollBar((int)windowPtr0,gTasks[sVar1].hScroll);
-    ResizeTE((int)windowPtr0,gTasks[sVar1].te);
+    PlaceVScrollBar(windowPtr0,gTasks[sVar1].vScroll);
+    PlaceHScrollBar(windowPtr0,gTasks[sVar1].hScroll);
+    ResizeTE(windowPtr0,gTasks[sVar1].te);
     IVar2 = _GetControlValue(gTasks[sVar1].hScroll);
     IVar3 = _GetControlValue(gTasks[sVar1].vScroll);
     if (-IVar2 != 0 || -IVar3 != 0) {
@@ -272,9 +272,9 @@ void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
     break;
   case kMacAPLClipboard:
     gClipFlag = 0;
-    PlaceVScrollBar((int)windowPtr0,gClipVScroll);
-    PlaceHScrollBar((int)windowPtr0,gClipHScroll);
-    ResizeTE((int)windowPtr0,gClipTE);
+    PlaceVScrollBar(windowPtr0,gClipVScroll);
+    PlaceHScrollBar(windowPtr0,gClipHScroll);
+    ResizeTE(windowPtr0,gClipTE);
     IVar2 = _GetControlValue(gClipHScroll);
     IVar3 = _GetControlValue(gClipVScroll);
     if (-IVar2 != 0 || -IVar3 != 0) {
@@ -282,8 +282,8 @@ void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
     }
     break;
   case kMacAPLReference:
-    PlaceVScrollBar((int)windowPtr0,gRefScroll);
-    ResizeTE((int)windowPtr0,gRefTE);
+    PlaceVScrollBar(windowPtr0,gRefScroll);
+    ResizeTE(windowPtr0,gRefTE);
     IVar2 = _GetControlValue(gRefScroll);
     if (-IVar2 != 0) {
       _TEScroll(0,-IVar2,gRefTE);
@@ -294,9 +294,9 @@ void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
     LVar4 = _GetWRefCon(windowPtr0);
     sVar1 = (short)LVar4;
     gEdits[sVar1].flags = gEdits[sVar1].flags & 0xbf;
-    PlaceVScrollBar((int)windowPtr0,gEdits[sVar1].vScroll);
-    PlaceHScrollBar((int)windowPtr0,gEdits[sVar1].hScroll);
-    ResizeTE((int)windowPtr0,gEdits[sVar1].te);
+    PlaceVScrollBar(windowPtr0,gEdits[sVar1].vScroll);
+    PlaceHScrollBar(windowPtr0,gEdits[sVar1].hScroll);
+    ResizeTE(windowPtr0,gEdits[sVar1].te);
     IVar2 = _GetControlValue(gEdits[sVar1].hScroll);
     IVar3 = _GetControlValue(gEdits[sVar1].vScroll);
     if (-IVar2 != 0 || -IVar3 != 0) {
@@ -312,26 +312,25 @@ void __consulair RelayoutWindow(WindowPtr windowPtr0,int n1)
 
 /*  [high; E_ui] */
 
-void __consulair PlaceVScrollBar(int n0,ControlHandle control1)
+void __consulair PlaceVScrollBar(WindowPtr window,ControlHandle control)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  undefined2 uVar1;
+  undefined2 uVar2;
+  undefined2 uVar3;
   Rect portRect;
   WindowPtr windowArg;
   ControlHandle controlArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  uVar1 = *(undefined4 *)(n0 + 0x10);
-  uVar2 = *(undefined4 *)(n0 + 0x14);
-  _HideControl(control1);
-  portRect.right = (INTEGER)uVar2;
-  portRect.top = (INTEGER)((uint)uVar1 >> 0x10);
-  _MoveControl(control1,portRect.right + -0xf,portRect.top + -1);
-  portRect.bottom = (INTEGER)((uint)uVar2 >> 0x10);
-  _SizeControl(control1,0x10,(portRect.bottom - portRect.top) + -0xd);
-  _ShowControl(control1);
+  uVar1 = (window->port).portRect.top;
+  uVar2 = (window->port).portRect.bottom;
+  uVar3 = (window->port).portRect.right;
+  _HideControl(control);
+  _MoveControl(control,uVar3 + -0xf,uVar1 + -1);
+  _SizeControl(control,0x10,(uVar2 - uVar1) + -0xd);
+  _ShowControl(control);
   return;
 }
 
@@ -340,7 +339,7 @@ void __consulair PlaceVScrollBar(int n0,ControlHandle control1)
 
 /*  [high; E_ui] */
 
-void __consulair PlaceHScrollBar(int n0,ControlHandle control1)
+void __consulair PlaceHScrollBar(WindowPtr window,ControlHandle control)
 
 {
   Rect portRect;
@@ -349,11 +348,11 @@ void __consulair PlaceHScrollBar(int n0,ControlHandle control1)
   undefined *savedA5;
   undefined *frameMarker;
   
-  _BlockMove((void *)(n0 + 0x10),&portRect,8);
-  _HideControl(control1);
-  _MoveControl(control1,portRect.left + -1,portRect.bottom + -0xf);
-  _SizeControl(control1,(portRect.right - portRect.left) + -0xd,0x10);
-  _ShowControl(control1);
+  _BlockMove(&(window->port).portRect,&portRect,8);
+  _HideControl(control);
+  _MoveControl(control,portRect.left + -1,portRect.bottom + -0xf);
+  _SizeControl(control,(portRect.right - portRect.left) + -0xd,0x10);
+  _ShowControl(control);
   return;
 }
 
@@ -410,9 +409,9 @@ int __consulair ToggleZoom(void)
                     (INTEGER)gEdits[editIndex].zoomWidth,-1);
         gEdits[editIndex].flags = gEdits[editIndex].flags & 0xbf;
       }
-      PlaceHScrollBar((int)gEventWindow,gEdits[editIndex].hScroll);
-      PlaceVScrollBar((int)gEventWindow,gEdits[editIndex].vScroll);
-      ResizeTE((int)gEventWindow,gEdits[editIndex].te);
+      PlaceHScrollBar(gEventWindow,gEdits[editIndex].hScroll);
+      PlaceVScrollBar(gEventWindow,gEdits[editIndex].vScroll);
+      ResizeTE(gEventWindow,gEdits[editIndex].te);
       IVar3 = _GetControlValue(gEdits[editIndex].hScroll);
       IVar4 = _GetControlValue(gEdits[editIndex].vScroll);
       if (-IVar3 != 0 || -IVar4 != 0) {
@@ -446,9 +445,9 @@ int __consulair ToggleZoom(void)
                 (INTEGER)gTasks[taskIndex].zoomWidth,-1);
     gTasks[taskIndex].flags = gTasks[taskIndex].flags & ~TF_ZOOMED;
   }
-  PlaceHScrollBar((int)gEventWindow,gTasks[taskIndex].hScroll);
-  PlaceVScrollBar((int)gEventWindow,gTasks[taskIndex].vScroll);
-  ResizeTE((int)gEventWindow,gTasks[taskIndex].te);
+  PlaceHScrollBar(gEventWindow,gTasks[taskIndex].hScroll);
+  PlaceVScrollBar(gEventWindow,gTasks[taskIndex].vScroll);
+  ResizeTE(gEventWindow,gTasks[taskIndex].te);
   IVar3 = _GetControlValue(gTasks[taskIndex].hScroll);
   IVar4 = _GetControlValue(gTasks[taskIndex].vScroll);
   if (-IVar3 != 0 || -IVar4 != 0) {
@@ -463,11 +462,13 @@ int __consulair ToggleZoom(void)
 
 /* ∇ and [n] gutter [high; E_ui] */
 
-void __consulair DrawFnLineNumbers(int *p0)
+void __consulair DrawFnLineNumbers(TEHandle te)
 
 {
-  undefined4 *puVar1;
-  short sVar2;
+  TEPtr pTVar1;
+  undefined2 uVar2;
+  GrafPtr pGVar3;
+  short sVar4;
   TEPtr tp;
   Rect box;
   byte numStr [8];
@@ -480,25 +481,28 @@ void __consulair DrawFnLineNumbers(int *p0)
   undefined *savedA5;
   undefined *frameMarker;
   
-  box._0_4_ = *(undefined4 *)(*(int *)(*p0 + 0x52) + 0x10);
-  box.bottom = (INTEGER)((uint)*(undefined4 *)(*(int *)(*p0 + 0x52) + 0x14) >> 0x10);
-  box.bottom = box.bottom + -0xf;
+  pGVar3 = (*te)->inPort;
+  box.top = (pGVar3->portRect).top;
+  box.left = (pGVar3->portRect).left;
+  uVar2 = (pGVar3->portRect).bottom;
+  box.bottom = uVar2 + -0xf;
   box.right = box.left + 0x20;
   _EraseRect(&box);
   _ValidRect(&box);
-  puVar1 = (undefined4 *)*p0;
-  box._0_4_ = *puVar1;
-  box._4_4_ = puVar1[1];
-  nLines = *(short *)((int)puVar1 + 0x5e);
-  if (*(char *)((int)(short)(*(short *)(puVar1 + 0xf) + -1) + **(int **)((int)puVar1 + 0x3e)) ==
-      '\r') {
+  pTVar1 = *te;
+  box.top = (pTVar1->destRect).top;
+  box.left = (pTVar1->destRect).left;
+  box.bottom = (pTVar1->destRect).bottom;
+  box.right = (pTVar1->destRect).right;
+  nLines = pTVar1->nLines;
+  if ((*pTVar1->hText)[(short)(pTVar1->teLength + -1)] == '\r') {
     nLines = nLines + 1;
   }
-  sVar2 = *(short *)(puVar1 + 6);
+  sVar4 = pTVar1->lineHeight;
   lineNo = 0;
   y = box.top + -2;
   while( true ) {
-    y = sVar2 + y;
+    y = sVar4 + y;
     _MoveTo(4,y);
     if (nLines <= lineNo) break;
     if (lineNo == 0) {
@@ -544,7 +548,7 @@ void __consulair RectMinusScrollBars(WindowPtr w,Rect *r)
 
 /* TENew with view/dest = the window minus scroll bars, dest.left + 4. Unreferenced */
 
-void __consulair NewWindowTE(WindowPtr n0)
+void __consulair NewWindowTE(WindowPtr window)
 
 {
   Rect viewRect;
@@ -553,8 +557,8 @@ void __consulair NewWindowTE(WindowPtr n0)
   undefined *savedA5;
   undefined *frameMarker;
   
-  RectMinusScrollBars(n0,&viewRect);
-  RectMinusScrollBars(n0,&destRect);
+  RectMinusScrollBars(window,&viewRect);
+  RectMinusScrollBars(window,&destRect);
   destRect.left = destRect.left + 4;
   _TENew(&destRect,&viewRect);
   return;
@@ -565,36 +569,39 @@ void __consulair NewWindowTE(WindowPtr n0)
 
 /*  [high; E_ui] */
 
-void __consulair ResizeTE(int n0,TEHandle tE1)
+void __consulair ResizeTE(WindowPtr window,TEHandle te)
 
 {
   TEPtr pTVar1;
-  INTEGER *pIVar2;
+  undefined2 uVar2;
+  undefined2 uVar3;
+  INTEGER *pIVar4;
   Rect rect;
   WindowPtr windowArg;
   TEHandle teArg;
   undefined *savedA5;
   undefined *frameMarker;
   
-  rect._0_4_ = *(undefined4 *)(n0 + 0x10);
-  rect.right = (INTEGER)*(undefined4 *)(n0 + 0x14);
-  rect.bottom = (INTEGER)((uint)*(undefined4 *)(n0 + 0x14) >> 0x10);
-  pTVar1 = *tE1;
+  rect.top = (window->port).portRect.top;
+  rect.left = (window->port).portRect.left;
+  uVar2 = (window->port).portRect.bottom;
+  uVar3 = (window->port).portRect.right;
+  pTVar1 = *te;
   (pTVar1->viewRect).top = rect.top;
   (pTVar1->viewRect).left = rect.left;
-  (pTVar1->viewRect).bottom = rect.bottom + -0xf;
-  (pTVar1->viewRect).right = rect.right + -0xf;
-  if (*(short *)(n0 + 0x6c) == 0x84) {
-    pIVar2 = &((*tE1)->viewRect).left;
-    *pIVar2 = *pIVar2 + 0x20;
+  (pTVar1->viewRect).bottom = uVar2 + -0xf;
+  (pTVar1->viewRect).right = uVar3 + -0xf;
+  if (window->windowKind == kMacAPLFunctionEditor) {
+    pIVar4 = &((*te)->viewRect).left;
+    *pIVar4 = *pIVar4 + 0x20;
     rect.left = rect.left + 0x20;
   }
-  pTVar1 = *tE1;
+  pTVar1 = *te;
   (pTVar1->destRect).top = rect.top;
   (pTVar1->destRect).left = rect.left + 4;
-  (pTVar1->destRect).bottom = rect.bottom + -0xf;
-  (pTVar1->destRect).right = rect.right + -0xf;
-  _TECalText(tE1);
+  (pTVar1->destRect).bottom = uVar2 + -0xf;
+  (pTVar1->destRect).right = uVar3 + -0xf;
+  _TECalText(te);
   return;
 }
 

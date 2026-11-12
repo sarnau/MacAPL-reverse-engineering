@@ -63,7 +63,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -77,7 +77,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -93,7 +93,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -107,7 +107,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -120,7 +120,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -134,7 +134,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -148,7 +148,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -164,7 +164,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnLeftArg;
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -180,7 +180,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -196,7 +196,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -213,7 +213,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnLeftArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -230,7 +230,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnLeftArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -246,7 +246,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnLeftArg;
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -259,7 +259,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -276,7 +276,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
   _HUnlock((Handle)v);
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -293,7 +293,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidRL;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -307,7 +307,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -321,7 +321,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidPW;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -333,7 +333,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidPR;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -347,7 +347,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1[1].size = 10;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -361,7 +361,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1[1].size = 0;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -392,7 +392,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1[2].name = (Handle)&UNK_00000002;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -409,7 +409,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfHidden;
   _BlockMove(*res + 1,(void *)((int)&pAVar1[1].size + (uint)(byte)(pAVar1->rank << 2)),count);
   _ReleaseResource((Handle)res);
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -425,7 +425,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -442,7 +442,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -458,7 +458,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -471,7 +471,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidLX;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -487,7 +487,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -503,7 +503,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -517,7 +517,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -531,7 +531,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1[1].size = 1;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -547,7 +547,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -563,7 +563,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -579,7 +579,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -593,7 +593,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -606,7 +606,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidELX;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -624,7 +624,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnLeftArg;
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -639,7 +639,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -653,7 +653,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -669,7 +669,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -686,7 +686,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -708,7 +708,7 @@ APLError __consulair NewWorkspace(void)
   *(short *)&pAVar1[1].name = (short)gTasks[iVar3].quadCT.mantissa;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -724,7 +724,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfFnRightArg;
   pAVar1->flags = pAVar1->flags | vfFnResult;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -737,7 +737,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidCLIPBOARD;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -753,7 +753,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfLocked;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -766,7 +766,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->sysId = sidALX;
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -779,7 +779,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err != errNone) {
     return err;
   }
@@ -792,7 +792,7 @@ APLError __consulair NewWorkspace(void)
   pAVar1->flags = pAVar1->flags | vfSystem;
   pAVar1->flags = pAVar1->flags | vfHidden;
   pAVar1->flags2 = pAVar1->flags2 | vf2Permanent;
-  err = DefineName((HandleVectorHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
+  err = DefineName((SymbolTableHandle)0x0,v,(SymbolTableHandle *)0x0,(int *)0x0);
   if (err == errNone) {
     _SelectWindow(gTasks[gCurTask].window);
     _ShowWindow(gTasks[gCurTask].window);

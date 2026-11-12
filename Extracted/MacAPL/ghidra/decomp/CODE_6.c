@@ -268,7 +268,7 @@ APLError __consulair CloseEditWindow(int editIndex)
           _HUnlock(*(Handle *)((int)(&gEdits[0].windowRecord + 1) + iVar3));
           return err;
         }
-        err = DefineName((HandleVectorHandle)0x0,item.handle,(SymbolTableHandle *)0x0,(int *)0x0);
+        err = DefineName((SymbolTableHandle)0x0,item.handle,(SymbolTableHandle *)0x0,(int *)0x0);
       }
       item.b = 0xff;
       err = PokeExec(&item,0);

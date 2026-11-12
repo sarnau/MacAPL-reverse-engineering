@@ -39,7 +39,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
         while (count = count + -1, count != -1) {
           *(int *)dst = *(int *)rightP + *(int *)leftP;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftP = (void *)(args->leftStep * 4 + (int)leftP);
           rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
@@ -53,7 +53,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         while (count = count + -1, count != -1) {
           iVar4 = GetBit(pBVar1,rightIndex);
           *(int *)dst = iVar4 + *(int *)leftP;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftP = (void *)(args->leftStep * 4 + (int)leftP);
           rightIndex = args->rightStep + rightIndex;
         }
@@ -71,7 +71,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         while (count = count + -1, count != -1) {
           iVar4 = GetBit(pBVar1,leftIndex);
           *(int *)dst = *(int *)rightP + iVar4;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightP = (void *)(args->rightStep * 4 + (int)rightP);
         }
@@ -86,7 +86,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           iVar4 = GetBit(pBVar2,rightIndex);
           iVar3 = GetBit(pBVar1,leftIndex);
           *(int *)dst = iVar4 + iVar3;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightIndex = args->rightStep + rightIndex;
         }
@@ -107,7 +107,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
         while (count = count + -1, count != -1) {
           _L2X(*(int *)rightP + *(int *)leftP,dst);
-          iVar4 = LMULS(10,args->unknown0C);
+          iVar4 = LMULS(10,args->dstStep);
           dst = (void *)(iVar4 + (int)dst);
           leftP = (void *)(args->leftStep * 4 + (int)leftP);
           rightP = (void *)(args->rightStep * 4 + (int)rightP);
@@ -129,7 +129,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar5;
           *(undefined4 *)((int)dst + 4) = puVar5[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar5 + 2);
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar6 + -0xe) = 0x1b03de;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -150,7 +150,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         while (count = count + -1, count != -1) {
           iVar4 = GetBit(pBVar1,rightIndex);
           _L2X(iVar4 + *(int *)leftP,dst);
-          iVar4 = LMULS(10,args->unknown0C);
+          iVar4 = LMULS(10,args->dstStep);
           dst = (void *)(iVar4 + (int)dst);
           leftP = (void *)(args->leftStep * 4 + (int)leftP);
           rightIndex = args->rightStep + rightIndex;
@@ -180,7 +180,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           *(undefined4 *)dst = leftX._0_4_;
           *(undefined4 *)((int)dst + 4) = leftX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = leftX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar7 + -0xe) = 0x1b054a;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -208,7 +208,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           *(undefined4 *)dst = leftX._0_4_;
           *(undefined4 *)((int)dst + 4) = leftX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = leftX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -0xe) = 0x1b05e6;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -246,7 +246,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           *(undefined4 *)dst = leftX._0_4_;
           *(undefined4 *)((int)dst + 4) = leftX.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = leftX.mantissa._6_2_;
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar9 + -0xe) = 0x1b068c;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -271,7 +271,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
         while (count = count + -1, count != -1) {
           iVar4 = GetBit(pBVar1,leftIndex);
           _L2X(*(int *)rightP + iVar4,dst);
-          iVar4 = LMULS(10,args->unknown0C);
+          iVar4 = LMULS(10,args->dstStep);
           dst = (void *)(iVar4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightP = (void *)(args->rightStep * 4 + (int)rightP);
@@ -294,7 +294,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar5;
           *(undefined4 *)((int)dst + 4) = puVar5[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar5 + 2);
-          iVar4 = args->unknown0C;
+          iVar4 = args->dstStep;
           *(undefined4 *)((int)peVar10 + -0xe) = 0x1b07e8;
           iVar4 = LMULS(10,iVar4);
           dst = (void *)(iVar4 + (int)dst);
@@ -316,7 +316,7 @@ APLError __consulair ScalarKernelAdd(ScalarKernelArgs *args)
           iVar4 = GetBit(pBVar2,rightIndex);
           iVar3 = GetBit(pBVar1,leftIndex);
           _L2X(iVar4 + iVar3,dst);
-          iVar4 = LMULS(10,args->unknown0C);
+          iVar4 = LMULS(10,args->dstStep);
           dst = (void *)(iVar4 + (int)dst);
           leftIndex = args->leftStep + leftIndex;
           rightIndex = args->rightStep + rightIndex;

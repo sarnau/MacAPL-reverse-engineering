@@ -72,7 +72,7 @@ APLError __consulair OpScan(void)
         args.dstIndex = count - 1;
         iVar2 = ValueCount(value);
         args.leftIndex = iVar2 + -1;
-        args.unknown0C = 0;
+        args.dstStep = 0;
         args.rightStep = 0;
         args.leftStep = -1;
         while (rows = rows + -1, rows != -1) {
@@ -211,7 +211,7 @@ APLError __consulair OpReduce(void)
         args.dstIndex = rows + -1;
         iVar2 = ValueCount(value);
         args.leftIndex = iVar2 + -1;
-        args.unknown0C = 0;
+        args.dstStep = 0;
         args.rightStep = 0;
         args.leftStep = -1;
         while (rows = rows + -1, rows != -1) {
@@ -631,7 +631,7 @@ LAB_00190ca6:
       return errNone;
     }
     srcIndex = args->rightStep + srcIndex;
-    dstIndex = args->unknown0C + dstIndex;
+    dstIndex = args->dstStep + dstIndex;
   } while( true );
 }
 

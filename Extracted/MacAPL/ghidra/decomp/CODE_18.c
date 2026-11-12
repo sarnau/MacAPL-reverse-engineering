@@ -85,7 +85,7 @@ APLError __consulair DyBinomialInt(ScalarKernelArgs *args)
           iVar2 = IntFactorial(iVar4);
           DVar20 = LDIVS(iVar5,iVar2);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           left = (void *)(args->leftStep * 4 + (int)left);
           right = (void *)(args->rightStep * 4 + (int)right);
         }
@@ -146,7 +146,7 @@ LAB_001201e6:
           *(undefined4 *)((int)peVar15 + -4) = 0x12022a;
           DVar20 = LDIVS(iVar4,iVar5);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           left = (void *)(args->leftStep * 4 + (int)left);
           iVar4 = args->rightStep;
           *(undefined4 *)((int)peVar15 + -4) = 0x12025c;
@@ -169,7 +169,7 @@ LAB_001201e6:
           iVar2 = IntFactorial(iVar4);
           DVar20 = LDIVS(iVar5,iVar2);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           left = (void *)(args->leftStep * 4 + (int)left);
           rightBit = args->rightStep + rightBit;
         }
@@ -235,7 +235,7 @@ LAB_001203dc:
           *(undefined4 *)((int)peVar8 + -4) = 0x120428;
           DVar20 = LDIVS(iVar4,iVar5);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           iVar4 = args->leftStep;
           *(undefined4 *)((int)peVar8 + -4) = 0x12044c;
           iVar4 = LMULS(10,iVar4);
@@ -344,7 +344,7 @@ LAB_00120546:
           *(undefined4 *)(puVar12 + -0xe) = 0x1205c2;
           iVar4 = _X2L(&tmpX);
           *dst = iVar4;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           iVar4 = args->leftStep;
           *(undefined4 *)(puVar12 + -0xe) = 0x1205e0;
           iVar4 = LMULS(10,iVar4);
@@ -415,7 +415,7 @@ LAB_00120672:
           *(undefined4 *)((int)peVar15 + -4) = 0x1206c6;
           DVar20 = LDIVS(iVar4,iVar5);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           iVar4 = args->leftStep;
           *(undefined4 *)((int)peVar15 + -4) = 0x1206ea;
           iVar4 = LMULS(10,iVar4);
@@ -442,7 +442,7 @@ LAB_00120672:
           iVar2 = IntFactorial(iVar2);
           DVar20 = LDIVS(iVar4,iVar2);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           leftBit = args->leftStep + leftBit;
           right = (void *)(args->rightStep * 4 + (int)right);
         }
@@ -504,7 +504,7 @@ LAB_00120886:
           *(undefined4 *)((int)peVar15 + -4) = 0x1208ca;
           DVar20 = LDIVS(iVar4,iVar5);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           leftBit = args->leftStep + leftBit;
           iVar4 = args->rightStep;
           *(undefined4 *)((int)peVar15 + -4) = 0x1208fa;
@@ -527,7 +527,7 @@ LAB_00120886:
           iVar2 = IntFactorial(iVar4);
           DVar20 = LDIVS(iVar5,iVar2);
           *dst = DVar20.quot;
-          dst = dst + args->unknown0C;
+          dst = dst + args->dstStep;
           leftBit = args->leftStep + leftBit;
           rightBit = args->rightStep + rightBit;
         }
@@ -625,7 +625,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar4 + -0xe) = 0x120b56;
           iVar3 = LMULS(10,iVar3);
           peVar4 = (extended80 *)((int)peVar4 + -10);
@@ -659,7 +659,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar5 + -0xe) = 0x120c48;
           iVar3 = LMULS(10,iVar3);
           dst = (extended80 *)((int)&dst->sgn_and_exp + iVar3);
@@ -699,7 +699,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar6 + -0xe) = 0x120d36;
           iVar3 = LMULS(10,iVar3);
           peVar6 = (extended80 *)((int)peVar6 + -10);
@@ -738,7 +738,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar7 + -0xe) = 0x120e7a;
           iVar3 = LMULS(10,iVar3);
           dst = (extended80 *)((int)&dst->sgn_and_exp + iVar3);
@@ -775,7 +775,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -0xe) = 0x120f76;
           iVar3 = LMULS(10,iVar3);
           dst = (extended80 *)((int)&dst->sgn_and_exp + iVar3);
@@ -818,7 +818,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar9 + -0xe) = 0x12106e;
           iVar3 = LMULS(10,iVar3);
           dst = (extended80 *)((int)&dst->sgn_and_exp + iVar3);
@@ -862,7 +862,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar10 + -0xe) = 0x1211ae;
           iVar3 = LMULS(10,iVar3);
           peVar10 = (extended80 *)((int)peVar10 + -10);
@@ -897,7 +897,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar11 + -0xe) = 0x1212a4;
           iVar3 = LMULS(10,iVar3);
           dst = (extended80 *)((int)&dst->sgn_and_exp + iVar3);
@@ -938,7 +938,7 @@ APLError __consulair DyLogarithm(ScalarKernelArgs *args)
           *(undefined4 *)dst = lnRight._0_4_;
           *(undefined4 *)((int)&dst->mantissa + 2) = lnRight.mantissa._2_4_;
           *(undefined2 *)((int)&dst->mantissa + 6) = lnRight.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar12 + -0xe) = 0x121396;
           iVar3 = LMULS(10,iVar3);
           peVar12 = (extended80 *)((int)peVar12 + -10);
@@ -1010,7 +1010,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
             uVar2 = *(undefined4 *)right;
           }
           *(undefined4 *)dst = uVar2;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           right = (void *)(args->rightStep * 4 + (int)right);
         }
@@ -1030,7 +1030,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
             iVar3 = GetBit(pBVar1,rightBit);
           }
           *(int *)dst = iVar3;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           rightBit = args->rightStep + rightBit;
         }
@@ -1055,7 +1055,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
           iVar3 = *(int *)right;
         }
         *(int *)dst = iVar3;
-        dst = (void *)(args->unknown0C * 4 + (int)dst);
+        dst = (void *)(args->dstStep * 4 + (int)dst);
         leftBit = args->leftStep + leftBit;
         right = (void *)(args->rightStep * 4 + (int)right);
       }
@@ -1095,7 +1095,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
         *(undefined4 *)dst = *(undefined4 *)peVar5;
         *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
         *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar7 + -0xe) = 0x121772;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -1139,7 +1139,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *(undefined4 *)peVar5;
           *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
           *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -0xe) = 0x121860;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1173,7 +1173,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar6;
           *(undefined4 *)((int)dst + 4) = puVar6[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar6 + 2);
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar9 + -0xe) = 0x1218fa;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1221,7 +1221,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *(undefined4 *)peVar5;
           *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
           *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar10 + -0xe) = 0x1219b0;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1270,7 +1270,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
         *(undefined4 *)dst = *(undefined4 *)peVar5;
         *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
         *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar11 + -0xe) = 0x121ab6;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -1309,7 +1309,7 @@ APLError __consulair DyMaximum(ScalarKernelArgs *args)
         iVar3 = GetBit(bits_00,rightBit);
       }
       SetBit(pBVar1,dstBit,iVar3);
-      dstBit = args->unknown0C + dstBit;
+      dstBit = args->dstStep + dstBit;
       leftBit = args->leftStep + leftBit;
       rightBit = args->rightStep + rightBit;
     }
@@ -1371,7 +1371,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
             uVar2 = *(undefined4 *)right;
           }
           *(undefined4 *)dst = uVar2;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           right = (void *)(args->rightStep * 4 + (int)right);
         }
@@ -1391,7 +1391,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
             iVar3 = GetBit(pBVar1,rightBit);
           }
           *(int *)dst = iVar3;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           rightBit = args->rightStep + rightBit;
         }
@@ -1416,7 +1416,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
           iVar3 = *(int *)right;
         }
         *(int *)dst = iVar3;
-        dst = (void *)(args->unknown0C * 4 + (int)dst);
+        dst = (void *)(args->dstStep * 4 + (int)dst);
         leftBit = args->leftStep + leftBit;
         right = (void *)(args->rightStep * 4 + (int)right);
       }
@@ -1458,7 +1458,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
         *(undefined4 *)dst = *(undefined4 *)peVar5;
         *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
         *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar7 + -0xe) = 0x121fae;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -1500,7 +1500,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *(undefined4 *)peVar5;
           *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
           *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -0xe) = 0x12209c;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1532,7 +1532,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *puVar6;
           *(undefined4 *)((int)dst + 4) = puVar6[1];
           *(undefined2 *)((int)dst + 8) = *(undefined2 *)(puVar6 + 2);
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar9 + -0xe) = 0x122136;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1578,7 +1578,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
           *(undefined4 *)dst = *(undefined4 *)peVar5;
           *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
           *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar10 + -0xe) = 0x1221ec;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -1629,7 +1629,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
         *(undefined4 *)dst = *(undefined4 *)peVar5;
         *(undefined4 *)((int)dst + 4) = *(undefined4 *)((int)&peVar5->mantissa + 2);
         *(short *)((int)dst + 8) = (short)peVar5->mantissa;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar11 + -0xe) = 0x1222f2;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -1668,7 +1668,7 @@ APLError __consulair DyMinimum(ScalarKernelArgs *args)
         iVar3 = GetBit(bits_00,rightBit);
       }
       SetBit(pBVar1,dstBit,iVar3);
-      dstBit = args->unknown0C + dstBit;
+      dstBit = args->dstStep + dstBit;
       leftBit = args->leftStep + leftBit;
       rightBit = args->rightStep + rightBit;
     }
@@ -1764,7 +1764,7 @@ APLError __consulair DyResidue(ScalarKernelArgs *args)
             }
           }
           *(int *)dst = r;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           right = (void *)(args->rightStep * 4 + (int)right);
         }
@@ -1807,7 +1807,7 @@ APLError __consulair DyResidue(ScalarKernelArgs *args)
             }
           }
           *(int *)dst = r;
-          dst = (void *)(args->unknown0C * 4 + (int)dst);
+          dst = (void *)(args->dstStep * 4 + (int)dst);
           left = (void *)(args->leftStep * 4 + (int)left);
           rightBit = args->rightStep + rightBit;
         }
@@ -1863,7 +1863,7 @@ APLError __consulair DyResidue(ScalarKernelArgs *args)
           }
         }
         *(int *)dst = r;
-        dst = (void *)(args->unknown0C * 4 + (int)dst);
+        dst = (void *)(args->dstStep * 4 + (int)dst);
         leftBit = args->leftStep + leftBit;
         right = (void *)(args->rightStep * 4 + (int)right);
       }
@@ -2012,7 +2012,7 @@ LAB_00122a2c:
         *(undefined4 *)dst = rem._0_4_;
         *(undefined4 *)((int)dst + 4) = rem.mantissa._2_4_;
         *(undefined2 *)((int)dst + 8) = rem.mantissa._6_2_;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar5 + -4) = 0x122a98;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -2151,7 +2151,7 @@ LAB_00122bae:
           *(undefined4 *)dst = rem._0_4_;
           *(undefined4 *)((int)dst + 4) = rem.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = rem.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar8 + -4) = 0x122c76;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -2286,7 +2286,7 @@ LAB_00122d5e:
           *(undefined4 *)dst = rem._0_4_;
           *(undefined4 *)((int)dst + 4) = rem.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = rem.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar5 + -4) = 0x122e26;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -2428,7 +2428,7 @@ LAB_00122f08:
           *(undefined4 *)dst = rem._0_4_;
           *(undefined4 *)((int)dst + 4) = rem.mantissa._2_4_;
           *(undefined2 *)((int)dst + 8) = rem.mantissa._6_2_;
-          iVar3 = args->unknown0C;
+          iVar3 = args->dstStep;
           *(undefined4 *)((int)peVar5 + -4) = 0x122fd0;
           iVar3 = LMULS(10,iVar3);
           dst = (void *)(iVar3 + (int)dst);
@@ -2591,7 +2591,7 @@ LAB_001231c2:
         *(undefined4 *)dst = rem._0_4_;
         *(undefined4 *)((int)dst + 4) = rem.mantissa._2_4_;
         *(undefined2 *)((int)dst + 8) = rem.mantissa._6_2_;
-        iVar3 = args->unknown0C;
+        iVar3 = args->dstStep;
         *(undefined4 *)((int)peVar5 + -4) = 0x123234;
         iVar3 = LMULS(10,iVar3);
         dst = (void *)(iVar3 + (int)dst);
@@ -2620,7 +2620,7 @@ LAB_001231c2:
     while (count = count + -1, count != -1) {
       iVar3 = GetBit(bits,rightBit);
       SetBit(pBVar1,dstBit,iVar3);
-      dstBit = args->unknown0C + dstBit;
+      dstBit = args->dstStep + dstBit;
       rightBit = args->rightStep + rightBit;
     }
   }
@@ -2679,7 +2679,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         x_02.mantissa._2_4_ = leftX.mantissa._2_4_;
         x_02.mantissa._6_2_ = leftX.mantissa._6_2_;
         XpwrI(x_02,*(int *)right,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         left = (void *)(args->leftStep * 4 + (int)left);
         right = (void *)(args->rightStep * 4 + (int)right);
@@ -2702,7 +2702,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         y.mantissa._4_2_ = (short)*(undefined4 *)((int)right + 4);
         y.mantissa._6_2_ = *(undefined2 *)((int)right + 8);
         XpwrY(x,y,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         left = (void *)(args->leftStep * 4 + (int)left);
         iVar2 = LMULS(10,args->rightStep);
@@ -2718,7 +2718,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
       right = (void *)(args->rightIndex * 4 + (int)args->rightData);
       while (count = count + -1, count != -1) {
         XpwrI(*(extended80 *)left,*(int *)right,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         iVar2 = LMULS(10,args->leftStep);
         left = (void *)(iVar2 + (int)left);
@@ -2738,7 +2738,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         y_00.mantissa._4_2_ = (short)*(undefined4 *)((int)right + 4);
         y_00.mantissa._6_2_ = *(undefined2 *)((int)right + 8);
         XpwrY(x_00,y_00,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         iVar2 = LMULS(10,args->leftStep);
         left = (void *)(iVar2 + (int)left);
@@ -2756,7 +2756,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         peVar3 = dst;
         iVar2 = GetBit(pBVar1,rightBit);
         XpwrI(*(extended80 *)left,iVar2,peVar3);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         iVar2 = LMULS(10,args->leftStep);
         left = (void *)(iVar2 + (int)left);
@@ -2786,7 +2786,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         y_01.mantissa._4_2_ = (short)*(undefined4 *)((int)right + 4);
         y_01.mantissa._6_2_ = *(undefined2 *)((int)right + 8);
         XpwrY(x_01,y_01,dst);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         leftBit = args->leftStep + leftBit;
         iVar2 = LMULS(10,args->rightStep);
@@ -2808,7 +2808,7 @@ APLError __consulair DyPower(ScalarKernelArgs *args)
         x_03.mantissa._2_4_ = leftX.mantissa._2_4_;
         x_03.mantissa._6_2_ = leftX.mantissa._6_2_;
         XpwrI(x_03,iVar2,peVar3);
-        iVar2 = LMULS(10,args->unknown0C);
+        iVar2 = LMULS(10,args->dstStep);
         dst = (extended80 *)((int)&dst->sgn_and_exp + iVar2);
         leftBit = args->leftStep + leftBit;
         rightBit = args->rightStep + rightBit;

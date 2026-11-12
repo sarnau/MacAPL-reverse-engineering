@@ -382,8 +382,7 @@ APLError __consulair AssignName(char *name,int len)
     if (err != errNone) {
       return err;
     }
-    err = DefineName((HandleVectorHandle)(*gTasks[gCurTask].wsRoot)->symbols,var,
-                     (SymbolTableHandle *)0x0,(int *)0x0);
+    err = DefineName((*gTasks[gCurTask].wsRoot)->symbols,var,(SymbolTableHandle *)0x0,(int *)0x0);
     if (err != errNone) {
       DisposeValue(var);
       return err;

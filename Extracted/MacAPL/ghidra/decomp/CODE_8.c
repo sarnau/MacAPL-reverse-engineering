@@ -10,7 +10,7 @@
    type]. */
 
 APLError __consulair
-SelectScalarKernel(ScalarKernelArgs *args,void **kernelOut,int *elemSizeOut,TokenByte prim)
+SelectScalarKernel(ScalarKernelArgs *args,ScalarKernel **kernelOut,int *elemSizeOut,TokenByte prim)
 
 {
   bool bVar1;
@@ -581,7 +581,7 @@ APLError __consulair ScalarDyadic(TokenByte prim)
     args.rightIndex = 0;
     args.leftIndex = 0;
     args.dstIndex = 0;
-    args.unknown0C = 1;
+    args.dstStep = 1;
     err_or_i = (*kernel)(&args);
     _UnloadSeg(kernel);
     _HUnlock((Handle)result);

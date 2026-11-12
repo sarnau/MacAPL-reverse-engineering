@@ -28,7 +28,7 @@ APLError __consulair MenuOpenWorkspace(void)
 /* WARNING: Enum "OSErrCode": Some values do not have unique names */
 /* read {id, size, data} into new handle [high; D_system] */
 
-APLError __consulair WS_ReadRecord(int n0,int n1,int *p2)
+APLError __consulair WS_ReadRecord(ParamBlockRec *pb,uchar *idBuf,Handle *hOut)
 
 {
   OSErr OVar2;
@@ -45,17 +45,17 @@ APLError __consulair WS_ReadRecord(int n0,int n1,int *p2)
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  if (n1 == 0) {
-    *(int **)(n0 + 0x20) = &size;
+  if (idBuf == (uchar *)0x0) {
+    (pb->ioParam).ioBuffer = (Ptr)&size;
   }
   else {
-    *(int *)(n0 + 0x20) = n1;
+    (pb->ioParam).ioBuffer = (Ptr)idBuf;
   }
-  *(undefined4 *)(n0 + 0x24) = 4;
-  pbArg = (ParmBlkPtr)n0;
-  idBufArg = (Ptr)n1;
-  hOutArg = (Handle *)p2;
-  OVar2 = pbCall((ParmBlkPtr)n0,0,0xa002,in_D3w);
+  (pb->ioParam).ioReqCount = 4;
+  pbArg = pb;
+  idBufArg = (Ptr)idBuf;
+  hOutArg = hOut;
+  OVar2 = pbCall(pb,0,0xa002,in_D3w);
   if (OVar2 == noErr) {
     (pbArg->ioParam).ioBuffer = (Ptr)&size;
     (pbArg->ioParam).ioReqCount = 4;
@@ -98,7 +98,7 @@ APLError __consulair WS_ReadRecord(int n0,int n1,int *p2)
    and the handle is
     locked anyway; errors from the token-constant recursion are ignored. */
 
-APLError __consulair WS_ReadValueTree(int n0,int *p1)
+APLError __consulair WS_ReadValueTree(ParamBlockRec *pb,Handle *slot)
 
 {
   APLType AVar1;
@@ -118,14 +118,14 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  pbArg = (ParmBlkPtr)n0;
-  hOutArg = (Handle *)p1;
-  AVar3 = WS_ReadRecord(n0,0,p1);
+  pbArg = pb;
+  hOutArg = slot;
+  AVar3 = WS_ReadRecord(pb,(uchar *)0x0,slot);
   err = (short)AVar3;
   _HLock(*hOutArg);
   v_or_slot = (APLValue *)**hOutArg;
   if (v_or_slot->name != (Handle)0x0) {
-    AVar3 = WS_ReadRecord((int)pbArg,(int)&savedName,(int *)&newName);
+    AVar3 = WS_ReadRecord(pbArg,(uchar *)&savedName,&newName);
     err = (short)AVar3;
     if (err != 0) goto LAB_002c0472;
     if (savedName != v_or_slot->name) {
@@ -141,7 +141,7 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
     while (count = count + -1, count != -1) {
       if (*tok == 0x25) {
         tok = tok + 1;
-        WS_ReadValueTree((int)pbArg,(int *)tok);
+        WS_ReadValueTree(pbArg,(Handle *)tok);
         *(byte *)(**(int **)tok + 4) = *(byte *)(**(int **)tok + 4) & 0x7f;
         tok = tok + 5;
         count = count + -5;
@@ -156,7 +156,7 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
     count = ValueCount((APLValueHandle)*hOutArg);
     v_or_slot = (APLValue *)((int)&v_or_slot[1].size + (uint)(byte)(v_or_slot->rank << 2));
     while (count = count + -1, count != -1) {
-      AVar3 = WS_ReadValueTree((int)pbArg,&v_or_slot->size);
+      AVar3 = WS_ReadValueTree(pbArg,(Handle *)v_or_slot);
       err = (short)AVar3;
       if (err != 0) break;
       v_or_slot = (APLValue *)&v_or_slot->name;
@@ -164,7 +164,7 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
   }
   else if (AVar1 == tFunction) {
     if (v_or_slot->sysId == sidNone) {
-      AVar3 = WS_ReadValueTree((int)pbArg,(int *)&v_or_slot[1].flags);
+      AVar3 = WS_ReadValueTree(pbArg,(Handle *)&v_or_slot[1].flags);
       err = (short)AVar3;
       if (err == 0) {
         pbVar2 = (byte *)(**(int **)&v_or_slot[1].flags + 4);
@@ -173,12 +173,12 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
         count = iVar4 + -2;
         if (count != 0) {
           ElementPtr(v_or_slot,&v_or_slot,1);
-          AVar3 = WS_ReadRecord((int)pbArg,(int)&savedName,&v_or_slot->size);
+          AVar3 = WS_ReadRecord(pbArg,(uchar *)&savedName,(Handle *)v_or_slot);
           err = (short)AVar3;
           if (err == 0) {
             while (count = count + -1, count != -1) {
               v_or_slot = (APLValue *)&v_or_slot->flags;
-              AVar3 = WS_ReadValueTree((int)pbArg,(int *)v_or_slot);
+              AVar3 = WS_ReadValueTree(pbArg,(Handle *)v_or_slot);
               err = (short)AVar3;
               if (err != 0) break;
               pbVar2 = (byte *)(*(int *)v_or_slot->size + 4);
@@ -190,20 +190,20 @@ APLError __consulair WS_ReadValueTree(int n0,int *p1)
     }
   }
   else if (AVar1 == tWorkspace) {
-    AVar3 = WS_ReadValueTree((int)pbArg,(int *)&v_or_slot[1].flags);
+    AVar3 = WS_ReadValueTree(pbArg,(Handle *)&v_or_slot[1].flags);
     err = (short)AVar3;
     if (err == 0) {
-      AVar3 = WS_ReadValueTree((int)pbArg,(int *)&v_or_slot[1].name);
+      AVar3 = WS_ReadValueTree(pbArg,&v_or_slot[1].name);
       err = (short)AVar3;
       if (err == 0) {
-        AVar3 = WS_ReadValueTree((int)pbArg,(int *)&v_or_slot[1].type);
+        AVar3 = WS_ReadValueTree(pbArg,(Handle *)&v_or_slot[1].type);
         err = (short)AVar3;
       }
     }
   }
   else if (AVar1 == tPict) {
-    AVar3 = WS_ReadRecord((int)pbArg,0,
-                          (int *)((int)&v_or_slot[1].size + (uint)(byte)(v_or_slot->rank << 2)));
+    AVar3 = WS_ReadRecord(pbArg,(uchar *)0x0,
+                          (Handle *)((int)&v_or_slot[1].size + (uint)(byte)(v_or_slot->rank << 2)));
     err = (short)AVar3;
   }
 LAB_002c0472:
@@ -227,7 +227,7 @@ LAB_002c0472:
    failed load leaves the
     half-built workspace in its slot. */
 
-APLError __consulair LoadWorkspaceFile(void *p0,int n1)
+APLError __consulair LoadWorkspaceFile(SFReply *reply,int runLX)
 
 {
   APLValue *pAVar1;
@@ -260,8 +260,8 @@ APLError __consulair LoadWorkspaceFile(void *p0,int n1)
     if (gTasks[gCurTask].wsRoot == (WorkspaceHandle)0x0) break;
     gCurTask = gCurTask + 1;
   }
-  fileInfoArg = p0;
-  runLXArg = n1;
+  fileInfoArg = reply;
+  runLXArg = runLX;
   SetWatchCursor();
   pb.ioParam.ioNamePtr = (StringPtr)((int)fileInfoArg + 10);
   pb.ioParam.ioVRefNum = *(INTEGER *)((int)fileInfoArg + 6);
@@ -303,7 +303,7 @@ APLError __consulair LoadWorkspaceFile(void *p0,int n1)
       uVar4 = extraout_D3_00;
     } while (err != noErr);
     if (header[0] != 6) break;
-    AVar2 = WS_ReadValueTree((int)&pb,(int *)(gTasks + gCurTask));
+    AVar2 = WS_ReadValueTree(&pb,(Handle *)(gTasks + gCurTask));
     err = (OSErr)AVar2;
     uVar4 = extraout_D3_01;
     if ((err == noErr) && (err = pbCall(&pb,0,0xa001,(short)extraout_D3_01), err == noErr)) {

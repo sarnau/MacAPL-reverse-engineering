@@ -775,7 +775,7 @@ APLError __consulair PrimReverseFirst(void)
       goto LAB_0011106e;
     }
     if ((*value)->rank == 2) {
-      AVar3 = BitmapFlipVertical((Handle)value);
+      AVar3 = BitmapFlipVertical(value);
       return AVar3;
     }
     AVar3 = ObjToByteBool(&value);
@@ -851,7 +851,7 @@ LAB_00111258:
 
 /* row swap [high; B_objects] */
 
-APLError __consulair BitmapFlipVertical(Handle h0)
+APLError __consulair BitmapFlipVertical(APLValueHandle valueArg)
 
 {
   APLValue *pAVar1;
@@ -875,7 +875,7 @@ APLError __consulair BitmapFlipVertical(Handle h0)
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  value = (APLValueHandle)h0;
+  value = valueArg;
   AVar2 = ObjDeepCopy(&value);
   if (AVar2 == errNone) {
     _HLock((Handle)value);
@@ -903,7 +903,7 @@ APLError __consulair BitmapFlipVertical(Handle h0)
       }
       _HUnlock((Handle)value);
       _DisposePtr(p);
-      if ((APLValueHandle)h0 != value) {
+      if (valueArg != value) {
         PopAndDispose();
         AVar2 = PushValue(value);
       }

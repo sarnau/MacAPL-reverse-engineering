@@ -70,7 +70,7 @@ void __consulair DoUpdate(void)
     break;
   case kMacAPLFunctionEditor:
     iVar4 = LMULS(a,0xd2);
-    DrawFnLineNumbers(*(int **)((int)(&gEdits[0].windowRecord + 1) + iVar4));
+    DrawFnLineNumbers(*(TEHandle *)((int)(&gEdits[0].windowRecord + 1) + iVar4));
   case kMacAPLVariableEditor:
     pRVar6 = &(gEventWindow->port).portRect;
     iVar4 = LMULS(a,0xd2);

@@ -73,6 +73,7 @@ ol.bugs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction
 .pill.asm { color: var(--ok); }
 .pill.code { color: var(--accent); }
 .pill.inf { color: var(--high); }
+.pill.rec { color: var(--accent); }
 code, .ex { font-family: var(--apl); font-size: 13.5px; background: var(--code-bg); border-radius: 3px; padding: 0 4px; }
 .ex { display: inline-block; }
 .fine { font-size: 13px; color: var(--muted); max-width: 70ch; margin: 0; }
@@ -85,24 +86,25 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>155 findings</strong> in total, every one checked instruction by instruction in the 68000 code. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>167 findings</strong> in total: 155 checked instruction by instruction in the 68000 code, and 12 more found while reconstructing the C source. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
+      <li><span class="pill rec">reconstruction</span> found in the asm while rebuilding the C source, not traced a second time</li>
     </ul>
   </header>
 
   <nav class="strip" aria-label="Groups">
-    <a href="#memory" data-sev="crit"><span class="n">18</span><span class="l">Memory corruption, crashes, hangs</span></a>
-    <a href="#results" data-sev="high"><span class="n">29</span><span class="l">Wrong results without an error</span></a>
-    <a href="#functions" data-sev="high"><span class="n">8</span><span class="l">User functions and the interpreter</span></a>
+    <a href="#memory" data-sev="crit"><span class="n">20</span><span class="l">Memory corruption, crashes, hangs</span></a>
+    <a href="#results" data-sev="high"><span class="n">31</span><span class="l">Wrong results without an error</span></a>
+    <a href="#functions" data-sev="high"><span class="n">9</span><span class="l">User functions and the interpreter</span></a>
     <a href="#features" data-sev="med"><span class="n">8</span><span class="l">Missing or refused features</span></a>
-    <a href="#leaks" data-sev="med"><span class="n">10</span><span class="l">Leaks, editor and workspace</span></a>
+    <a href="#leaks" data-sev="med"><span class="n">13</span><span class="l">Leaks, printing, editor, workspaces</span></a>
   </nav>
 
   <section id="memory">
     <div class="sec-head">
-      <h2>Memory corruption, crashes and hangs <span class="count">18 headline items</span></h2>
+      <h2>Memory corruption, crashes and hangs <span class="count">20 headline items</span></h2>
       <p>Bugs that write past a heap block, free memory still in use, or stop the program. On a 1987 Mac with no memory protection, any of these can take down the whole machine.</p>
     </div>
     <ol class="bugs">
@@ -154,9 +156,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="crit"><h3><code>⌽</code> of a scalar writes past its value</h3>
         <p>Reverse has no rank-0 case: it takes the “last axis length” from the first shape slot, which for a scalar is the data itself. <span class="ex">⌽5</span> reverses 5 elements inside a 1-element block.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 17 PrimReverse $110DFC, PrimReverseFirst</span></div></li>
-      <li class="bug" data-sev="crit"><h3><code>↑</code> on bitmaps uses a GrafPort outside its stack frame</h3>
-        <p>The 108-byte port sits at A6−$100…−$95, but the frame is only $94 bytes. The QuickDraw calls that open, clear and close it push their arguments and stack frames on top of it while it is in use.</p>
-        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 28 PrimDyadicTake $1C03BA</span></div></li>
+      <li class="bug" data-sev="crit"><h3>Converting floats to bits writes into low memory</h3>
+        <p><code>SetBit</code> is called with an <code>extended</code> argument, so Consulair passes all three arguments on the stack while <code>SetBit</code> reads registers. It takes the bit index as the bitmap pointer and flips bits near address 0; the result’s bits are never set.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 16 ObjToPackedBool $101FBC</span></div></li>
+      <li class="bug" data-sev="crit"><h3><span class="ex">(,1)/V</span> copies past an empty result</h3>
+        <p>Compress reads a one-element mask’s first byte from the length word, sees 0, allocates an empty result, and then copies all of <code>V</code> into it anyway.</p>
+        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 39 PrimCompress $270118</span></div></li>
+      <li class="bug" data-sev="high"><h3>A long paste overruns the type-ahead queue</h3>
+        <p>The full-queue test and the compaction swap the read and write positions, so a queue that fills before it is read to the end is neither grown nor compacted, and the next byte goes past the handle.</p>
+        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 1 CharQueueAppend $13570</span></div></li>
       <li class="bug" data-sev="crit"><h3><code>?B</code> frees its argument while it is still on the stack</h3>
         <p>For a negative element, roll disposes its working copy, which for a temporary argument (<span class="ex">?¯1+0</span>) is the value still on the value stack, locked, and later disposed again.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 19 MonRoll $131A60</span></div></li>
@@ -165,7 +173,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="results">
     <div class="sec-head">
-      <h2>Wrong results without an error <span class="count">29 headline items</span></h2>
+      <h2>Wrong results without an error <span class="count">31 headline items</span></h2>
       <p>Expressions that quietly return the wrong answer. Several concern <code>⎕CT</code>, which MacAPL uses as an absolute tolerance (default ≈ 1.42×10⁻¹⁴), not the relative one APL defines.</p>
     </div>
     <ol class="bugs">
@@ -205,9 +213,15 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="high"><h3>Division by zero returns INF and NAN</h3>
         <p><span class="ex">1÷0</span> gives INF and <span class="ex">0÷0</span> gives NAN instead of DOMAIN ERROR and 1. On booleans both give 2147483647.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 30 ScalarKernelDivide</span></div></li>
-      <li class="bug" data-sev="high"><h3><code>0|B</code> gives 0</h3>
-        <p>Residue with a zero left argument should return <code>B</code>; <span class="ex">0|5</span> gives 0.</p>
-        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyResidue $122562</span></div></li>
+      <li class="bug" data-sev="high"><h3>Boolean residue ignores its left argument</h3>
+        <p>For two booleans the result is just <code>B</code>, so <span class="ex">1|1</span> gives 1 instead of 0.</p>
+        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 18 DyResidue $1232E8</span></div></li>
+      <li class="bug" data-sev="high"><h3><span class="ex">2.0!5.0</span> gives 7</h3>
+        <p>The float binomial is computed and then overwritten with <code>A+B</code>.</p>
+        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 18 DyBinomialInt $120592</span></div></li>
+      <li class="bug" data-sev="high"><h3>Odd circle functions lose their sign; <code>¯1○</code> is wrong from 0.5</h3>
+        <p>For ¯7, ¯5, 5 and 7 the <code>copysign</code> result is discarded, so <span class="ex">5○¯1</span> gives 1.175. Arcsine of |x| ≥ 0.5 uses (1−|x|)² for 1−x²: <span class="ex">¯1○0.5</span> gives 0.785.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 29 CircleFunctionEval $1D0902, $1D0D6E</span></div></li>
       <li class="bug" data-sev="high"><h3>Binomial overflows above 12</h3>
         <p><span class="ex">A!B</span> computes factorials in 32 bits, so <span class="ex">5!20</span> and every binomial with a top over 12 are wrong.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyBinomialInt, IntFactorial</span></div></li>
@@ -330,10 +344,19 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="leaks">
     <div class="sec-head">
-      <h2>Leaks, the editor and workspaces <span class="count">10 headline items</span></h2>
+      <h2>Leaks, printing, the editor and workspaces <span class="count">13 headline items</span></h2>
       <p>Memory that’s never returned, and object-editor and workspace bugs that show up with more than one workspace open.</p>
     </div>
     <ol class="bugs">
+      <li class="bug" data-sev="high"><h3>Print Text stops at the first over-long line</h3>
+        <p><code>PrintChar</code> does <code>return PrintNewLine;</code> without calling it, so a long line isn’t wrapped and the non-zero result ends the printout.</p>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 7 PrintChar $70488</span></div></li>
+      <li class="bug" data-sev="med"><h3>Typing in an edit window can report an error</h3>
+        <p>The editor key paths end with a bare <code>return</code>, so the window’s index stays in D0 and is reported as error 1, 2 or 3.</p>
+        <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 1 DoKeyDown $134C2</span></div></li>
+      <li class="bug" data-sev="med"><h3>Every workspace load leaks a workspace</h3>
+        <p>The empty workspace made for the load is replaced without being freed.</p>
+        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 44 LoadWorkspaceFile $2C0658</span></div></li>
       <li class="bug" data-sev="med"><h3>A function’s local variables are never freed</h3>
         <p>The locals table is released with a plain <code>DisposeHandle</code>, so every erase or redefinition leaks its variables.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 DisposeValue $50D30</span></div></li>
@@ -368,7 +391,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </section>
 
   <footer>
-    <p class="fine">This page lists the 74 items with the most user-visible impact. The full table of 155 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 81 items with the most user-visible impact. The full table of 167 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>

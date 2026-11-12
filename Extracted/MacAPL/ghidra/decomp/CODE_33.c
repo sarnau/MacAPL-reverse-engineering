@@ -67,7 +67,7 @@ APLError __consulair DyEqual(ScalarKernelArgs *args)
     rightP = (void *)(args->rightIndex + (int)args->rightData);
     while (count = count + -1, count != -1) {
       SetBit(bits,dstIndex,(int)(short)(*(char *)leftP == *(char *)rightP));
-      dstIndex = args->unknown0C + dstIndex;
+      dstIndex = args->dstStep + dstIndex;
       leftP = (void *)(args->leftStep + (int)leftP);
       rightP = (void *)(args->rightStep + (int)rightP);
     }
@@ -79,7 +79,7 @@ APLError __consulair DyEqual(ScalarKernelArgs *args)
       rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
       while (count = count + -1, count != -1) {
         SetBit(bits,dstIndex,(int)(short)(*(int *)leftP == *(int *)rightP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -139,7 +139,7 @@ LAB_00210254:
         }
         *(undefined4 *)((int)peVar6 + -4) = 0x21026e;
         SetBit(bits,dstIndex,(int)(short)cVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar6 + -4) = 0x210296;
         iVar2 = LMULS(10,iVar2);
@@ -156,7 +156,7 @@ LAB_00210254:
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,rightIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 == *(int *)leftP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightIndex = args->rightStep + rightIndex;
       }
@@ -221,7 +221,7 @@ LAB_0021042a:
         }
         *(undefined4 *)((int)peVar6 + -4) = 0x210444;
         SetBit(bits,dstIndex,(int)(short)cVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar6 + -4) = 0x21045e;
         iVar2 = LMULS(10,iVar2);
@@ -254,7 +254,7 @@ LAB_0021042a:
         _Pack4();
         *(undefined4 *)((int)peVar8 + -0x18) = 0x210518;
         SetBit(bits,dstIndex,(int)(short)cVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar8 + -0x18) = 0x210532;
         iVar2 = LMULS(10,iVar2);
@@ -286,7 +286,7 @@ LAB_0021042a:
         _Pack4();
         *(undefined4 *)((int)peVar9 + -0xe) = 0x2105ae;
         SetBit(bits,dstIndex,(int)(short)cVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar9 + -0xe) = 0x2105c8;
         iVar2 = LMULS(10,iVar2);
@@ -308,7 +308,7 @@ LAB_0021042a:
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 == *(int *)rightP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -330,7 +330,7 @@ LAB_0021042a:
         _Pack4();
         *(undefined4 *)((int)peVar10 + -0xe) = 0x210710;
         SetBit(bits,dstIndex,(int)(short)cVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar10 + -0xe) = 0x210736;
@@ -356,7 +356,7 @@ LAB_0021042a:
         }
         bVar12 = false;
         if (bVar13) {
-          bVar12 = args->unknown0C == 1;
+          bVar12 = args->dstStep == 1;
         }
         if (bVar12) {
           bit_or_wordCount = LMULS((int)(pBVar1->bounds).bottom,(int)pBVar1->rowBytes >> 1);
@@ -377,7 +377,7 @@ LAB_0021042a:
         iVar2 = GetBit(bits_00,rightIndex);
         iVar3 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 == iVar3));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightIndex = args->rightStep + rightIndex;
       }
@@ -462,7 +462,7 @@ APLError __consulair DyNotEqual(ScalarKernelArgs *args)
     rightP = (void *)(args->rightIndex + (int)args->rightData);
     while (count = count + -1, count != -1) {
       SetBit(bits,dstIndex,(int)(short)(*(char *)leftP == *(char *)rightP));
-      dstIndex = args->unknown0C + dstIndex;
+      dstIndex = args->dstStep + dstIndex;
       leftP = (void *)(args->leftStep + (int)leftP);
       rightP = (void *)(args->rightStep + (int)rightP);
     }
@@ -474,7 +474,7 @@ APLError __consulair DyNotEqual(ScalarKernelArgs *args)
       rightP = (void *)(args->rightIndex * 4 + (int)args->rightData);
       while (count = count + -1, count != -1) {
         SetBit(bits,dstIndex,(int)(short)(*(int *)leftP != *(int *)rightP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -534,7 +534,7 @@ LAB_00210b76:
         }
         *(undefined4 *)((int)peVar6 + -4) = 0x210b98;
         SetBit(bits,dstIndex,(int)(short)!bVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar6 + -4) = 0x210bc0;
         iVar2 = LMULS(10,iVar2);
@@ -551,7 +551,7 @@ LAB_00210b76:
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,rightIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 != *(int *)leftP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftP = (void *)(args->leftStep * 4 + (int)leftP);
         rightIndex = args->rightStep + rightIndex;
       }
@@ -616,7 +616,7 @@ LAB_00210d54:
         }
         *(undefined4 *)((int)peVar6 + -4) = 0x210d76;
         SetBit(bits,dstIndex,(int)(short)!bVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar6 + -4) = 0x210d90;
         iVar2 = LMULS(10,iVar2);
@@ -649,7 +649,7 @@ LAB_00210d54:
         _Pack4();
         *(undefined4 *)((int)peVar8 + -0x18) = 0x210e52;
         SetBit(bits,dstIndex,(int)(short)(cVar14 == '\0'));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar8 + -0x18) = 0x210e6c;
         iVar2 = LMULS(10,iVar2);
@@ -681,7 +681,7 @@ LAB_00210d54:
         _Pack4();
         *(undefined4 *)((int)peVar9 + -0xe) = 0x210ee8;
         SetBit(bits,dstIndex,(int)(short)!bVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         iVar2 = args->leftStep;
         *(undefined4 *)((int)peVar9 + -0xe) = 0x210f02;
         iVar2 = LMULS(10,iVar2);
@@ -703,7 +703,7 @@ LAB_00210d54:
       while (count = count + -1, count != -1) {
         iVar2 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 != *(int *)rightP));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightP = (void *)(args->rightStep * 4 + (int)rightP);
       }
@@ -725,7 +725,7 @@ LAB_00210d54:
         _Pack4();
         *(undefined4 *)((int)peVar10 + -0xe) = 0x21104a;
         SetBit(bits,dstIndex,(int)(short)!bVar11);
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         iVar2 = args->rightStep;
         *(undefined4 *)((int)peVar10 + -0xe) = 0x211070;
@@ -751,7 +751,7 @@ LAB_00210d54:
         }
         bVar11 = false;
         if (bVar12) {
-          bVar11 = args->unknown0C == 1;
+          bVar11 = args->dstStep == 1;
         }
         if (bVar11) {
           bit_or_wordCount = LMULS((int)(pBVar1->bounds).bottom,(int)pBVar1->rowBytes >> 1);
@@ -772,7 +772,7 @@ LAB_00210d54:
         iVar2 = GetBit(bits_00,rightIndex);
         iVar3 = GetBit(pBVar1,leftIndex);
         SetBit(bits,dstIndex,(int)(short)(iVar2 != iVar3));
-        dstIndex = args->unknown0C + dstIndex;
+        dstIndex = args->dstStep + dstIndex;
         leftIndex = args->leftStep + leftIndex;
         rightIndex = args->rightStep + rightIndex;
       }

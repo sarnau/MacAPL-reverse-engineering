@@ -171,7 +171,7 @@ void __consulair CloseReferenceWindow(void)
 
 /* Single-char find in the Reference [high; A_core] */
 
-void __consulair ReferenceFindKey(uint n0)
+int __consulair ReferenceFindKey(uint key)
 
 {
   undefined2 uVar1;
@@ -193,7 +193,7 @@ void __consulair ReferenceFindKey(uint n0)
   
   frameMarker = (undefined *)((int)register_SP + -4);
   savedA5 = &A5;
-  keyArg = n0;
+  keyArg = key;
   puVar6 = (undefined *)((int)register_SP + -4);
   if (gRefFindStr == (Handle)0x0) {
     gRefFindStr = _NewHandle(0);
@@ -228,7 +228,10 @@ void __consulair ReferenceFindKey(uint n0)
   findRect.right = uVar3 + -0x10;
   _InvalRect(&findRect);
   SVar7 = _GetHandleSize(gRefFindStr);
-  if (SVar7 != 0) {
+  if (SVar7 == 0) {
+    iVar8 = 0;
+  }
+  else {
     _HLock((Handle)gRefTE);
     _HLock((*gRefTE)->hText);
     _HLock(gRefFindStr);
@@ -253,8 +256,9 @@ void __consulair ReferenceFindKey(uint n0)
       size_or_target._2_2_ = (INTEGER)iVar8;
       _SetControlValue(gRefScroll,size_or_target._2_2_);
     }
+    iVar8 = -1;
   }
-  return;
+  return iVar8;
 }
 
 
