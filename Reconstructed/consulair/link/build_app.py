@@ -35,9 +35,10 @@ if RMAKER:
     OUT = os.path.join(ROOT, 'Reconstructed', 'build', 'MacAPL-saver-rmaker' if SAVER else 'MacAPL-rmaker')
     RMADE = os.path.join(ROOT, 'Reconstructed', 'build', 'rmaker', 'MacAPL.rsrc.rsrc')
 # --saver also adds ALRT 326 ("Save changes?", CODE 6 CloseWorkspace): MacAPL has only its
-# items (DITL 327) and the key file supplied the alert; the same reconstruction as
-# tools/make_key.py's (rect (80,130)-(196,380), DITL 327, Yes the default).
-ALRT_326 = [0x20, b'Chg', bytes.fromhex('0050008200c4017c0147') + b'\x44\x44']
+# items (DITL 327) and the key file supplied the alert. Its source of record is
+# resources/SaveChanges.r (RMaker), which save_changes.py reads.
+sys.path.insert(0, os.path.join(ROOT, 'Reconstructed', 'resources'))
+import save_changes
 FINDER = b'APPLAPLi' + b'\x21\x00' + bytes(22)      # type, creator, flags (bundle bit)
 
 
@@ -65,7 +66,7 @@ def main():
         if k[0] == b'CODE':                     # the original's attributes and names
             res[k] = [orig[k][0], orig[k][1], v[2]] if k in orig else v
     if SAVER:
-        res[(b'ALRT', 326)] = ALRT_326
+        res[(b'ALRT', 326)] = list(save_changes.alert())
     fork = macemu.build_resource_fork(res)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, 'MacAPL.rsrc'), 'wb').write(fork)

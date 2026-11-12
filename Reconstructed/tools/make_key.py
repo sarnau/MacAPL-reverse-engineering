@@ -19,12 +19,11 @@ import os, struct, subprocess, sys, time
 NAME = 'MacAPL Key'
 FTYPE, FCREATOR = b'rsrc', b'RSED'
 JT_FIRST, JT_COUNT = 8 * 333, 2
-# ALRT 326, "Save changes?": CloseWorkspace (CODE 6) calls Alert(326) when the key file
-# is there, but MacAPL has no ALRT 326 (only its item list, DITL 327 "Chg"), so the key
-# file must have carried it. Reconstructed: rect (80,130)-(196,380), DITL 327, stages
-# $4444 (item 1, Yes, the default in every stage). Without it the alert never appears
-# and Close drops the changes.
-ALRT_326 = bytes.fromhex('0050008200c4017c0147') + b'\x44\x44'
+# ALRT 326, "Save changes?" (kAlertSaveChanges): CloseWorkspace (CODE 6) asks the key
+# file for it, since MacAPL has only its items (DITL 327). Its source of record is
+# resources/SaveChanges.r (RMaker); save_changes.py reads it.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'resources'))
+import save_changes
 
 
 def resource_fork(resources):
@@ -85,7 +84,7 @@ def main():
     # the two entry points must be branches at $0000 and $0010
     assert code[0:2] == b'\x60\x00' and code[0x10:0x12] == b'\x60\x00', 'entry branches missing'
     seg = struct.pack('>HH', JT_FIRST, JT_COUNT) + code
-    fork = resource_fork([(b'CODE', 47, 0x20, seg), (b'ALRT', 326, 0x20, ALRT_326)])
+    fork = resource_fork([(b'CODE', 47, 0x20, seg), (b'ALRT', 326, save_changes.alert()[0], save_changes.alert()[2])])
 
     rsrc_path = os.path.join(out, NAME + '.rsrc')
     open(rsrc_path, 'wb').write(fork)

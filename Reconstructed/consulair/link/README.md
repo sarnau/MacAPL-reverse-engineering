@@ -124,8 +124,9 @@ The `save` cases first showed that **"Save changes?" couldn't appear**. CODE 6 c
 `Alert(326)`, but MacAPL has no ALRT 326, only its items (DITL 327); in `macemu` the
 call then returns −1 and CloseWorkspace closes without saving. So the key file supplied
 the alert, as ANALYSIS.md had guessed. The saver build (`build_app.py --saver`) and
-our key file (`make key`) now carry a reconstructed ALRT 326: rect (80,130)–(196,380),
-DITL 327, Yes the default. With it, Yes saves through CODE 47 (Save As, since the
+our key file (`make key`) now carry a reconstructed ALRT 326 (`kAlertSaveChanges`),
+built from RMaker source, `resources/SaveChanges.r`: rect (80,130)–(196,380), DITL 327,
+Yes the default. With it, Yes saves through CODE 47 (Save As, since the
 workspace has no file yet), and the original opens the file. No and Cancel save
 nothing. The saver build and the original with the key file write the same file.
 

@@ -149,3 +149,19 @@ macemu needed, all of them generic Mac behaviour, nothing RMaker-specific:
 Checked afterwards: `consulair.py compare-segment Reconstructed/consulair/CODE03.c 3`
 is IDENTICAL, `link/link.py` links identically, `build_app.py` gives 137 of 137 of
 MacAPL's resources, `run_compare.py` gives identical session text.
+
+## ALRT 326, "Save changes?"
+
+MacAPL calls `Alert(326)` (`kAlertSaveChanges`) on Close of a changed workspace, but
+its file has only the alert's items: DITL 327, Yes, No, Cancel and 'Save "^0" before
+closing?', with ^0 the workspace's name. The "MacAPL Key" file supplied the ALRT.
+`SaveChanges.r` is the RMaker source of a reconstruction: DITL 327, a rectangle that
+holds its items, stages `4444` like MacAPL's other alerts (Yes the default).
+CloseWorkspace saves on item 1, keeps the window on 3 and closes without saving on 2.
+`save_changes.py` reads the source for the key file (`tools/make_key.py`) and the saver
+build (`consulair/link/build_app.py --saver`); run on its own, it compiles the source
+with RMaker and checks that the bytes match:
+
+```
+python3 Reconstructed/resources/save_changes.py
+```

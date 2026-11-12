@@ -27,20 +27,20 @@ VOL = os.path.join(ROOT, 'Reconstructed', 'build', 'rmaker')
 OUTPUT = os.path.join(VOL, 'MacAPL.rsrc.rsrc')     # the resource fork of Mac file MacAPL.rsrc
 
 
-def setup():
-    shutil.rmtree(VOL, ignore_errors=True)
-    os.makedirs(VOL)
+def setup(source=SOURCE, vol=VOL):
+    shutil.rmtree(vol, ignore_errors=True)
+    os.makedirs(vol)
     _, t, c, data, rsrc = macemu.read_macbinary(RMAKER)
-    open(os.path.join(VOL, 'RMaker'), 'wb').write(data)
-    open(os.path.join(VOL, 'RMaker.rsrc'), 'wb').write(rsrc)
-    text = open(SOURCE, 'rb').read().replace(b'\r\n', b'\n').replace(b'\n', b'\r')
-    open(os.path.join(VOL, 'MacAPL.r'), 'wb').write(text)
+    open(os.path.join(vol, 'RMaker'), 'wb').write(data)
+    open(os.path.join(vol, 'RMaker.rsrc'), 'wb').write(rsrc)
+    text = open(source, 'rb').read().replace(b'\r\n', b'\n').replace(b'\n', b'\r')
+    open(os.path.join(vol, os.path.basename(source)), 'wb').write(text)
 
 
-def rmaker(verbose=False):
-    """run RMaker on MacAPL.r; returns (stop reason, the text RMaker drew)"""
-    m = macemu.Mac(RMAKER, VOL)
-    m.sf_queue = ['MacAPL.r']
+def rmaker(verbose=False, source=SOURCE, vol=VOL):
+    """run RMaker on a source set up in vol; returns (stop reason, the text RMaker drew)"""
+    m = macemu.Mac(RMAKER, vol)
+    m.sf_queue = [os.path.basename(source)]
     m.launch()
     m.events.append(struct.pack('>HIIIH', 3, ord('o'), 0, 0, 0x0100))   # Command-O: Compile...
     why = m.run(2000000000)
