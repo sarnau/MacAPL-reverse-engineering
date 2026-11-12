@@ -51,6 +51,7 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE44.c` | CODE 44, the workspace loader (3700 bytes) | 8 | identical; 207 fields consistent |
 | `CODE29.c` | CODE 29, the circle functions (5096 bytes) | 4 | identical; 189 fields consistent |
 | `CODE33.c` | CODE 33, `=` and `≠` (4698 bytes) | 5 | identical; 174 fields consistent |
+| `CODE07.c` | CODE 7, printing (3594 bytes) | 13 | identical; 257 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -72,6 +73,8 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   - a `break` on the last case of a `switch` adds a jump; `break` and `return` compile
     differently (a jump to the end of the switch, or a branch to the one epilogue);
   - code shared between cases (labels, fall-through) shows where it sat in the source.
+- **Inline assembly:** `#asm` … `#endasm` blocks sit inside functions; the dialog-filter
+  "glue" at CODE 7 `$0CCC` is one, placed after `return err;` and reached through its label.
 - **`pascal` functions** get a compiled entry that saves D3–D7/A2–A4 and pops their
   arguments: what the analysis had taken for hand-written glue at CODE 2 `$0000`.
 - **Calls:** a C function's arguments go in D0, D1, … (so "D1 never loaded" in a call is a
@@ -129,7 +132,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 14 segments (about 100
+work folder (`CONSULAIR_WORK`). The remaining work is the other 13 segments (about 95
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and

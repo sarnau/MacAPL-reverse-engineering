@@ -1,4 +1,43 @@
-/* CODE 7 draft */
+/* CODE 7 (printing: page frame, printer output, Print Text, Print Objects and the
+ * object-list dialog filter) in the form Consulair Mac C 5.02 compiles into MacAPL's
+ * exact bytes: all 3594 bytes of the segment (thirteen functions, the filter glue and
+ * three literals), the compiler's bytes identical and the 601 bytes in 257 fields the
+ * linker fills in consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE07.c 7
+ *
+ * Same behaviour as src/CODE07_print.c, bugs included. What the exact form showed:
+ *  - the filter glue at $0CCC is an inline '#asm' block at the end of CmdPrintObjects,
+ *    after its 'return err;' and followed by a bare 'return;' (the second bra.w to the
+ *    epilogue at $0CE0); its label ListFilterGlue is what ModalDialog gets (pea d16(PC));
+ *  - PrintEnd, PrintStartPage, PrintEndPage, PrintNewLine, PrintChar, PrintBuffer,
+ *    PrintPicture and ListDialogFilter return long (ext.l / moveq #-1), not short;
+ *    FontLineHeight and FontCharWidth return short;
+ *  - the line and column tests are post-increments, gPrintLine++ > gLinesPerPage and
+ *    gPrintColumn++ > gPrintCharsPerLine (addq, load, subq); PrintPicture's test is
+ *    gPrintLine + lines > gLinesPerPage with lines a signed long (the bge);
+ *  - CmdPrintObjects' object loop is not a for(;;): it is a label and a backward goto
+ *    inside two nested ifs, if (LNextCell(..)) if (LGetSelect(..)) { ..; goto nextObject; }
+ *    (both beq.w straight past the loop; 'if (!x) break;' gives bne/jmp), and the
+ *    LookupName failure is 'goto finish;' (the jmp to PrintEnd);
+ *  - CmdPrintObjects reuses variables: one long is GetDItem's item handle and err
+ *    (A6-$132), and LFind writes the cell's offset and length into itemHit and itemType
+ *    (no cellOffset/cellLen); its frame has holes (a short at A6-$12, a long at A6-$136,
+ *    24 bytes at A6-$152, 8 at A6-$162, 12 below objCount), kept as unused locals;
+ *    cell.h is set before cell.v for the cell size; the values switch's default has no
+ *    break;
+ *  - the CR and six blanks are a string literal ("\r      ", lea d16(PC)), not static
+ *    data, and ParamText's three empty strings are the C literal "" (one NUL byte);
+ *  - ListDialogFilter: the keyDown case comes first in the source; PtInRect is given
+ *    &where (Consulair pushes the Point it points to); 'where' is a long; the OK
+ *    button's hilite is ListHasSelection(..) ? (char)0 : (char)255 (move.b/ext.w);
+ *  - CmdPrintText's err is a short tested in the assignment, if (err = PrintBegin());
+ *    the case bodies are in the source order 128, 132/133, 129, 131, default;
+ *  - Consulair's names: TextBox (not TETextBox), GetDItem, LDoDraw, LFind; PrOpenDoc and
+ *    LNew are glue returning pointers (in A0); PrintChar's c is an unsigned char
+ *    compared with 13; its 'return (long)PrintNewLine;' is the address (pea d16(PC)).
+ * The declarations below are only what CODE 7 needs, with the binary's offsets.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef Handle StringHandle;
