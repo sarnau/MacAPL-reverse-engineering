@@ -55,7 +55,7 @@ long CmdPageSetup(void)
     InitCursor();
     PrOpen();
     if (PrintErr != noErr)
-        Alert(348, NULL);               /* no printer */
+        Alert(kAlertNoPrinter, NULL);               /* no printer */
     else
         PrStlDialog(gPrintRec);
     PrClose();
@@ -73,7 +73,7 @@ long CmdPageFormat(void)
     Str255 header;
     unsigned short newFlags;
 
-    dlg = GetNewDialog(342, NULL, (WindowPtr)-1);
+    dlg = GetNewDialog(kDialogPageFormat, NULL, (WindowPtr)-1);
     GetDialogItem(dlg, 3, &itemType, (Handle *)&shapeBox, &itemRect);
     GetDialogItem(dlg, 4, &itemType, (Handle *)&valuesBox, &itemRect);
     GetDialogItem(dlg, 5, &itemType, (Handle *)&pageNumBox, &itemRect);

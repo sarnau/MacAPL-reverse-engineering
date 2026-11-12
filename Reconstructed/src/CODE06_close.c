@@ -81,7 +81,7 @@ APLError CloseWorkspace(long task)
         GetWTitle(gTasks[task].window, title);
         ParamText(title, (ConstStringPtr)"\p", (ConstStringPtr)"\p", (ConstStringPtr)"\p");
         InitCursor();
-        switch (Alert(326, NULL)) {     /* "Save changes?" (ALRT 326 is in the key file) */
+        switch (Alert(kAlertSaveChanges, NULL)) {     /* "Save changes?" (ALRT 326 is in the key file) */
         case 1:                         /* Yes */
             JT334();
             if (gErrorJustReported)
@@ -171,7 +171,7 @@ APLError CloseEditWindow(long editIndex)
             GetIndString(message, 339, err);
             NumToString(errLine, lineStr);
             ParamText(message, lineStr, (ConstStringPtr)"\p", (ConstStringPtr)"\p");
-            Alert(349, NULL);           /* "Can't define the function - ^0. Change line ^1" */
+            Alert(kAlertCantDefine, NULL);           /* "Can't define the function - ^0. Change line ^1" */
             return err;
         }
         if ((err = DisposeValue(text)) != errNone) {

@@ -167,7 +167,7 @@ void CmdEditObject(void)
     GetWTitle(CurTask.window, objName);
     ParamText(objName, kEmptyP, kEmptyP, kEmptyP);
     InitCursor();
-    dlg = GetNewDialog(331, NULL, (WindowPtr)-1);
+    dlg = GetNewDialog(kDialogEditObject, NULL, (WindowPtr)-1);
     GetDialogItem(dlg, 7, &itemType, (Handle *)&radioFunctions, &itemRect);
     GetDialogItem(dlg, 8, &itemType, (Handle *)&radioVariables, &itemRect);
     GetDialogItem(dlg, 1, &itemType, (Handle *)&okButton, &itemRect);
@@ -225,7 +225,7 @@ refill:
                 err = errUnexpected;
             GetIndString(objName, 339, err);
             ParamText(objName, kEmptyP, kEmptyP, kEmptyP);
-            Alert(344, NULL);
+            Alert(kAlertCantEdit, NULL);
         }
 
         do {
@@ -570,7 +570,7 @@ void CmdCopyObjects(void)
     where.h = 60;
     where.v = 80;
     typeList[0] = 'APLw';
-    dlg = GetNewDialog(346, NULL, (WindowPtr)-1);   /* the prompt above SFGetFile */
+    dlg = GetNewDialog(kDialogCopyFrom, NULL, (WindowPtr)-1);   /* the prompt above SFGetFile */
     DrawDialog(dlg);
     SFGetFile(where, NULL, NULL, 1, typeList, NULL, &reply);
     DisposeDialog(dlg);
@@ -581,7 +581,7 @@ void CmdCopyObjects(void)
     GetWTitle(CurTask.window, name);
     ParamText(reply.fName, name, kEmptyP, kEmptyP);
     InitCursor();
-    dlg = GetNewDialog(345, NULL, (WindowPtr)-1);
+    dlg = GetNewDialog(kDialogCopyObjects, NULL, (WindowPtr)-1);
     GetDialogItem(dlg, 3, &itemType, (Handle *)&checkBox, &box);
     GetDialogItem(dlg, 1, &itemType, (Handle *)&okButton, &box);
     skipExisting = GetControlValue(checkBox) ? -1 : 0;
@@ -867,7 +867,7 @@ void ObjectListCommand(long n0)
     GetIndString(prompt, 340, command);
     GetWTitle(front, title);
     ParamText(prompt, title, kEmptyP, kEmptyP);
-    dlg = GetNewDialog(347, NULL, (WindowPtr)-1);
+    dlg = GetNewDialog(kDialogObjectList, NULL, (WindowPtr)-1);
     GetDialogItem(dlg, 1, &itemType, (Handle *)&okButton, &itemRect);
     SetPort(dlg);
     GetDialogItem(dlg, 3, &itemType, (Handle *)&err, &itemRect);

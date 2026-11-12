@@ -170,7 +170,7 @@ long CmdEditObject()
     GetWTitle(CurTask.window, objName);
     ParamText(objName, "", "", "");
     InitCursor();
-    dlg = (DialogPtr)GetNewDialog(331, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogEditObject, 0L, -1L);
     GetDItem(dlg, 7, &itemType, &radioFunctions, &itemRect);
     GetDItem(dlg, 8, &itemType, &radioVariables, &itemRect);
     GetDItem(dlg, 1, &itemType, &okButton, &itemRect);
@@ -221,7 +221,7 @@ again:
             err = 1;
         GetIndString(objName, 339L, err);
         ParamText(objName, "", "", "");
-        Alert(344, 0L);
+        Alert(kAlertCantEdit, 0L);
     }
     do {
         ModalDialog(EditObjectFilterGlue, &itemHit);
@@ -539,7 +539,7 @@ long CmdCopyObjects()
     where.h = 60;
     where.v = 80;
     typeList = 'APLw';
-    dlg = (DialogPtr)GetNewDialog(346, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogCopyFrom, 0L, -1L);
     DrawDialog(dlg);
     SFGetFile(&where, 0L, 0L, 1, &typeList, 0L, &reply);
     DisposeDialog(dlg);
@@ -549,7 +549,7 @@ long CmdCopyObjects()
     GetWTitle(CurTask.window, name);
     ParamText(reply.fName, name, "", "");
     InitCursor();
-    dlg = (DialogPtr)GetNewDialog(345, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogCopyObjects, 0L, -1L);
     GetDItem(dlg, 3, &itemType, &checkBox, &box);
     GetDItem(dlg, 1, &itemType, &okButton, &box);
     skipExisting = GetCtlValue(checkBox) ? -1 : 0;
@@ -859,7 +859,7 @@ long command;
     GetIndString(prompt, 340L, command);
     GetWTitle(front, title);
     ParamText(prompt, title, "", "");
-    dlg = (DialogPtr)GetNewDialog(347, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogObjectList, 0L, -1L);
     GetDItem(dlg, 1, &itemType, &okButton, &itemRect);
     SetPort(dlg);
     GetDItem(dlg, 3, &itemType, &err, &itemRect);

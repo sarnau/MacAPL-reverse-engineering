@@ -91,7 +91,7 @@ long menuChoice;
             HUnlock(info);
             ReleaseResource(info);
             ParamText(num1, num2, num3, "");
-            Alert(314, 0L);
+            Alert(kAlertAbout, 0L);
             break;
         }
         if (item == 2) {
@@ -691,7 +691,7 @@ char *message;
     msgP[0] = CStrLen(message);
     BlockMove(message, msgP + 1, (long)msgP[0]);
     ParamText(msgP, "", "", "");
-    Alert(337, 0L);
+    Alert(kAlertMessage, 0L);
     SetPort(savedPort);
 }
 

@@ -103,7 +103,7 @@ long task;
         GetWTitle(gTasks[task].window, title);
         ParamText(title, "\p", "\p", "\p");
         InitCursor();
-        switch (Alert(326, 0L)) {      /* Save changes? */
+        switch (Alert(kAlertSaveChanges, 0L)) {      /* Save changes? */
         case 1:
             JT334();                    /* Save (CODE 47) */
             if (gErrorJustReported)
@@ -185,7 +185,7 @@ long editIndex;
             GetIndString(message, 339L, err);
             NumToString(errLine, lineStr);
             ParamText(message, lineStr, "\p", "\p");
-            Alert(349, 0L);            /* Can't define the function */
+            Alert(kAlertCantDefine, 0L);            /* Can't define the function */
             return err;
         }
         err = DisposeValue(text);

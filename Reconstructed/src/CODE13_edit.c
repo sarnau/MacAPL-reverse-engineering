@@ -17,7 +17,7 @@ APLError EditUndo(void)
     case kMacAPLFunctionEditor:
     case kMacAPLVariableEditor:
         InitCursor();
-        if (CautionAlert(328, NULL) == 1)
+        if (CautionAlert(kAlertDiscardEdits, NULL) == 1)
             return 1;                   /* a bare return: D0 still holds the alert's item */
         /* BUG (new): like CloseEditWindow, this looks at and pops the exec
            stack of gCurTask, not of the window's owner task ($D0038) */

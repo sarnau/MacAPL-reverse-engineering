@@ -50,7 +50,7 @@ APLError OpenReferenceWindow(void)
         where.v = 80;
         where.h = 80;
         typeList[0] = 'TEXT';
-        waitDlg = GetNewDialog(343, NULL, (WindowPtr)-1);   /* "RfMsg" */
+        waitDlg = GetNewDialog(kDialogNoReference, NULL, (WindowPtr)-1);   /* "RfMsg" */
         DrawDialog(waitDlg);
         SFGetFile(where, NULL, NULL, 1, typeList, NULL, &reply);
         DisposeDialog(waitDlg);

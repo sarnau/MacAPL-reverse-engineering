@@ -44,7 +44,7 @@ long EditUndo()
     case 132:
     case 133:
         InitCursor();
-        if (CautionAlert(328, 0L) == 1)
+        if (CautionAlert(kAlertDiscardEdits, 0L) == 1)
             return;
         PeekExec(&gCurItem, 0L);
         if (gCurItem.code != -22 && gCurItem.code != -23)

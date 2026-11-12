@@ -14,6 +14,35 @@
 /* first: the link names that give MacAPL's jump-table order (link/fit_names.py) */
 #include "LinkNames.h"
 
+/* ALRT resources: the alerts MacAPL shows (Alert/CautionAlert ids). Tagged, and here
+   near the top: Consulair defines none of an enum's constants, without a word, when the
+   enum is untagged, or when it comes after the Toolbox headers below (cause not found) */
+enum AlertID {
+    kAlertAbout = 314,              /* About MacAPL: version, serial, licence (DITL 315) */
+    kAlertSaveChanges = 326,        /* "Save ... before closing?": in the key file, not in MacAPL */
+    kAlertDiscardEdits = 328,       /* Undo: close the editor without applying the changes */
+    kAlertMessage = 337,            /* a message in ^0 (ShowErrorAlert) */
+    kAlertCantEdit = 344,           /* "Can't edit this object - ^0" */
+    kAlertNoPrinter = 348,          /* "Can't start printing": no printer driver file */
+    kAlertCantDefine = 349,         /* "Can't define the function - ^0. Change line ^1" */
+    kAlertBadUserName = 352         /* network name blank or too long; unused */
+};
+
+/* DLOG resources: MacAPL's dialogs (GetNewDialog ids) */
+enum DialogID {
+    kDialogEditObject = 331,        /* Edit Object...: choose or name an object */
+    kDialogPrintObjects = 339,      /* Print Objects...: choose the objects */
+    kDialogPrinting = 340,          /* "Printing in progress" (Pause, Continue, Cancel) */
+    kDialogPageFormat = 342,        /* Page Format: listing options and heading */
+    kDialogNoReference = 343,       /* "Can't locate the reference file" */
+    kDialogCopyObjects = 345,       /* Copy Objects...: choose the objects to copy */
+    kDialogCopyFrom = 346,          /* the prompt shown over Standard File for Copy Objects */
+    kDialogObjectList = 347,        /* Erase, Lock or Hide Objects...: "Select the objects to ^0" */
+    kDialogNetworkSetup = 350,      /* AppleTalk or serial port, user name; unused */
+    kDialogNetworkMessage = 351     /* send a message to network users; unused */
+};
+
+
 /* ---- Macdefs.h, replaced --------------------------------------------------------
  * Consulair's Macdefs.h makes Rect two Points and reaches the sides through macros:
  *   #define top topLeft.v   #define left topLeft.h   (bottom, right likewise)

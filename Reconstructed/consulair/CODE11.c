@@ -75,7 +75,7 @@ long CmdPageSetup()
     InitCursor();
     PrOpen();
     if (PrintErr)
-        Alert(348, 0L);
+        Alert(kAlertNoPrinter, 0L);
     else
         C_PrStlDialog(gPrintRec);
     PrClose();
@@ -97,7 +97,7 @@ long CmdPageFormat()
     char unused4[28];
     struct PrintFlags newFlags;
 
-    dlg = (DialogPtr)GetNewDialog(342, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogPageFormat, 0L, -1L);
     GetDItem(dlg, 3, &itemType, &shapeBox, &itemRect);
     GetDItem(dlg, 4, &itemType, &valuesBox, &itemRect);
     GetDItem(dlg, 5, &itemType, &pageNumBox, &itemRect);

@@ -68,7 +68,7 @@ again:
         where.v = 80;
         where.h = 80;
         len = 'TEXT';
-        waitDlg = (DialogPtr)GetNewDialog(343, 0, -1);
+        waitDlg = (DialogPtr)GetNewDialog(kDialogNoReference, 0, -1);
         DrawDialog(waitDlg);
         SFGetFile(&where, 0, 0, 1, &len, 0, &reply);
         DisposeDialog(waitDlg);

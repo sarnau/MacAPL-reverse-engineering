@@ -52,7 +52,7 @@ APLError DoMenuCommand(LONGINT menuChoice)
             HUnlock(info);
             ReleaseResource(info);
             ParamText(num1, num2, num3, (ConstStringPtr)"\p");
-            Alert(314, NULL);
+            Alert(kAlertAbout, NULL);
         } else if (item == 2) {
             OpenReferenceWindow();
             UnloadSeg((void *)OpenReferenceWindow);
@@ -683,7 +683,7 @@ void ShowErrorAlert(char *message)
     msgP[0] = CStrLen(message);
     BlockMove(message, &msgP[1], (signed char)msgP[0]);     /* length sign-extended */
     ParamText(msgP, (ConstStringPtr)"\p", (ConstStringPtr)"\p", (ConstStringPtr)"\p");
-    Alert(337, NULL);
+    Alert(kAlertMessage, NULL);
     SetPort(savedPort);
 }
 

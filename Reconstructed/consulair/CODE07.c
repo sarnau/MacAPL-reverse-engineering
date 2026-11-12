@@ -72,7 +72,7 @@ long PrintBegin()
     if (PrintErr) {
         err = PrintErr;
         PrClose();
-        Alert(348, 0L);
+        Alert(kAlertNoPrinter, 0L);
         return err;
     }
     if (!C_PrJobDialog(gPrintRec)) {
@@ -82,7 +82,7 @@ long PrintBegin()
     if (PrintErr) {
         err = PrintErr;
         PrClose();
-        Alert(348, 0L);
+        Alert(kAlertNoPrinter, 0L);
         return err;
     }
     gPrintPortOrVRFlag = C_PrOpenDoc(gPrintRec, 0L, 0L);
@@ -90,7 +90,7 @@ long PrintBegin()
         err = PrintErr;
         C_PrCloseDoc(gPrintPortOrVRFlag);
         PrClose();
-        Alert(348, 0L);
+        Alert(kAlertNoPrinter, 0L);
         gPrintPortOrVRFlag = 0;
         return err;
     }
@@ -104,7 +104,7 @@ long PrintBegin()
     PrintStartPage();
     if (PrintErr)
         return PrintErr;
-    gPrintProgressDlg = (DialogPtr)GetNewDialog(340, 0L, -1L);
+    gPrintProgressDlg = (DialogPtr)GetNewDialog(kDialogPrinting, 0L, -1L);
     DrawDialog(gPrintProgressDlg);
     return 0;
 }
@@ -340,7 +340,7 @@ long CmdPrintObjects()
     GetWTitle(CurTask.window, objName);
     ParamText(objName, "", "", "");
     SetWatchCursor();
-    dlg = (DialogPtr)GetNewDialog(339, 0L, -1L);
+    dlg = (DialogPtr)GetNewDialog(kDialogPrintObjects, 0L, -1L);
     GetDItem(dlg, 1, &itemType, &okButton, &itemRect);
     HiliteControl(okButton, 255);
     SetPort(dlg);

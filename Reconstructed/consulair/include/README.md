@@ -144,6 +144,14 @@ had disagreed:
 | `gPrivScrap` is a `PicHandle`, `gPrintRec` a `THPrint`, `gPrintPortOrVRFlag` a `GrafPtr` | These are the real types (src/). Files that store a `Handle` or a `long` into them cast. |
 | `LGetSelect`, `LClick` and `LNextCell` return `short` | CODE 11 needs it (see above). |
 
+## Resource ids
+
+`MacAPL.h` names the ALRT and DLOG ids (`enum AlertID`: `kAlertAbout` ... ; `enum
+DialogID`: `kDialogEditObject` ...), the same as `include/MacAPLDefs.h` in the gcc tree;
+the code uses the names, and the bytes are unchanged. Consulair defines none of an
+enum's constants, silently, when the enum has no tag or when it comes after the
+Toolbox headers, so these two are tagged and sit at the top of `MacAPL.h`.
+
 ## Converting a file: checklist (how the files were converted)
 
 1. Delete the declaration block between the header comment and the first function, and

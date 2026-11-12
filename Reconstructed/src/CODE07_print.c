@@ -60,7 +60,7 @@ long PrintBegin(void)
     if (PrintErr != noErr) {
         err = PrintErr;
         PrClose();
-        Alert(348, NULL);               /* no printer */
+        Alert(kAlertNoPrinter, NULL);               /* no printer */
         return err;
     }
     if (!PrJobDialog(gPrintRec)) {
@@ -70,7 +70,7 @@ long PrintBegin(void)
     if (PrintErr != noErr) {
         err = PrintErr;
         PrClose();
-        Alert(348, NULL);
+        Alert(kAlertNoPrinter, NULL);
         return err;
     }
     gPrintPortOrVRFlag = (GrafPtr)PrOpenDoc(gPrintRec, NULL, NULL);
@@ -78,7 +78,7 @@ long PrintBegin(void)
         err = PrintErr;
         PrCloseDoc(PrPort);
         PrClose();
-        Alert(348, NULL);
+        Alert(kAlertNoPrinter, NULL);
         gPrintPortOrVRFlag = NULL;
         return err;
     }
@@ -92,7 +92,7 @@ long PrintBegin(void)
     PrintStartPage();
     if (PrintErr != noErr)
         return PrintErr;
-    gPrintProgressDlg = GetNewDialog(340, NULL, (WindowPtr)-1);
+    gPrintProgressDlg = GetNewDialog(kDialogPrinting, NULL, (WindowPtr)-1);
     DrawDialog(gPrintProgressDlg);
     return 0;
 }
@@ -340,7 +340,7 @@ long CmdPrintObjects(void)
     GetWTitle(CurTask.window, objName);
     ParamText(objName, (ConstStringPtr)"\p", (ConstStringPtr)"\p", (ConstStringPtr)"\p");
     SetWatchCursor();
-    dlg = GetNewDialog(339, NULL, (WindowPtr)-1);
+    dlg = GetNewDialog(kDialogPrintObjects, NULL, (WindowPtr)-1);
     GetDialogItem(dlg, 1, &itemType, (Handle *)&okButton, &itemRect);
     HiliteControl(okButton, 255);       /* OK is dimmed until something is selected */
     SetPort(dlg);
