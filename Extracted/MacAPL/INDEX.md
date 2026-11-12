@@ -4,7 +4,7 @@ All 137 resources from the resource fork of `MacAPL/MacAPL` (MacAPL 2.11, © 198
 
 - `MacAPL.rsrc`: the complete resource fork, byte for byte
 - `raw/<TYPE>/<id>[_<name>].bin`: each resource’s data on its own (`#` in a type name is written `_hash`, and a space is written `_`)
-- `rez/`: every resource as Rez source, one `.r` file per type. `MacAPL.r` includes them all, and `Types1986.r` has the 1986 templates. Compiling `MacAPL.r` with Rez gives back all 137 resources byte for byte, names and attributes included (`Converted/tools/derez.py --verify`). Dialog item lists with leftover bytes in their padding, and one `STR ` with trailing bytes, are written as annotated `data` so that they stay exact. Code and fonts are hex.
+- `rez/`: every resource as Rez source, one `.r` file per type. `MacAPL.r` includes them all, and `Types1986.r` has the 1986 templates. The `CODE` segments are left out (they are in [disasm/](disasm/README.md) and in the reconstructed C). Compiling `MacAPL.r` with Rez gives back the other 89 resources byte for byte, names and attributes included (`Converted/tools/derez.py --verify`). Dialog item lists with leftover bytes in their padding, and one `STR ` with trailing bytes, are written as annotated `data` so that they stay exact. `PACK`, `LDEF` and the fonts are hex.
 - `decoded.json`: structured decodes of the STR, STR#, MENU, DITL, DLOG, ALRT, WIND, CNTL, SIZE, BNDL, FREF, FOND, APLi and CODE headers
 - `images/`: icons (scaled 4×; ICN# with mask as transparency) and the bitmap fonts as character sheets
 

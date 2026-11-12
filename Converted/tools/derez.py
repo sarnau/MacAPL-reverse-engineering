@@ -7,7 +7,7 @@ usage: derez.py <resource fork file> <outdir> [--notes INDEX.md] [--verify]
 The templates are period ones (Inside Macintosh I-III, MPW Types.r of 1986),
 written to <outdir>/Types1986.r. They differ from Retro68's System 7 era Types.r, which
 adds an auto-position word to ALRT, DLOG and WIND. Types with no template here
-(CODE, PACK, LDEF, FONT, FOND) are written as hex data. Strings keep their bytes:
+(PACK, LDEF, FONT, FOND) are written as hex data; CODE is left out (see SKIP). Strings keep their bytes:
 everything outside printable ASCII is a \\0xNN escape, and strings that use the
 APL font get a comment showing them in APL characters.
 
@@ -23,6 +23,9 @@ sys.path.insert(0, HERE)
 from aplmap import APL  # noqa: E402
 
 REZ = os.path.expanduser('~/Retro68-build/toolchain/bin/Rez')
+
+# not written: the CODE segments are in the disassembly and the reconstructed C
+SKIP = {b'CODE'}
 
 ATTRS = [(0x40, 'sysheap'), (0x20, 'purgeable'), (0x10, 'locked'), (0x08, 'protected'), (0x04, 'preload')]
 
@@ -602,7 +605,7 @@ def verify(res, outdir, base):
 def main():
     src, outdir = sys.argv[1], sys.argv[2]
     data = open(src, 'rb').read()
-    res = read_fork(data)
+    res = [r for r in read_fork(data) if r[0] not in SKIP]
     base = os.path.splitext(os.path.basename(src))[0]
     notes = {}
     if '--notes' in sys.argv:
