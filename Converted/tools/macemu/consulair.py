@@ -81,11 +81,15 @@ def setup(work=WORK):
     return work
 
 
-def compile_c(path, work=WORK):
-    """compile a C file (host text, LF or CR); returns (Rel bytes or None, error text, stop reason)"""
+def compile_c(path, work=WORK, defines=()):
+    """compile a C file (host text, LF or CR); returns (Rel bytes or None, error text, stop
+    reason). defines (also CONSULAIR_DEFINES, comma-separated) are #define'd before the
+    first line; error line numbers then count from the first of them."""
     setup(work)
     name = os.path.basename(path)
     src = open(path, 'rb').read().replace(b'\r\n', b'\n').replace(b'\n', b'\r')
+    defines = list(defines) + [d for d in os.environ.get('CONSULAIR_DEFINES', '').split(',') if d]
+    src = b''.join(b'#define %s\r' % d.replace('=', ' ', 1).encode() for d in defines) + src
     open(os.path.join(work, name), 'wb').write(src)
     base = name.rsplit('.', 1)[0]
     rel = os.path.join(work, base + '.Rel')

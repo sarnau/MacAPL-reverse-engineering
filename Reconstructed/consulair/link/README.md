@@ -10,6 +10,9 @@ python3 Reconstructed/consulair/link/link.py --compile     # compile everything,
 python3 Reconstructed/consulair/link/link.py               # link and compare existing objects
 python3 Reconstructed/consulair/link/build_app.py          # the whole application, checked
 python3 Reconstructed/consulair/link/run_compare.py        # run original and rebuilt, compare
+python3 Reconstructed/consulair/link/link.py --saver       # the saver built in (BUILTIN_SAVER)
+python3 Reconstructed/consulair/link/build_app.py --saver
+python3 Reconstructed/consulair/link/run_compare.py --save # save, then load in the original
 python3 Reconstructed/consulair/link/symbols.py OBJDIR     # names that disagree between objects
 python3 Reconstructed/consulair/link/jtpredict.py X.Link   # the jump table a link will get
 ```
@@ -88,8 +91,36 @@ writes the same files as `src/CODE47_save.c`). The file gets MacAPL's type `APPL
 lines through MacAPL's own keyboard map and reads the session window's text). On its
 standard 22 lines, from `1+2` to errors, `⍴`, `+/`, `⍋`, `○` and `⊥` ("Not available in
 this version"), the rebuilt MacAPL's session text is identical to the original's. With
-byte-identical code that is expected; it shows the assembled file runs. Menus, dialogs and
-the mouse are not driven, so saving is not part of the run (CODE 47 has its own test).
+byte-identical code that is expected; it shows the assembled file runs. Menus are driven
+through their Command keys and Standard File through `--sf` answers; see the saver
+section below for the save test.
+
+## The saver built in: `BUILTIN_SAVER`
+
+MacAPL looks for CODE 47 in a "MacAPL Key" file. At start-up CODE 10 calls
+`OpenResFile("\pMacAPL Key")` and sets `gNoKeyFile`. Without the file, Save and Save
+As... are disabled, ⌘S/⌘A report error 31, and closing a changed workspace asks no
+question. Everything else tests `gNoKeyFile`.
+
+With `#define BUILTIN_SAVER`, CODE 10 sets `gNoKeyFile = 0` and never opens the key
+file, and the saver is in the application itself. `consulair.compile_c` takes defines
+(`CONSULAIR_DEFINES=BUILTIN_SAVER` on the command line).
+- `link.py --saver` compiles CODE 10 with the define (40 bytes shorter) into its own
+  folder and links into `build/consulair-link-saver/`.
+- `build_app.py --saver` writes `build/MacAPL-saver/`: MacAPL's resources and CODE 47
+  (`consulair/CODE47.c`). Every other CODE resource, CODE 0 included, is MacAPL's.
+- Without the define, CODE 10 is MacAPL's, and `build_app.py` writes MacAPL's file
+  exactly: 137 of 137 resources and no CODE 47, as MacAPL shipped.
+
+`run_compare.py --save` exercises it:
+1. The saver build saves a workspace (⌘A, Standard File answered by the emulator).
+2. The *original* MacAPL opens it (⌘O) and shows the same values as the saver build.
+3. The original, without a key file, saves nothing.
+
+Getting there needed one emulator fix. The runtime's `pbCall` (CODE 1 $02C0) writes the
+trap word it executes 14 bytes on, inside the same translated block. A 68000 has no
+cache, but Unicorn ran the stale block, so a `PBCreate` never happened. `macemu` now
+restarts after such a write.
 
 ## What linking showed about the source
 

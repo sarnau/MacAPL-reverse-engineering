@@ -66,7 +66,7 @@ python3 Converted/tools/macemu/consulair.py compare-range Reconstructed/consulai
 | `CODE05.c` | CODE 5, values and stacks (28 functions, 8476 bytes; includes `ValueCount.c`) | 12 | identical; 391 fields consistent |
 | `CODE16.c` | CODE 16, conversions and the tokenizer (9004 bytes) | 8 | identical; 376 fields consistent |
 | `CODE01.c` | CODE 1 from `$0A04` (after the runtime library): main, the interpreter step, events, scrolling (11416 bytes) | 10 | identical; 1536 fields consistent |
-| `CODE47.c` | CODE 47, a new workspace saver (MacAPL's file has no CODE 47); entries at $0000 and $0010 as MacAPL's jump table has them | — | writes the same files as `src/CODE47_save.c` (no original to compare) |
+| `CODE47.c` | CODE 47, a new workspace saver (MacAPL's file has no CODE 47); entries at $0000 and $0010 as MacAPL's jump table has them | — | writes the same files as `src/CODE47_save.c`; in the app built with `BUILTIN_SAVER` (`link/README.md`) it saves workspaces the original MacAPL opens (no original to compare) |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.

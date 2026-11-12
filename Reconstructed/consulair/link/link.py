@@ -17,7 +17,9 @@ the objects; MacAPL.Link there is the link file:
 CODE 9 and CODE 12 are library glue: lib/Glue.c and lib/PrLink.Asm, built by
 lib/build.py into Reconstructed/build/consulair-lib (run it first; --stubs links the
 old stand-ins STUB09/STUB12 instead). CODE 47 is not in MacAPL's file; consulair/CODE47.c is
-a new saver in its place.
+a new saver in its place. MacAPL looks for it in a "MacAPL Key" file and disables Save
+without one; --saver links an application with the saver built in (BUILTIN_SAVER) and
+no key check, into Reconstructed/build/consulair-link-saver/.
 """
 import os, sys, shutil, struct, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,6 +29,14 @@ import consulair
 CONS = os.path.join(ROOT, 'Reconstructed', 'consulair')
 WORK = os.environ.get('CONSULAIR_WORK', os.path.join(ROOT, 'Reconstructed', 'build', 'consulair'))
 VOL = os.path.join(ROOT, 'Reconstructed', 'build', 'consulair-link')
+# --saver: the saver (CODE 47) is part of the application, so CODE 10 is compiled with
+# BUILTIN_SAVER (no "MacAPL Key" check) into its own folder, and the link goes to its own
+# volume. Only CODE 10 depends on the define.
+SAVER = '--saver' in sys.argv
+SAVER_DEFINES = ['BUILTIN_SAVER']
+SAVER_WORK = WORK + '-saver'
+if SAVER:
+    VOL = os.path.join(ROOT, 'Reconstructed', 'build', 'consulair-link-saver')
 FILES = os.environ.get('CONSULAIR', os.path.expanduser('~/Downloads/Gato/other-versions/mac/consulair/files'))
 LINKER = os.path.join(FILES, 'Mac C', 'Link.bin')
 SEGMENTS = [n for n in range(2, 48)]
@@ -79,7 +89,8 @@ def setup():
         open(os.path.join(VOL, 'Link.rsrc'), 'wb').write(rsrc)
     open(os.path.join(VOL, 'Standard Library.Rel'), 'wb').write(runtime_library())
     for name in objects():
-        src = os.path.join(LIBWORK if name in ('Glue', 'PrLink') else WORK, name + '.Rel')
+        src = os.path.join(LIBWORK if name in ('Glue', 'PrLink') else
+                           SAVER_WORK if SAVER and name == 'CODE10' else WORK, name + '.Rel')
         shutil.copy(src, os.path.join(VOL, name + '.Rel'))
     open(os.path.join(VOL, 'MacAPL.Link'), 'w', newline='').write(link_file())
     for f in ('MacAPL', 'MacAPL.rsrc', 'MacAPL.MAP'):
@@ -110,12 +121,17 @@ def main():
         for name, path in sources():
             rel, errs, why = consulair.compile_c(path, WORK)
             print('%-8s %s' % (name, '%d bytes' % len(rel) if rel else 'FAILED: ' + (errs or why)))
+    if SAVER:
+        rel, errs, why = consulair.compile_c(os.path.join(CONS, 'CODE10.c'), SAVER_WORK, SAVER_DEFINES)
+        print('CODE10 with %s: %s' % (', '.join(SAVER_DEFINES), '%d bytes' % len(rel) if rel else 'FAILED: ' + (errs or why)))
     setup()
     subprocess.run([sys.executable, '-c', RUN % dict(emu=os.path.join(ROOT, 'Converted', 'tools', 'macemu'),
                                                     linker=LINKER, vol=VOL)], check=True)
     rsrc = os.path.join(VOL, 'MacAPL.rsrc')
-    if os.path.exists(rsrc):
+    if os.path.exists(rsrc) and not SAVER:
         subprocess.run([sys.executable, os.path.join(HERE, 'compare_link.py'), rsrc], check=True)
+    elif os.path.exists(rsrc):
+        print('linked into', rsrc, '(CODE 10 differs from MacAPL by design; not compared)')
 
 
 if __name__ == '__main__':

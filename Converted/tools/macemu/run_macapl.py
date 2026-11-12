@@ -7,6 +7,9 @@ MacAPL is launched without documents, so it opens a clear workspace. Once it is
 idle at its prompt, each --input line is typed as key-down events followed by
 Return, the next one when MacAPL is idle again. At the end the session
 window's text (its TextEdit record) is printed, decoded from the APL font.
+An input of ⌘ and a letter is a Command key instead (a menu command: ⌘S Save, ⌘A
+Save As..., ⌘O Open...), and each --sf NAME answers one Standard File dialog, in
+order, with that file on the volume (then Cancel). With --volume DIR the files stay.
 
 Typing: each character is mapped to the APL-font byte that shows it, then to a
 byte that MacAPL's own key table (gKeyMap, A5-$24E, read from the running
@@ -104,6 +107,8 @@ class Typist:
         return code, mods, b
 
     def events(self, line, when):
+        if len(line) == 2 and line[0] == '⌘':      # a Command key: a menu command, no Return
+            return [key_event(0, ord(line[1].lower()), 0x0100, when)]
         out = []
         for ch in line:
             code, mods, b = self.key_for(ch)
@@ -184,6 +189,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('app', help='MacAPL as MacBinary')
     ap.add_argument('--input', '-i', action='append', default=[], help='an APL line to type (repeatable)')
+    ap.add_argument('--sf', action='append', default=[],
+                    help='a file name Standard File answers with, in order (repeatable); then Cancel')
     ap.add_argument('--volume', help='host directory for the Mac volume (default: an empty temporary one)')
     ap.add_argument('--idle', type=int, default=40, help='event-loop passes without work that count as idle')
     ap.add_argument('--max-insns', type=int, default=2_000_000_000)
@@ -192,6 +199,7 @@ def main():
     a = ap.parse_args()
     vol = a.volume or tempfile.mkdtemp(prefix='macapl-vol-')
     s = Session(a.app, vol, a.input, a.idle, a.verbose)
+    s.m.sf_queue = list(a.sf)
     try:
         why = s.run(a.max_insns)
     finally:

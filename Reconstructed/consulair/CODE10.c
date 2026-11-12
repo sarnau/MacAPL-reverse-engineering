@@ -19,7 +19,9 @@
  *  - the locals are declared menuStr, i, filesLeft, opened, fileEntry, reply (Consulair
  *    puts them downwards from A6-$C in declaration order, after a fixed 48-byte area);
  *  - the conditions are written the other way round from src/: if (ROM85 > 0)
- *    MaxApplZone() else NewHandle(..); if (OpenResFile(..) != -1) gNoKeyFile = 0 else -1;
+ *    MaxApplZone() else NewHandle(..); if (OpenResFile(..) != -1) gNoKeyFile = 0 else -1
+ *    (with BUILTIN_SAVER defined, gNoKeyFile = 0 and no key file: the saver is built in,
+ *    link/README.md; the default build has MacAPL's bytes);
  *  - after LoadWorkspaceFile the source tests "if (i)" and on failure repeats the
  *    step to the next entry and continues; the success path follows (no if/else);
  *  - the Finder entry's type is reached through a struct (AppFile, fType at +2), giving
@@ -55,10 +57,14 @@ void InitApplication()
     gClipboardState = 0;
     gPrivScrap = (PicHandle)NewHandle(0);
     InitPack(0);
+#ifdef BUILTIN_SAVER
+    gNoKeyFile = 0;     /* the saver (CODE 47) is in the application: no "MacAPL Key" */
+#else
     if (OpenResFile("\pMacAPL Key") != -1)
         gNoKeyFile = 0;
     else
         gNoKeyFile = -1;
+#endif
     gMenus[0] = (MenuHandle)GetMenu(317);
     InsertMenu(gMenus[0], 0);
     gMenus[1] = (MenuHandle)GetMenu(318);

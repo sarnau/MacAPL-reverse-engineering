@@ -514,7 +514,12 @@ class Mac:
     def run(self, max_insns=2_000_000_000):
         pc = self.start
         try:
-            self.mu.emu_start(pc, EXIT_ADDR + 2, count=max_insns)
+            while True:
+                self.smc_restart = False
+                self.mu.emu_start(pc, EXIT_ADDR + 2, count=max_insns)
+                if not self.smc_restart or self.stop_reason:
+                    break
+                pc = self.reg(UC_M68K_REG_PC)   # code ahead was rewritten: translate it anew
         except StopRun as e:
             return str(e)
         except UcError as e:
@@ -527,8 +532,27 @@ class Mac:
 
     # -------- self-modifying code: drop translations when code is written
     def watch_code(self, lo, hi):
-        self.mu.hook_add(UC_HOOK_MEM_WRITE, lambda uc, acc, a, n, v, ud: uc.ctl_remove_cache(a, a + n),
-                         begin=lo, end=hi - 1)
+        self.mu.hook_add(UC_HOOK_MEM_WRITE, self._code_write, begin=lo, end=hi - 1)
+
+    def _code_write(self, uc, access, a, n, v, ud):
+        """A write into code: drop its translations. A 68000 has no cache, so code that
+        writes an instruction and runs it at once works; Unicorn may already have
+        translated the block holding it. Consulair's pbCall (CODE 1 $02C0) writes the
+        trap word it executes 14 bytes on. For that case, a 16-bit A-line word written
+        just ahead of the PC, stop after the write and restart, so the block is
+        translated anew. (Restarting on every code write would make the compiler,
+        which keeps data in its code segments, crawl.)"""
+        uc.ctl_remove_cache(a, a + n)
+        if n != 2 or v & 0xF000 != 0xA000:
+            return
+        pc = uc.reg_read(UC_M68K_REG_PC)
+        if (pc, a) == getattr(self, 'smc_last', None):
+            self.smc_last = None                # the restart re-ran the write: the new
+            return                              # translation already holds the word
+        if pc <= a < pc + 64:
+            self.smc_last = (pc, a)
+            self.smc_restart = True
+            uc.emu_stop()
 
     # -------- traps
     def _interrupt(self, uc, intno, ud):
