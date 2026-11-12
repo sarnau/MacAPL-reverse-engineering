@@ -43,6 +43,9 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE42.c` | CODE 42, `⍴` (1336 bytes) | 9 | identical; 68 fields consistent |
 | `CODE26.c` | CODE 26, inner and outer product (2276 bytes) | 6 | identical; 95 fields consistent |
 | `CODE39.c` | CODE 39, compress and expand (2312 bytes) | 13 | identical; 101 fields consistent |
+| `CODE25.c` | CODE 25, reduce and scan (3294 bytes) | 7 | identical; 157 fields consistent |
+| `CODE28.c` | CODE 28, take and drop (3150 bytes) | 15 | identical; 154 fields consistent |
+| `CODE40.c` | CODE 40, catenate (4194 bytes) | 8 | identical; 163 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -114,7 +117,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 22 segments (about 160
+work folder (`CONSULAIR_WORK`). The remaining work is the other 19 segments (about 140
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and

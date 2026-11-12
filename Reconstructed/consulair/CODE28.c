@@ -1,4 +1,46 @@
-/* CODE 28 header placeholder */
+/* CODE 28 (PrimDyadicTake and PrimDyadicDrop, dyadic take and drop) in the form
+ * Consulair Mac C 5.02 compiles into MacAPL's exact bytes: all 3150 bytes of the
+ * segment (code and the 10-byte extended 0.0 literal after it), 2792 decided by the
+ * compiler and identical, 358 filled in by the linker (154 fields: jump-table calls,
+ * A5 offsets of gScalarExtent/gElemSize and LMULS/LMULU/LDIVS, label displacements),
+ * consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE28.c 28
+ *
+ * Same behaviour as src/CODE28_takedrop.c, bugs included: the exact form confirms the
+ * drop bugs of ANALYSIS.md as written in the source, not as a compiler artefact
+ * (offset += (counts[n] > 0 ? 0 : counts[n]) * (long)stride, with the counts never
+ * negated; skipBytes from the result's shape[rank-2]; no skip in the bit case), and
+ * take's unguarded (*right)->shape[i] up to A's length. What the exact form showed:
+ *  - both functions declare the same list of locals in the same order (from A6-$C:
+ *    left, right, leftOrig, an unused long, result, err, resultCount, an unused long,
+ *    stride, the loop index, n, offset, leftCount, elemSize, the rank, rowBytes,
+ *    gap/skipBytes, rows, ...): the two holes at A6-$18 and A6-$28 are in both, and
+ *    drop has a third unused long at the end (link -$90); none is register;
+ *  - resultCount, rowBytes and the ranks are signed longs (LMULS, LDIVS, bge/ble):
+ *    the (long) casts of src/ are not in the source; stride is unsigned (LMULU), and
+ *    only drop casts it, (long)stride, to get LMULS;
+ *  - the products are written with the factors the other way round from src/:
+ *    rowBytes * elemSize, gap * elemSize, offset * elemSize, elemSize * -offset,
+ *    elemSize * (unsigned long)shape[rank - 2], stride * (i + (rank ? shape[n] : 1));
+ *  - the over-take offset loop is 'i = counts[n]; if (i >= 0) continue;' (a blt over
+ *    a jmp to the increment), then the += unconditionally;
+ *  - drop tests ValueCount(left) != (*right)->rank (call first, cmp.l d0,d1);
+ *  - take's fill switch has its bodies in the order tInt, tByteBool, tFloat, tChar,
+ *    tBits/tPictureBits (13, 14: a block with the GrafPort, allocated on entry to
+ *    the block), tNested (6: err = 17; goto done;), default (err = 12; goto done; -
+ *    no break, yet the last case still gets a second jmp before the jump table);
+ *    drop's switch has default first, then case 13: case 14:, both ending in break;
+ *  - 'while (i--)' throughout; dst/src are char * stepped by 1, 4, 10; the bits are
+ *    copied as one expression, SetBit(dst, dstBit++, GetBit(src, srcBit++)) (no
+ *    local for the bit);
+ *  - the end is if (!err && result) (the && is materialised in d0.b and tested);
+ *  - Consulair's labels are file-wide: a second 'done:' is "Label used more than
+ *    once", so drop's label has another name (done2 here; the original is unknown).
+ * The declarations below are only what CODE 28 needs, with the binary's offsets
+ * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tNested 6, tBits 13, tPictureBits 14,
+ * errRank 8, errDomain 12, errNotInThisVersion 17).
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef struct Rect { short top, left, bottom, right; } Rect;
