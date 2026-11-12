@@ -17,7 +17,7 @@ operating system and Toolbox are Python:
 Toolbox traps that aren't implemented stop the run with their name, so that the
 host grows only by what the application really calls.
 
-It runs the Consulair compiler (C) and linker (Link): a program that asks for its
+It runs the Consulair compiler (C), linker (Link) and RMaker: a program that asks for its
 file through Standard File gets it from `sf_queue`. Resource forks are host files
 NAME.rsrc; Resource Manager writes (AddResource, UpdateResFile, ...) are saved there.
 """
@@ -455,6 +455,8 @@ class Mac:
         for (rref, t, i), h in list(self.res_handles.items()):
             if rref == ref and (t, i) in res and h in self.handles:
                 res[(t, i)][2] = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0])
+        for v in res.values():
+            v[0] &= ~0x02                    # resChanged is never set in a file (Inside Mac I-112)
         open(path, 'wb').write(build_resource_fork(res))
 
     def get_resource(self, rtype, rid=None, name=None, only=None):
@@ -501,7 +503,9 @@ class Mac:
                 ent += b'\0'
             info += ent
         self.w32(0xAEC, self.new_handle(info))   # AppParmHandle
-        # registers; start at the first jump-table entry's move.w
+        # registers; start at the first jump-table entry's move.w. A 68000 Mac runs
+        # applications in supervisor mode (RMaker sets flags with ORI #4,SR)
+        self.setreg(UC_M68K_REG_SR, 0x2000)
         self.setreg(A[5], a5)
         self.setreg(A[7], STACK_BASE - 4)
         self.w32(STACK_BASE - 4, EXIT_ADDR)
@@ -557,6 +561,10 @@ class Mac:
                 newpc = h(w)
                 if self.stop_reason:
                     uc.emu_stop(); return
+                # the OS trap dispatcher returns through TST.W D0: callers branch on the CCR
+                d0, sr, sp = self.reg(D[0]) & 0xFFFF, self.reg(UC_M68K_REG_SR), self.reg(A[7])
+                self.mu.reg_write(UC_M68K_REG_SR, (sr & ~0x0F) | (8 if d0 & 0x8000 else 0) | (4 if d0 == 0 else 0))
+                self.setreg(A[7], sp)
                 self.setreg(UC_M68K_REG_PC, newpc if newpc is not None else pc + 2)
         except StopRun as e:
             self.stop(str(e))
@@ -609,6 +617,8 @@ class Mac:
     def os_20(self, w): self.setreg(D[0], 0)                   # SetPtrSize (always fits: no)
     def os_21(self, w): self.setreg(D[0], self.ptrs.get(self.reg(A[0]), 0))    # GetPtrSize
     def os_22(self, w):                                        # NewHandle
+        if self.reg(D[0]) + 72 > self.free_mem():              # memFullErr, as a real Mac
+            self.setreg(A[0], 0); self.setreg(D[0], -108); self.w16(0x220, -108 & 0xFFFF); return
         self.setreg(A[0], self.new_handle(self.reg(D[0]))); self.setreg(D[0], 0); self.w16(0x220, 0)
     def os_23(self, w):                                        # DisposHandle
         h = self.reg(A[0]); self.handles.pop(h, None); self.setreg(D[0], 0); self.w16(0x220, 0)
@@ -893,6 +903,8 @@ class Mac:
         if self.verbose: print('    HFS sel %d name %r vref %d dir %d idx %d' % (sel, self.pb_name(), self.r16s(a0 + 22), self.r32(a0 + 48), self.r16s(a0 + 28)))
         if sel == 1:                             # OpenWD
             if not hasattr(self, 'wds'): self.wds = {}
+            if self.r16s(a0 + 22) not in (0, VREF, 1) and self.r16s(a0 + 22) not in self.wds:
+                return self.fs_done(-35)         # nsvErr: no such volume (RMaker's Path Manager tries $8000)
             # directory 0: relative to the working directory in ioVRefNum (a header in
             # Includes/ that #includes another opens a WD on Includes/ first)
             dirid = self.r32(a0 + 48) or self.wd_dir(self.r16s(a0 + 22))
@@ -1159,7 +1171,10 @@ class Mac:
             self.res_handles.pop(key, None)
     def t_ChangedResource(self, h): pass
     def t_ChangedResData(self, h): pass
-    def t_WriteResource(self, h): pass
+    def t_WriteResource(self, h):            # writing a resource clears its resChanged attribute
+        key = self.handle_res.get(h)
+        if key and (key[1], key[2]) in self.resfiles.get(key[0], {}):
+            self.resfiles[key[0]][(key[1], key[2])][0] &= ~0x02
     def t_DetachResource(self, h):
         key = self.handle_res.pop(h, None)
         if key: self.res_handles.pop(key, None)
@@ -1807,7 +1822,7 @@ class Mac:
     def t_GetAppParms(self, np, rp, pp):
         nm = self.app_name; self.w(np, bytes([len(nm)]) + nm); self.w16(rp, self.app_ref)
         self.w32(pp, self.r32(0xAEC))
-    def s16(self, v): return v - 0x10000 if v & 0x8000 else v
+    def s16(self, v): v &= 0xFFFF; return v - 0x10000 if v & 0x8000 else v
 
     # register-based utilities in the Toolbox range
     def raw_PtrAndHand(self):
@@ -1858,6 +1873,11 @@ class Mac:
         if sel in (0, 2):                        # IUDateString / IUTimeString(date, form, var s)
             res = self.popl(); self.popw(); self.popl()
             self.w(res, b'\x081/1/1990' if sel == 0 else b'\x0512:00')
+            return None
+        if sel == 12:                            # IUMagIDString(aPtr, bPtr, aLen, bLen): 0 = equal
+            bl, al = self.popw() & 0xFFFF, self.popw() & 0xFFFF
+            b, a = self.popl(), self.popl()
+            self.w16(self.reg(A[7]), 0 if self.r(a, al) == self.r(b, bl) else 1)
             return None
         raise StopRun('Pack6 selector %d not implemented' % sel)
     def raw_FP68K(self): self.fp68k()

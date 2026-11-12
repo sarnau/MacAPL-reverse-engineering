@@ -2,7 +2,11 @@
 and every other resource from MacAPL's own file (menus, dialogs, fonts, strings, ...;
 those are data, not compiled), and check it against the original.
 
-    python3 Reconstructed/consulair/link/build_app.py
+    python3 Reconstructed/consulair/link/build_app.py [--rmaker]
+
+--rmaker takes the other resources from RMaker instead (Reconstructed/resources/build.py
+compiles Reconstructed/resources/MacAPL.r with Consulair's RMaker) and writes
+Reconstructed/build/MacAPL-rmaker/ instead.
 
 Writes Reconstructed/build/MacAPL-rebuilt/: MacAPL.rsrc (the resource fork), MacAPL.bin
 (MacBinary, type APPL, creator APLi, as the original) and, on macOS, MacAPL (a real file
@@ -16,6 +20,10 @@ import macemu
 ORIG = os.path.join(ROOT, 'Extracted', 'MacAPL', 'MacAPL.rsrc')
 LINKED = os.path.join(ROOT, 'Reconstructed', 'build', 'consulair-link', 'MacAPL.rsrc')
 OUT = os.path.join(ROOT, 'Reconstructed', 'build', 'MacAPL-rebuilt')
+RMAKER = '--rmaker' in sys.argv
+if RMAKER:
+    OUT = os.path.join(ROOT, 'Reconstructed', 'build', 'MacAPL-rmaker')
+    RMADE = os.path.join(ROOT, 'Reconstructed', 'build', 'rmaker', 'MacAPL.rsrc.rsrc')
 FINDER = b'APPLAPLi' + b'\x21\x00' + bytes(22)      # type, creator, flags (bundle bit)
 
 
@@ -31,7 +39,12 @@ def macbinary(name, rsrc):
 def main():
     orig = macemu.parse_resource_fork(open(ORIG, 'rb').read())
     linked = macemu.parse_resource_fork(open(LINKED, 'rb').read())
-    res = {k: v for k, v in orig.items() if k[0] != b'CODE'}
+    if RMAKER:
+        subprocess.run([sys.executable, os.path.join(ROOT, 'Reconstructed', 'resources', 'build.py')])
+        made = macemu.parse_resource_fork(open(RMADE, 'rb').read())
+        res = {k: v for k, v in made.items() if k[0] != b'CODE'}
+    else:
+        res = {k: v for k, v in orig.items() if k[0] != b'CODE'}
     for k, v in linked.items():
         if k[0] == b'CODE':                     # the original's attributes and names
             res[k] = [orig[k][0], orig[k][1], v[2]] if k in orig else v

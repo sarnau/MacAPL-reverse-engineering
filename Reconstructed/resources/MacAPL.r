@@ -1,0 +1,2089 @@
+* MacAPL.r -- MacAPL 2.11's resources (everything but CODE), RMaker 2.0 source.
+* Written by Reconstructed/resources/make_rmaker.py from MacAPL's resource fork;
+* build.py compiles it with RMaker in macemu (LF line ends become CR there).
+* Native RMaker formats where they give MacAPL's bytes, GNRL fields elsewhere;
+* the comment above a GNRL resource of a type RMaker knows says why.
+
+MacAPL.rsrc
+RSRC????
+
+TYPE SIZE = GNRL
+* SIZE -1, no attributes
+,-1
+* flags, preferred size, minimum size
+.H
+C000
+.L
+491520
+229376
+
+
+TYPE APLi = GNRL
+* APLi 0, locked
+,0 (16)
+* signature string; version (major, minor) and serial number as longs
+.P
+MacAPL \A91987 Leptonic Systems Co.
+.L
+2
+11
+31415
+
+
+TYPE BNDL
+* BNDL 128, no attributes
+,128
+APLi 0
+ICN#
+0 128 1 129 2 130 3 131
+FREF
+0 128 1 129 2 130 3 131
+
+
+TYPE FREF
+* FREF 128 "APPL", purgeable
+APPL,128 (32)
+APPL 0
+
+* FREF 129 "APLw", no attributes
+APLw,129
+APLw 1
+
+* FREF 130 "TEXT", no attributes
+TEXT,130
+TEXT 2
+
+* FREF 131 "APLx", no attributes
+APLx,131
+APLx 3
+
+
+TYPE ICN# = GNRL
+* ICN# 128 "APLI", purgeable
+APLI,128 (32)
+* icon: 32 rows of 32 bits
+.H
+0001 0000
+0002 8000
+0004 4000
+0008 2000
+0010 1000
+0024 0800
+0042 0400
+0099 1200
+0124 A100
+0214 4080
+0408 0040
+09C4 0020
+1122 0010
+2150 0008
+4488 3F04
+8A40 4082
+5220 8041
+2D01 3022
+1301 C814
+085E 7F0F
+0482 3007
+0241 0007
+0128 8007
+0090 6007
+0040 1FE7
+0020 021F
+0010 0407
+0008 0800
+0004 1000
+0002 2000
+0001 4000
+0000 8000
+* mask
+.H
+0001 0000
+0003 8000
+0007 C000
+000F E000
+001F F000
+003F F800
+007F FC00
+00FF FE00
+01FF FF00
+03FF FF80
+07FF FFC0
+0FFF FFE0
+1FFF FFF0
+3FFF FFF8
+7FFF FFFC
+FFFF FFFE
+7FFF FFFF
+3FFF FFFE
+1FFF FFFC
+0FFF FFFF
+07FF FFFF
+03FF FFFF
+01FF FFFF
+00FF FFFF
+007F FFFF
+003F FE1F
+001F FC07
+000F F800
+0007 F000
+0003 E000
+0001 C000
+0000 8000
+
+* ICN# 129 "APLW", purgeable
+APLW,129 (32)
+* icon: 32 rows of 32 bits
+.H
+0FFF FE00
+0800 0300
+0800 0280
+0800 0240
+0800 0220
+0800 0210
+0800 03F8
+0800 0008
+09C6 7208
+0949 4A08
+094F 7208
+0889 4208
+0889 4388
+0800 0008
+0800 0008
+098C 8988
+0924 8A08
+0924 A908
+0924 A888
+098C 5308
+0800 0008
+0800 0008
+09C0 0008
+0940 0008
+0940 0008
+0880 0008
+0880 0008
+0800 0008
+0800 0008
+0800 0008
+0800 0008
+0FFF FFF8
+* mask
+.H
+0FFF FE00
+0FFF FF00
+0FFF FF80
+0FFF FFC0
+0FFF FFE0
+0FFF FFF0
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+
+* ICN# 130 "TEXT", purgeable
+TEXT,130 (32)
+* icon: 32 rows of 32 bits
+.H
+0FFF FE00
+0800 0300
+0A20 0280
+0B60 0240
+0AA4 6220
+0A2A 8210
+0A2E 83F8
+0A2A 6008
+0800 0008
+088E 4008
+0949 4008
+0A29 4008
+0BEE 4008
+0A28 4008
+0A28 4008
+0A28 7808
+0800 0008
+0800 0008
+0800 0008
+0B3B 8008
+0AA2 0008
+0B33 0008
+0AA2 0008
+0ABA 0008
+0800 0008
+0803 A8E8
+0802 2888
+0803 28C8
+0802 2888
+0802 2EE8
+0800 0008
+0FFF FFF8
+* mask
+.H
+0FFF FE00
+0FFF FF00
+0FFF FF80
+0FFF FFC0
+0FFF FFE0
+0FFF FFF0
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+
+* ICN# 131 "APLx", purgeable
+APLx,131 (32)
+* icon: 32 rows of 32 bits
+.H
+0FFF FE00
+0800 0300
+0A60 0280
+0B60 0240
+0AA4 6220
+0A2A 8210
+0A2E 83F8
+0A2A 6008
+0800 0008
+088E 4008
+0949 4008
+0A29 4008
+0BEE 4008
+0A28 4008
+0A28 4008
+0A28 7808
+0800 0008
+0800 0008
+0800 0008
+0800 0008
+0800 0008
+08C0 0008
+0930 0008
+093F FC08
+093F FC08
+0930 3008
+08C0 7808
+0800 0008
+0800 0008
+0800 0008
+0800 0008
+0FFF FFF8
+* mask
+.H
+0FFF FE00
+0FFF FF00
+0FFF FF80
+0FFF FFC0
+0FFF FFE0
+0FFF FFF0
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+0FFF FFF8
+
+
+TYPE ICON = GNRL
+* ICON 129, purgeable
+,129 (32)
+* 32 rows of 32 bits
+.H
+0007 EA00
+00FF FF80
+01FF FFC0
+01FF 03E0
+07E0 00F8
+0F80 0038
+0E00 003C
+0C00 001E
+187E 3F1E
+3883 E0CF
+3FB9 4E79
+7081 604F
+507B B0C5
+6003 0F05
+3006 0007
+1000 0006
+1800 0004
+0800 E00C
+0423 A008
+023C 4010
+0106 8060
+0180 01E0
+0380 0630
+0740 0C28
+0BA8 387C
+1D97 7CAE
+3ACC 0F53
+556A 2E6D
+CABD 55B5
+AAAA AA5B
+D555 55B5
+AAAA AAAB
+
+* ICON 130 "Slow", purgeable
+Slow,130 (32)
+* 32 rows of 32 bits
+.H
+0000 0000
+0000 0000
+03F8 0000
+0FFC C000
+1FFF C000
+7FFF 0000
+0C18 0000
+060C 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+
+* ICON 131 "Fast", purgeable
+Fast,131 (32)
+* 32 rows of 32 bits
+.H
+0C00 0000
+1800 0000
+3000 0000
+7FD0 0000
+FFF0 0000
+FFE0 0000
+1FE0 0000
+3038 0000
+4000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+0000 0000
+
+* ICON 257, purgeable preload
+,257 (36)
+* 32 rows of 32 bits
+.H
+0003 C000
+0004 2000
+0008 1000
+0010 0800
+0010 0800
+0020 0400
+0020 0400
+0020 0400
+00FF FF00
+0740 02E0
+1840 4218
+2040 6204
+4040 5202
+8040 5201
+8040 4201
+8040 4201
+8043 C201
+4047 C202
+2047 C204
+1843 8218
+0740 02E0
+00FF FF00
+0020 0400
+0020 0400
+0020 0400
+0010 0800
+0010 0800
+0008 1000
+0004 2000
+0003 C000
+0000 0000
+0000 0000
+
+
+TYPE MENU = GNRL
+* MENU 317 "Desk", preload
+Desk,317 (4)
+* menuID, width, height (as computed when the menu was last used)
+.I
+317 142 48
+* menuProc handle (a leftover of the running menu), enableFlags
+.H
+0000 F726
+FFFF FFF7
+* title
+.P
+\14
+* item: text; icon, key, mark, style
+.P
+About MacAPL\C9
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+APL Reference
+.H
+0052 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* end of items
+.H
+00
+
+* MENU 318 "File", preload
+File,318 (4)
+* menuID, width, height (as computed when the menu was last used)
+.I
+318 148 192
+* menuProc handle (a leftover of the running menu), enableFlags
+.H
+0000 F726
+FFFF B3BF
+* title
+.P
+File
+* item: text; icon, key, mark, style
+.P
+New
+.H
+004E 0000
+* item: text; icon, key, mark, style
+.P
+Open\C9
+.H
+004F 0000
+* item: text; icon, key, mark, style
+.P
+Close
+.H
+004C 0000
+* item: text; icon, key, mark, style
+.P
+Save
+.H
+0053 0000
+* item: text; icon, key, mark, style
+.P
+Save As\C9
+.H
+0041 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+Page Setup\C9
+.H
+0047 0000
+* item: text; icon, key, mark, style
+.P
+Page Format\C9
+.H
+0046 0000
+* item: text; icon, key, mark, style
+.P
+Print Text\C9
+.H
+0054 0000
+* item: text; icon, key, mark, style
+.P
+Print Objects\C9
+.H
+0050 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+Quit
+.H
+0051 0000
+* end of items
+.H
+00
+
+* MENU 319 "Edit", preload
+Edit,319 (4)
+* menuID, width, height (as computed when the menu was last used)
+.I
+319 137 160
+* menuProc handle (a leftover of the running menu), enableFlags
+.H
+0000 CE3A
+FFFF E901
+* title
+.P
+Edit
+* item: text; icon, key, mark, style
+.P
+Undo
+.H
+005A 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+Cut
+.H
+0058 0000
+* item: text; icon, key, mark, style
+.P
+Copy
+.H
+0043 0000
+* item: text; icon, key, mark, style
+.P
+Paste
+.H
+0056 0000
+* item: text; icon, key, mark, style
+.P
+Clear
+.H
+0042 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+APL Clipboard
+.H
+0044 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+Send to Back
+.H
+002D 0000
+* end of items
+.H
+00
+
+* MENU 320 "Cmds", preload
+Cmds,320 (4)
+* menuID, width, height (as computed when the menu was last used)
+.I
+320 178 128
+* menuProc handle (a leftover of the running menu), enableFlags
+.H
+0000 CE3A
+FFFF FFD6
+* title
+.P
+Commands
+* item: text; icon, key, mark, style
+.P
+State Indicator
+.H
+0049 0000
+* item: text; icon, key, mark, style
+.P
+Interrupt Execution
+.H
+002E 0000
+* item: text; icon, key, mark, style
+.P
+-
+.H
+0000 0000
+* item: text; icon, key, mark, style
+.P
+Edit Object\C9
+.H
+0045 0000
+* item: text; icon, key, mark, style
+.P
+Copy Objects\C9
+.H
+0059 0000
+* item: text; icon, key, mark, style
+.P
+Lock Objects\C9
+.H
+004B 0000
+* item: text; icon, key, mark, style
+.P
+Hide Objects\C9
+.H
+0048 0000
+* item: text; icon, key, mark, style
+.P
+Expunge Objects\C9
+.H
+0055 0000
+* end of items
+.H
+00
+
+
+TYPE WIND
+* WIND 323 "WS", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0000 $0100 (a Pascal Boolean byte and a zero))
+WS,323 (32)
+WS
+44 4 284 484
+Invisible GoAway
+8
+0
+
+* WIND 324 "Edit", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Edit,324 (32)
+Editor
+54 24 210 464
+Visible GoAway
+8
+0
+
+* WIND 325 "Clip", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Clip,325 (32)
+APL Clipboard
+262 8 337 504
+Visible GoAway
+8
+0
+
+* WIND 326 "SI", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+SI,326
+ State Indicator
+40 364 336 508
+Visible GoAway
+4
+0
+
+* WIND 327 "Ref", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Ref,327
+APL Reference
+226 4 336 508
+Visible GoAway
+8
+0
+
+* WIND 328 "Pic", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0000 $0100 (a Pascal Boolean byte and a zero))
+Pic,328 (32)
+Picture
+36 16 236 256
+Invisible GoAway
+2
+0
+
+
+TYPE CNTL
+* CNTL 321 "Speed", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 (a Pascal Boolean byte and a zero); RMaker also adds two zero bytes after the title)
+Speed,321 (32)
+
+-1 19 15 119
+Visible
+16
+0
+0 100 30
+
+* CNTL 4174 "ListBox", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 (a Pascal Boolean byte and a zero); RMaker also adds two zero bytes after the title)
+ListBox,4174
+
+0 0 110 16
+Visible
+16
+0
+0 100 0
+
+
+TYPE DLOG
+* DLOG 331 "EdObj", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0000 (a Pascal Boolean byte and a zero))
+EdObj,331 (32)
+
+54 88 300 394
+Visible NoGoAway
+1
+0
+332
+
+* DLOG 339 "PrObj", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0000 (a Pascal Boolean byte and a zero))
+PrObj,339 (32)
+
+64 84 254 404
+Visible NoGoAway
+1
+0
+339
+
+* DLOG 340 "Prog", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0000 (a Pascal Boolean byte and a zero))
+Prog,340 (32)
+
+108 110 158 380
+Visible NoGoAway
+1
+0
+340
+
+* DLOG 342 "Fmt", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Fmt,342 (32)
+Page Format
+54 60 254 450
+Visible GoAway
+1
+0
+342
+
+* DLOG 343 "RfMsg", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0000 (a Pascal Boolean byte and a zero))
+RfMsg,343 (32)
+
+30 8 64 504
+Visible NoGoAway
+1
+0
+343
+
+* DLOG 345 "Copy", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Copy,345 (32)
+
+70 96 290 396
+Visible GoAway
+1
+0
+345
+
+* DLOG 346 "CopP", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+CopP,346 (32)
+
+49 60 68 408
+Visible GoAway
+1
+0
+346
+
+* DLOG 347 "Gen", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+Gen,347 (32)
+
+70 96 290 396
+Visible GoAway
+1
+0
+347
+
+* DLOG 350 "NetSet", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+NetSet,350
+
+80 82 250 422
+Visible GoAway
+1
+0
+350
+
+* DLOG 351 "NetMsg", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker writes a TRUE Boolean as $FFFF; MacAPL has $0100 $0100 (a Pascal Boolean byte and a zero))
+NetMsg,351
+Network Message
+190 6 338 506
+Visible GoAway
+0
+0
+351
+
+
+TYPE ALRT
+* ALRT 314 "About", purgeable
+About,314 (32)
+62 30 286 462
+315
+4444
+
+* ALRT 328 "Undo", purgeable
+Undo,328 (32)
+86 120 176 380
+328
+4444
+
+* ALRT 337 "Msg", purgeable
+Msg,337 (32)
+300 18 330 488
+338
+4444
+
+* ALRT 344 "EdErr", purgeable
+EdErr,344 (32)
+282 20 332 490
+344
+4444
+
+* ALRT 348 "PrErr", purgeable
+PrErr,348 (32)
+94 102 214 402
+348
+5555
+
+* ALRT 349 "DefErr", purgeable
+DefErr,349 (32)
+282 20 332 490
+349
+4444
+
+* ALRT 352 "BadUsr", no attributes
+BadUsr,352
+106 138 206 378
+352
+7654
+
+
+TYPE DITL
+* DITL 315 "About", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [4] pad byte $65, [5] pad byte $70)
+About,315 (32)
+5
+Button Enabled
+51 15 71 70
+OK
+
+StaticText Disabled
+11 89 91 431
+MacAPL version ^0.^1 serial ^2\0DWritten by Michael C. O'Connor\0D\D71987 Leptonic Systems Co. All rights reserved\0D405 Tarrytown Rd. #145, White Plains, NY 10607\0D(914) 682-0377
+
+IconItem Disabled
+17 26 49 58
+129
+
+StaticText Disabled
+96 4 145 414
+A nonexclusive license is granted to all users of MacAPL. Unmodified copies may be distributed to others, but ownership of the software is not transferred.
+
+StaticText Disabled
+151 4 223 436
+The full MacAPL allows you to create new workspaces. By sending $125 check or money order to the address above, you can obtain the latest version with a full User Guide and free software update subscr++
+iption.
+
+* DITL 327 "Chg", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [4] pad byte $69)
+Chg,327 (32)
+4
+Button Enabled
+58 25 76 99
+Yes
+
+Button Enabled
+86 25 104 99
+No
+
+Button Enabled
+86 141 104 215
+Cancel
+
+StaticText Disabled
+12 20 45 223
+Save "^0" before closing?
+
+* DITL 328 "Undo", purgeable
+Undo,328 (32)
+3
+Button Enabled
+64 168 84 228
+Cancel
+
+Button Enabled
+64 32 84 92
+OK
+
+StaticText Disabled
+2 64 52 239
+Close this editing window without applying any of the changes you made?
+
+* DITL 332 "EdObj", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [4] pad byte $02, [5] userItem data $084E, [6] pad byte $10)
+EdObj,332 (32)
+8
+Button Enabled
+96 208 120 280
+Edit
+
+Button Enabled
+144 208 168 280
+Cancel
+
+EditText Disabled
+224 16 240 288
+
+
+StaticText Disabled
+8 8 55 283
+Choose the name of an APL object from the workspace "^0":
+
+UserItem Disabled
+80 8 192 173
+
+StaticText Disabled
+200 8 216 296
+Or, enter the name of a new object:
+
+RadioButton Enabled
+56 8 72 136
+Defined function
+
+RadioButton Enabled
+56 152 72 288
+Character vector
+
+* DITL 338 "Msg", purgeable
+Msg,338 (32)
+2
+Button Enabled
+5 8 25 63
+OK
+
+StaticText Disabled
+8 72 40 480
+^0^1^2^3
+
+* DITL 339 "PrObj", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [3] userItem data $8300, [4] pad byte $29)
+PrObj,339 (32)
+4
+Button Enabled
+72 232 92 292
+Print
+
+Button Enabled
+120 232 140 292
+Cancel
+
+UserItem Disabled
+48 16 176 208
+
+StaticText Disabled
+8 16 40 296
+Select the objects you wish to print from the workspace "^0":
+
+* DITL 340 "Prog", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [1] pad byte $D3)
+Prog,340 (32)
+4
+Button Enabled
+122 9 142 69
+Pause
+
+Button Enabled
+124 87 144 147
+Continue
+
+Button Enabled
+127 173 147 233
+Cancel
+
+StaticText Disabled
+8 4 43 274
+Printing in progress. To cancel, hold the Command key down and type a period.
+
+* DITL 342 "Fmt", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [4] pad byte $20, [6] pad byte $0C, [7] pad byte $4E, [11] pad byte $28)
+Fmt,342 (32)
+11
+Button Enabled
+136 312 156 372
+OK
+
+Button Enabled
+168 312 188 372
+Cancel
+
+CheckBox Enabled
+144 24 160 176
+Display Object Sizes
+
+CheckBox Enabled
+160 24 176 184
+Display Object Values
+
+CheckBox Enabled
+56 24 72 200
+Include Page Numbers
+
+CheckBox Enabled
+72 24 88 192
+Include Date and Time
+
+CheckBox Enabled
+176 24 192 232
+Display One Object Per Page
+
+CheckBox Enabled
+88 24 104 216
+Include Workspace Name
+
+EditText Disabled
+32 8 50 373
+MacAPL Listing
+
+StaticText Disabled
+8 8 25 344
+Heading and Format Options for all printed pages:
+
+StaticText Disabled
+120 8 136 280
+Format Options for "Print APL Objects\C9"
+
+* DITL 343 "RfMsg", purgeable
+RfMsg,343 (32)
+1
+StaticText Disabled
+1 1 41 505
+Can't locate the reference file (or you held the Option key while selecting from the menu). Specify a file to use or click "Cancel".
+
+* DITL 344 "EdErr", purgeable
+EdErr,344 (32)
+2
+Button Enabled
+16 10 36 65
+OK
+
+StaticText Disabled
+5 77 54 459
+Can't edit this object - ^0. Select another or Cancel.
+
+* DITL 345 "Copy", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [3] pad byte $65, [4] userItem data $5F20, [5] pad byte $20)
+Copy,345 (32)
+5
+Button Enabled
+104 200 124 260
+Copy
+
+Button Enabled
+152 200 172 260
+Cancel
+
+CheckBox Enabled
+64 200 80 288
+Protected
+
+UserItem Disabled
+48 8 208 176
+
+StaticText Disabled
+8 8 40 288
+Select the objects to copy from "^0" into "^1":
+
+* DITL 346 "CopP", purgeable
+CopP,346 (32)
+1
+StaticText Disabled
+1 3 17 340
+Select the workspace file you want to copy from:
+
+* DITL 347 "Gen", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [3] userItem data $0000, [4] pad byte $65)
+Gen,347 (32)
+4
+Button Enabled
+80 200 100 260
+OK
+
+Button Enabled
+152 200 172 260
+Cancel
+
+UserItem Disabled
+48 8 208 176
+
+StaticText Disabled
+8 8 40 288
+Select the objects to ^0 from "^1":
+
+* DITL 348 "PrErr", purgeable
+PrErr,348 (32)
+2
+Button Enabled
+88 120 108 180
+OK
+
+StaticText Disabled
+8 8 80 288
+Can't start printing. Make sure there is a printer driver file in the System Folder, and that you have used the Chooser desk accessory to select the printer.
+
+* DITL 349 "DefErr", purgeable: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [2] pad byte $B5)
+DefErr,349 (32)
+2
+Button Enabled
+16 10 36 65
+OK
+
+StaticText Disabled
+5 77 54 459
+Can't define the function - ^0. Change line ^1 or choose "Undo" from the "Edit" menu.
+
+* DITL 350 "NetSet", no attributes: MacAPL's bytes are not sayable in RMaker (RMaker pads odd texts with 0 and gives a userItem no data; MacAPL has [11] pad byte $48, [12] pad byte $65)
+NetSet,350
+15
+Button Enabled
+64 24 84 84
+OK
+
+Button Enabled
+96 24 116 84
+Cancel
+
+RadioButton Enabled
+32 8 48 96
+AppleTalk
+
+RadioButton Enabled
+32 112 48 216
+Modem port
+
+RadioButton Enabled
+32 224 48 328
+Printer port
+
+RadioButton Enabled
+64 112 80 168
+300
+
+RadioButton Enabled
+64 184 80 240
+1200
+
+RadioButton Enabled
+64 256 80 312
+2400
+
+RadioButton Enabled
+80 112 96 168
+4800
+
+RadioButton Enabled
+80 184 96 240
+9600
+
+RadioButton Enabled
+80 256 96 320
+19200
+
+StaticText Disabled
+6 113 24 220
+Network Setup
+
+StaticText Disabled
+7 233 23 305
+
+
+StaticText Disabled
+134 42 151 120
+User name:
+
+EditText Disabled
+133 124 149 300
+
+
+* DITL 351 "NetMsg", no attributes
+NetMsg,351
+7
+Button Enabled
+120 8 140 68
+Send
+
+Button Enabled
+120 88 140 148
+Lookup
+
+EditText Disabled
+80 168 128 488
+Message text
+
+UserItem Disabled
+24 8 112 136
+
+StaticText Disabled
+0 168 16 488
+To send a message:
+
+StaticText Disabled
+0 8 16 160
+Network User List
+
+StaticText Disabled
+24 168 72 488
+Highlight the user(s) you want to send to.\0DEnter your message below then click "Send".\0DClick "Lookup" to update the user list.
+
+* DITL 352 "BadUsr", no attributes
+BadUsr,352
+2
+Button Enabled
+67 18 87 78
+OK
+
+StaticText Disabled
+16 96 88 240
+Your network name must be nonblank and less than 32 characters long.
+
+
+TYPE STR
+* STR 321 "sCLP", purgeable
+sCLP,321 (32)
+Show Clipboard
+
+* STR 322 "hCLP", purgeable
+hCLP,322 (32)
+Hide Clipboard
+
+* STR 328 "sSI", purgeable
+sSI,328 (32)
+Show State Indicator
+
+* STR 329 "hSI", purgeable
+hSI,329 (32)
+Hide State Indicator
+
+* STR 330 "ClrWS", purgeable
+ClrWS,330 (32)
+Clear Workspace\0D
+
+* STR 331 "Unttl", purgeable
+Unttl,331 (32)
+Untitled
+
+* STR 332 "Savd", purgeable
+Savd,332 (32)
+Saved
+
+* STR 333 "qNLT", locked
+qNLT,333 (16)
+ENGLISH
+
+* STR 334 "edObj", purgeable
+edObj,334 (32)
+Edit APL Object\C9
+
+* STR 335 "edCan", purgeable
+edCan,335 (32)
+Cancel Editing
+
+* STR 336 "PHdr", no attributes
+PHdr,336
+MacAPL Listing
+
+* STR 337 "Page", no attributes
+Page,337
+Page
+
+* STR 338 "RFile", no attributes: MacAPL's bytes are not sayable in RMaker (2 bytes after the string)
+RFile,338
+Reference
+
+* STR 339 "Find", purgeable
+Find,339 (32)
+Find: 
+
+* STR 340 "NoObj", no attributes
+NoObj,340
+(empty list)
+
+* STR 341 "NoUsr", no attributes
+NoUsr,341
+Anonymous
+
+* STR 342 "NetType", purgeable: MacAPL's bytes are not sayable in RMaker (the name NetType: RMaker would read a line with TYPE in it as a type declaration)
+,342 (32)
+MacAPL
+
+
+TYPE STR#
+* STR# 339 "Cond", purgeable
+Cond,339 (32)
+36
+Unexpected Error
+Workspace Not Found
+Workspace Full
+Function Definition Error
+Label Error
+Syntax Error
+Index Error
+Rank Error
+Length Error
+Value Error
+Range Error
+Domain Error
+Attention Signaled
+End of File
+File not Found
+Timeout
+Not available in this version of MacAPL
+Resumed after a System error
+Can't open another workspace - close one first
+Can't open another edit window - close one first
+Internal Confusion (stack)
+Illegal character in line
+Symbol name error
+File is in an improper internal format
+Attempt to modify a locked object
+Not with suspended functions
+The disk is locked
+The file is locked
+The disk is full
+A disk I/O error has occurred
+Not available in the runtime version of MacAPL
+\C2STOP point reached
+\C2TRACE point reached
+Network not available
+Network link limit exceeded
+Network error
+
+* STR# 340 "Gens", no attributes
+Gens,340
+5
+
+
+expunge
+lock
+hide
+
+
+TYPE FOND = GNRL
+* FOND 0 "Chicago", no attributes
+Chicago,0
+* ffFlags
+.H
+0000
+* ffFamID ffFirstChar ffLastChar ffAscent ffDescent ffLeading ffWidMax
+.I
+0 0 0 0 0 0 0
+* ffWTabOff ffKernOff ffStylOff
+.L
+0
+0
+0
+* ffProperty (9 words), ffIntl (2 words), ffVersion
+.I
+0 0 0 0 0 0 0 0 0 0 0 1
+* font association table: entries - 1; then size, style, FONT id each
+.I
+0 12 0 12
+
+* FOND 242 "APL", no attributes
+APL,242
+* ffFlags
+.H
+0000
+* ffFamID ffFirstChar ffLastChar ffAscent ffDescent ffLeading ffWidMax
+.I
+242 0 0 0 0 0 0
+* ffWTabOff ffKernOff ffStylOff
+.L
+0
+0
+0
+* ffProperty (9 words), ffIntl (2 words), ffVersion
+.I
+0 0 0 0 0 0 0 0 0 0 0 1
+* font association table: entries - 1; then size, style, FONT id each
+.I
+0 12 0 30988
+
+
+TYPE FONT = GNRL
+* FONT 0 "Chicago", no attributes
+Chicago,0
+* no data: the font family name resource
+
+* FONT 12, no attributes
+,12
+* fontType firstChar lastChar widMax kernMax nDescent fRectWidth fRectHeight
+* owTLoc ascent descent leading rowWords
+.I
+-28671 0 216 14 0 -12 14 15 1259 12 3 1 69
+* bit image: 15 rows of 138 bytes
+.H
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0C00 4C80 0000 0000 0300 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 010C B200
+0000 0000 0000 0000 0000
+0000 0003 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0004 9200 9312 4800 0000 0480 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0093 4C00
+0000 0000 0000 0000 0000
+0000 0006 0024 46E0 00C0 0000 1000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0001 E1C0 0100 0000 0000 0000 0000 0000 0000 0000 0000
+0000 7000 1200 0000 0042 0C01 9480 1083 0066 0644 20C0 1910 8300 0040 0E00 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0070 0000 0000 0000 0000
+0000 0000 0000 0000 0000
+6300 0004 3A24 E923 C522 0000 179B DF86 FCEF DE78 0000 1E00 3DF3 DF7F EF67 878F
+100C 17BE 7BE7 7F9E 799E 79FF A0C8 0080 C001 8070 30C7 8600 0000 0000 0C00 0000
+0000 A807 9E7B F05E CC81 124A 6300 2044 9299 9988 1124 A620 4492 4CE3 9103 F3C7
+9FFD 1320 1FE3 D000 0006 1800 1FFF C006 E71E 0000 067F C043 0000 0000 03CF 3CFF
+0000 013B 7000 49FE 0000
+9480 443B BAFF 5946 673A 8000 2CFC 630E C180 F3CC 0606 233E 679E 39E3 18E7 879B
+181E 1CF3 CF3C 999E 799E 7987 90D4 0040 C001 80C0 3001 8600 0000 0000 0C00 0000
+0000 A80C F3C7 1873 CC00 0000 0000 0000 0000 0000 0000 0000 0000 F356 5806 5668
+5869 B400 3306 6000 0003 3003 8C59 802D 3DB3 0000 0678 C086 0040 0000 0679 E798
+0000 025B B03E 0102 0000
+9480 CE7F FA49 C646 6F37 1000 2CD8 6616 C300 F3CF CC03 0341 679E 19E3 1867 87B3
+1C3F 1CF3 CF3C 199E 799E 7987 90E2 001E F9CF BDE7 FEC7 9FFF 7CF7 CFED DF9E 799E
+79FE A99C F3C3 1C73 CDE7 9E79 E79E 79E7 9EF6 6F9E 79E7 9ECF 3CF3 5346 0C76 5677
+3869 5801 3306 671E 2127 FB30 C619 9FCC FDE1 BFC7 A018 C086 0440 9900 0679 E798
+7F80 0369 D241 CD02 0000
+7F01 9F7F 3049 C083 0B3A 9000 4CD8 6F26 FBE0 F3CF D9F9 869C E79E 19E3 1867 87E3
+1E7F 9CF3 CF3E 199E 799E 798D 88C0 0023 CF39 E6CC F3C7 B799 E79E 79F3 2D9E 799E
+7986 AA6C F3C3 1E73 CE38 E38E 38F1 CF3C F3F6 6CF3 CF3C F3CF 3CF3 4D46 16FE 56D4
+ACC9 101F F306 E8B1 2210 C331 E319 ACCD BDE1 C66C C678 D10F 78A1 2480 0679 E798
+CCC0 0372 E05D CD02 0000
+1403 3FFF 31FC E086 7332 7CF8 4CD8 C1C6 0F31 9ECC 3000 CCA4 FFF6 19FB DBFF 87C3
+17DD DCFE CFE7 199E 799B CF19 88C0 001F CF19 E6CC F3C7 E799 E79E 79E3 8D9E 799E
+798D 240F FFC3 D773 CDF7 DF7D F7F0 CF3C F3F6 6CF3 CF3C F3CF 3CF3 415F 13FB D677
+2CC0 0002 3FC7 6861 FC0F FB33 6199 8CCD BDE1 BE6C C678 F106 84A2 4240 07FF E79E
+CCFF FC00 0FD1 CD02 0000
+7F46 1F7F F090 7136 6330 1000 8CD9 81FF 0F33 337C 19F9 8CA4 E79E 19E3 19E7 E7E3
+139C FCF0 CF33 999E 799E 6631 84C0 0033 CF19 FECC F3C7 C799 E79E 79E1 CD9E 799B
+D998 A80C F3C3 13F3 CF3C F3CF 3CF0 FFFF FFF6 6CF3 CF3C F3CF 3CF3 00E6 19F8 5674
+A580 001F F306 68D1 2210 C336 6319 8CCC F721 67ED CC78 CA06 7914 8120 0679 E798
+CFC0 0000 005D CD02 0000
+94EC 0E7F C090 714E 6330 1000 8CDB 0186 0F33 330C 0C03 009B 679E 19E3 19E7 E7B3
+111C 7CF0 CF31 999E 799E 6661 84C0 0033 CF19 E0CC F3C7 E799 E79E 79E0 ED9E 799E
+79B0 A80C F3C3 11F3 CF3C F3CF 3CF0 C30C 30F6 6CF3 CF3C F3CF 3CF3 0046 0D70 5674
+A780 0004 3306 678E 2120 C336 6619 8CCC 0012 660E D878 CA06 8112 4240 0679 E798
+CC00 0000 0241 CD02 0000
+94B8 043F B001 524E 6330 0307 0CDE 1186 8F33 331B C606 0C40 679E 39E3 19E7 E79B
+101C 3CF0 CF39 999E 5996 6661 82C0 0033 CF39 E2CC F3C7 B799 E79E 79E2 6D9E 5996
+79E0 A80C F3C7 10F3 CF3C F3CF 3CF1 C71C 71F6 6CF3 CF3C F3CF 3CF3 0006 2600 5668
+4300 0000 330E 6000 0000 C336 4C59 8CCD FF92 662C D8F8 C406 0209 2499 9E79 E798
+CC40 0000 003E CD02 0000
+6310 001B 3000 E233 C120 0307 079F EF06 79E3 1E73 C000 0C3E 67F3 DF7F 0F67 BD8F
+F01C 17B0 7B37 18F7 9FE6 667F 82C1 FE1F F9CF BCC7 F3C7 9F99 E6F7 CFE1 C6FF 9FE6
+6FFE A80C F37B F05E 79F7 DF7D F7DE 79E7 9EF6 6CDE 79E7 9E7D F7DF 000F C300 5EC7
+8300 0000 33F3 C000 FFF8 C3EB 9FD9 888C 0033 3FD7 8F7F C406 03F8 9919 9E79 BCFF
+7F80 0000 0000 7D02 0000
+0000 0000 0000 4000 00C0 0100 0000 0000 0000 0000 4000 0000 0000 0000 0000 0000
+0000 0000 0C00 0000 0000 0001 C1C0 0000 0000 0000 C006 0000 0006 0180 0000 0000
+0180 7000 0030 0000 0000 0000 000C 0000 0000 0000 0000 0000 0000 0000 1100 0000
+0000 0000 0000 0000 0000 0200 0000 000C 0000 0000 0000 0006 0000 0000 0000 0000
+0000 0000 0000 0DFE 0000
+0000 0000 0000 0000 0000 0200 0000 0000 0000 0000 8000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0008 C026 0000 0006 0180 0000 0000
+1180 0000 0010 0000 0000 0000 0004 0000 0000 0000 0000 0000 0000 0000 0E00 0000
+0000 0000 0000 0000 0000 0400 0000 0018 0000 0000 0000 000C 0000 0000 0000 0000
+0000 0000 0000 8C00 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0007 801C 0000 0000 0000 0000 0000
+0F00 0000 0020 0000 0000 0000 0008 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 7800 0000
+* location table (219 words)
+.H
+0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0009 0012 0019 0022 0022 0022
+0022 0022 0022 0022 0022 0022 0022 0022
+0022 0022 0024 0027 002F 0034 003D 0045
+0046 0049 004C 0051 0056 0058 005D 005F
+0064 006A 006D 0073 0079 0080 0086 008C
+0092 0098 009E 00A0 00A2 00A7 00AD 00B2
+00B8 00C1 00C7 00CD 00D3 00D9 00DE 00E3
+00E9 00EF 00F1 00F7 00FE 0103 010D 0114
+011A 0120 0126 012C 0131 0137 013D 0143
+014D 0153 0159 015F 0162 0167 016A 016F
+0177 017A 0180 0186 018B 0191 0197 019C
+01A2 01A8 01AA 01AF 01B5 01B7 01C1 01C7
+01CD 01D3 01D9 01DE 01E3 01E7 01ED 01F3
+01FD 0203 0209 020F 0212 0213 0216 021C
+021C 0222 0228 022E 0233 023A 0240 0246
+024C 0252 0258 025E 0264 026A 0270 0276
+027C 0282 0288 028A 028C 0290 0294 029A
+02A0 02A6 02AC 02B2 02B8 02BE 02C4 02CA
+02D0 02D3 02D7 02DC 02E3 02E8 02ED 02F4
+02FB 0303 030B 0314 0317 031B 0322 032B
+0334 0340 0345 0349 034D 0355 035D 0363
+036A 0372 037B 037F 0384 0389 0391 039B
+03A3 03A9 03AB 03B2 03BC 03C0 03C6 03CD
+03D4 03DB 03E5 03E5 03EB 03F1 03F7 0400
+040A 040E 0416 041B 0420 0422 0424 0429
+0430 0436 0440
+* offset/width table and the rest
+.H
+0000 FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+FFFF 0808 FFFF FFFF FFFF 0000 FFFF FFFF
+FFFF 010B 010B 0109 010B FFFF FFFF FFFF
+FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+0404 0206 0207 010A 0107 010B 010A 0103
+0105 0105 0107 0107 0104 0107 0104 0107
+0108 0208 0108 0108 0108 0108 0108 0108
+0108 0108 0104 0104 0006 0108 0006 0108
+010B 0108 0108 0108 0108 0107 0107 0108
+0108 0206 0007 0109 0107 010C 0109 0108
+0108 0108 0108 0107 0006 0108 0108 010C
+0108 0108 0108 0105 0107 0105 0208 0008
+0106 0108 0108 0107 0108 0108 0106 0108
+0108 0104 0006 0108 0104 010C 0108 0108
+0108 0108 0106 0107 0106 0108 0108 010C
+0108 0108 0108 0105 0205 0105 0108 0808
+0108 0108 0108 0107 0109 0108 0108 0108
+0108 0108 0108 0108 0108 0108 0108 0108
+0108 0108 0206 0206 0106 0106 0108 0108
+0108 0108 0108 0108 0108 0108 0108 0108
+0105 0106 0107 0109 0107 0107 0109 0109
+010A 010A 010B 0105 0106 0109 010B 0009
+010E 0107 0106 0106 010A 010A 0108 0109
+010A 010B 0106 0107 0107 010A 010C 0008
+0108 0206 0109 010C 0106 020A 0109 0109
+0109 020E 0808 0108 0108 0108 010B 010C
+0106 010A 0107 0107 0104 0104 0107 0109
+0108 000A 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0309 0408 0407 010B
+0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0000 0000 0309 0303 0208 020B
+020A 0309 0303 020B 020B 0305 0505 0A04
+0701 0A02 020A 0309 0309 0309 0309 0309
+0309 0309 0309 0309 0309 0507 0509 0407
+0603 0407 0309 0408 0309 0309 0309 0309
+0309 0309 0309 0309 0309 0309 0309 0309
+0309 0309 0309 0309 030A 0309 0309 0309
+0309 0309 0309 0309 0309 0309 020B 020A
+020B 0303 0B01 0203 0507 0309 0507 0309
+0507 0309 050A 0309 0309 030C 0309 0309
+0507 0507 0507 0509 0509 0507 0507 0309
+0507 0507 0507 0507 050A 0507 020B 020B
+020B 0502 0000 010B 000C 030C 000C 000C
+010B 010B 020A 020A 020A 0309 020A 000C
+050A 020A 020A 020A 0309 020A 020A 020A
+0309 020A 020A 020A 020A 0309 020A 020A
+020A 020A 0309 0305 0304 0208 0309 020C
+0505 0309 0309 0309 0309 0304 0303 0301
+0505 0309 0309 0505 0507 0507 0507 0309
+0509 0408 0309 0309 0408 030B 0308 0308
+0309 0507 0507 0309 0309 0309 020A 030B
+0505 0408 0507 0507 0A02 0000 000C 000C
+000C 0309 0507 0701 0701 0304 0304 0304
+0304 0505 0407 030C 030A FFFF
+
+* FONT 30976 "APL", no attributes
+APL,30976
+* no data: the font family name resource
+
+* FONT 30988, preload
+,30988 (4)
+* fontType firstChar lastChar widMax kernMax nDescent fRectWidth fRectHeight
+* owTLoc ascent descent leading rowWords
+.I
+-28672 0 251 7 -41 -12 7 12 895 10 2 0 53
+* bit image: 12 rows of 106 bytes
+.H
+0200 0200 0180 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+000E 0E00 0000 0000 0000 0000 0000 0000 0000 0007 0070 0000 0000 0000 0000 0000
+0000 0000 0040 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 3D00
+0000 0000 0020 0000 021A
+C21A A725 8A40 0000 5CB9 C2F9 BEE7 0000 3807 79DE FFDD 1E18 C231 779D E77E 318C
+63F9 0200 0080 0203 0426 1800 0000 0000 0000 000A 8089 C600 0000 4080 0700 0004
+07C0 07FE 0260 0000 0000 0003 7E00 0001 0038 0000 0100 0000 1800 0000 FE90 4300
+2101 FFFC 0020 0008 0AD6
+A21B FAD6 4A44 0000 63C6 2682 0318 8104 4408 C631 8423 1419 4371 8C63 1892 318C
+6219 0200 8080 0204 0426 0800 0000 0020 0000 000A 8166 2900 0000 8240 C400 7DC4
+0440 046A 0760 0000 0000 0002 2200 0001 0044 0000 0100 3C08 A091 238E AB90 5B00
+2101 1AC4 0020 000F CC35
+C21A AA5A 4C35 2000 A284 2A84 0318 8202 05E8 C631 8421 141A 42B9 8C63 1812 318C
+6218 8200 4080 0204 0402 0800 0000 0020 0000 000A 8156 3085 C0F9 0421 240F 8224
+2650 056A 0AE0 1C40 000F 0B84 2310 3C1C 8806 2023 88E0 4248 A1CA 5451 AB90 531F
+F909 5AD7 FF70 1C4D 4000
+A390 A63A 842E 2000 A684 D2F7 84E8 D4F9 0A18 FA11 8421 141C 4235 8C63 1812 318A
+A228 8300 2FF3 9EEE 7FA6 4BDE 779F 6774 6358 C7EA 9367 70BE 2902 081F 9408 8204
+0648 FC62 4260 3752 4490 0C44 2310 02A2 8809 4044 459F DAA0 22A4 8C10 A012 5B11
+AB89 58EC 84A8 2245 4A88
+D8F1 F311 042E F9F1 2A88 3F0C 4918 D800 92DF C611 F7A7 F418 4233 8FA3 E712 3189
+1448 4280 118C 6314 8C66 8AB1 8C63 98A4 6355 4452 6B56 BFCA 35F9 1022 0C68 8184
+FD48 07E2 4264 6AE2 2950 FC7E 2310 0377 FF90 80FF FF52 5310 7280 030C A011 43F5
+ABB7 B8EC 84AF EAA5 420C
+2090 A2AA 8435 2001 3290 220C 4917 84F9 12D8 C611 8423 141C 4231 8C23 1092 318A
+8888 4280 118C 23F4 8C67 0AB1 8C63 1724 6352 448A A48A 30CA 3200 884F 9495 0204
+0548 FC62 A265 76E2 1230 0C48 2310 02AA 4811 5F44 4532 5B10 2289 4C10 A011 3D0E
+755D B8D4 84A8 22A5 4910
+18C0 02B6 5424 2002 22A0 220C 4910 8202 02F8 C611 8423 151A 4231 8C23 1092 31AC
+4908 2280 118C 2304 8C66 8AB1 8C63 00A4 6352 450A 8072 30CA 2000 4484 2495 0235
+24C4 0562 4265 5D52 000F 0B90 2310 3C22 2802 2023 88E5 42A2 26B5 AC51 A055 010A
+756B 18C4 8470 1D15 4104
+0490 0AD6 2240 020A 22C2 228C 4911 5104 1208 C631 8423 1519 4231 8C23 1892 2ADC
+4908 2280 138C 6314 8C66 4AB1 8C63 08A4 D555 460A 8002 293E 2003 E3F8 44E2 01CE
+04C0 0462 4262 8042 0000 0010 22E0 0022 2010 0000 0012 3C42 25D2 938E A039 0115
+27E3 18C7 E421 0115 41E8
+1890 0749 D240 020C 1CFD C273 88E6 5000 11E8 F9DE FC1D 1EE8 FE31 741D 1711 C48C
+49F8 127F 0DF3 9EE4 7C66 3EB1 779F 071B 48A8 BFEA 8000 0600 00FC 0000 0482 0004
+07FF 07FF F278 000F 8000 0020 3E0F C022 1010 0000 0012 0000 7880 07E0 E010 81E4
+213F FFFC 0021 01F3 8000
+0000 0200 0180 0204 0000 0000 0000 1000 0000 0000 0000 0000 0000 0008 0000 0000
+000E 1E00 0000 0000 0804 0000 0402 0000 0000 0407 0000 0000 0000 0000 0080 0000
+0000 0000 0040 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+2100 0000 0021 0000 0000
+0000 0000 0000 0400 0000 0000 0000 2000 0000 0000 0000 0000 0000 0004 0000 0000
+0000 0000 0000 0000 7018 0000 0402 0000 0000 3800 0000 0000 0000 0000 0080 0000
+0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 0002 0000 000B
+* location table (254 words)
+.H
+0000 0000 0000 0000 0000 0000 0000 0000
+0000 0006 0006 000B 000B 000B 000B 000B
+000B 000B 000B 000B 000B 000B 000B 000B
+000B 000B 000B 000B 000B 000B 000B 000B
+000B 000B 000C 000F 0014 0019 001E 0024
+0025 0028 002B 0030 0035 0037 003C 003D
+0042 0047 0049 004E 0053 0058 005D 0062
+0067 006C 0071 0072 0074 0078 007D 0081
+0086 008C 0091 0096 009B 00A0 00A5 00AA
+00AF 00B4 00B7 00BC 00C1 00C6 00CB 00D0
+00D5 00DA 00DF 00E4 00E9 00EE 00F3 00F8
+00FD 0102 0107 010C 010F 0114 0117 011A
+0120 0123 0128 012D 0132 0137 013C 0140
+0145 014A 014B 014E 0153 0156 015B 0160
+0165 016A 016F 0174 0179 017D 0182 0187
+018C 0191 0196 019B 019E 019F 01A2 01A7
+01A7 01A7 01AE 01B3 01B6 01B9 01B9 01B9
+01B9 01B9 01B9 01B9 01B9 01BE 01C3 01C3
+01C3 01C3 01C3 01C3 01C3 01C3 01C3 01C3
+01C3 01C3 01C3 01C3 01C3 01C3 01C3 01C3
+01C3 01C8 01CE 01D3 01D7 01DC 01E1 01E5
+01E8 01EC 01F1 01F6 01FB 0200 0205 020A
+0210 0215 021A 021F 0224 0229 022A 022D
+0232 0237 023C 0241 0246 024B 0250 0255
+025A 025F 0262 0267 026C 0272 0277 027A
+027F 0284 0289 0289 0289 0289 0289 0289
+028E 0293 0298 029D 02A2 02A7 02AC 02B1
+02B7 02B7 02BC 02C1 02C1 02C6 02CB 02CB
+02CB 02CB 02D0 02D5 02DB 02E0 02E3 02E9
+02EE 02EE 02F1 02F7 02FB 0300 0305 030A
+030F 0314 0319 031E 031E 031E 0323 0328
+032D 0332 0337 033C 033D 0342
+* offset/width table and the rest
+.H
+0000 FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+2906 1106 2906 FFFF FFFF 1A01 FFFF FFFF
+FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+2006 2B06 2A06 2906 2906 2906 2906 2B06
+2A06 2A06 2906 2906 2A06 2906 2B06 2906
+2906 2A06 2906 2906 2906 2906 2906 2906
+2906 2906 2B06 2A06 2906 2906 2A06 2906
+2906 2906 2906 2906 2906 2906 2906 2906
+2906 2A06 2906 2906 2906 2906 2906 2906
+2906 2906 2906 2906 2906 2906 2906 2906
+2906 2906 2906 2A06 2906 2A06 2A06 2906
+2A06 2906 2906 2906 2906 2906 2A06 2906
+2906 2B06 2906 2906 2A06 2906 2906 2906
+2906 2906 2906 2906 2906 2906 2906 2906
+2906 2906 2906 2A06 2B06 2A06 2906 FFFF
+FFFF 2906 2906 2B07 2B07 FFFF FFFF FFFF
+FFFF FFFF FFFF FFFF 2906 2906 FFFF FFFF
+FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+FFFF FFFF FFFF FFFF FFFF FFFF FFFF FFFF
+2906 2906 2906 2906 2906 2906 2A06 2A06
+2A06 2906 2906 2906 2906 2906 2906 2906
+2906 2906 2906 2906 2906 2B06 2A06 2906
+2906 2906 2906 2906 2906 2906 2906 2906
+2906 2A06 2906 2906 2906 2906 2A06 2906
+2906 2906 FFFF FFFF FFFF FFFF FFFF 2906
+2906 2906 2906 2906 2906 2906 2906 2906
+FFFF 2906 2906 FFFF 2906 2906 FFFF FFFF
+FFFF 2906 2906 2906 2906 2A06 2906 2906
+FFFF 2A06 0006 2A06 2906 2906 2906 2906
+2906 2906 2906 FFFF FFFF 2906 2906 2906
+2906 2906 2906 2B06 2906 2906
+
+
+TYPE LDEF = GNRL
+* LDEF 0, purgeable
+,0 (32)
+* 146 bytes of 68000 code
+.H
+600A 0000 4C44 4546 0000 0000 4E56 0000
+48E7 1F38 286E 0008 2654 302E 001A 5340
+6730 5340 6724 6A12 514F 2F0F A88B 3757
+000C 377C 0004 000E 504F 4CDF 1CF8 4E5E
+205F DFFC 0000 0014 4ED0 2F2E 0014 A8A4
+60E8 286E 0014 2F14 2F2B 000C 486F 0004
+A87E A893 A89E 246B 0050 1F12 08D2 0007
+2F0C A8A3 362E 000C 6F0A 2F12 3F2E 000E
+3F03 A885 4A2E 0018 6704 2F0C A8A4 149F
+60A8
+
+
+TYPE PACK = GNRL
+* PACK 0, purgeable
+,0 (32)
+* 4542 bytes of 68000 code
+.H
+600A 0000 5041 434B 0000 0004 41FA FFF2
+A128 1210 A029 205F 301F 2F08 E248 41FA
+0016 D0F0 0000 43FA 0004 4ED0 41FA FFD2
+A128 1081 4E75 0130 0A00 09F8 1064 0190
+06C6 01E2 1022 0ACE 0AC6 09B0 07F8 0618
+0F8E 10C2 0F00 00AA 0818 0F46 0C16 0C90
+10F8 102E 0EBE 0710 0D70 205F 6014 205F
+4E56 FFDC 48E7 7F78 286E 0008 2654 2E2E
+000C 1F14 2F08 204C A029 486E FFFC A874
+2F2B 0008 A873 4E75 41FA FFFC 2F48 001E
+286E 0008 2F2E FFFC A873 189F 4CDF 1EFE
+4E5E 205F DEC0 2F08 4ED1 2D6B 0048 FFDC
+2D6B 004C FFE0 082B 0002 0026 6704 526E
+FFE2 082B 0000 0026 6704 526E FFE0 4E75
+206F 0004 2050 2F68 0038 0008 2E9F 4E75
+6100 FF7C 45FA 005A 6008 6100 FF72 45FA
+004E 082B 0003 0026 6614 61AE 206B 0020
+383C 0002 610E 206B 001C 4244 6106 7004
+6000 FF76 2E08 6726 3C36 40DC 3A36 40E0
+9A73 4018 3633 4014 DA43 4E92 2F07 3F06
+A964 2F07 3F05 A965 2F07 3F03 A963 4E75
+4A2B 0025 6706 2F07 A957 BA46 5FC0 2F07
+3F00 A95D 4E75 6100 FF06 082B 0003 0026
+6624 176E 000C 0025 45FA 0D26 6100 0D02
+4A2B 0025 670E 246B 0020 6124 246B 001C
+611E 6002 6106 7006 6000 FF06 202B 0020
+6104 202B 001C 6706 2440 2F0A A958 4E75
+200A 6710 2452 422A 0010 2F00 A957 486A
+0008 A92A 4E75 6100 FEA6 554F 1F3C 0001
+486E FFE4 2D6B 0048 FFE4 2F0C 3F3C 003C
+A9E7 101F 671E 2E2E FFE4 611E 6616 9E6B
+0016 4847 9E6B 0014 4847 2F07 2F0C 3F3C
+0050 A9E7 7004 6000 FE98 554F 2F07 486B
+0014 A8AD 4A1F 4E75 6100 FE54 6100 FE9C
+422E 0012 08EE 0007 000C 2E3C 8000 8000
+514F 2A2E 000E 1D6B 0024 000E 554F 2F05
+2F2B 0008 486E FFE4 A96C 3C1F 6600 0248
+554F 2F05 4853 A8AD 4A1F 6700 029C 202B
+0034 6708 2040 4E90 6700 028E 594F 4853
+2F05 A94E 2A1F BA6B 0006 6602 5345 4845
+BA6B 0004 6602 5345 4845 7200 7400 2005
+B06B 0002 6E14 362E FFDE B66B 0016 6C0A
+082B 0000 0027 6702 74FF 5240 B06B 0006
+6D14 362E FFE2 B66B 001A 6F0A 082B 0000
+0027 6702 7401 4840 B053 6E14 362E FFDC
+B66B 0014 6C0A 082B 0001 0027 6702 72FF
+5240 B06B 0004 6D14 362E FFE0 B66B 0018
+6F0A 082B 0001 0027 6702 7201 3601 8642
+6712 262E FFDC 5343 3F02 3F01 2F0C 3F3C
+0050 A9E7 2F05 2F13 486F 0004 A87F 7600
+361F 86EB 0010 D66B 0014 4843 7000 301F
+80EB 0012 D06B 0016 3600 BE83 6700 013E
+08AE 0007 000C 6700 0132 B6AB 0038 57EE
+0012 2743 0038 48E7 1100 2E03 6100 0CCC
+4A33 3056 5AC4 1D44 000D 4CDF 0088 594F
+A975 2017 90AB 0028 275F 0028 B0B8 02F0
+5FC1 4604 C204 C32E 0012 2F2B 002C 2F17
+2F0F 2F3C FFFD FFFD A8A9 554F 2F05 486F
+0006 A8AD 121F C32E 0012 504F 2745 002C
+082E 0007 000E 6600 007E 082E 0008 000C
+6718 08EE 0002 000E 08EE 0004 000E 08EE
+0003 000E 2C03 6000 008A 082E 0009 000C
+674C 2F03 203C 7FFF 7FFF 2200 4681 45FA
+0126 6100 0A8C 261F 0C81 8000 8000 6708
+082E 0004 000E 6706 2E03 2003 2203 2E80
+2F41 0004 2403 2C00 B680 670C B640 6D08
+4843 4840 B640 6C02 2C01 2602 6034 082E
+0006 000E 660E 45FA 00C8 4A2E 000D 673A
+2F0A 602C 08EE 0004 000E 082E 0003 000E
+6790 08AE 0002 000E 08EE 0005 000E 6000
+FF68 45FA 00D0 2F0A 082E 0005 000E 6708
+45FA 0A6E 6100 0A0A 245F 4E92 594F 2F0F
+A972 2A1F 2745 0030 554F A973 4A1F 6700
+0068 6000 FDCA 2E2E FFE4 BEAB 0020 6706
+BEAB 001C 6652 0C46 0080 6F38 0C46 00FE
+6C32 554F 2F07 A960 554F 2F07 2F05 2F38
+0A06 A968 2F07 A960 7000 301F 905F 6728
+BEAB 0020 6702 4840 2F00 2F0C 3F3C 0050
+A9E7 6014 2F07 2F0C A95B 554F 2F07 2F05
+487A 00D6 A968 544F 504F 700A 6000 FBA2
+7C00 6104 7CFF 2E03 1F06 2F07 2F0C 3F3C
+005C A9E7 4E75 6100 0B26 7401 BE40 6C02
+3007 BE41 6F02 3207 4847 4840 4841 51CA
+FFEC 4E75 48E7 1020 2F06 2F03 486E FFE4
+A8AC 526E FFE8 526E FFEA 45EF 000C 082E
+0003 000E 6706 2C03 45EE FFE4 2F0A 486E
+FFE4 2F0A A8AB 3A1A 241A 3812 2622 3612
+554F 3F03 3F05 486E FFE4 A8AD 101F 6610
+082E 0003 000E 6622 082E 0004 000E 661A
+082E 0002 000E 6704 C02E 000D 1F00 3F03
+3F01 2F0C 3F3C 005C A9E7 5243 B843 6CC0
+5245 B445 6CB8 2F6E FFE4 000C 2F6E FFE8
+0010 4CDF 0480 4E75 4E56 0000 2F03 206E
+000A 2608 2050 2068 0024 2408 2050 43E8
+0014 B6A8 0020 6702 5549 7201 70EC D06E
+0008 6B32 5540 6B10 0C40 0001 6E28 2219
+9299 4641 6602 5241 0800 0000 6602 4441
+4841 4241 B6A8 0020 6602 4841 2F01 2F02
+3F3C 0050 A9E7 261F 303C 0006 4E5E 205F
+DEC0 4ED0 6100 FA38 4A2B 0025 6702 6106
+7008 6000 FA54 2F06 3C3C 0002 6012 6100
+FA1E 6106 7008 6000 FA48 2F06 3C3C 0001
+082B 0003 0026 6670 6100 097A 676A 594F
+A8D8 2F17 A87A 486E FFE4 2F07 2F0C 3F3C
+004C A9E7 554F 4853 486E FFE4 2F17 A8AA
+4A1F 673E 486E FFE4 A87B 2F17 246B 0008
+2F2A 001C 2F17 A8E4 6132 6726 3F06 302E
+FFEC 4A33 0056 5BC0 C02B 0025 1F00 486E
+FFE4 2F07 3F2E FFF4 3F2E FFF0 2F0C 4E90
+6120 2F17 A879 A8D9 2C1F 4E75 202B 0040
+670C 2040 2F08 A9A2 A029 2050 70FF 4A80
+4E75 206B 0040 6702 A02A 4E75 6100 F970
+2747 0010 610A 2F0C 6100 F9E6 6000 FF46
+7600 6102 7602 7000 D073 3004 9073 3000
+D073 3010 5340 80F3 3010 D073 3014 3780
+3018 07AB 0026 4840 5240 B073 3010 6704
+07EB 0026 4E75 6100 F926 6168 2F2B 0004
+2F13 2013 D047 4840 4847 D047 4840 2740
+0004 61AC 282B 0020 7000 6100 007A 282B
+001C 7002 6170 2D6B 0014 FFE4 2D6B 0018
+FFE8 6100 056C 6626 4853 A928 6100 05F4
+2F0F 2F00 A8A8 554F 4853 486F 0006 2F17
+A8AA 4A1F 2F0F A92A 4240 6100 0594 504F
+6000 FF54 082B 0001 0026 6728 244F 7000
+6102 7002 2800 2F2B 0004 2F13 244F 6100
+01F8 4444 0672 0010 4006 2F0A A8A3 2F0A
+A928 504F 4E75 2F2B 0004 2F13 244F 6100
+01D8 4A84 660E 082B 0001 0026 6728 2F0A
+A8A3 6022 2F04 A958 2F04 2F12 A959 2F04
+202A 0004 906A 0002 3F00 4840 9052 3F00
+A95C 2F04 A957 2F0A A92A 504F 4E75 6100
+F83E 08EB 0003 0026 4A2E 000C 670C 08AB
+0003 0026 2F0C 6100 F8A8 6000 F94A 4E56
+FFDC 48E7 7F78 42AE 0022 246E 001A 7000
+7200 302A 0006 906A 0002 322A 0004 9252
+C0C1 E348 2E00 0680 0000 0058 A322 2848
+2654 276E 0010 0008 6100 F7E0 275A 0048
+2752 004C 3747 0054 45D3 226E 001E 24D9
+24D1 7E00 7C00 3E2E 0016 3C2E 0018 42AB
+000C 514F 2F0F A88B 226E 001A 4A47 660A
+3E17 DE6F 0002 DE6F 0006 4A46 6618 206E
+001E 3C28 0006 9C68 0002 3029 0006 9069
+0002 6702 8CC0 504F 2751 0014 3F06 3F07
+2F0C 3F3C 0014 A9E7 177C 0001 0025 1F2E
+000E 2F0C 3F3C 002C A9E7 4A2E 000C 6706
+08EB 0001 0026 4A2E 000A 6712 7000 594F
+6100 0070 275F 0020 08EB 0000 0027 4A2E
+0008 6712 7002 594F 6100 0058 275F 001C
+08EB 0001 0027 2F0C 6100 F7A6 46AB 0038
+4280 A322 2008 6732 2748 0050 362E 0014
+594F 2F3C 4C44 4546 3F03 A9A0 275F 0040
+6100 FD6A 6710 4267 9FFC 0000 000E 2F0C
+4E90 6100 FD6E 2D4C 0022 303C 001A 6000
+F714 246E 001E 2F2A 0004 2F12 244F 6128
+594F 2F2B 0008 2F0A 426E FFF0 486E FFF0
+1F2E 000E 42A7 4267 3F3C 0010 42A7 A954
+2F5F 000C 504F 4E75 3232 0004 5241 3581
+0000 0641 000E 3581 0004 2F0A 2F3C FFFF
+FFFF A8A9 4E75 6100 F686 6108 42AE 0008
+6000 F812 6100 FCE6 6714 3F3C 0003 42A7
+42A7 42A7 4267 2F0C 4E90 6100 FCE6 206B
+0050 A023 202B 0020 6704 2F00 A955 202B
+001C 6704 2F00 A955 204C A023 4E75 6100
+F63E 7C02 6006 6100 F636 7C00 2A06 4445
+4847 3033 504E BE73 504A 6D04 BE40 6F02
+3E00 3D47 0010 4847 3833 604C 3E33 6048
+3604 9647 48C3 C6EE 000E 6162 302E 000E
+D173 504E 6050 4A46 6602 4847 6100 05AC
+41F3 3056 2248 322E 000E 48C1 E381 D3C1
+302B 0054 5440 9043 48C0 D36B 0054 A02E
+204B 48C3 D1C3 302E 000E E340 3230 0056
+0881 000F 6004 3181 0056 5540 6AF8 4A46
+6602 4847 5247 BE44 6DAC 6000 00FC 204C
+A02A A025 D043 D043 48C0 A024 A029 2654
+4E75 202B 0048 906B 0016 4840 906B 0014
+4840 486B 0014 2F00 A8A8 4E75 6100 F570
+7C02 6006 6100 F568 7C00 2A06 4445 3007
+6B00 011A 6604 7E00 6016 4847 3233 504E
+3433 504A B447 6614 3601 9642 B043 6D0C
+6100 00FE 61AC 4847 6000 008E BE42 6D00
+00EC BE41 6C00 00E6 3607 D640 B641 6F06
+9247 3D41 000E 1F2B 0026 08EB 0003 0026
+4847 3E33 604C 3833 6048 603C 346E 000E
+4A46 6602 4847 2F07 2F0C 3F3C 001C A9E7
+6100 04A8 43F3 3056 2049 5488 302B 0054
+556B 0054 9043 48C0 A02E 94FC 0001 300A
+66D4 4A46 6602 4847 5347 BE44 6CBE 175F
+0026 302E 000E 9173 504E 3604 9673 604C
+48C3 C7C0 6100 FF08 082B 0003 0026 665C
+45EE FFE4 24AB 0014 256B 0018 0004 6100
+0110 6606 50C0 6100 0158 24AB 0014 4847
+BE72 5002 6F04 3587 5002 2F0A 2F12 2F0C
+3F3C 004C A9E7 256B 0004 0004 594F A8D8
+2F17 2F17 2F0A A8DF 2F17 A8D4 2F0C 3F3C
+0064 A9E7 A8D9 2F0C 6100 F4C6 6000 FA26
+204C 7058 A024 3033 504A 3780 504E 206B
+0050 7000 A024 42AB 0054 4E75 6100 F420
+226E 0010 2293 4847 3007 906B 0014 C0EB
+0010 D151 3011 D06B 0010 3340 0004 4847
+3007 6D18 906B 0016 C0EB 0012 D169 0002
+3029 0002 D06B 0012 3340 0006 700C 6000
+F410 205F 201F 225F 2E80 B069 0002 6C06
+3F69 0002 0002 B069 0006 6F06 3F69 0006
+0002 4840 B051 6C02 3E91 B069 0004 6F04
+3EA9 0004 4ED0 6100 F3A6 2D6B 0014 FFE4
+2D6B 0018 FFE8 486E FFE4 2F07 A8A8 6110
+660A 50C0 615A 2F0C 6100 F410 6000 F966
+6100 F3C8 48E7 0320 7C04 6118 7C00 6114
+554F 486E FFE4 486B 0014 A8A6 4A1F 4CDF
+04C0 4E75 594F 486E FFDC 2F36 60E4 6100
+FF72 2E1F BEB6 60E4 6714 486E FFE4 9E76
+60E6 4847 9E76 60E4 4847 2F07 A8A8 4E75
+48E7 0320 663A 1F00 594F A8D8 245F 082B
+0003 0026 660C 4853 6128 2F00 2E17 2F0A
+A8EF 276E FFE4 0014 276E FFE8 0018 4A1F
+670A 2F0A 2F0C 3F3C 0064 A9E7 2F0A A8D9
+608C 7000 302B 0016 906E FFE6 C0EB 0012
+3F00 7000 302B 0014 906E FFE4 C0EB 0010
+3F00 201F 4E75 6100 F2C6 3C2B 0014 382B
+0018 3A2B 001A 6036 362B 0016 602A 3E06
+4847 3E03 486E FFE4 2F07 2F0C 3F3C 004C
+A9E7 554F 486E FFE4 2F2E 000C 6136 4A1F
+6704 6100 F876 5243 B645 6DD2 5246 BC44
+6DC6 4A2B 0025 6606 6100 F3A2 6012 2F0C
+6100 F2EE 246B 0020 6144 246B 001C 613E
+6000 F842 4E56 0000 426E 0010 594F A8D8
+2F17 2F2E 000C A8DF 2F17 2F2E 0008 2F2F
+0004 A8E4 554F 2F2F 0002 A8E2 4A1F 6606
+3D7C 1000 0010 A8D9 7008 6000 F7E0 200A
+672C 082B 0003 0026 6624 554F 2052 4868
+0008 2F2E 000C 61AC 4A1F 6712 2052 4228
+0010 2F0A A957 2052 4868 0008 A92A 4E75
+48E7 1900 7600 382B 0054 600A 4A33 3056
+6A02 4E92 5443 B644 6FF2 4CDF 0098 4E75
+082B 0003 0026 6626 6126 486E FFE4 2F07
+2F0C 3F3C 004C A9E7 554F 4853 486E FFE4
+2F17 A8AA 4A1F 6706 486E FFE4 A92A 4E75
+6100 016C 2F07 2F0C 3F3C 0030 A9E7 4E75
+08B3 0007 3056 6100 0156 2F07 2F0C 6100
+F744 4E75 6100 F178 6100 00EA 6734 082B
+0001 0024 6706 4A6E FFF0 6726 6100 011C
+4A2E 0010 660A 08B3 0007 3056 6714 6008
+08F3 0007 3056 660A 082B 0003 0026 6602
+61B8 6000 F5C6 6100 F136 426E 0012 2447
+2E12 6100 00A0 6730 362E FFEC 4A2E 0010
+660E 4A33 3056 6A20 3D7C 0100 0012 6018
+382B 0054 4A33 3056 6A08 6100 00D2 2487
+60E6 5443 B843 66EC 6000 F580 6100 F0F0
+2447 2E12 6100 005E 6724 4A2E 0012 670C
+5247 BE6B 004E 6D20 3E2B 004A 4A2E 0010
+670C 4847 5247 BE6B 004C 6D0A 4847 426E
+0014 6000 000A 4847 3D7C 0100 0014 2487
+6000 FCCA 6100 F0A8 6138 4A04 6604 7CFF
+7AFF 226E 0010 3286 226E 0014 3285 7010
+6000 F0BE 48E7 7F78 6100 0018 3D46 FFF0
+3D45 FFF4 3D43 FFEC 1D44 FFF8 4CDF 1EFE
+4E75 7A00 7C00 554F 2F07 486B 0048 A8AD
+181F 6714 6114 41F3 3056 3A18 0245 7FFF
+3C10 0246 7FFF 9C45 4E75 4847 362B 004E
+966B 004A C6C7 4847 D647 E34B 4E75 2F01
+3E03 48C7 670E E28F 322B 004E 926B 004A
+8EC1 4847 221F 4E75 4CDF 0105 42A7 4267
+48E7 A080 6100 F008 6100 FF7A 6700 0066
+3C2E FFF0 3A2E 0010 594F 2F2B 0050 3F2E
+FFF4 4267 42A7 3F06 4267 2F2E 0012 3F05
+4267 A9E0 584F 9A46 6032 6100 EFD2 6100
+FF44 6730 3A2E 0010 672A 594F 2F2B 0050
+7000 302E FFF4 D06E FFF0 2F00 42A7 42A7
+2F2E 0012 3F05 4267 A9E0 584F 3005 610C
+6100 F588 700E 6000 EFC8 4E75 4A40 6716
+322B 0054 43F3 1056 322E FFEC 41F3 1058
+D158 B1C9 6FFA 4E75 6100 EF74 6100 FEE6
+6728 206E 0010 302E FFF0 B050 6C02 3080
+3010 6716 554F 48C0 206B 0050 2050 D0EE
+FFF4 226E 0014 A02E 544F 6000 FEB2 6100
+EF3E 3D7C 0100 001A 2447 2E12 594F 2F3C
+5041 434B 3F3C 0006 A9A0 205F 1F10 A029
+2F08 206B 0050 1F10 A029 382B 0054 6100
+FECA 6100 FE80 673C 6100 FEAC 2F03 554F
+206B 0050 2050 D0C5 2F08 2F2E 0016 3F06
+3F2E 0014 242E 0010 6706 2042 4E90 6006
+3F3C 000C A9ED 301F 261F 4A40 670A 5443
+B644 6DC4 426E 001A 6100 FE94 2487 206B
+0050 109F 205F 109F 7012 6000 EEE4
+
