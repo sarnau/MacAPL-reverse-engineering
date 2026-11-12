@@ -142,9 +142,9 @@ long CmdPageFormat(void)
     if (itemHit == 2)                   /* dead: Cancel returned above */
         return 0;
     gPrintFlags = newFlags;
-    /* BUG (new): the length byte + 1 is sign-extended ($B0432), so a header of
-       127 characters or more gives PtrToXHand a negative size and the header
-       isn't stored; the result is unchecked */
+    /* BUG (new): the length byte + 1 is computed in 8 bits and then sign-extended
+       ($B0432), so a header of 127-254 characters gives PtrToXHand a negative size
+       and isn't stored, and one of 255 empties the header; the result is unchecked */
     PtrToXHand(header, (Handle)gListingHeader, (signed char)(header[0] + 1));
     return 0;
 }

@@ -87,12 +87,11 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>169 findings</strong> in total: 156 checked instruction by instruction in the 68000 code, and 13 more found while reconstructing the C source. The four workspace-loading items marked <em>run</em> were also reproduced on an emulated 68000 with MacAPL’s own loader; nothing else has been run, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>169 findings</strong> in total, all checked instruction by instruction in the 68000 code: 13 of them were found while reconstructing the C source and then traced a second time. The four workspace-loading items marked <em>run</em> were also reproduced on an emulated 68000 with MacAPL’s own loader; nothing else has been run, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
       <li><span class="pill run">run</span> also run on an emulated 68000, with MacAPL’s own loader</li>
-      <li><span class="pill rec">reconstruction</span> found in the asm while rebuilding the C source, not traced a second time</li>
     </ul>
   </header>
 
@@ -163,10 +162,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 16 ObjToPackedBool $101FBC</span></div></li>
       <li class="bug" data-sev="crit"><h3><span class="ex">(,1)/V</span> copies past an empty result</h3>
         <p>Compress reads a one-element mask’s first byte from the length word, sees 0, allocates an empty result, and then copies all of <code>V</code> into it anyway.</p>
-        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 39 PrimCompress $270118</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 39 PrimCompress $270118</span></div></li>
       <li class="bug" data-sev="high"><h3>A long paste overruns the type-ahead queue</h3>
         <p>The full-queue test and the compaction swap the read and write positions, so a queue that fills before it is read to the end is neither grown nor compacted, and the next byte goes past the handle.</p>
-        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 1 CharQueueAppend $13570</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 CharQueueAppend $13570</span></div></li>
       <li class="bug" data-sev="crit"><h3><code>?B</code> frees its argument while it is still on the stack</h3>
         <p>For a negative element, roll disposes its working copy, which for a temporary argument (<span class="ex">?¯1+0</span>) is the value still on the value stack, locked, and later disposed again.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 19 MonRoll $131A60</span></div></li>
@@ -217,10 +216,10 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 30 ScalarKernelDivide</span></div></li>
       <li class="bug" data-sev="high"><h3>Boolean residue ignores its left argument</h3>
         <p>For two booleans the result is just <code>B</code>, so <span class="ex">1|1</span> gives 1 instead of 0.</p>
-        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 18 DyResidue $1232E8</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyResidue $1232E8</span></div></li>
       <li class="bug" data-sev="high"><h3><span class="ex">2.0!5.0</span> gives 7</h3>
         <p>The float binomial is computed and then overwritten with <code>A+B</code>.</p>
-        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 18 DyBinomialInt $120592</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 18 DyBinomialInt $120592</span></div></li>
       <li class="bug" data-sev="high"><h3>Odd circle functions lose their sign; <code>¯1○</code> is wrong from 0.5</h3>
         <p>For ¯7, ¯5, 5 and 7 the <code>copysign</code> result is discarded, so <span class="ex">5○¯1</span> gives 1.175. Arcsine of |x| ≥ 0.5 uses (1−|x|)² for 1−x²: <span class="ex">¯1○0.5</span> gives 0.785.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 29 CircleFunctionEval $1D0902, $1D0D6E</span></div></li>
@@ -358,7 +357,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
         <div class="meta"><span class="pill inf">inferred</span><span class="where">CODE 1 DoKeyDown $134C2</span></div></li>
       <li class="bug" data-sev="med"><h3>Every workspace load leaks a workspace</h3>
         <p>The empty workspace made for the load is replaced without being freed.</p>
-        <div class="meta"><span class="pill rec">reconstruction</span><span class="where">CODE 44 LoadWorkspaceFile $2C0658</span></div></li>
+        <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 44 LoadWorkspaceFile $2C0658</span></div></li>
       <li class="bug" data-sev="med"><h3>A function’s local variables are never freed</h3>
         <p>The locals table is released with a plain <code>DisposeHandle</code>, so every erase or redefinition leaks its variables.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 5 DisposeValue $50D30</span></div></li>
@@ -398,8 +397,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="high"><h3>A <code>%</code> in a comment is overwritten on load</h3>
         <p>The loader treats every <code>%</code> byte in a line as a constant, reads a value there, and stores its handle over the next four comment characters, or past the end of the line.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 WS_ReadValueTree $2C03D2</span></div></li>
-      <li class="bug" data-sev="med"><h3><code>⎕RL</code>, <code>⎕PICT</code> and <code>⎕TT</code> don’t come back as they were</h3>
-        <p>After a load the settings are copied from the variables, but the session uses its own copies. <code>?</code> advances only the session’s seed, so <code>⎕RL</code> returns to the last value assigned. <code>⎕PICT</code> is read raw, so a float assignment comes back as garbage. <code>⎕TT</code> isn’t restored at all.</p>
+      <li class="bug" data-sev="med"><h3><code>⎕RL</code> and <code>⎕PICT</code> don’t come back as they were</h3>
+        <p>After a load the settings are copied from the variables, but the session uses its own copies. <code>?</code> advances only the session’s seed, so <code>⎕RL</code> returns to the last value assigned. <code>⎕PICT</code> is read raw, so a float assignment comes back as garbage.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="pill run">run</span><span class="where">CODE 44 LoadWorkspaceFile $2C0814, $2C09A0</span></div></li>
     </ol>
   </section>

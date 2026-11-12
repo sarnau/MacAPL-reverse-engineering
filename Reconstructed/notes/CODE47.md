@@ -46,7 +46,7 @@ The loader is the specification: every rule below comes from its code (`WS_ReadV
   - **a function whose definition is only its header line** (count 2). The loader reads the header only when there is at least one line, but the display and `DisposeValue` use it. The loaded function would hold a stale handle, and erasing it would free that handle.
   - **a `%` in a comment of a function line.** The tokenizer copies comments as they are, and the loader takes every `%` for a constant marker. It would read a value there and write its handle into the comment, or past the end of the line.
   - **a missing handle** wherever the loader reads one.
-- **⎕TT isn't restored by any save.** The loader doesn't read it back, so the task keeps whatever its slot held before.
+- **⎕TT needs nothing.** The task record's ⎕TT field is set to 60 by `NewWorkspace` and never read (the test watches it). The ⎕TT variable is locked, always 60, and saved and loaded like any variable.
 
 ## How it's built
 

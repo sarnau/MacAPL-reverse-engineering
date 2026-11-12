@@ -1075,7 +1075,7 @@ pascal ListHandle Pack0_LNew(const Rect *rView, const Rect *dataBounds, Point cS
         result = f.h;
     }
     /* BUG (new, $956): if the cells handle cannot be made, NIL is returned and the
-       list record and its scroll bars are leaked */
+       list record is leaked; its scroll bars stay in the window until it closes */
     LeaveList(&f, f.h);
     return result;
 }
@@ -1406,7 +1406,8 @@ pascal void Pack0_LSetSelect(Boolean setIt, Cell theCell, ListHandle lHandle)
     p = f.p;
     if (!GetCellInfo(&f, theCell))
         goto done;
-    /* BUG (new, $EFE): with lNoNilHilite an empty cell can't be deselected either */
+    /* BUG (new, $EFE): with lNoNilHilite an empty cell can't be deselected here either
+       (LClick's deselect-all clears the bit directly, $EE0) */
     if ((p->selFlags & lNoNilHilite) && f.dataLen == 0)
         goto done;
     e = &Entry(p, CellIndex(p, theCell));

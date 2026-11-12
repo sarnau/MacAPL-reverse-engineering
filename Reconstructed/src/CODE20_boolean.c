@@ -481,8 +481,8 @@ APLError PrimMonadicNot(void)
         break;
 
     case tPict:
-        /* BUG (new): the original picture was locked above and is never
-           unlocked, since value now names the converted copy ($14371E) */
+        /* (The picture locked above is unlocked again by ObjToPackedBool,
+           which unlocks its source on exit, $10206C.) */
         if ((err = ObjToPackedBool(&value)) != errNone)
             goto conversionFailed;  /* BUG: skips DisposeValue(result) and returns errDomain */
         HLock((Handle)value);

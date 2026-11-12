@@ -494,7 +494,7 @@ APLError __consulair NewWorkspaceTask(WorkspaceHandle *wsRootOut,ConstStringPtr 
       gTasks[gCurTask].siWindow = (WindowPtr)0x0;
       gTasks[gCurTask].valueDepth = 0;
       gTasks[gCurTask].execDepth = 0;
-      gTasks[gCurTask].field_18E = 0;
+      gTasks[gCurTask].reserved_18E = 0;
       gTasks[gCurTask].lineEnd = (byte *)0x0;
       gOpenWSCount = gOpenWSCount + 1;
       AVar10 = errNone;

@@ -381,7 +381,7 @@ struct TaskRecord {  /* MacAPL open-workspace task; gTasks[4] at A5-$ED0, curren
     long quadPP;  /* +$14C */
     long quadPW;  /* +$150 output wraps at this column */
     extended80 quadRL;  /* +$154 RandomX seed */
-    long quadTT;  /* +$15E default 60 */
+    long quadTT;  /* +$15E set to 60 by NewWorkspace ($2B0328); never read */
     unsigned char pad_162[8];  /* +$162 not used by the code */
     Handle quadSF;  /* +$16A quad-input prompt text */
     struct QuadPictSpec quadPICT;  /* +$16E quad-PICT: picture window top, left, height, width (+2 unused words) */
@@ -389,7 +389,7 @@ struct TaskRecord {  /* MacAPL open-workspace task; gTasks[4] at A5-$ED0, curren
     short valueDepth;  /* +$17E value-stack depth of the current (sub)expression */
     short execDepth;  /* +$180 execution (control) stack depth */
     struct ExecItem latentItem;  /* +$182 saved item for the latent / immediate line */
-    short field_18E;  /* +$18E cleared in CODE 5 */
+    short reserved_18E;  /* +$18E written only by NewWorkspaceTask ($50B4E), cleared with valueDepth and execDepth; never read in 2.11 */
     unsigned char *lineEnd;  /* +$190 last byte of the line being executed */
     unsigned char *lineCur;  /* +$194 current/first byte of the line being executed */
     TaskFlags flags;  /* +$198 */

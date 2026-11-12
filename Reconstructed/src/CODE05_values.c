@@ -326,7 +326,7 @@ APLError NewWorkspaceTask(WorkspaceHandle *wsRootOut, ConstStringPtr title)
     CurTask.siWindow = NULL;
     CurTask.valueDepth = 0;
     CurTask.execDepth = 0;
-    CurTask.field_18E = 0;
+    CurTask.reserved_18E = 0;
     CurTask.lineEnd = NULL;
     gOpenWSCount++;
     return errNone;

@@ -12,7 +12,7 @@ emulated in Python. The test compares the two object graphs.
 usage: make test-key   (or python3 check/test_code47.py after make key; needs the unicorn module)
 """
 import os, struct, sys
-from unicorn import Uc, UC_ARCH_M68K, UC_MODE_BIG_ENDIAN, UC_HOOK_INTR, UC_HOOK_CODE
+from unicorn import Uc, UC_ARCH_M68K, UC_MODE_BIG_ENDIAN, UC_HOOK_INTR, UC_HOOK_CODE, UC_HOOK_MEM_READ
 from unicorn.m68k_const import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -95,6 +95,13 @@ class Mac:
             self.block += cap
             self.w(b, old); self.w32(h, b); self.caps[h] = cap
         self.sizes[h] = n
+
+    def watch_reads(self, ranges):
+        """record every read the emulated 68000 makes in [start, end) ranges, with its PC"""
+        self.reads = []
+        for lo, hi in ranges:
+            self.mu.hook_add(UC_HOOK_MEM_READ, lambda uc, acc, a, n, v, ud: self.reads.append(
+                (self.reg(UC_M68K_REG_PC), a)), begin=lo, end=hi - 1)
 
     def pbcall(self, uc, addr, size, ud):
         self.setreg(A[0], self.reg(D[0]))
@@ -486,6 +493,9 @@ def save_and_load(m, name):
 def test_macapl_workspace(check):
     print("A workspace made by MacAPL's own code, loaded by LoadWorkspaceFile:")
     m = Mac()
+    # the task record's quadTT (+$15E) and reserved_18E, in all four slots: nothing may read them
+    slots = [A5 - 0xED0 + 0x19A * k for k in range(4)]
+    m.watch_reads([(t + 0x15E, t + 0x162) for t in slots] + [(t + 0x18E, t + 0x190) for t in slots])
     made_by_macapl(m)
     t0 = A5 - 0xED0
     m.w(t0 + 0x154, ext_from_int(987654321))             # quad-RL after some rolls
@@ -526,6 +536,9 @@ def test_macapl_workspace(check):
     root2 = m.r32(A5 - 0xED0 + 0x19A * slot2) if err == 0 else 0
     check(err == 0 and tree(m, root2) == tree(m, root1), 'saved again and reloaded: identical')
 
+    tt = tree(m, global_handle(m, slot, b'\xc2TT'))
+    check(tt['data'] == struct.pack('>i', 60), 'the quad-TT variable comes back holding 60, like any variable')
+
     # nothing in the loaded graph may still be a handle of the saving session
     check(not handles(m, root0) & handles(m, root1), 'the loaded graph shares no handle with the saved one (%d handles)'
           % len(handles(m, root1)))
@@ -535,6 +548,9 @@ def test_macapl_workspace(check):
     m.call(0x50B6E, root0)
     m.call(0x50B6E, root1)
     check(not m.bad_dispose, "MacAPL's DisposeValue frees both, and no handle twice")
+    check(not m.reads, "nothing read the task's quadTT or reserved_18E in all of this (%s)"
+          % ', '.join('%06X reads %06X' % r for r in m.reads[:4]) if m.reads else
+          "nothing read the task's quadTT or reserved_18E in all of this")
 
 
 def test_refusals(check):

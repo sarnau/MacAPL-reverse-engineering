@@ -23,7 +23,7 @@ Each segment was rewritten from the typed Ghidra decompile and checked against t
 What has not been done:
 - **The objects haven't been linked or run.** `make check` proves the source is well-formed C and the layouts match, nothing more.
 - **The code hasn't been compared instruction by instruction with a recompile.** That would need Consulair Mac C itself.
-- **Bugs marked *reconstruction* in ANALYSIS.md were found once and not traced a second time.** The exceptions are the ones whose status says *asm (reconstruction)*: those were rechecked in the asm.
+- **The bugs the reconstruction found have all been traced a second time** in the asm alone (their status in ANALYSIS.md says so). One claim was refuted and replaced, and eleven were narrowed or extended.
 
 The reconstruction also showed that the original was written **without prototypes**. Two bugs only happen that way:
 - `ObjToPackedBool` calls `SetBit` with an `extended` argument. Consulair then passes all the arguments on the stack while `SetBit` takes them in registers, so the bits land in low memory.

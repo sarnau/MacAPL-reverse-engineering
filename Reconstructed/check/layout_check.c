@@ -75,7 +75,7 @@ _Static_assert(offsetof(struct TaskRecord, quadPICT) == 0x16e, "TaskRecord.quadP
 _Static_assert(offsetof(struct TaskRecord, valueDepth) == 0x17e, "TaskRecord.valueDepth");
 _Static_assert(offsetof(struct TaskRecord, execDepth) == 0x180, "TaskRecord.execDepth");
 _Static_assert(offsetof(struct TaskRecord, latentItem) == 0x182, "TaskRecord.latentItem");
-_Static_assert(offsetof(struct TaskRecord, field_18E) == 0x18e, "TaskRecord.field_18E");
+_Static_assert(offsetof(struct TaskRecord, reserved_18E) == 0x18e, "TaskRecord.reserved_18E");
 _Static_assert(offsetof(struct TaskRecord, lineEnd) == 0x190, "TaskRecord.lineEnd");
 _Static_assert(offsetof(struct TaskRecord, lineCur) == 0x194, "TaskRecord.lineCur");
 _Static_assert(offsetof(struct TaskRecord, flags) == 0x198, "TaskRecord.flags");

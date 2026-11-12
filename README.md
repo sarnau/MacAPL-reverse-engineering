@@ -74,7 +74,7 @@ The loader imports the segments and runs the scripts in `Converted/tools/ghidra/
 
 ## What was found
 
-169 findings in the 68000 code: 156 checked instruction by instruction, and 13 more found while reconstructing the C source (one of them for Apple's List Manager, PACK 0). A few examples:
+169 findings in the 68000 code, all checked instruction by instruction; 13 were found while reconstructing the C source and then traced a second time (one of them for Apple's List Manager, PACK 0). A few examples:
 
 - **Wrong results without an error.**
   - Dyadic user functions get their arguments swapped.
