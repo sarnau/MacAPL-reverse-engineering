@@ -1,22 +1,4 @@
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    unsigned long dim[1];               /* +$10 */
-} APLValue, **APLValueHandle;
-extern char gElemSize[16];
-extern long PeekValue();
-extern long PopValue();
-extern long PushValue();
-extern void PopAndDispose();
-extern long ObjToByteBool();
-extern long ObjToPackedBool();
-extern long ObjToPictureBitmap();
-extern long ValueCount();
-extern long NewValue();
-extern void DisposeValue();
-extern long GetBit();
-extern long SetValueCount();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long PrimReshape()
 {
@@ -83,18 +65,18 @@ long PrimReshape()
                 DisposeValue(result);
                 return 12;
             }
-            total *= s->dim[i] = *(long *)shapeCursor;
+            total *= s->shape[i] = *(long *)shapeCursor;
             shapeCursor += 4;
         }
         break;
     case 4:
         for (i = 0; i < rank; i++)
-            total *= s->dim[i] = *shapeCursor++;
+            total *= s->shape[i] = *shapeCursor++;
         break;
     case 13:
     case 14:
         for (i = 0; i < rank; i++)
-            total *= s->dim[i] = GetBit(shapeCursor, i);
+            total *= s->shape[i] = GetBit(shapeCursor, i);
         break;
     case 3:
         DisposeValue(result);
@@ -165,8 +147,8 @@ long PrimShape()
     src = *b;
     dst = *result;
     for (i = 0; i < rank; i++)
-        dst->dim[i + 1] = src->dim[i];
-    dst->dim[0] = rank;
+        dst->shape[i + 1] = src->shape[i];
+    dst->shape[0] = rank;
     PopAndDispose();
     PushValue(result);
     return err;

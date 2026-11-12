@@ -22,7 +22,7 @@ C2; a reference to a symbol or label is 03 <id> followed by 00 <opcode> <flag> (
 jsr/jmp/bsr the linker completes) or 51 <kind> (a 16-bit field, e.g. an A5 offset).
 Those bytes are left to the linker, so the comparison treats them as wildcards.
 """
-import os, shutil, struct, subprocess, sys
+import os, re, shutil, struct, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -46,6 +46,31 @@ def setup(work=WORK):
                 dst = os.path.join(inc, f[:-5])
                 if not os.path.exists(dst):
                     shutil.copy(os.path.join(d, f), dst)
+    # the reconstruction's shared headers (Reconstructed/consulair/include/), CR line
+    # endings like the sources; copied every time, since they change. Their own
+    # #includes are expanded in place: macemu's OpenWD ignores a working-directory
+    # ioVRefNum, so the compiler can't open a header from inside a header in Includes/.
+    own = os.path.join(REPO, 'Reconstructed', 'consulair', 'include')
+    if os.path.isdir(own):
+        def find(name):
+            for d in (own, inc):
+                for e in os.listdir(d):
+                    if e.lower() == name.lower():
+                        return os.path.join(d, e)
+        def expand(path, stack):
+            out = []
+            for line in open(path, 'rb').read().replace(b'\r\n', b'\n').replace(b'\r', b'\n').split(b'\n'):
+                m = re.match(rb'\s*#include\s*["<]([^">]+)[">]', line)
+                sub = m and find(m.group(1).decode('mac_roman'))
+                if sub and sub not in stack:
+                    out.append(expand(sub, stack + [sub]))
+                else:
+                    out.append(line)
+            return b'\n'.join(out)
+        for f in os.listdir(own):
+            if f.endswith('.h'):
+                p = os.path.join(own, f)
+                open(os.path.join(inc, f), 'wb').write(expand(p, [p]).replace(b'\n', b'\r'))
     if not os.path.exists(os.path.join(work, 'C')):
         _, t, c, data, rsrc = macemu.read_macbinary(COMPILER)
         open(os.path.join(work, 'C'), 'wb').write(data)
@@ -140,7 +165,17 @@ def instructions(rel, start=None, refs=None):
             just_ref = True
             continue
         if b == 0x51:
-            note('field16', pending[-1] if pending else [None, 0])
+            # a field straight after its reference belongs to it; a later one belongs to
+            # the most recent reference that has no field yet (move.b g1+n(A5),g2(A5)
+            # writes 03 g1 addend 82, opcode, 03 g2 51 xx, 51)
+            r = pending[-1] if pending else [None, 0]
+            if pending and not just_ref:
+                free = [q for q in pending if len(q) == 2]
+                if free:
+                    r = free[-1]
+            if pending and len(r) == 2:
+                r.append('used')
+            note('field16', r[:2])
             cur += [None, None]
             p += 2 if just_ref else 1
             just_ref = False; continue
@@ -169,10 +204,36 @@ def code(rel, refs=None):
     return [x for ins in instructions(rel, i + 4, refs) for x in ins]
 
 
-def check_fills(refs, mac):
+def symbols(rel):
+    """the object's symbol table, {id: (name, value, flag)}: flag 2 a label (value: its
+    offset in the object's code), 3 a static, 6 a defined function, 8 an external"""
+    d = rel
+    def chain(q):
+        out = {}
+        while q < len(d):
+            n = d[q]
+            if not 1 <= n <= 40 or q + 8 + n > len(d):
+                return None
+            nm = d[q + 1:q + 1 + n]
+            if not all(c in b'#_$.@' or 48 <= c <= 57 or 65 <= c <= 90 or 97 <= c <= 122 for c in nm):
+                return None
+            sid, val, fl = struct.unpack('>HiB', d[q + 1 + n:q + 8 + n])
+            out[sid] = (nm.decode('mac_roman'), val, fl)
+            q += 8 + n
+        return out if q == len(d) else None
+    for q in range(max(0, d.rfind(b'\xc2\xc0') - 16), len(d)):
+        c = chain(q)
+        if c:
+            return c
+    return {}
+
+
+def check_fills(refs, mac, labels=None):
     """MacAPL's bytes in the linker-filled fields must be consistent: one A5 offset per
     (symbol, addend), one jump-table entry per called symbol, and every PC-relative field
-    pointing at the same place for the same label. Returns a list of contradictions."""
+    pointing at the same place for the same label. With labels ({symbol id: offset in the
+    object}, from symbols()), a PC-relative field must also land on its own label: a
+    label used once has nothing else to disagree with. Returns a list of contradictions."""
     bad, seen = [], {}
     for off, sym, add, kind in refs:
         if kind == 'insn':
@@ -198,6 +259,9 @@ def check_fills(refs, mac):
         else:
             target = ('d8', None)
             continue
+        if labels and target[0] == 'PC' and isinstance(sym, int) and sym in labels \
+                and target[1] != labels[sym] + (add if isinstance(add, int) else 0):
+            bad.append('$%X: goes to $%X, but its label is at $%X' % (off, target[1], labels[sym] + add))
         key = (sym, add) if kind == 'field16' else sym
         if sym == 'static':
             continue                                   # static data: no symbol to agree with
@@ -260,7 +324,8 @@ def main():
         refs = []
         mine = code(rel, refs)
         diff = [i for i, (a, b) in enumerate(zip(mine, mac)) if a is not None and a != b]
-        bad = check_fills(refs, mac) if len(mine) == len(mac) else []
+        labels = {i: v for i, (n, v, f) in symbols(rel).items() if f in (2, 6)}
+        bad = check_fills(refs, mac, labels) if len(mine) == len(mac) else []
         same = len(mine) == len(mac) and not diff and not bad
         print('%s: %d compiled bytes, %d in CODE %d; %d filled by the linker (%d fields%s); %s' % (
             'IDENTICAL' if same else 'DIFFERENT', len(mine), len(mac), seg, sum(1 for a in mine if a is None),

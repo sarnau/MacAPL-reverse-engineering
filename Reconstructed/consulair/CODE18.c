@@ -49,35 +49,8 @@
  * The declarations below are only what CODE 18 needs, with the binary's offsets
  * (tInt 2, tFloat 3, tBits 13, tPictureBits 14, errDomain 12; quadCT at task +$142).
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-#define CurTask (gTasks[gCurTask])
-extern long GetBit();
-extern void SetBit();
-extern long IntFactorial();
-extern extended log();
-extern extended ipower();
-extern extended power();
+#include "MacAPL.h"
+
 
 long IntFactorial(n)
 long n;

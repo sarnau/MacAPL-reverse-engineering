@@ -47,55 +47,8 @@
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tPict 12, tBits 13, tPictureBits 14,
  * errDomain 12).
  */
-typedef struct Rect {
-    short top, left, bottom, right;
-} Rect;
-typedef struct BitMap {
-    char *baseAddr;     /* +$00 */
-    short rowBytes;     /* +$04 */
-    Rect bounds;        /* +$06 */
-} BitMap;
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern long GetBit();
-extern void SetBit();
-extern void SetWatchCursor();
-#define CurTask (gTasks[gCurTask])
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long gScalarExtent;
-extern long PeekValue();
-extern long PushValue();
-extern long PopAndDispose();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long ObjToPackedBool();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long ScalarAnd(args)
 ScalarKernelArgs *args;

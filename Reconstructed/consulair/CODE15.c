@@ -16,21 +16,11 @@
  *  - the empty-line test is if (len <= 0) on the unsigned len (move.l to D7, bhi);
  *    len == 0 compiles differently;
  *  - no locals are register variables; they are declared ch, elem, len;
- *  - ch is plain (signed) char: PutChar(ch) extends it.
+ *  - ch is plain (signed) char: SessionPutChar(ch) extends it.
  * The declarations below are only what CODE 15 needs, with the binary's offsets.
  */
-typedef char **Handle;
-typedef struct APLVector {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    unsigned long len;                  /* +$10 */
-} APLVector, **APLVectorHandle;
-extern long InputAvailable();
-extern char GetInputChar();
-extern long PutChar();
-extern long PutChars();
-extern long SetValueCount();
-extern long ElementPtr();
+#include "MacAPL.h"
+
 
 void PrintInputPrompt()
 {
@@ -49,7 +39,7 @@ APLVectorHandle line;
     ch = GetInputChar();
     switch (ch) {
     case 13:
-        PutChar(ch);
+        SessionPutChar(ch);
         return -1;
     case 8:
         len = (*line)->len;
@@ -60,10 +50,10 @@ APLVectorHandle line;
         len--;
         (*line)->len = len;
         SetValueCount(line, len);
-        PutChar(ch);
+        SessionPutChar(ch);
         return 0;
     }
-    PutChar(ch);
+    SessionPutChar(ch);
     if (ch == 13)
         return -1;
     len = ++(*line)->len;

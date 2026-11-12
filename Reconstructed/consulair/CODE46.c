@@ -31,67 +31,8 @@
  *    in the inner switch); the NBP calls and ATP_OpenSocket return short.
  * The declarations below are only what CODE 46 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef struct AddrBlock { short aNet; unsigned char aNode, aSocket; } AddrBlock;
-typedef struct NamesTableEntry {
-    Ptr qNext;
-    AddrBlock nteAddress;               /* +$4 */
-    char nteData[100];                  /* +$8 */
-} NamesTableEntry;
-typedef struct NetPB {                  /* 48 bytes */
-    Ptr qLink;
-    short qType;
-    short ioTrap;
-    Ptr ioCmdAddr;
-    Ptr ioCompletion;
-    short ioResult;                     /* +$10 */
-    char *ioNamePtr;                    /* +$12 */
-    short ioVRefNum;
-    short ioRefNum;                     /* +$18 */
-    short csCode;                       /* +$1A */
-    union {                             /* +$1C */
-        struct {
-            char interval, count;
-            Ptr ntQElPtr;               /* +$1E */
-            char verifyFlag;            /* +$22 */
-        } reg;
-        struct {
-            char unused[2];
-            Ptr entityPtr;              /* +$1E */
-        } rem;
-        struct {
-            unsigned char atpSocket;    /* +$1C */
-            char unused;
-            AddrBlock addrBlock;        /* +$1E */
-        } skt;
-        struct {
-            char interval, count;
-            Ptr entityPtr;              /* +$1E */
-            Ptr retBuffPtr;             /* +$22 */
-            short retBuffSize;          /* +$26 */
-            short maxToGet;             /* +$28 */
-            short numGotten;            /* +$2A */
-        } look;
-        char filler[20];
-    } u;
-} NetPB;
-typedef struct APLValue {
-    long size;
-    char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long gNetKind;
-extern NamesTableEntry gNBPEntry;
-extern short pbCall();
-extern long AppendData();
-extern long TextToCharMatrix();
-#define PBOpen(pb, a)       pbCall(pb, a, 0xA000)
-#define PBControl(pb, a)    pbCall(pb, a, 0xA004)
-#define SPConfig (*(unsigned char *)0x1FB)
-#define PortBUse (*(char *)0x291)
+#include "MacAPL.h"
+
 
 short NBP_RegisterName(interval, count, nte)
 long interval;

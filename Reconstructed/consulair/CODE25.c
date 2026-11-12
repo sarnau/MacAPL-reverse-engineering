@@ -43,54 +43,8 @@
  * The declarations below are only what CODE 25 needs, with the binary's offsets
  * (tInt 2, tFloat 3, tByteBool 4, tBits 13, tPictureBits 14, errDomain 12).
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct ExecItem {
-    Handle handle;                      /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern struct ExecItem gCurItem;
-extern long gScalarExtent;
-extern long PeekValue();
-extern long ValueCount();
-extern long SelectScalarKernel();
-extern long NewValue();
-extern long CopyScalarConvert();
-extern long PopAndDispose();
-extern long PushValue();
-extern long DisposeValue();
-extern long GetBit();
-extern void SetBit();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long OpScan()
 {

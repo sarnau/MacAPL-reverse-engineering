@@ -23,8 +23,9 @@
  *    differs from block to block (the order of the statements below); vf2Permanent
  *    is the last bit of the byte at +5;
  *  - quad-SF's prompt goes to a constant offset, &p->v.c[4] (p + $14), and quad-AV's
- *    loop writes p->v.c[i + 4]: no VData there (src/ uses VData; same address for
- *    rank 1); only quad-NLT uses VData (the rank shift);
+ *    loop writes p->v.c[i + 4], indexing a char array at +$10 (the file's ValueBytes
+ *    view; an APLVector or APLScalar cast compiles differently): no VData there (src/
+ *    uses VData; same address for rank 1); only quad-NLT uses VData (the rank shift);
  *  - quad-NLT is a block with its own locals { long count; StringHandle res; }
  *    (adda.w #-8,SP .. addq.w #8,SP after its DefineName); count = **res is the
  *    char promotion (ext.w/ext.l), as is TEInsert's length **str;
@@ -37,56 +38,17 @@
  *    PW, TT), CurTask first except where p's store comes first (RL);
  *  - the names are plain literals "\302XLOAD" ... in creation order, then "\302" and
  *    quote-quad "\262"; the types are numbers (1 char, 2 int, 3 float, 8 function).
- * The declarations below are only what CODE 43 needs, with the binary's offsets.
+ * With MacAPL.h, the old v union's longs are p->shape[0], a vector's elements
+ * ((APLVector *)p)->i[k] and a scalar's ((APLScalar *)p)->v.i and v.x.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef char *WindowPtr;
-typedef char **TEHandle;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned hasChildren : 1;           /* bit 6 */
-    unsigned locked : 1;                /* bit 5 */
-    unsigned hidden : 1;                /* bit 4 */
-    unsigned system : 1;                /* bit 3 */
-    unsigned fnResult : 1;              /* bit 2 */
-    unsigned fnRightArg : 1;            /* bit 1 */
-    unsigned fnLeftArg : 1;             /* bit 0 */
-    unsigned flags2 : 7;                /* +$5 */
-    unsigned permanent : 1;             /* +$5, bit 0 */
-    Handle name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    union { long l[7]; extended x; char c[4]; } v;   /* +$10 */
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    APLValueHandle wsRoot;              /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad0[0xA4 - 0x8];
-    TEHandle te;                        /* +$A4 */
-    char pad1[0x13E - 0xA8];
-    long quadIO;                        /* +$13E */
-    extended quadCT;                    /* +$142 */
-    long quadPP;                        /* +$14C */
-    long quadPW;                        /* +$150 */
-    extended quadRL;                    /* +$154 */
-    long quadTT;                        /* +$15E */
-    char pad3[0x16A - 0x162];
-    APLValueHandle quadSF;              /* +$16A */
-    short pictTop, pictLeft, pictHeight, pictWidth, pict4, pict5;  /* +$16E */
-    char pad4[0x19A - 0x17A];
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern void SetWatchCursor();
-extern long NewWorkspaceTask();
-extern long NewValue();
-extern long DefineName();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
+/* a value's bytes from +$10 (the shape, then the data) as chars: quad-SF and quad-AV
+ * index them from there (a char array at +$10; APLScalar's v.c is a single char) */
+typedef struct ValueBytes {
+    char hdr[0x10];
+    char c[1];                          /* +$10 */
+} ValueBytes;
 
 long NewWorkspace()
 {
@@ -161,7 +123,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 3;
+    p->shape[0] = 3;
     p->sysId = 49;
     p->system = 1;
     p->locked = 1;
@@ -187,7 +149,7 @@ long NewWorkspace()
         goto out;
     p = *v;
     CurTask.quadTT = 60;
-    p->v.l[0] = 60;
+    ((APLScalar *)p)->v.i = 60;
     p->system = 1;
     p->locked = 1;
     p->hidden = 1;
@@ -200,7 +162,7 @@ long NewWorkspace()
         goto out;
     p = *v;
     p->sysId = 3;
-    p->v.l[0] = 7;
+    p->shape[0] = 7;
     p->system = 1;
     p->locked = 1;
     p->hidden = 1;
@@ -318,8 +280,8 @@ long NewWorkspace()
     CurTask.quadSF = v;
     HLock(v);
     p = *v;
-    p->v.l[0] = 9;
-    BlockMove("\302:\r      ", &p->v.c[4], 9);
+    p->shape[0] = 9;
+    BlockMove("\302:\r      ", &((ValueBytes *)p)->c[4], 9);
     p->sysId = 45;
     p->system = 1;
     p->hidden = 1;
@@ -332,7 +294,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 16807;
+    ((APLScalar *)p)->v.i = 16807;
     CurTask.quadRL = 16807.0;
     p->sysId = 43;
     p->system = 1;
@@ -359,7 +321,7 @@ long NewWorkspace()
         goto out;
     p = *v;
     CurTask.quadPW = 75;
-    p->v.l[0] = 75;
+    ((APLScalar *)p)->v.i = 75;
     p->sysId = 39;
     p->system = 1;
     p->hidden = 1;
@@ -384,7 +346,7 @@ long NewWorkspace()
     p = *v;
     p->sysId = 9;
     CurTask.quadPP = 10;
-    p->v.l[0] = 10;
+    ((APLScalar *)p)->v.i = 10;
     p->system = 1;
     p->hidden = 1;
     err = DefineName(0, v, 0, 0);
@@ -396,8 +358,8 @@ long NewWorkspace()
         goto out;
     p = *v;
     p->sysId = 69;
-    p->v.l[0] = 0;
-    p->v.l[0] = 0;                      /* BUG: shape[0] twice, shape[1] never set */
+    p->shape[0] = 0;
+    p->shape[0] = 0;                    /* BUG: shape[0] twice, shape[1] never set */
     p->system = 1;
     p->hidden = 1;
     err = DefineName(0, v, 0, 0);
@@ -409,19 +371,19 @@ long NewWorkspace()
         goto out;
     p = *v;
     p->sysId = 67;
-    p->v.l[0] = 6;
-    CurTask.pictTop = 22;
-    p->v.l[1] = 22;
-    CurTask.pictLeft = 256;
-    p->v.l[2] = 256;
-    CurTask.pictHeight = 0;
-    p->v.l[3] = 0;
-    CurTask.pictWidth = 0;
-    p->v.l[4] = 0;
-    CurTask.pict4 = 0;
-    p->v.l[5] = 0;
-    CurTask.pict5 = 2;
-    p->v.l[6] = 2;
+    p->shape[0] = 6;
+    CurTask.quadPICT.top = 22;
+    ((APLVector *)p)->i[0] = 22;
+    CurTask.quadPICT.left = 256;
+    ((APLVector *)p)->i[1] = 256;
+    CurTask.quadPICT.height = 0;
+    ((APLVector *)p)->i[2] = 0;
+    CurTask.quadPICT.width = 0;
+    ((APLVector *)p)->i[3] = 0;
+    CurTask.quadPICT.unused4 = 0;
+    ((APLVector *)p)->i[4] = 0;
+    CurTask.quadPICT.unused5 = 2;
+    ((APLVector *)p)->i[5] = 2;
     p->system = 1;
     p->hidden = 1;
     err = DefineName(0, v, 0, 0);
@@ -438,7 +400,7 @@ long NewWorkspace()
         if (err)
             goto out;
         p = *v;
-        p->v.l[0] = count;
+        p->shape[0] = count;
         p->system = 1;
         p->locked = 1;
         p->hidden = 1;
@@ -499,7 +461,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 25;
     p->system = 1;
     p->hidden = 1;
@@ -541,7 +503,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 33;
     p->system = 1;
     p->locked = 1;
@@ -556,7 +518,7 @@ long NewWorkspace()
     p = *v;
     p->sysId = 1;
     CurTask.quadIO = 1;
-    p->v.l[0] = 1;
+    ((APLScalar *)p)->v.i = 1;
     p->system = 1;
     p->hidden = 1;
     err = DefineName(0, v, 0, 0);
@@ -612,7 +574,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    ((APLScalar *)p)->v.i = 0;
     p->sysId = 27;
     p->system = 1;
     p->locked = 1;
@@ -625,7 +587,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 23;
     p->system = 1;
     p->hidden = 1;
@@ -668,7 +630,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 7;
     p->system = 1;
     p->locked = 1;
@@ -713,7 +675,7 @@ long NewWorkspace()
         goto out;
     p = *v;
     p->sysId = 5;
-    p->v.x = CurTask.quadCT = 1.419697693E-14;
+    ((APLScalar *)p)->v.x = CurTask.quadCT = 1.419697693E-14;
     p->system = 1;
     p->hidden = 1;
     err = DefineName(0, v, 0, 0);
@@ -739,7 +701,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 41;
     p->system = 1;
     p->hidden = 1;
@@ -751,9 +713,9 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 256;
+    p->shape[0] = 256;
     for (i = 0; i < 256; i++)
-        p->v.c[i + 4] = i;
+        ((ValueBytes *)p)->c[i + 4] = i;
     p->system = 1;
     p->locked = 1;
     p->hidden = 1;
@@ -765,7 +727,7 @@ long NewWorkspace()
     if (err)
         goto out;
     p = *v;
-    p->v.l[0] = 0;
+    p->shape[0] = 0;
     p->sysId = 21;
     p->system = 1;
     p->hidden = 1;

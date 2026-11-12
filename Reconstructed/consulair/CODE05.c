@@ -22,7 +22,7 @@
  *    then return 0; the jmp after the last case of every switch is the compiler's own,
  *    and a final 'break' adds a second one (none of these switches ends with break);
  *  - GetInputChar returns long (ext.w/ext.l), q is register, data[q->readPos++];
- *    PutChar's parameter is a char (the low byte of its slot); PutChars and SetBit
+ *    SessionPutChar's parameter is a char (the low byte of its slot); PutChars and SetBit
  *    return nothing; FlushSessionOutput tests 'if (len = buf->count)';
  *  - multiplication operands: the right one goes to D0 (gElemSize[type] * count,
  *    gElemSize[t] * index, elemSize * (count - oldCount), quotient * rowBytes);
@@ -46,172 +46,9 @@
  *  - DefineName: n = (*tbl)->count++ (addq, load, subq); frame holes at A6-$34 and
  *    A6-$3C; the bit copies are one-bit field assignments (_SETBITS); RemoveName passes
  *    index++ to ElementPtr.
- * The declarations below are only what CODE 5 needs, with the binary's offsets.
+ * ToUpperASCII (CODE 4, char) is called undeclared, so as an int: Protos.h leaves it out.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct Point { short v, h; } Point;
-typedef struct Picture { short picSize; Rect picFrame; } Picture;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad1[0x9C - 0x6E];
-} WindowRecord, *WindowPeek, *WindowPtr;
-typedef struct TERec {
-    char pad0[0x3C];
-    short teLength;                     /* +$3C */
-    Handle hText;                       /* +$3E */
-    char pad1[0x48 - 0x42];
-    short crOnly;                       /* +$48 */
-    char pad2[0x5E - 0x4A];
-    short nLines;                       /* +$5E */
-    short lineStarts[1];                /* +$60 */
-} TERec, *TEPtr, **TEHandle;
-typedef Handle ControlHandle;
-typedef struct SFReply {
-    char good, copy;
-    long fType;
-    short vRefNum, version;
-    char fName[64];
-} SFReply;
-typedef struct CharQueue {
-    long reserved;
-    long count;                         /* +$4 */
-    long writePos;                      /* +$8 */
-    long readPos;                       /* +$C */
-    char data[1];                       /* +$10 */
-} CharQueue;
-struct ValueFlags {
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned hasChildren : 1;           /* bit 6 */
-    unsigned locked : 1;                /* bit 5 */
-    unsigned hidden : 1;                /* bit 4 */
-    unsigned system : 1;                /* bit 3 */
-    unsigned fnResult : 1;              /* bit 2 */
-    unsigned fnRightArg : 1;            /* bit 1 */
-    unsigned fnLeftArg : 1;             /* bit 0 */
-    unsigned flag27 : 1;                /* +$5, bit 7 */
-    unsigned flag26 : 1;
-    unsigned trace : 1;                 /* bit 5 */
-    unsigned flag24 : 1;
-    unsigned stop : 1;                  /* bit 3 */
-    unsigned flag22 : 1;
-    unsigned noValue : 1;               /* bit 1 */
-    unsigned flag20 : 1;
-};
-typedef struct APLValue {
-    long size;
-    union { long all; struct ValueFlags b; } f;   /* +$4 */
-    Handle name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    unsigned long shape[1];             /* +$10 */
-} APLValue, **APLValueHandle;
-struct Workspace {
-    char hdr[0x10];
-    long count;                         /* +$10 */
-    APLValueHandle symbols;             /* +$14 */
-    APLValueHandle execStack;           /* +$18 */
-    APLValueHandle valueStack;          /* +$1C */
-};
-struct FunctionValue {
-    char hdr[0x14];
-    APLValueHandle locals;              /* +$14 */
-};
-struct PictValue {
-    char hdr[0x18];
-    Handle pic;                         /* +$18 */
-};
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct ValueStack {
-    char hdr[0x10];
-    unsigned long count;                /* +$10 */
-    APLValueHandle items[1];            /* +$14 */
-};
-struct ExecStack {
-    char hdr[0x10];
-    unsigned long count;                /* +$10 */
-    ExecItem items[1];                  /* +$14 */
-};
-struct SymEntry {
-    APLValueHandle value;
-    unsigned long key;
-};
-struct TaskRecord {
-    APLValueHandle wsRoot;              /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    WindowRecord windowRecord;          /* +$8 */
-    TEHandle te;                        /* +$A4 */
-    long inputMode;                     /* +$A8 */
-    long outputMode;                    /* +$AC */
-    Handle inputQueue;                  /* +$B0 */
-    Handle outputBuffer;                /* +$B4 */
-    APLValueHandle inputLine;           /* +$B8 */
-    char pad0[0xD0 - 0xBC];
-    Handle captureHandle;               /* +$D0 */
-    SFReply fileInfo;                   /* +$D4 */
-    char pad1[0x12A - 0x11E];
-    long editWindowIndex;               /* +$12A */
-    WindowPtr siWindow;                 /* +$12E */
-    char pad2[0x136 - 0x132];
-    ControlHandle hScroll;              /* +$136 */
-    ControlHandle vScroll;              /* +$13A */
-    char pad3[0x150 - 0x13E];
-    long quadPW;                        /* +$150 */
-    char pad4[0x17E - 0x154];
-    short valueDepth;                   /* +$17E */
-    short execDepth;                    /* +$180 */
-    char pad5[0x18E - 0x182];
-    short reserved18E;                  /* +$18E */
-    char *lineEnd;                      /* +$190 */
-    char *lineCur;                      /* +$194 */
-    unsigned noResultDisplay : 1;       /* +$198, bit 7 */
-    unsigned modified : 1;              /* bit 6 */
-    unsigned zoomed : 1;                /* bit 5 */
-    unsigned init : 1;                  /* bit 4 */
-    unsigned flag3 : 1;                 /* bit 3 */
-    unsigned linePending : 1;           /* bit 2 */
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern long gScalarExtent;
-extern long gOpenWSCount;
-extern WindowPtr gPictWindow;
-extern APLValueHandle gPictBitmap;
-extern char gElemSize[16];
-extern void TEShowCaret();
-extern void CharQueueAppend();
-extern void PrintChar();
-extern long CStrLen();
-extern long ToUpperASCII();
-extern void UpdateSIWindow();
-void FlushSessionOutput();
-long TECurrentColumn();
-long PutChar();
-long NewValue();
-long DisposeValue();
-long DisposeIfTemp();
-long ValueCount();
-long ElementPtr();
-long SetValueCount();
-long PopValue();
-long SymTabSearch();
-long LookupName();
-#define CurTask (gTasks[gCurTask])
-#define ResErr (*(short *)0xA60)
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long InputAvailable()
 {
@@ -273,7 +110,9 @@ TEHandle te;
     return t->teLength - t->lineStarts[t->nLines - 1];
 }
 
-long PutChar(ch)
+/* src/ calls this PutChar; Leptonic's name was something else, since Consulair's
+ * Standard Library defines PUTCHAR (its stdio) and the linker rejects a second one */
+long SessionPutChar(ch)
 char ch;
 {
     Handle out;
@@ -289,7 +128,7 @@ char ch;
             if (ch == 13)
                 FlushSessionOutput();
             else if (TECurrentColumn(CurTask.te) + (*(CharQueue **)out)->count >= CurTask.quadPW)
-                return PutChar(13);
+                return SessionPutChar(13);
         }
         break;
     case 6:
@@ -310,7 +149,7 @@ char *text;
 long len;
 {
     while (len--)
-        PutChar(*text++);
+        SessionPutChar(*text++);
 }
 
 long NewValue(result, name, type, rank, count)
@@ -326,7 +165,7 @@ unsigned long count;
     unsigned long n;
     APLValue *p;
     struct Workspace *ws;
-    struct FunctionValue *fn;
+    APLFunction *fn;
     long err;
     short rowBytes;
 
@@ -354,7 +193,7 @@ unsigned long count;
     p->type = type;
     p->rank = rank;
     p->sysId = 0;
-    p->f.all = 0;
+    ((long *)p)[1] = 0;
     if (name) {
         n = CStrLen(name);
         p->name = (Handle)NewHandle(n);
@@ -363,19 +202,19 @@ unsigned long count;
             goto done;
         }
         BlockMove(name, *p->name, n);
-        p->f.b.temporary = 0;
+        p->temporary = 0;
         while (n)
             if (name[--n] == (char)0xEF)
-                p->f.b.hidden = 1;
+                p->hidden = 1;
     } else {
         p->name = 0;
-        p->f.b.temporary = 1;
+        p->temporary = 1;
     }
     for (n = 0; n < rank; n++)
         p->shape[n] = 0;
     switch (type) {
     case 9:
-        p->f.b.hasChildren = 1;
+        p->hasChildren = 1;
         p->rank = 1;
         ws = (struct Workspace *)p;
         ws->count = 3;
@@ -392,13 +231,13 @@ unsigned long count;
     case 8:
         p->rank = 1;
         p->shape[0] = count;
-        fn = (struct FunctionValue *)p;
+        fn = (APLFunction *)p;
         if (count) {
-            p->f.b.hasChildren = 1;
+            p->hasChildren = 1;
             err = NewValue(&fn->locals, 0, 7, 1, 0);
             if (err)
                 goto done;
-            (*fn->locals)->f.b.temporary = 0;
+            (*fn->locals)->temporary = 0;
         }
         break;
     case 7:
@@ -517,7 +356,7 @@ register APLValueHandle value;
     register long n;
 
     if (value == gPictBitmap) {
-        if ((*value)->f.b.temporary)
+        if ((*value)->temporary)
             return 0;
         gPictBitmap = 0;
         if (gPictWindow) {
@@ -599,7 +438,7 @@ register APLValueHandle value;
         HUnlock(value);
         break;
     case 12:
-        h = ((struct PictValue *)*value)->pic;
+        h = (Handle)((APLPictValue *)*value)->pic;
         DisposHandle(h);
     }
     DisposHandle(value);
@@ -609,7 +448,7 @@ register APLValueHandle value;
 long DisposeIfTemp(value)
 APLValueHandle value;
 {
-    if ((*value)->f.b.temporary)
+    if ((*value)->temporary)
         return DisposeValue(value);
     return 0;
 }
@@ -1011,7 +850,7 @@ long *index;
             }
         }
 match:
-        if ((*obj)->f.b.noValue)
+        if ((*obj)->noValue)
             err = 10;
         else
             err = 0;
@@ -1059,8 +898,8 @@ long *index;
                 continue;
             }
             hit = frame->handle;
-            if ((*hit)->f.b.hasChildren) {
-                tbl = ((struct FunctionValue *)*hit)->locals;
+            if ((*hit)->hasChildren) {
+                tbl = ((APLFunction *)*hit)->locals;
                 err = SymTabSearch(tbl, name, len, &hit, &idx);
                 if (!err)
                     break;
@@ -1087,7 +926,7 @@ long *index;
         err = SymTabSearch(tbl, name, len, &hit, &idx);
         break;
     case 8:
-        tbl = ((struct FunctionValue *)*context)->locals;
+        tbl = ((APLFunction *)*context)->locals;
         err = SymTabSearch(tbl, name, len, &hit, &idx);
         if (err != 10)
             break;
@@ -1141,17 +980,17 @@ long *indexOut;
             newPtr = *value;
             oldPtr = *existing;
             newPtr->sysId = oldPtr->sysId;
-            newPtr->f.b.locked = oldPtr->f.b.locked;
-            newPtr->f.b.hidden = oldPtr->f.b.hidden;
-            newPtr->f.b.system = oldPtr->f.b.system;
-            newPtr->f.b.fnResult = oldPtr->f.b.fnResult;
-            newPtr->f.b.fnLeftArg = oldPtr->f.b.fnLeftArg;
-            newPtr->f.b.fnRightArg = oldPtr->f.b.fnRightArg;
-            newPtr->f.b.flag27 = oldPtr->f.b.flag27;
-            newPtr->f.b.trace = oldPtr->f.b.locked;
-            newPtr->f.b.flag24 = oldPtr->f.b.locked;
-            newPtr->f.b.stop = oldPtr->f.b.locked;
-            newPtr->f.b.flag22 = oldPtr->f.b.locked;
+            newPtr->locked = oldPtr->locked;
+            newPtr->hidden = oldPtr->hidden;
+            newPtr->system = oldPtr->system;
+            newPtr->fnResult = oldPtr->fnResult;
+            newPtr->fnLeftArg = oldPtr->fnLeftArg;
+            newPtr->fnRightArg = oldPtr->fnRightArg;
+            newPtr->f2bit7 = oldPtr->f2bit7;
+            newPtr->trace = oldPtr->locked;
+            newPtr->f2bit4 = oldPtr->locked;
+            newPtr->stop = oldPtr->locked;
+            newPtr->f2bit2 = oldPtr->locked;
         }
         HLock(tbl);
         err = ElementPtr(*tbl, &entry, idx);

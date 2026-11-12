@@ -13,7 +13,8 @@
  * Same behaviour as src/CODE16_convert.c, bugs included (the uninitialised err of an
  * empty nested copy, the loose float tests, the stack-argument SetBit call with an
  * extended bit, the doubled-quote strings, the 24-bit string handles, the dead GrafPort,
- * ResErr tests, the stack BitMap copy), with one exception, see the first point.
+ * ResErr tests, the stack BitMap copy; ObjDeepCopy leaves its element loop with a goto
+ * past the switch), with one exception, see the first point.
  * What the exact form showed:
  *  - ObjToInteger's range bound is the 10-byte literal $401D FFFFFFF0 00000000 =
  *    2147483640.0, not src/'s kMaxLong 2147483647.0 (a literal after the code, not a
@@ -63,77 +64,8 @@
  * errNotInThisVersion 17, errIllegalChar 22); ResErr ($A60) and Lo3Bytes ($31A) are
  * low-memory globals.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct GrafPort {
-    short device;
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    Handle visRgn;                      /* +$18 */
-    Handle clipRgn;                     /* +$1C */
-    char rest[108 - 32];
-} GrafPort;
-typedef struct Picture {
-    short picSize;
-    Rect picFrame;                      /* +$02 */
-} Picture, *PicPtr, **PicHandle;
-typedef struct decimal {
-    char sign, unused;
-    short exp;
-    struct { unsigned char length, text[20], unused; } sig;
-} decimal;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned hasChildren : 1;
-    unsigned locked : 1;                /* bit 5 */
-    unsigned hidden : 1;
-    unsigned system : 1;
-    unsigned fnResult : 1;
-    unsigned fnRightArg : 1;
-    unsigned fnLeftArg : 1;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern unsigned char gKeyMap[256];
-extern unsigned short gCharClass[256];
-extern long gScalarExtent;
-extern APLValueHandle gTmpValue;
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long AppendData();
-extern long SetValueCount();
-extern long PopValue();
-extern long PushValue();
-extern long ElementPtr();
-extern long GetBit();
-extern void SetBit();
-extern void SetWatchCursor();
-extern void CtoPStr();
-extern void StringToNum();
-extern void str2dec();
-extern extended dec2num();
-extern extended rint();
-extern extended tint();
-extern long ObjDeepCopy();
-extern long ObjToByteBool();
-extern long IntToFloatInPlace();
-extern long ByteBoolToFloatInPlace();
-extern long ParseNumericLiteral();
-extern long ObjToPackedBool();
-#define ResErr (*(short *)0xA60)
-#define Lo3Bytes (*(long *)0x31A)
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long ObjDeepCopy(value)
 APLValueHandle *value;
@@ -173,7 +105,7 @@ APLValueHandle *value;
             err = ObjDeepCopy(&elem);
             (*elem)->temporary = 0;
             if (err)
-                break;
+                goto done;              /* past the switch (a break would leave the loop) */
             *elems = elem;
             elems++;
         }
@@ -189,6 +121,7 @@ APLValueHandle *value;
     default:
         err = 0;
     }
+done:
     HUnlock(h);
     return err;
 }

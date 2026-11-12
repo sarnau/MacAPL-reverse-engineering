@@ -58,109 +58,11 @@
  *  - the value flags are bit fields: +4 temporary, hasChildren, locked, hidden, system,
  *    fnResult, fnRightArg, fnLeftArg (bits 7..0); +5 trace bit 5, stop bit 3, noValue
  *    bit 1; the error codes are plain numbers; DisposHandle is the trap spelling.
- * The declarations below are only what CODE 22 needs, with the binary's offsets.
+ * With MacAPL.h, the workspace root is read through (Workspace *), the flag byte at
+ * +$10 is APLScalar's v.c, quad-VR's saved flag is a long cast to and from
+ * gPrintPortOrVRFlag's GrafPtr, and struct HeaderState is MacAPL.h's.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef char *WindowPtr;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned hasChildren : 1;           /* bit 6 */
-    unsigned locked : 1;                /* bit 5 */
-    unsigned hidden : 1;                /* bit 4 */
-    unsigned system : 1;                /* bit 3 */
-    unsigned fnResult : 1;              /* bit 2 */
-    unsigned fnRightArg : 1;            /* bit 1 */
-    unsigned fnLeftArg : 1;             /* bit 0 */
-    unsigned f2bit7 : 1;                /* +$5, bit 7 */
-    unsigned f2bit6 : 1;
-    unsigned trace : 1;                 /* bit 5 */
-    unsigned f2bit4 : 1;
-    unsigned stop : 1;                  /* bit 3 */
-    unsigned f2bit2 : 1;
-    unsigned noValue : 1;               /* bit 1 */
-    unsigned permanent : 1;             /* bit 0 */
-    Handle name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct APLScalar {
-    char hdr[0x10];
-    char c;                             /* +$10 */
-} APLScalar;
-typedef struct APLFunction {
-    char hdr[0x14];
-    APLValueHandle locals;              /* +$14 */
-    Handle header;                      /* +$18 */
-} APLFunction;
-typedef struct Workspace {
-    char hdr[0x14];
-    APLValueHandle symbols;             /* +$14 */
-    APLValueHandle execStack;           /* +$18 */
-} Workspace, **WorkspaceHandle;
-typedef struct SymEntry {
-    APLValueHandle value;
-    long hash;
-} SymEntry;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    WorkspaceHandle wsRoot;             /* +$0 */
-    char pad0[0xAC - 0x4];
-    long outputMode;                    /* +$AC */
-    char pad1[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad2[0x198 - 0xD4];
-    unsigned flag7 : 1;                 /* +$198, bit 7 */
-    unsigned modified : 1;              /* bit 6 (TF_MODIFIED) */
-    unsigned flag5 : 1;
-    unsigned flag4 : 1;
-    unsigned flag3 : 1;
-    unsigned linePending : 1;           /* bit 2 (TF_LINE_PENDING) */
-};
-struct HeaderState {
-    unsigned hasResult : 1;             /* bit 7 */
-    unsigned bit6 : 1;
-    unsigned bit5 : 1;
-    unsigned bit4 : 1;
-    unsigned locals : 1;                /* bit 3 */
-};
-extern short gCharClass[];
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern long gPrintPortOrVRFlag;
-extern extended rint();
-extern long NewValue();
-extern long DefineName();
-extern long TokenizeLine();
-extern long DisposeValue();
-extern long AppendData();
-extern long PeekValue();
-extern long PopAndDispose();
-extern long PushValue();
-extern long PopValue();
-extern long LookupName();
-extern long ValueCount();
-extern long OpenEditWindow();
-extern long PushExec();
-extern long PopExec();
-extern long ObjToInteger();
-extern long RemoveName();
-extern long DisplayValue();
-extern long TextToCharMatrix();
-extern long ElementPtr();
-long NLCollectFromSymtab();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
-#define CurTask (gTasks[gCurTask])
-#define Ticks (*(long *)0x16A)
+#include "MacAPL.h"
 
 long CompileFunctionText(text, fnOut, errLine, unused)
 APLValueHandle text;
@@ -541,7 +443,7 @@ APLValueHandle value;
     err = CompileFunctionText(arg, &fn, &errLine, &nameLen);
     switch (err) {
     case 0:
-        err = DefineName((*CurTask.wsRoot)->symbols, fn, 0L, 0L);
+        err = DefineName(((Workspace *)*CurTask.wsRoot)->symbols, fn, 0L, 0L);
         if (err) {
             DisposeValue(fn);
             return err;
@@ -667,7 +569,7 @@ APLValueHandle value;
         if (!(*name)->rank)
             switch ((*name)->shape[0]) {
             case 1:
-                name = (*CurTask.wsRoot)->symbols;
+                name = ((Workspace *)*CurTask.wsRoot)->symbols;
                 break;
             }
     return 23;
@@ -962,7 +864,7 @@ APLValueHandle value;
         flag = -1;
         (*entry)->locked = 1;
     }
-    ((APLScalar *)*result)->c = flag;
+    ((APLScalar *)*result)->v.c = flag;
     HUnlock(name);
     err = PopAndDispose();
     err = PushValue(result);
@@ -999,7 +901,7 @@ APLValueHandle value;
         flag = -1;
         (*entry)->hidden = 1;
     }
-    ((APLScalar *)*result)->c = flag;
+    ((APLScalar *)*result)->v.c = flag;
     HUnlock(name);
     err = PopAndDispose();
     err = PushValue(result);
@@ -1043,7 +945,7 @@ APLValueHandle value;
         err = DisposeValue(entry);
         removed = err ? 0 : -1;
     }
-    ((APLScalar *)*result)->c = removed;
+    ((APLScalar *)*result)->v.c = removed;
     HUnlock(name);
     err = PopAndDispose();
     err = PushValue(result);
@@ -1159,7 +1061,7 @@ vrEmpty:
         return err;
     savedOutputMode = CurTask.outputMode;
     savedCapture = CurTask.captureHandle;
-    savedVRFlag = gPrintPortOrVRFlag;
+    savedVRFlag = (long)gPrintPortOrVRFlag;
     CurTask.outputMode = 6;
     CurTask.captureHandle = (Handle)result;
     gPrintPortOrVRFlag = 1;
@@ -1168,7 +1070,7 @@ vrEmpty:
     err = PopValue(&fn);
     CurTask.outputMode = savedOutputMode;
     CurTask.captureHandle = savedCapture;
-    gPrintPortOrVRFlag = savedVRFlag;
+    gPrintPortOrVRFlag = (GrafPtr)savedVRFlag;
     (*result)->size = GetHandleSize(result);
     (*result)->shape[0] = GetHandleSize(result) - 20;
     PopAndDispose();
@@ -1219,7 +1121,7 @@ APLValueHandle value;
     if (err)
         goto done;
     (*result)->shape[0] = 0;
-    execStack = (*CurTask.wsRoot)->execStack;
+    execStack = ((Workspace *)*CurTask.wsRoot)->execStack;
     HLock(execStack);
     i = ValueCount(execStack);
     ElementPtr(*execStack, &item, i - 1);
@@ -1236,7 +1138,7 @@ APLValueHandle value;
         item--;
     }
     HUnlock(execStack);
-    err = NLCollectFromSymtab(result, (*CurTask.wsRoot)->symbols, classes);
+    err = NLCollectFromSymtab(result, ((Workspace *)*CurTask.wsRoot)->symbols, classes);
     if (err)
         goto done;
     if ((*result)->shape[0]) {

@@ -27,22 +27,8 @@
  * The declarations below are only what CODE 32 needs, with the binary's offsets
  * (tInt 2, tFloat 3, tBits 13, tPictureBits 14, errDomain 12).
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-extern long GetBit();
+#include "MacAPL.h"
+
 
 long ScalarKernelSubtract(args)
 ScalarKernelArgs *args;

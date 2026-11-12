@@ -30,19 +30,8 @@
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tNested 6, errDomain 12,
  * errNotInThisVersion 17).
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long PeekValue();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long PopAndDispose();
-extern long PushValue();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long PrimMembership()
 {

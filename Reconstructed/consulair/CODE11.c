@@ -11,8 +11,8 @@
  *    is declared before tail (A6-$60, then tail at A6-$64);
  *  - the end of the date is written dst + 1 + dst[0]: Consulair then loads dst before
  *    the length byte (A0, then A1 for the byte); dst + dst[0] + 1 reads the byte first;
- *  - IUDateString, IUTimeString, LGetSelect, PrOpen, PrClose, PrStlDialog and TEToScrap
- *    are library glue (C calls, arguments in D0, D1, D2), not traps; 'true' for
+ *  - IUDateString, IUTimeString, LGetSelect, PrStlDialogGlue and TEToScrap (CODE 9),
+ *    PrOpen and PrClose (CODE 12) are library glue (C calls, arguments in D0, D1, D2), not traps; 'true' for
  *    LGetSelect is -1 (moveq #-1);
  *  - ListHasSelection's cell is a plain long cleared with cell = 0;
  *  - CmdPageSetup tests if (PrintErr) on the low-memory word $944 directly;
@@ -37,33 +37,8 @@
  *    has no final return (it falls off after ExitToShell, a bra.w to the epilogue).
  * The declarations below are only what CODE 11 needs, with the binary's offsets.
  */
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef Handle ControlHandle;
-typedef char *DialogPtr;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-struct PrintFlags {
-    unsigned pageNumbers : 1;
-    unsigned values : 1;
-    unsigned shapes : 1;
-    unsigned date : 1;
-    unsigned newPage : 1;
-    unsigned wsName : 1;
-};
-extern Handle gPrintRec;
-extern StringHandle gListingHeader;
-extern struct PrintFlags gPrintFlags;
-extern unsigned char gErrorJustReported;
-extern Handle gPrivScrap;
-extern short gClipboardState;
-extern void CloseFrontWindow();
-extern void SetWatchCursor();
-extern void NetClose();
-extern void SetKey1TransFlag();
-extern short TEToScrap();
-extern short LGetSelect();
-#define PrintErr (*(short *)0x944)
-#define MonkeyLives (*(short *)0x100)
+#include "MacAPL.h"
+
 
 long FormatDateTime(secs, dst)
 unsigned long secs;
@@ -102,7 +77,7 @@ long CmdPageSetup()
     if (PrintErr)
         Alert(348, 0L);
     else
-        PrStlDialog(gPrintRec);
+        PrStlDialogGlue(gPrintRec);
     PrClose();
     return PrintErr;
 }

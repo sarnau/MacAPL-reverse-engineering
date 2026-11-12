@@ -6,16 +6,18 @@
  *
  *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE04.c 4
  *
- * (consulair.py itself stops on this object with "unknown .Rel tag 12": a jump-table entry
- * for a missing case that points at the switch's end, a forward label, is encoded
- * 03 id 12 <table offset, 4 bytes> 83 51, e.g. 03 00 97 12 00 00 02 50 83 51 for the File
- * menu's table at $0250. Five entries are like that; the comparison was made with the
- * tool's parser plus that tag.)
+ * (A jump-table entry for a missing case that points at the switch's end, a forward
+ * label, is encoded 03 id 12 <table offset, 4 bytes> 83 51, e.g. 03 00 97 12 00 00 02
+ * 50 83 51 for the File menu's table at $0250; five entries are like that, and
+ * consulair.py reads the tag.)
  *
  * Same behaviour as src/CODE04_menus.c, bugs included. What the exact form showed:
  *  - DoMenuCommand: locals menuId, item, err and an unused short (A6-$16); the About box's
  *    locals (three char[32], info, infoText, numbers) are block-locals of the if body
- *    (adda.w #-$6C,SP) and daName a block-local of the last else; the version numbers
+ *    (adda.w #-$6C,SP) and daName a block-local of the last part; the About box and
+ *    the Reference window end in 'break;' (their jumps go to the end of the switch, not
+ *    past an else: only the link shows which label a jump takes), and so do the 'File'
+ *    items 4 and 5 after err = 31; the version numbers
  *    follow the string at infoText + 1 + infoText[0] (pointer first); the early
  *    'return err' holds the one epilogue; GetItem (the old name), "" for ParamText (one
  *    NUL byte, not "\p"); the clipboard-state switch's last case has no break, the
@@ -51,176 +53,8 @@
  *    zoomed (bit 5), two unused, linePending (bit 2); the edit record's +$D0 is modified,
  *    zoomed (bit 6); the value header's locked flag is the third field at +4;
  *  - no locals are register variables; GetCtlValue, SetItem are the old trap names.
- * The declarations below are only what CODE 4 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef Handle ControlHandle;
-typedef Handle MenuHandle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct Point { short v, h; } Point;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad1[0x9C - 0x6E];
-} WindowRecord, *WindowPeek, *WindowPtr, *GrafPtr;
-typedef struct TERec {
-    Rect destRect;                      /* +$00 */
-    Rect viewRect;                      /* +$08 */
-    Rect selRect;                       /* +$10 */
-    short lineHeight;                   /* +$18 */
-    char pad0[0x3C - 0x1A];
-    short teLength;                     /* +$3C */
-    Handle hText;                       /* +$3E */
-    char pad1[0x52 - 0x42];
-    GrafPtr inPort;                     /* +$52 */
-    char pad2[0x5E - 0x56];
-    short nLines;                       /* +$5E */
-} TERec, *TEPtr, **TEHandle;
-typedef struct EventRecord { short what; long message; } EventRecord;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned flag6 : 1;
-    unsigned locked : 1;                /* bit 5 */
-    char **name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    long len;                           /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    char a;                             /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    APLValueHandle wsRoot;              /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad0[0xA4 - 0x8];
-    TEHandle te;                        /* +$A4 */
-    char pad1[0xAC - 0xA8];
-    long outputMode;                    /* +$AC */
-    char pad2[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad3[0x11E - 0xD4];
-    Point zoomPos;                      /* +$11E */
-    long zoomWidth;                     /* +$122 */
-    long zoomHeight;                    /* +$126 */
-    char pad4[0x12E - 0x12A];
-    WindowPtr siWindow;                 /* +$12E */
-    ControlHandle siSpeedControl;       /* +$132 */
-    ControlHandle hScroll;              /* +$136 */
-    ControlHandle vScroll;              /* +$13A */
-    char pad5[0x17E - 0x13E];
-    short valueDepth;                   /* +$17E */
-    char pad6[0x182 - 0x180];
-    ExecItem latentItem;                /* +$182 */
-    char pad7[0x190 - 0x18E];
-    char *lineEnd;                      /* +$190 */
-    char *lineCur;                      /* +$194 */
-    unsigned noResultDisplay : 1;       /* +$198, bit 7 */
-    unsigned modified : 1;              /* bit 6 */
-    unsigned zoomed : 1;                /* bit 5 */
-    unsigned flag4 : 1;
-    unsigned flag3 : 1;
-    unsigned linePending : 1;           /* bit 2 */
-};
-struct EditRecord {
-    Handle value;                       /* +$0 */
-    char pad0[0x14 - 0x4];
-    WindowPtr window;                   /* +$14 */
-    char pad1[0xB4 - 0x18];
-    TEHandle te;                        /* +$B4 */
-    Point zoomPos;                      /* +$B8 */
-    long zoomWidth;                     /* +$BC */
-    long zoomHeight;                    /* +$C0 */
-    char pad2[0xC8 - 0xC4];
-    ControlHandle hScroll;              /* +$C8 */
-    ControlHandle vScroll;              /* +$CC */
-    unsigned modified : 1;              /* +$D0, bit 7 */
-    unsigned zoomed : 1;                /* bit 6 */
-};
-extern MenuHandle gMenus[4];
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern struct EditRecord gEdits[4];
-extern short gCurEdit;
-extern short gNoKeyFile;
-extern WindowPtr gEventWindow;
-extern EventRecord gEvent;
-extern WindowPtr gClipWindow;
-extern Handle gPrivScrap;
-extern short gClipboardState;
-extern char gClipFlag;
-extern ControlHandle gClipHScroll;
-extern ControlHandle gClipVScroll;
-extern TEHandle gClipTE;
-extern ControlHandle gRefScroll;
-extern TEHandle gRefTE;
-extern Rect gZoomRect;
-extern ExecItem gCurItem;
-extern char gErrorJustReported;
-extern void OpenReferenceWindow();
-extern long NewWorkspace();
-extern long MenuOpenWorkspace();
-extern long CloseFrontWindow();
-extern long JT333();
-extern long JT334();
-extern long CmdPageSetup();
-extern long CmdPageFormat();
-extern long CmdPrintText();
-extern long CmdPrintObjects();
-extern long CmdQuit();
-extern void HideClipboard();
-extern void ShowClipboard();
-extern void UpdateClipboardWindow();
-extern short TEToScrap();
-extern long EditUndo();
-extern long EditCut();
-extern void EditCopy();
-extern long EditPaste();
-extern void EditClear();
-extern void HideSIWindow();
-extern void ShowSIWindow();
-extern void CmdEditObject();
-extern void CmdCopyObjects();
-extern void CmdLockObjects();
-extern void CmdHideObjects();
-extern void CmdExpungeObjects();
-extern long PopAndDispose();
-extern long LookupName();
-extern long PeekExec();
-extern long PokeExec();
-extern long PopExec();
-extern long PushExec();
-extern long PutChars();
-extern long PutChar();
-extern long ValueCount();
-extern long PrintFunctionLine();
-extern void FlushSessionOutput();
-extern long TECurrentColumn();
-extern long PushValue();
-extern long PopValue();
-extern void DisplayValueLine();
-extern long TokenizeLine();
-extern void PtoCStr();
-void PlaceVScrollBar();
-void PlaceHScrollBar();
-void ResizeTE();
-void ShowErrorAlert();
-void ClearKey1TransFlag();
-long CStrLen();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
-#define Key1Trans (*(long *)0x29E)
+#include "MacAPL.h"
 
 long DoMenuCommand(menuChoice)
 long menuChoice;
@@ -258,10 +92,14 @@ long menuChoice;
             ReleaseResource(info);
             ParamText(num1, num2, num3, "");
             Alert(314, 0L);
-        } else if (item == 2) {
+            break;
+        }
+        if (item == 2) {
             OpenReferenceWindow();
             UnloadSeg(OpenReferenceWindow);
-        } else {
+            break;
+        }
+        {
             char daName[256];
 
             GetItem(gMenus[0], item, daName);
@@ -285,20 +123,20 @@ long menuChoice;
             UnloadSeg(CloseFrontWindow);
             break;
         case 4:
-            if (gNoKeyFile)
+            if (gNoKeyFile) {
                 err = 31;
-            else {
-                err = JT334();
-                UnloadSeg(JT334);
+                break;
             }
+            err = JT334();
+            UnloadSeg(JT334);
             break;
         case 5:
-            if (gNoKeyFile)
+            if (gNoKeyFile) {
                 err = 31;
-            else {
-                err = JT333();
-                UnloadSeg(JT333);
+                break;
             }
+            err = JT333();
+            UnloadSeg(JT333);
             break;
         case 7:
             err = CmdPageSetup();
@@ -691,11 +529,11 @@ long pos;
         ;
     status = LookupName(0L, "\302EN", 3L, &quadVar, 0L, 0L);
     if (status == 0)
-        (*quadVar)->len = err;
+        (*quadVar)->shape[0] = err;
     status = LookupName(0L, "\302DM", 3L, &quadVar, 0L, 0L);
     SetHandleSize(quadVar, 0x14L);
     (*quadVar)->size = 0x14;
-    (*quadVar)->len = 0;
+    (*quadVar)->shape[0] = 0;
     savedOutputMode = CurTask.outputMode;
     savedCapture = CurTask.captureHandle;
     CurTask.outputMode = 6;
@@ -765,7 +603,7 @@ report:
     if ((*CurTask.wsRoot)->type == 9) {
         if (err != 32) {
             PutChars(lineText, CStrLen(lineText));
-            PutChar(13L);
+            SessionPutChar(13L);
         }
         if (lineNo > 0) {
             HLock(fnName);
@@ -784,15 +622,15 @@ report:
             HLock(line);
             pos = PrintFunctionLine(VData(*line), ValueCount(line), pos);
             HUnlock(line);
-            PutChar(13L);
+            SessionPutChar(13L);
             if (pos >= 0 && pos < 100) {
                 if (lineNo = lineText[0]) {
                     while (lineNo--)
-                        PutChar(32L);
+                        SessionPutChar(32L);
                 } else
                     PutChars("      ", 6L);
                 while (pos--)
-                    PutChar(32L);
+                    SessionPutChar(32L);
                 PutChars("\274\r", 2L);
             }
         }
@@ -800,7 +638,7 @@ report:
     } else
         ShowErrorAlert(lineText);
     (*quadVar)->size = GetHandleSize(quadVar) - 1;
-    (*quadVar)->len = GetHandleSize(quadVar) - 0x15;
+    (*quadVar)->shape[0] = GetHandleSize(quadVar) - 0x15;
     CurTask.outputMode = savedOutputMode;
     CurTask.captureHandle = savedCapture;
     if (err == 13) {
@@ -813,7 +651,7 @@ report:
     if (status != 0 || ValueCount(latentExpr) == 0) {
         FlushSessionOutput();
         if (TECurrentColumn(CurTask.te))
-            PutChar(13L);
+            SessionPutChar(13L);
         PushValue(quadVar);
         DisplayValueLine();
         PopValue(&quadVar);
@@ -830,7 +668,7 @@ report:
         gCurItem.handle = latentExpr;
         (*latentExpr)->temporary = 0;
         HLock(latentExpr);
-        gCurItem.pos = (*latentExpr)->len;
+        gCurItem.pos = (*latentExpr)->shape[0];
         CurTask.lineCur = VData(*latentExpr);
         CurTask.lineEnd = CurTask.lineCur + gCurItem.pos - 1;
         gCurItem.a = 0;
@@ -875,7 +713,7 @@ void ActivateWindow()
     vScroll = 0;
     hScroll = 0;
     te = 0;
-    switch (gEventWindow->windowKind) {
+    switch (((WindowPeek)gEventWindow)->windowKind) {
     case 2:
         break;
     case 128:
@@ -949,7 +787,7 @@ void DeactivateWindow()
     vScroll = 0;
     hScroll = 0;
     te = 0;
-    switch (gEventWindow->windowKind) {
+    switch (((WindowPeek)gEventWindow)->windowKind) {
     case 2:
         break;
     case 128:

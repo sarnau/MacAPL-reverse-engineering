@@ -31,79 +31,8 @@
  *    other order); the null tests of gClipWindow (if (gClipWindow) / if (!gClipWindow))
  *    compile to move.l into D7;
  *  - no locals are register variables.
- * The declarations below are only what CODE 13 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef Handle ControlHandle;
-typedef Handle MenuHandle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad1[0x9C - 0x6E];
-} WindowRecord, *WindowPeek, *WindowPtr;
-typedef struct TERec {
-    char pad0[0x48];
-    short crOnly;                       /* +$48 */
-} TERec, *TEPtr, **TEHandle;
-typedef struct Picture {
-    short picSize;
-    Rect picFrame;                      /* +$02 */
-} Picture, *PicPtr, **PicHandle;
-typedef struct ExecItem {
-    Handle handle;                      /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    char pad0[0xA4];
-    TEHandle te;                        /* +$A4 */
-    long inputMode;                     /* +$A8 */
-    char pad1[0xB0 - 0xAC];
-    Handle inputQueue;                  /* +$B0 */
-    char pad2[0x12A - 0xB4];
-    long editWindowIndex;               /* +$12A */
-    char pad3[0x19A - 0x12E];
-};
-struct EditRecord {
-    Handle value;                       /* +$0 */
-    char pad0[0x14 - 0x4];
-    WindowPtr window;                   /* +$14 */
-    char pad1[0xB4 - 0x18];
-    TEHandle te;                        /* +$B4 */
-    char pad2[0xD0 - 0xB8];
-    unsigned modified : 1;              /* +$D0, bit 7 */
-};
-extern WindowPtr gEventWindow;
-extern struct ExecItem gCurItem;
-extern MenuHandle gMenus[4];
-extern PicHandle gPrivScrap;
-extern short gClipboardState;
-extern WindowPtr gClipWindow;
-extern ControlHandle gClipHScroll;
-extern ControlHandle gClipVScroll;
-extern TEHandle gClipTE;
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern short gCurEdit;
-extern struct EditRecord gEdits[4];
-extern long PeekExec();
-extern long PopExec();
-extern void DrawFnLineNumbers();
-extern void Signal();
-extern long CharQueueAppend();
-extern short TEFromScrap();
-void UpdateClipboardWindow();
-#define TEScrpLength (*(short *)0xAB0)
-#define TEScrpHandle (*(Handle *)0xAB4)
+#include "MacAPL.h"
 
 long EditUndo()
 {
@@ -268,7 +197,7 @@ void ShowClipboard()
     ReleaseResource(itemText);
 
     gClipWindow = (WindowPtr)GetNewWindow(325, 0L, -1L);
-    gClipWindow->windowKind = 129;
+    ((WindowPeek)gClipWindow)->windowKind = 129;
     SetPort(gClipWindow);
     TextFont(242);
 

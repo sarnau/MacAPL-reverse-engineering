@@ -25,39 +25,8 @@
  *    words = words * bottom, steps leftP/rightP/dst themselves past the 14-byte BitMap
  *    and 2 bytes a word, and ends in 'break', not 'return'.
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct Rect {
-    short top, left, bottom, right;
-} Rect;
-typedef struct BitMap {
-    char *baseAddr;     /* +$00 */
-    short rowBytes;     /* +$04 */
-    Rect bounds;        /* +$06 */
-} BitMap;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern long GetBit();
-extern void SetBit();
-extern void SetWatchCursor();
+#include "MacAPL.h"
+
 
 long ScalarKernelGreaterEq(args)
 ScalarKernelArgs *args;

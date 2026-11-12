@@ -28,71 +28,8 @@
  *    newPage, wsName): each assignment is one bset/bclr on the high byte;
  *  - the Toolbox results are cast ((Handle)NewHandle, (MenuHandle)GetMenu, ...), as
  *    Consulair's own examples do; the traps are SetItem and AddResMenu.
- * The declarations below are only what CODE 10 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle MenuHandle;
-typedef Handle StringHandle;
-typedef char *WindowPtr;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct SFReply {
-    char good, copy;
-    long fType;
-    short vRefNum, version;
-    char fName[64];
-} SFReply;
-typedef struct ScrapStuff { long scrapSize; } ScrapStuff, *PScrapStuff;
-typedef struct AppFile { short vRefNum; long fType; short versNum; unsigned char fName[256]; } AppFile;
-typedef struct EventRecord { short what; long message; long when; } EventRecord;
-typedef struct QDGlobals { char pad0[0x56]; Rect bounds; } QDGlobals;
-struct TaskRecord {
-    long wsRoot;                        /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad1[0x19A - 8];
-};
-struct EditRecord {
-    char pad0[0x14];
-    WindowPtr window;                   /* +$14 */
-    char pad1[0xD2 - 0x18];
-};
-struct PrintFlags {
-    unsigned pageNumbers : 1;
-    unsigned values : 1;
-    unsigned shapes : 1;
-    unsigned date : 1;
-    unsigned newPage : 1;
-    unsigned wsName : 1;
-};
-extern short gNoKeyFile;
-extern EventRecord gPrevEvent;
-extern WindowPtr gEventWindow;
-extern Handle gPrintRec;
-extern Ptr gPrintPortOrVRFlag;
-extern StringHandle gListingHeader;
-extern struct PrintFlags gPrintFlags;
-extern Rect gDragRect;
-extern Rect gZoomRect;
-extern Rect gGrowLimits;
-extern MenuHandle gMenus[4];
-extern PScrapStuff gScrapInfo;
-extern Handle gPrivScrap;
-extern short gClipboardState;
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern struct EditRecord gEdits[4];
-extern QDGlobals *gQD;
-extern void SetWatchCursor();
-extern void QuitApp();
-extern void ClearKey1TransFlag();
-extern long LoadWorkspaceFile();
-extern void CmdPrintObjects();
-extern void CloseFrontWindow();
-extern void CmdQuit();
-extern long NewWorkspace();
-#define ROM85 (*(short *)0x28E)
-#define AppParmHandle (*(Handle *)0xAEC)
-#define CurTask (gTasks[gCurTask])
+#include "MacAPL.h"
 
 void InitApplication()
 {
@@ -116,7 +53,7 @@ void InitApplication()
     if (gScrapInfo->scrapSize > 250)
         UnloadScrap();
     gClipboardState = 0;
-    gPrivScrap = (Handle)NewHandle(0);
+    gPrivScrap = (PicHandle)NewHandle(0);
     InitPack(0);
     if (OpenResFile("\pMacAPL Key") != -1)
         gNoKeyFile = 0;
@@ -136,7 +73,7 @@ void InitApplication()
     }
     AddResMenu(gMenus[0], 'DRVR');
     DrawMenuBar();
-    gPrintRec = (Handle)NewHandle(120);
+    gPrintRec = (THPrint)NewHandle(120);
     gPrintFlags.wsName = 1;
     gPrintFlags.values = 1;
     gPrintFlags.shapes = 1;
@@ -156,7 +93,7 @@ void InitApplication()
     SetItem(gMenus[3], 1, *menuStr);
     HUnlock(menuStr);
     ReleaseResource(menuStr);
-    gDragRect = gQD->bounds;
+    gDragRect = QD->screenBits.bounds;
     gZoomRect = gDragRect;
     gZoomRect.top += 38;
     gGrowLimits.top = 72;

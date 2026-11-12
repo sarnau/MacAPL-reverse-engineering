@@ -18,7 +18,7 @@ APLError OpInnerProduct(void)
 {
     ScalarKernel *gKernel, *fKernel;
     long leftRows, innerLen;
-    unsigned long resultCount;
+    long resultCount;
     long resultRank, row, j, i, rightRank, leftRank;
     APLError err;
     struct ScalarKernelArgs copyArgs, gArgs, fArgs;

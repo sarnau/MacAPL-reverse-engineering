@@ -27,31 +27,8 @@
  *  - integer-result pointers are scaled with * 4 like the others (lsl), and every
  *    switch ends 'default: return 12;' with 'break' after each inner switch.
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct Rect {
-    short top, left, bottom, right;
-} Rect;
-typedef struct BitMap {
-    char *baseAddr;     /* +$00 */
-    short rowBytes;     /* +$04 */
-    Rect bounds;        /* +$06 */
-} BitMap;
-extern long GetBit();
-extern void SetWatchCursor();
+#include "MacAPL.h"
+
 
 long ScalarKernelMultiply(args)
 ScalarKernelArgs *args;

@@ -45,86 +45,12 @@
  *  - PrintFunctionLine's tok is a register long (D6) and also holds the "constant is
  *    characters" flag; caretPos itself counts down (no caretLeft copy); the delimiter test
  *    is two nested ifs, each with a || pair; DisposHandle is the trap spelling.
- * The declarations below are only what CODE 45 needs, with the binary's offsets
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tTokens 5, tNested 6, tSymbolTable 7,
  * tFunction 8, tPict 12, tBits 13, tPictureBits 14, errAttention 13,
- * errNotInThisVersion 17).
+ * errNotInThisVersion 17). VData is MacAPL.h's UVData here (the unsigned char * form),
+ * and Leptonic's decimal record is MacAPL.h's XDecimal.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef char *WindowPtr;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct WindowRecord {
-    char pad0[0x10];
-    Rect portRect;                      /* +$10 */
-    char pad1[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad2[0x9C - 0x6E];
-} WindowRecord;
-typedef struct decimal {
-    short sgn;                          /* the sign in the high byte */
-    short exp;                          /* +$2 */
-    struct { char length, text[19]; } sig;   /* +$4 */
-} decimal;
-typedef struct decform { char style, unused; short digits; } decform;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned flag6 : 1;
-    unsigned flag5 : 1;
-    unsigned flag4 : 1;
-    unsigned flag3 : 1;
-    unsigned fnResult : 1;              /* bit 2 */
-    unsigned fnRightArg : 1;            /* bit 1 */
-    unsigned fnLeftArg : 1;             /* bit 0 */
-    Handle name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    unsigned long shape[1];             /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct APLFunction { char hdr[0x18]; Handle header; } APLFunction;
-typedef struct APLPictValue { char hdr[0x18]; Handle pic; } APLPictValue;
-typedef struct SymEntry { APLValueHandle value; unsigned long key; } SymEntry;
-typedef struct SymbolTable {
-    char hdr[0x10];
-    long count;                         /* +$10 */
-    SymEntry entries[1];                /* +$14 */
-} SymbolTable, **SymbolTableHandle;
-struct TaskRecord {
-    char pad0[0xAC];
-    long outputMode;                    /* +$AC */
-    char pad1[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad2[0x14C - 0xD4];
-    long quadPP;                        /* +$14C */
-    char pad3[0x16E - 0x150];
-    short pictTop, pictLeft, pictHeight, pictWidth;   /* +$16E */
-    char pad4[0x19A - 0x176];
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern short gHitPart;
-extern char gErrorJustReported;
-extern Ptr gPrintPortOrVRFlag;
-extern WindowPtr gPictWindow;
-extern WindowRecord gPictWindowRec;
-extern APLValueHandle gPictBitmap;
-extern char gElemSize[16];
-extern long PeekValue();
-extern long PushValue();
-extern long PopValue();
-extern long ValueCount();
-extern long PutChar();
-extern long PutChars();
-extern long DoOneEvent();
-extern long GetBit();
-extern long CStrLen();
-extern long DisposeIfTemp();
-long PrintFunctionLine();
-long DumpSymbolTable();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((unsigned char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 char *UIntToRadixStr(dst, value, radix)
 char *dst;
@@ -179,7 +105,7 @@ short keepZeros;
     short i;
     short pos;
     short pointPos;
-    decimal dec;
+    XDecimal dec;
     decform form;
 
     ppSave = pp;
@@ -338,7 +264,7 @@ long DisplayValue()
     }
     elemSize = gElemSize[type];
     count = ValueCount(value);
-    data = VData(v);
+    data = UVData(v);
     switch (type) {
     case 13:
         if (count == 0)
@@ -360,10 +286,10 @@ long DisplayValue()
             count -= cols;
             if (count <= 0)
                 break;
-            err = PutChar(13);
+            err = SessionPutChar(13);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(13);
+                err = SessionPutChar(13);
             }
         }
         break;
@@ -401,10 +327,10 @@ long DisplayValue()
             if (count <= 0)
                 break;
             data += cols;
-            err = PutChar(13);
+            err = SessionPutChar(13);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(13);
+                err = SessionPutChar(13);
             }
             err = DoOneEvent();
             if (err)
@@ -439,7 +365,7 @@ long DisplayValue()
                     colWidth = col;
             }
         }
-        data = VData(*value);
+        data = UVData(*value);
         row = 0;
         for (;;) {
             for (col = cols; col; ) {
@@ -448,11 +374,11 @@ long DisplayValue()
                 if (numStr[1] == '-')
                     numStr[1] = 0xAA;
                 for (pad = colWidth; numStr[0] < pad; pad--)
-                    PutChar(' ');
+                    SessionPutChar(' ');
                 PutChars(numStr + 1, numStr[0]);
                 if (--col == 0)
                     break;
-                PutChar(' ');
+                SessionPutChar(' ');
                 err = DoOneEvent();
                 if (err)
                     goto done;
@@ -464,10 +390,10 @@ long DisplayValue()
             count -= cols;
             if (count <= 0)
                 break;
-            err = PutChar(13);
+            err = SessionPutChar(13);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(13);
+                err = SessionPutChar(13);
             }
         }
         break;
@@ -491,10 +417,10 @@ long DisplayValue()
             count -= cols;
             if (count <= 0)
                 break;
-            err = PutChar(13);
+            err = SessionPutChar(13);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(13);
+                err = SessionPutChar(13);
             }
         }
         break;
@@ -522,27 +448,27 @@ long DisplayValue()
                     goto done;
             }
         }
-        data = VData(*value);
+        data = UVData(*value);
         row = 0;
         for (;;) {
             for (col = cols; col; ) {
                 p = (char *)numStr;
                 sign = FormatExtended(&p, (extended *)data, 'E', -1, digits, 0, 0, 0);
                 if (sign == '-')
-                    PutChar(0xAA);
+                    SessionPutChar(0xAA);
                 *p = 0;
                 data += 10;
                 pad = colWidth - (sign == '-' ? 1 : 0);
                 pad -= CStrLen(numStr);
                 for (; pad > 0; pad--)
-                    PutChar(' ');
+                    SessionPutChar(' ');
                 for (p = (char *)numStr; *p; p++)
                     if (*p == '-')
                         *p = 0xAA;
                 PutChars(numStr, CStrLen(numStr));
                 if (--col == 0)
                     break;
-                PutChar(' ');
+                SessionPutChar(' ');
                 err = DoOneEvent();
                 if (gErrorJustReported) {
                     err = 13;
@@ -554,10 +480,10 @@ long DisplayValue()
             count -= cols;
             if (count <= 0)
                 break;
-            err = PutChar(13);
+            err = SessionPutChar(13);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(13);
+                err = SessionPutChar(13);
             }
         }
         break;
@@ -570,7 +496,7 @@ long DisplayValue()
             HLock(elem);
             data = *(unsigned char **)elem;
             PutChars(data + 1, data[0]);
-            PutChar(0xD2);
+            SessionPutChar(0xD2);
             HUnlock(elem);
         }
         if (v->fnLeftArg) {
@@ -579,7 +505,7 @@ long DisplayValue()
             data = *(unsigned char **)elem;
             data += (unsigned char)(data[0] + 1);
             PutChars(data + 1, data[0]);
-            PutChar(' ');
+            SessionPutChar(' ');
             HUnlock(elem);
         }
         elem = (APLValueHandle)v->name;
@@ -591,7 +517,7 @@ long DisplayValue()
         elem = (APLValueHandle)((APLFunction *)v)->header;
         HLock(elem);
         if (v->fnRightArg) {
-            PutChar(' ');
+            SessionPutChar(' ');
             data = *(unsigned char **)elem;
             data += (unsigned char)(data[0] + 1);
             data += (unsigned char)(data[0] + 1);
@@ -605,22 +531,22 @@ long DisplayValue()
         scratch = GetHandleSize(elem) - scratch;
         PutChars(data, scratch);
         HUnlock(elem);
-        data = VData(*value);
+        data = UVData(*value);
         count -= 2;
         data += 8;
         lineNo = 1;
         while (count--) {
-            PutChar(13);
+            SessionPutChar(13);
             if (numbering) {
-                PutChar('[');
+                SessionPutChar('[');
                 NumToString(lineNo++, numStr);
                 PutChars(numStr + 1, numStr[0]);
-                PutChar(']');
+                SessionPutChar(']');
                 PutChars("   ", (unsigned char)(3 - numStr[0]));
             }
             elem = *(APLValueHandle *)data;
             HLock(elem);
-            PrintFunctionLine(VData(*elem), ValueCount(elem), 0);
+            PrintFunctionLine(UVData(*elem), ValueCount(elem), 0);
             HUnlock(elem);
             data += 4;
         }
@@ -636,10 +562,10 @@ long DisplayValue()
         if (!gPictWindow) {
             gPictWindow = (WindowPtr)GetNewWindow(328, &gPictWindowRec, -1L);
             gPictWindowRec.windowKind = 0x86;
-            MoveWindow(gPictWindow, CurTask.pictLeft, CurTask.pictTop, 0);
+            MoveWindow(gPictWindow, CurTask.quadPICT.left, CurTask.quadPICT.top, 0);
         } else if (gPictBitmap == value) {
             SetPort(gPictWindow);
-            InvalRect(&gPictWindowRec.portRect);
+            InvalRect(&gPictWindowRec.port.portRect);
             break;
         }
         SetPort(gPictWindow);
@@ -653,12 +579,12 @@ long DisplayValue()
             SetWindowPic(gPictWindow, ((APLPictValue *)*value)->pic);
         else
             SetWindowPic(gPictWindow, 0);
-        numbering = CurTask.pictWidth;
+        numbering = CurTask.quadPICT.width;
         if (!numbering)
             numbering = (*value)->shape[1];
         if (numbering < 16)
             numbering = 16;
-        scratch = CurTask.pictHeight;
+        scratch = CurTask.quadPICT.height;
         if (!scratch)
             scratch = (*value)->shape[0];
         if (scratch < 16)
@@ -670,7 +596,7 @@ long DisplayValue()
             SetWTitle(gPictWindow, numStr);
         }
         ShowWindow(gPictWindow);
-        InvalRect(&gPictWindowRec.portRect);
+        InvalRect(&gPictWindowRec.port.portRect);
         break;
     default:
         err = 17;
@@ -688,7 +614,7 @@ long DisplayValueLine()
     if (err)
         return err;
     if (gHitPart)
-        PutChar(13);
+        SessionPutChar(13);
     return 0;
 }
 
@@ -714,7 +640,7 @@ long caretPos;
         tok = *tokens++;
         if (tok == '&' || tok == '%')
             if (*tokens == '&' || *tokens == '%') {
-                PutChar(' ');
+                SessionPutChar(' ');
                 if (caretPos > 0)
                     column++;
             }
@@ -723,12 +649,12 @@ long caretPos;
         if (tok == 0xC7) {
             if (tokens >= end)
                 continue;
-            PutChar(' ');
+            SessionPutChar(' ');
             if (caretPos > 0)
                 column++;
         }
         if (tok != '%') {
-            PutChar(tok);
+            SessionPutChar(tok);
             if (caretPos > 0) {
                 caretPos--;
                 column++;
@@ -738,7 +664,7 @@ long caretPos;
         constant = *(APLValueHandle *)tokens;
         tok = (*constant)->type == 1 ? 1 : 0;
         if (tok) {
-            PutChar('\'');
+            SessionPutChar('\'');
             if (caretPos > 0)
                 column++;
         }
@@ -763,7 +689,7 @@ long caretPos;
         if (caretPos > 0)
             column += capturedLen;
         if (tok) {
-            PutChar('\'');
+            SessionPutChar('\'');
             if (caretPos > 0)
                 column++;
         }
@@ -794,7 +720,7 @@ SymbolTableHandle table;
         v = *entry->value;
         HLock(v->name);
         PutChars(*v->name, GetHandleSize(v->name));
-        PutChar(13);
+        SessionPutChar(13);
         HUnlock(v->name);
         HUnlock(entry->value);
         entry++;

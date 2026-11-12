@@ -28,50 +28,9 @@
  *    fArgs, gArgs, copyArgs, err, leftRank, rightRank, i, j, row, resultRank,
  *    resultCount, innerLen, leftRows, fKernel, gKernel (link -$10C); and left, right,
  *    result, args, err, leftCount, rightCount, leftRank, rightRank, i, kernel (link -$8C).
- * The declarations below are only what CODE 26 needs, with the binary's offsets
- * (errLength 9, errNotInThisVersion 17).
+ * (errLength 9, errNotInThisVersion 17)
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct ExecItem {
-    Handle handle;                      /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-extern struct ExecItem gCurItem;
-extern long gScalarExtent;
-extern long PeekValue();
-extern long ScalarDyadic();
-extern long OpReduce();
-extern long SelectScalarKernel();
-extern long NewValue();
-extern long CopyScalarConvert();
-extern long PopAndDispose();
-extern long PushValue();
-extern long DisposeValue();
-extern long ValueCount();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long OpInnerProduct()
 {
@@ -89,7 +48,7 @@ long OpInnerProduct()
     long j;
     long row;
     long resultRank;
-    unsigned long resultCount;
+    long resultCount;
     long innerLen;
     long leftRows;
     long (*fKernel)();

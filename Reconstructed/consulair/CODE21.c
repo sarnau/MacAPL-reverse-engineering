@@ -58,107 +58,7 @@
  * errRank 8, errLength 9, errValue 10, errDomain 12, errNotInThisVersion 17,
  * errInternalStack 21, errSymbolName 23, errStopPoint 32.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef char *WindowPtr;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;
-    BitMap portBits;
-    Rect portRect;                      /* +$10 */
-} WindowRecord;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned hasChildren : 1;
-    unsigned locked : 1;                /* bit 5 (vfLocked) */
-    unsigned hidden : 1;
-    unsigned system : 1;
-    unsigned fnResult : 1;
-    unsigned fnRightArg : 1;
-    unsigned fnLeftArg : 1;
-    unsigned f2_7 : 1;                  /* +$5, bit 7 */
-    unsigned f2_6 : 1;
-    unsigned trace : 1;
-    unsigned f2_4 : 1;
-    unsigned stop : 1;                  /* +$5, bit 3 (vf2Stop) */
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct AxisDesc {
-    long *data;                         /* +$0 */
-    long count;                         /* +$4 */
-    long pos;                           /* +$8 */
-    APLValueHandle index;               /* +$C */
-    long stride;                        /* +$10 */
-} AxisDesc;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    char a;                             /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-typedef struct SymbolTable {
-    char pad0[0x14];
-    Handle symbols;                     /* +$14 */
-} SymbolTable, **SymbolTableHandle;
-struct TaskRecord {
-    SymbolTableHandle wsRoot;           /* +$0 */
-    char pad0[0x13E - 4];
-    long quadIO;                        /* +$13E */
-    char pad1[0x17E - 0x142];
-    short valueDepth;                   /* +$17E */
-    char pad2[0x198 - 0x180];
-    unsigned noResultDisplay : 1;       /* +$198, bit 7 (TF_NO_RESULT_DISPLAY) */
-    unsigned modified : 1;              /* bit 6 (TF_MODIFIED) */
-    unsigned flag5 : 1;
-    unsigned flag4 : 1;
-    unsigned flag3 : 1;
-    unsigned linePending : 1;           /* bit 2 (TF_LINE_PENDING) */
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern char gElemSize[16];
-extern struct ExecItem gCurItem;
-extern long PopValue();
-extern long SetValueCount();
-extern long ObjDeepCopy();
-extern long PeekExec();
-extern long PokeExec();
-extern long PopExec();
-extern long gScalarExtent;
-extern APLValueHandle gPictBitmap;
-extern WindowPtr gPictWindow;
-extern WindowRecord gPictWindowRec;
-extern long LookupName();
-extern long IntToFloatInPlace();
-extern long ObjToFloatInPlace();
-extern long ByteBoolToIntInPlace();
-extern long ByteBoolToFloatInPlace();
-extern long PackedBoolToIntInPlace();
-extern long PackedBoolToFloatInPlace();
-extern long GetBit();
-extern long SetBit();
-extern long DefineName();
-extern long CallSystemName();
-extern long ObjCopyIntoVar();
-extern long DisplayValue();
-extern long DisplayValueLine();
-extern long PeekValue();
-extern long PushValue();
-extern long PopAndDispose();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long ElementPtr();
-extern long ObjToInteger();
-extern long ObjToByteBool();
-extern long ObjToPackedBool();
-extern long ObjToPictureBitmap();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
-#define CurTask (gTasks[gCurTask])
+#include "MacAPL.h"
 
 long PrimIndex()
 {
@@ -444,7 +344,7 @@ long len;
             case 13:
             case 14:
                 SetPort(gPictWindow);
-                InvalRect(&gPictWindowRec.portRect);
+                InvalRect(&gPictWindowRec.port.portRect);
                 break;
             default:
                 CloseWindow(gPictWindow);
@@ -464,7 +364,7 @@ long len;
         err = NewValue(&var, cName, (*value)->type, (*value)->rank, ValueCount(value));
         if (err)
             return err;
-        err = DefineName((*CurTask.wsRoot)->symbols, var, 0, 0);
+        err = DefineName((*(WorkspaceHandle)CurTask.wsRoot)->symbols, var, 0, 0);
         if (err) {
             DisposeValue(var);
             return err;
@@ -845,7 +745,7 @@ long len;
         case 13:
         case 14:
             SetPort(gPictWindow);
-            InvalRect(&gPictWindowRec.portRect);
+            InvalRect(&gPictWindowRec.port.portRect);
             break;
         default:
             CloseWindow(gPictWindow);

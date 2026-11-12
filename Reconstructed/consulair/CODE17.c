@@ -48,67 +48,7 @@
  * tBits 13, tPictureBits 14, errWSFull 3, errRank 8, errLength 9, errDomain 12,
  * errNotInThisVersion 17, ecExecute -7.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    unsigned long shape[1];             /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    char pad0[0xAC];
-    long outputMode;                    /* +$AC */
-    char pad1[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad2[0x13E - 0xD4];
-    long quadIO;                        /* +$13E */
-    char pad3[0x154 - 0x142];
-    extended quadRL;                    /* +$154 */
-    char pad4[0x17E - 0x15E];
-    short valueDepth;                   /* +$17E */
-    char pad5[0x182 - 0x180];
-    ExecItem latentItem;                /* +$182 */
-    char pad6[0x190 - 0x18E];
-    char *lineEnd;                      /* +$190 */
-    char *lineCur;                      /* +$194 */
-    unsigned flag7 : 1;                 /* +$198, bit 7 (TF_NO_RESULT_DISPLAY) */
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-#define CurTask (gTasks[gCurTask])
-extern long gScalarExtent;
-extern char gElemSize[16];
-extern long PeekValue();
-extern long PopValue();
-extern long PushValue();
-extern long PopAndDispose();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long ObjToInteger();
-extern long ObjToByteBool();
-extern long ObjToPackedBool();
-extern long ObjToPictureBitmap();
-extern long ObjDeepCopy();
-extern long DisplayValue();
-extern long TextToCharMatrix();
-extern long TokenizeLine();
-extern long PushExec();
-extern extended randomx();
-long PrimDyadicRotate();
-long PrimMonadicTranspose();
-long BitmapFlipVertical();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long PrimDyadicDeal()
 {
@@ -741,7 +681,7 @@ long PrimExecute()
     CurTask.lineEnd = CurTask.lineCur + item.pos - 1;
     item.a = CurTask.valueDepth;
     err = PushExec(&item);
-    CurTask.flag7 = 0;
+    CurTask.noResultDisplay = 0;
     CurTask.latentItem = item;
     return 0;
 }

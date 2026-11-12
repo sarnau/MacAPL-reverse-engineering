@@ -36,83 +36,8 @@
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tPict 12, tBits 13, tPictureBits 14;
  * errSyntax 6, errRank 8, errLength 9, errDomain 12, errNotInThisVersion 17).
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; unsigned short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct ExecItem {
-    Handle handle;                      /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-extern struct ExecItem gCurItem;
-extern long gScalarExtent;
-extern char gElemSize[16];
-extern unsigned short gCharClass[256];
+#include "MacAPL.h"
 
-extern long ScalarKernelAdd(), ScalarKernelSubtract(), ScalarKernelMultiply();
-extern long ScalarKernelDivide(), DyPower(), DyResidue(), DyMaximum(), DyMinimum();
-extern long DyLogarithm(), DyBinomialInt(), ScalarKernelCircle(), DyEqual();
-extern long DyNotEqual(), ScalarKernelLess(), ScalarLessEq(), ScalarKernelGreater();
-extern long ScalarKernelGreaterEq(), ScalarOr(), ScalarAnd(), ScalarNor(), ScalarNand();
-
-extern long MonFactorial(), MonExponential(), MonConjugateIdentity(), PrimRavel();
-extern long MonNegate(), MonRoll(), MonMagnitude(), PrimMonadicNot(), MonCeiling();
-extern long PrimShape(), MonReciprocal(), PrimDomino_NA(), PrimExecute(), MonFloor();
-extern long MonNaturalLog(), MonPiTimes(), MonSignum(), PrimReverseFirst();
-extern long PrimBranch(), PrimMonadicTranspose(), PrimMonadicFormat();
-extern long PrimMonadicIota(), PrimGradeDown(), PrimGradeUp(), PrimToPicture();
-extern long PrimReverse();
-
-extern long PrimCatenate(), PrimCompress(), BuildIndexList_Dead(), PrimIndex();
-extern long PrimExpand(), PrimReshape(), PrimMembership(), PrimDyadicDrop();
-extern long PrimDyadicTake(), PrimDecode_NA(), PrimDyadicRotateFirst();
-extern long PrimDyadicTranspose(), PrimIndexOf(), PrimEncode_NA();
-extern long PrimDyadicRotate(), PrimCatenateFirst();
-
-extern long PeekValue(), ValueCount(), ObjToPackedBool(), NewValue();
-extern long DisposeValue(), PopAndDispose(), PushValue();
-extern long OpReduce(), OpScan(), OpOuterProduct(), OpInnerProduct();
-
-extern long QuadIO_Get(), QuadIO_Set(), QuadTS_Get(), QuadTS_Set();
-extern long QuadCT_Get(), QuadCT_Set(), QuadDM_Get(), QuadDM_Set();
-extern long QuadPP_Get(), QuadPP_Set(), QuadUL_Get(), QuadUL_Set();
-extern long QuadWA_Get(), QuadWA_Set(), QuadSI_Get(), QuadSI_Set();
-extern long QuadQuad_Get(), QuadQuad_Set(), QuadQuoteQuad_Get(), QuadQuoteQuad_Set();
-extern long QuadALX_Get(), QuadALX_Set(), QuadELX_Get(), QuadELX_Set();
-extern long QuadLX_Get(), QuadLX_Set(), QuadEN_Get(), QuadEN_Set();
-extern long QuadUnnamed1D_Get(), QuadUnnamed1D_Set(), SysCR(), SysFX();
-extern long QuadLC_Get(), QuadLC_Set(), SysLOAD(), SysXLOAD();
-extern long QuadPR_Get(), QuadPR_Set(), QuadPW_Get(), QuadPW_Set();
-extern long QuadCLIPBOARD_Get(), QuadCLIPBOARD_Set(), QuadRL_Get(), QuadRL_Set();
-extern long QuadSF_Get(), QuadSF_Set(), SysNC(), SysVR();
-extern long QuadVERSION_Get(), QuadVERSION_Set(), SysEDIT(), SysDUMP(), SysMAC();
-extern long SysDL(), SysRESET(), SysSTOP(), SysTRACE(), SysLOCK(), SysHIDE();
-extern long SysEX(), SysNL(), SysSVO(), SysSVC(), SysSVR(), SysSVQ();
-extern long QuadPICT_Get(), QuadPICT_Set(), QuadPORTS_Get(), QuadPORTS_Set();
-
-long ScalarDyadic();
-
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
 
 long SelectScalarKernel(args, kernelOut, elemSizeOut, prim)
 ScalarKernelArgs *args;
@@ -246,7 +171,7 @@ unsigned char prim;
     case 0xA7: handler = MonCeiling; break;
     case 0xA8: handler = PrimShape; break;
     case 0xAD: handler = MonReciprocal; break;
-    case 0xB1: handler = PrimDomino_NA; break;
+    case 0xB1: handler = PrimDomino; break;
     case 0xB3: handler = PrimExecute; break;
     case 0xB6: handler = MonFloor; break;
     case 0xB8: handler = MonNaturalLog; break;
@@ -283,11 +208,11 @@ unsigned char prim;
     case 0xA8: handler = PrimReshape; break;
     case 0xAB: handler = PrimMembership; break;
     case 0xB4: handler = PrimDyadicTake; break;
-    case 0xBA: handler = PrimDecode_NA; break;
+    case 0xBA: handler = PrimDecode; break;
     case 0xD5: handler = PrimDyadicTranspose; break;
     case 0xAC: handler = PrimDyadicDrop; break;
     case 0xE9: handler = PrimIndexOf; break;
-    case 0xF6: handler = PrimEncode_NA; break;
+    case 0xF6: handler = PrimEncode; break;
     case 0xF7: handler = PrimDyadicRotate; break;
     case 0xD3: handler = PrimDyadicRotateFirst; break;
     case '[':  handler = PrimIndex; break;

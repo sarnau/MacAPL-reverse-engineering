@@ -37,106 +37,26 @@
  *    _L2X); the || is materialised in D0.b;
  *  - TF_LINE_PENDING is the sixth bit field at +$198 (bclr #2); DisposHandle is the trap
  *    spelling; TEFromScrap is library glue.
- * The declarations below are only what CODE 23 needs, with the binary's offsets
+ * With MacAPL.h, whose shape is unsigned, the range tests of QuadIO_Set, QuadPP_Set,
+ * QuadUnnamed1D_Set and QuadPW_Set read the scalar as (long)(*value)->shape[0] (a
+ * signed comparison), and
+ * QuadTS_Get stores through the file's SignedShape view (a short stored into the
+ * unsigned shape is zero-extended, andi.l #$FFFF; a (long) cast of the short moves
+ * its load before the address); QuadCT_Set's p is an APLValue * and its element
+ * ((APLScalar *)p)->v.x.
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tPict 12, tBits 13, tPictureBits 14,
  * errWSFull 3, errRank 8, errLength 9, errDomain 12, errInternalStack 21).
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef char *WindowPtr;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct GrafPort {
-    short device;
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    Handle visRgn;                      /* +$18 */
-    Handle clipRgn;                     /* +$1C */
-    char rest[108 - 32];
-} GrafPort;
-typedef struct WindowRecord {
-    short device;
-    BitMap portBits;
-    Rect portRect;                      /* +$10 */
-} WindowRecord, *WindowPeek;
-typedef struct Picture {
-    short picSize;
-    Rect picFrame;                      /* +$02 */
-} Picture, *PicPtr, **PicHandle;
-typedef struct DateTimeRec {
-    short year, month, day, hour, minute, second, dayOfWeek;
-} DateTimeRec;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
+#include "MacAPL.h"
+
+/* the value header with a signed shape: QuadTS_Get's short date fields are stored
+ * sign-extended (ext.l), and Consulair zero-extends a short stored into APLValue's
+ * unsigned shape (andi.l #$FFFF); a (long) cast of the short moves the load before the
+ * address computation */
+typedef struct SignedShape {
+    char hdr[0x10];
     long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct APLScalar {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    extended x;                         /* +$10 */
-} APLScalar;
-typedef struct APLPictValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[2];                      /* +$10 */
-    PicHandle pic;                      /* +$18 */
-} APLPictValue;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct QuadPictSpec {
-    short top, left, height, width, unused4, unused5;
-};
-struct TaskRecord {
-    char pad0[0x13E];
-    long quadIO;                        /* +$13E */
-    extended quadCT;                    /* +$142 */
-    long quadPP;                        /* +$14C */
-    long quadPW;                        /* +$150 */
-    extended quadRL;                    /* +$154 */
-    char pad1[0x16E - 0x15E];
-    struct QuadPictSpec quadPICT;       /* +$16E */
-    char pad2[0x198 - 0x17A];
-    unsigned flag7 : 1;                 /* +$198, bit 7 */
-    unsigned flag6 : 1;
-    unsigned flag5 : 1;
-    unsigned flag4 : 1;
-    unsigned flag3 : 1;
-    unsigned linePending : 1;           /* bit 2 (TF_LINE_PENDING) */
-};
-extern struct ExecItem gCurItem;
-extern long gScalarExtent;
-extern PicHandle gPrivScrap;
-extern short gClipboardState;
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern long gOpenWSCount;
-extern WindowPtr gPictWindow;
-extern long ObjToInteger();
-extern long ObjToPackedBool();
-extern long DisposeIfTemp();
-extern long DisposeValue();
-extern long SetValueCount();
-extern long PeekExec();
-extern long PushExec();
-extern long AppendData();
-extern long PushValue();
-extern long PopValue();
-extern long DisplayValue();
-extern long DisplayValueLine();
-extern long ValueCount();
-extern short TEFromScrap();
-extern void UpdateClipboardWindow();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
-#define CurTask (gTasks[gCurTask])
-#define Time (*(long *)0x20C)
-#define TEScrpLength (*(short *)0xAB0)
-#define TEScrpHandle (*(Handle *)0xAB4)
+} SignedShape;
 
 long QuadIO_Get(value)
 APLValueHandle value;
@@ -156,9 +76,9 @@ APLValueHandle value;
     err = ObjToInteger(&conv);
     if (err)
         return err;
-    if ((*value)->shape[0] < 0)
+    if ((long)(*value)->shape[0] < 0)
         return 12;
-    if ((*value)->shape[0] > 1)
+    if ((long)(*value)->shape[0] > 1)
         return 12;
     CurTask.quadIO = (*value)->shape[0];
     if (conv != value)
@@ -174,7 +94,7 @@ APLValueHandle value;
 
     Secs2Date(Time, &dt);
     for (i = 1; i < 8; i++)
-        (*value)->shape[i] = ((short *)&dt)[i - 1];
+        ((SignedShape *)*value)->shape[i] = ((short *)&dt)[i - 1];
     return 0;
 }
 
@@ -193,15 +113,15 @@ APLValueHandle value;
 long QuadCT_Set(value)
 APLValueHandle value;
 {
-    APLScalar *p;
+    APLValue *p;
     extended ct;
 
-    p = (APLScalar *)*value;
+    p = *value;
     if (p->type != 3)
         return 12;
     if (p->rank)
         return 12;
-    ct = p->x;
+    ct = ((APLScalar *)p)->v.x;
     if (ct < 0.0 || ct >= 1)
         return 12;
     CurTask.quadCT = ct;
@@ -238,9 +158,9 @@ APLValueHandle value;
     err = ObjToInteger(&conv);
     if (err)
         return err;
-    if ((*value)->shape[0] < 4)
+    if ((long)(*value)->shape[0] < 4)
         return 12;
-    if ((*value)->shape[0] > 19)
+    if ((long)(*value)->shape[0] > 19)
         return 12;
     CurTask.quadPP = (*value)->shape[0];
     if (conv != value)
@@ -481,9 +401,9 @@ APLValueHandle value;
     err = ObjToInteger(&conv);
     if (err)
         return err;
-    if ((*value)->shape[0] < 0)
+    if ((long)(*value)->shape[0] < 0)
         return 12;
-    if ((*value)->shape[0] > 120)
+    if ((long)(*value)->shape[0] > 120)
         return 12;
     if (conv != value)
         err = DisposeIfTemp(conv);
@@ -561,9 +481,9 @@ APLValueHandle value;
     err = ObjToInteger(&conv);
     if (err)
         return err;
-    if ((*value)->shape[0] < 0)
+    if ((long)(*value)->shape[0] < 0)
         return 12;
-    if ((*value)->shape[0] > 120)
+    if ((long)(*value)->shape[0] > 120)
         return 12;
     CurTask.quadPW = (*value)->shape[0];
     if (conv != value)
@@ -825,7 +745,7 @@ APLValueHandle value;
         if (CurTask.quadPICT.height && CurTask.quadPICT.width) {
             SizeWindow(gPictWindow, CurTask.quadPICT.width, CurTask.quadPICT.height, 0);
             SetPort(gPictWindow);
-            InvalRect(&((WindowPeek)gPictWindow)->portRect);
+            InvalRect(&((WindowPeek)gPictWindow)->port.portRect);
         }
     }
     HUnlock(value);

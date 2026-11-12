@@ -11,15 +11,7 @@
  *  - gElemSize is plain char (Consulair's char is signed; it has no "signed");
  *  - no break after the default case (one jmp fewer).
  */
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct Picture { short picSize; Rect picFrame; } Picture;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-} APLValue, **APLValueHandle;
-extern char gElemSize[16];
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long ValueCount(value)
 APLValueHandle value;

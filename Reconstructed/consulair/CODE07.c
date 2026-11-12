@@ -33,139 +33,13 @@
  *    button's hilite is ListHasSelection(..) ? (char)0 : (char)255 (move.b/ext.w);
  *  - CmdPrintText's err is a short tested in the assignment, if (err = PrintBegin());
  *    the case bodies are in the source order 128, 132/133, 129, 131, default;
- *  - Consulair's names: TextBox (not TETextBox), GetDItem, LDoDraw, LFind; PrOpenDoc and
- *    LNew are glue returning pointers (in A0); PrintChar's c is an unsigned char
+ *  - Consulair's names: TextBox (not TETextBox), GetDItem, LDoDraw, LFind; the Print
+ *    Manager calls other than PrOpen/PrClose go through CODE 9's register-to-Pascal
+ *    glue (PrOpenDocGlue, ...; the names are the glue's, since PrLink in CODE 12 has the
+ *    plain ones); PrOpenDocGlue and LNew return pointers (in A0); PrintChar's c is an unsigned char
  *    compared with 13; its 'return (long)PrintNewLine;' is the address (pea d16(PC)).
- * The declarations below are only what CODE 7 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef Handle ControlHandle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct Point { short v, h; } Point;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct FontInfo { short ascent, descent, widMax, leading; } FontInfo;
-typedef struct GrafPort {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x30 - 0x18];
-    Point pnLoc;                        /* +$30 */
-} GrafPort, *GrafPtr;
-typedef struct WindowRecord {
-    char pad0[0x6C];
-    short windowKind;                   /* +$6C */
-    char pad1[0x7A - 0x6E];
-    Handle updateRgn;                   /* +$7A */
-} WindowRecord, *WindowPeek;
-typedef char *DialogPtr;
-typedef char *WindowPtr;
-typedef struct EventRecord {
-    short what;                         /* +$0 */
-    long message;                       /* +$2 */
-    long when;                          /* +$6 */
-    long where;                         /* +$A, a Point */
-    short modifiers;                    /* +$E */
-} EventRecord;
-typedef struct TERec {
-    char pad0[0x20];
-    short selStart;                     /* +$20 */
-    short selEnd;                       /* +$22 */
-    char pad1[0x3C - 0x24];
-    short teLength;                     /* +$3C */
-    Handle hText;                       /* +$3E */
-} TERec, *TEPtr, **TEHandle;
-typedef struct TPrint {
-    char pad0[0x44];
-    char bJDocLoop;                     /* +$44 (prJob) */
-} TPrint, *TPPrint, **THPrint;
-typedef struct ListRec {
-    char pad0[0x24];
-    char selFlags;                      /* +$24 */
-    char pad1[0x50 - 0x25];
-    Handle cells;                       /* +$50 */
-} ListRec, *ListPtr, **ListHandle;
-typedef struct TPrStatus { char data[26]; } TPrStatus;
-typedef struct APLValue {
-    long size;
-    char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    unsigned long shape[1];             /* +$10 */
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    char pad0[0x4];
-    WindowPtr window;                   /* +$4 */
-    char pad1[0xA4 - 0x8];
-    TEHandle te;                        /* +$A4 */
-    char pad2[0xAC - 0xA8];
-    long outputMode;                    /* +$AC */
-    char pad3[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad4[0xDE - 0xD4];
-    char wsName[64];                    /* +$DE */
-    char pad5[0x19A - 0x11E];
-};
-struct EditRecord {
-    char pad0[0xB4];
-    TEHandle te;                        /* +$B4 */
-    char pad1[0xD2 - 0xB8];
-};
-struct PrintFlags {
-    unsigned pageNumbers : 1;
-    unsigned values : 1;
-    unsigned shapes : 1;
-    unsigned date : 1;
-    unsigned newPage : 1;
-    unsigned wsName : 1;
-};
-extern TEHandle gScrollTE;
-extern ListHandle gDlgList;
-extern DialogPtr gPrintProgressDlg;
-extern THPrint gPrintRec;
-extern GrafPtr gPrintPortOrVRFlag;
-extern short gPageNo;
-extern short gPrintLine;
-extern short gPrintColumn;
-extern short gLinesPerPage;
-extern short gPrintCharsPerLine;
-extern unsigned long gPrintTime;
-extern StringHandle gListingHeader;
-extern struct PrintFlags gPrintFlags;
-extern TEHandle gClipTE;
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern struct EditRecord gEdits[4];
-extern TEHandle gRefTE;
-extern long PrJobDialog();
-extern GrafPtr PrOpenDoc();
-extern ListHandle LNew();
-extern short LGetSelect();
-extern short LNextCell();
-extern long ListHasSelection();
-extern long FillObjectList();
-extern void SetWatchCursor();
-extern long FormatDateTime();
-extern long LookupName();
-extern long CallSystemName();
-extern long PutChars();
-extern long PutChar();
-extern long PushValue();
-extern long PopValue();
-extern long DisplayValueLine();
-extern short ListFilterGlue();
-long PrintStartPage();
-long PrintEndPage();
-long PrintNewLine();
-long PrintEnd();
-long PrintBuffer();
-long PrintPicture();
-long ListDialogFilter();
-#define PrintErr (*(short *)0x944)
-#define MonkeyLives (*(short *)0x100)
-#define Time (*(unsigned long *)0x20C)
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 short FontLineHeight()
 {
@@ -201,7 +75,7 @@ long PrintBegin()
         Alert(348, 0L);
         return err;
     }
-    if (!PrJobDialog(gPrintRec)) {
+    if (!PrJobDialogGlue(gPrintRec)) {
         PrClose();
         return 1;
     }
@@ -211,10 +85,10 @@ long PrintBegin()
         Alert(348, 0L);
         return err;
     }
-    gPrintPortOrVRFlag = PrOpenDoc(gPrintRec, 0L, 0L);
+    gPrintPortOrVRFlag = PrOpenDocGlue(gPrintRec, 0L, 0L);
     if (PrintErr) {
         err = PrintErr;
-        PrCloseDoc(gPrintPortOrVRFlag);
+        PrCloseDocGlue(gPrintPortOrVRFlag);
         PrClose();
         Alert(348, 0L);
         gPrintPortOrVRFlag = 0;
@@ -240,9 +114,9 @@ long PrintEnd()
     TPrStatus status;
 
     PrintEndPage();
-    PrCloseDoc(gPrintPortOrVRFlag);
-    if ((*gPrintRec)->bJDocLoop)
-        PrPicFile(gPrintRec, 0L, 0L, 0L, &status);
+    PrCloseDocGlue(gPrintPortOrVRFlag);
+    if ((*gPrintRec)->PrJob.bJDocLoop)
+        PrPicFileGlue(gPrintRec, 0L, 0L, 0L, &status);
     gPrintPortOrVRFlag = 0;
     PrClose();
     DisposeDialog(gPrintProgressDlg);
@@ -254,11 +128,11 @@ long PrintStartPage()
     char pageNumStr[256];
     short err;
 
-    PrOpenPage(gPrintPortOrVRFlag, 0L);
+    PrOpenPageGlue(gPrintPortOrVRFlag, 0L);
     if (PrintErr) {
         err = PrintErr;
-        PrClosePage(gPrintPortOrVRFlag);
-        PrCloseDoc(gPrintPortOrVRFlag);
+        PrClosePageGlue(gPrintPortOrVRFlag);
+        PrCloseDocGlue(gPrintPortOrVRFlag);
         PrClose();
         return err;
     }
@@ -308,12 +182,12 @@ long PrintEndPage()
     }
     if (gPrintFlags.wsName) {
         MoveTo(0, gPrintPortOrVRFlag->portRect.bottom - 10);
-        DrawText(&CurTask.wsName[1], 0, CurTask.wsName[0]);
+        DrawText(&CurTask.fileInfo.fName[1], 0, CurTask.fileInfo.fName[0]);
     }
-    PrClosePage(gPrintPortOrVRFlag);
+    PrClosePageGlue(gPrintPortOrVRFlag);
     if (PrintErr) {
         err = PrintErr;
-        PrCloseDoc(gPrintPortOrVRFlag);
+        PrCloseDocGlue(gPrintPortOrVRFlag);
         PrClose();
         return err;
     }
@@ -545,20 +419,20 @@ nextObject:
         if ((*value)->type != 8) {
             PutChars("\r      ", 7L);
             if (gPrintFlags.shapes) {
-                PutChar(168L);
+                SessionPutChar(168L);
                 PutChars(*(*gDlgList)->cells + itemHit, (long)itemType);
-                PutChar(13L);
+                SessionPutChar(13L);
                 for (dim = 0; dim < (*value)->rank; dim++) {
                     NumToString((*value)->shape[dim], objName);
                     PutChars(&objName[1], (long)objName[0]);
-                    PutChar(32L);
+                    SessionPutChar(32L);
                 }
                 PutChars("\r      ", 7L);
             }
             PutChars(*(*gDlgList)->cells + itemHit, (long)itemType);
         }
         HUnlock((*gDlgList)->cells);
-        PutChar(13L);
+        SessionPutChar(13L);
         if (gPrintFlags.values) {
             switch ((*value)->type) {
             case 12:

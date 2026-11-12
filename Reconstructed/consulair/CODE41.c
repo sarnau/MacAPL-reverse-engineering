@@ -29,26 +29,8 @@
  * The declarations below are only what CODE 41 needs, with the binary's offsets
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, errRank 8, errDomain 12).
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    char pad0[0x13E];
-    long quadIO;                        /* +$13E */
-    char pad1[0x19A - 0x142];
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern long PeekValue();
-extern long ValueCount();
-extern long NewValue();
-extern long PopAndDispose();
-extern long PushValue();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long PrimIndexOf()
 {

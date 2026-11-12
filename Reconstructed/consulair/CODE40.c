@@ -37,31 +37,8 @@
  * Constants with the binary's values: tChar 1, tInt 2, tFloat 3, tByteBool 4, tBits 13,
  * tPictureBits 14, errRank 8, errLength 9, errDomain 12, errNotInThisVersion 17.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct GrafPort { char bytes[108]; } GrafPort;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long gScalarExtent;
-extern long PeekValue();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long PopAndDispose();
-extern long PushValue();
-extern long ObjToInteger();
-extern long ObjToFloatInPlace();
-extern long ObjToByteBool();
-extern long ObjToPackedBool();
-extern long SetWatchCursor();
-long CatenateAlongAxis();
-long CatenateBitMatrices();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long PrimCatenate()
 {

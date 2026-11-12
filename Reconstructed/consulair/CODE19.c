@@ -43,40 +43,8 @@
  * (tInt 2, tFloat 3, tByteBool 4, tPict 12, tBits 13, tPictureBits 14, errDomain 12,
  * errNotInThisVersion 17; quadIO +$13E, quadCT +$142, quadRL +$154 in a task record).
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    char pad0[0x13E];
-    long quadIO;                        /* +$13E */
-    extended quadCT;                    /* +$142 */
-    char pad1[0x154 - 0x14C];
-    extended quadRL;                    /* +$154 */
-    char pad2[0x19A - 0x15E];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern long PeekValue();
-extern long PopValue();
-extern long PushValue();
-extern long PopAndDispose();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long ObjToInteger();
-extern long ObjToPackedBool();
-extern long ObjDeepCopy();
-extern long GetBit();
-extern extended fabs();
-extern extended trunc();
-extern extended log();
-extern extended exp();
-extern extended pi();
-extern extended randomx();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long MonMagnitude()
 {
@@ -177,9 +145,9 @@ long MonCeiling()
         oneMinusCT = 1 - ct;
         while (count--) {
             if (*(extended *)src < 0)
-                *(long *)dst = trunc(*(extended *)src + ct);
+                *(long *)dst = tint(*(extended *)src + ct);
             else
-                *(long *)dst = trunc(*(extended *)src + oneMinusCT);
+                *(long *)dst = tint(*(extended *)src + oneMinusCT);
             dst += 4;
             src += 10;
         }
@@ -442,9 +410,9 @@ long MonFloor()
         oneMinusCT = 1 - ct;
         while (count--) {
             if (*(extended *)src < 0)
-                *(long *)dst = trunc(*(extended *)src - oneMinusCT);
+                *(long *)dst = tint(*(extended *)src - oneMinusCT);
             else
-                *(long *)dst = trunc(*(extended *)src + ct);
+                *(long *)dst = tint(*(extended *)src + ct);
             dst += 4;
             src += 10;
         }

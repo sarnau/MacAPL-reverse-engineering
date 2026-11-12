@@ -22,7 +22,7 @@ Each segment was rewritten from the typed Ghidra decompile and checked against t
 
 What has not been done:
 - **The objects haven't been linked or run.** `make check` proves the source is well-formed C and the layouts match, nothing more.
-- **Only part of the code has been recompiled with Consulair Mac C.** [`consulair/`](consulair/README.md) runs the original compiler headless and compares its output with MacAPL's bytes: CODE 2–8, 10, 11 and 13–46 come out identical; the rest of `src/` has the right behaviour but not yet the exact source form.
+- **The exact source form is in [`consulair/`](consulair/README.md), not in `src/`.** That folder runs the original compiler and linker headless and compares their output with MacAPL's bytes. Every segment of MacAPL's own code (CODE 1 from `$10A04`, CODE 2–8, 10, 11 and 13–46) compiles identical. Linked with the library glue and `Globals.c`, the whole application matches up to jump-table numbering, which depends on Leptonic's unknown function names. `src/` has the same behaviour, written in a more readable form.
 - **The bugs the reconstruction found have all been traced a second time** in the asm alone (their status in ANALYSIS.md says so). One claim was refuted and replaced, and eleven were narrowed or extended.
 
 The reconstruction also showed that the original was written **without prototypes**. Two bugs only happen that way:
@@ -62,8 +62,8 @@ MacAPL Key.rsrc     the same, as a bare resource fork
 
 ## What is not here
 
-- **The Consulair runtime and SANE glue** (CODE 1 below `$10A04`). This is `START`, `__GetGlobals`, `CatchSignal`/`Signal`, `LMULS`/`LDIVS`, the float conversions and the SANE wrappers. It matches the compiler's `Standard Library.Rel` byte for byte. The source uses it implicitly (`*`, `/` and `extended` arithmetic) or by name (`sqrt`, `log`, `CatchSignal`).
-- **The Toolbox package glue of CODE 9** (List Manager, Standard File, `GetIndString`, `NumToString`, …) **and the Print Manager library of CODE 12.** The source calls the Toolbox routines directly.
+- **The Consulair runtime and SANE glue** (CODE 1 below `$10A04`). This is `START`, `__GetGlobals`, `CatchSignal`/`Signal`, `LMULS`/`LDIVS`, the float conversions and the SANE wrappers. It is the compiler's `Standard Library.Rel`, which [`consulair/link/`](consulair/link/README.md) links in with the same layout. The source uses it implicitly (`*`, `/` and `extended` arithmetic) or by name (`sqrt`, `log`, `CatchSignal`).
+- **The Toolbox package glue of CODE 9** (List Manager, Standard File, `GetIndString`, `NumToString`, …) **and the Print Manager library of CODE 12.** `src/` calls the Toolbox routines directly. [`consulair/lib/`](consulair/lib/README.md) rebuilds both segments byte for byte (a pre-5.0 IMLib-style glue, and Apple's old PrLink).
 - **Jump-table thunks and branch islands.**
 - **The original CODE 47.** It is not in the release; it came with the "MacAPL Key" file. `src/CODE47_save.c` is a replacement.
 - **The resources** (menus, dialogs, strings, fonts). They are in [`Extracted/MacAPL/`](../Extracted/MacAPL/INDEX.md).

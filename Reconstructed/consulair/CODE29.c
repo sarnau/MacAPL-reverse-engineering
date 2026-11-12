@@ -40,36 +40,8 @@
  *  - 0.5 and 0.25 are 10-byte literals after the code; 1, 2 and -2 are ints converted
  *    with _L2X at each use.
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-extern long GetBit();
-extern long CircleFunctionEval();
-extern extended scalb();
-extern extended fabs();
-extern extended log1();
-extern extended copysign();
-extern extended sqrt();
-extern extended ipower();
-extern extended atan();
-extern extended sin();
-extern extended cos();
-extern extended tan();
-extern extended exp1();
-extern extended exp();
-extern extended inf();
+#include "MacAPL.h"
+
 
 long ScalarKernelCircle(args)
 ScalarKernelArgs *args;

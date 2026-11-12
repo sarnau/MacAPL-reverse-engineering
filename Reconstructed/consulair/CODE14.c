@@ -36,157 +36,8 @@
  *    8/12 bytes after cell and 12/90 bytes below objCount, a long after dataBounds in
  *    CmdCopyObjects, two longs before okButton in ObjectListCommand;
  *  - the literals are "" (pooled, the empty Pascal strings), "\251", "  ", " ".
- * The declarations below are only what CODE 14 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef Handle ControlHandle;
-typedef Handle MenuHandle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct Point { short v, h; } Point;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad1[0x76 - 0x6E];
-    Handle contRgn;                     /* +$76 */
-    char pad2[0x9C - 0x7A];
-} WindowRecord, *WindowPeek, *WindowPtr, *DialogPtr, *GrafPtr;
-typedef struct EventRecord {
-    short what;                         /* +$0 */
-    long message;                       /* +$2 */
-    long when;                          /* +$6 */
-    Point where;                        /* +$A */
-    short modifiers;                    /* +$E */
-} EventRecord;
-typedef struct TERec {
-    char pad0[0x3C];
-    short teLength;                     /* +$3C */
-    Handle hText;                       /* +$3E */
-    char pad1[0x48 - 0x42];
-    short crOnly;                       /* +$48 */
-} TERec, *TEPtr, **TEHandle;
-typedef struct ListRec {
-    char pad0[0x24];
-    char selFlags;                      /* +$24 */
-    char pad1[0x50 - 0x25];
-    Handle cells;                       /* +$50 */
-} ListRec, *ListPtr, **ListHandle;
-typedef struct SFReply {
-    char good;                          /* +$0 */
-    char copy;
-    long fType;
-    short vRefNum;
-    short version;
-    char fName[64];                     /* +$A */
-} SFReply;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    unsigned flag6 : 1;
-    unsigned locked : 1;                /* bit 5 */
-    unsigned hidden : 1;                /* bit 4 */
-    unsigned system : 1;                /* bit 3 */
-    unsigned flag2 : 1;
-    unsigned flag1 : 1;
-    unsigned flag0 : 1;
-    unsigned flag27 : 1;                /* +$5, bit 7 */
-    unsigned flag26 : 1;
-    unsigned flag25 : 1;
-    unsigned flag24 : 1;
-    unsigned flag23 : 1;
-    unsigned flag22 : 1;
-    unsigned noValue : 1;               /* +$5, bit 1 */
-    unsigned permanent : 1;             /* +$5, bit 0 */
-    char **name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    unsigned long shape[1];             /* +$10 */
-} APLValue, **APLValueHandle;
-struct SymEntry {
-    APLValueHandle value;
-    long extra;
-};
-struct WSHeader {
-    char pad0[0x14];
-    APLValueHandle symbols;             /* +$14 */
-};
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    struct WSHeader **wsRoot;           /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad0[0xAC - 0x8];
-    long outputMode;                    /* +$AC */
-    char pad1[0xD0 - 0xB0];
-    Handle captureHandle;               /* +$D0 */
-    char pad2[0x12A - 0xD4];
-    long editWindowIndex;               /* +$12A */
-    WindowPtr siWindow;                 /* +$12E */
-    ControlHandle siSpeedControl;       /* +$132 */
-    char pad3[0x19A - 0x136];
-};
-struct EditRecord {
-    APLValueHandle value;               /* +$0 */
-    char pad0[0x14 - 0x4];
-    WindowPtr window;                   /* +$14 */
-    WindowRecord windowRecord;          /* +$18 */
-    TEHandle te;                        /* +$B4 */
-    char pad2[0xC4 - 0xB8];
-    long ownerTask;                     /* +$C4 */
-    ControlHandle hScroll;              /* +$C8 */
-    ControlHandle vScroll;              /* +$CC */
-    unsigned modified : 1;              /* +$D0, bit 7 */
-    unsigned zoomed : 1;                /* bit 6 */
-};
-extern ListHandle gDlgList;
-extern MenuHandle gMenus[4];
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern short gCurEdit;
-extern struct EditRecord gEdits[4];
-extern ListHandle LNew();
-extern short LGetSelect();
-extern short LNextCell();
-extern short LClick();
-extern long ListHasSelection();
-extern void SetWatchCursor();
-extern long NewValue();
-extern long QuadSI_Get();
-extern long DisposeValue();
-extern long LookupName();
-extern long IsValidAPLName();
-extern long DefineName();
-extern long ReportAPLError();
-extern long CallSystemName();
-extern long PeekExec();
-extern long PushExec();
-extern long PushValue();
-extern long DisplayValue();
-extern long PopValue();
-extern long ValueCount();
-extern long RemoveName();
-extern short EditObjectFilterGlue();
-extern short CopyObjectsFilterGlue();
-extern short ObjectListFilterGlue();
-long ObjectListCommand();
-long OpenEditWindow();
-long EditObjectDlgFilter();
-long CopyObjectsDlgFilter();
-long FillObjectList();
-long ObjectListDlgFilter();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 void ShowSIWindow()
 {
@@ -353,7 +204,7 @@ refill:
     cell.v = 0;
     cell.h = 0;
     LDraw(cell, gDlgList);
-    LUpdate(dlg->contRgn, gDlgList);
+    LUpdate(((WindowPeek)dlg)->contRgn, gDlgList);
     LSetSelect(-1, 0L, gDlgList);
     if (!objCount) {
         str = (StringHandle)GetString(340);
@@ -674,7 +525,7 @@ long CmdCopyObjects()
     long i;
     long typeList;
     APLValueHandle symtab;
-    struct SymEntry *entry;
+    SymEntry *entry;
     APLValue *v;
     SFReply reply;
     Point where;
@@ -725,10 +576,10 @@ reload:
     SetWatchCursor();
     LDelRow(0, 0, gDlgList);
     LDoDraw(0, gDlgList);
-    symtab = (*CurTask.wsRoot)->symbols;
+    symtab = (*(WorkspaceHandle)CurTask.wsRoot)->symbols;
     count = ValueCount(symtab);
     HLock(symtab);
-    entry = (struct SymEntry *)VData(*symtab);
+    entry = (SymEntry *)VData(*symtab);
     cell.v = 0;
     cell.h = 0;
     for (i = 0; i < count; entry++, i++) {
@@ -766,7 +617,7 @@ reload:
     cell.v = 0;
     cell.h = 0;
     LDraw(cell, gDlgList);
-    LUpdate(dlg->contRgn, gDlgList);
+    LUpdate(((WindowPeek)dlg)->contRgn, gDlgList);
     if (!cell.v) {
         msg = (StringHandle)GetString(340);
         HLock(msg);
@@ -884,15 +735,15 @@ long kind;
     long i;
     long showPrefix;
     APLValueHandle symtab;
-    struct SymEntry *entry;
+    SymEntry *entry;
     APLValue *v;
     char unused[256];
 
     LDelRow(0, 0, list);
-    symtab = (*CurTask.wsRoot)->symbols;
+    symtab = (*(WorkspaceHandle)CurTask.wsRoot)->symbols;
     count = ValueCount(symtab);
     HLock(symtab);
-    entry = (struct SymEntry *)VData(*symtab);
+    entry = (SymEntry *)VData(*symtab);
     cell.v = 0;
     cell.h = 0;
     for (i = 0; i < count; entry++, i++) {
@@ -1037,7 +888,7 @@ long command;
     cell.v = 0;
     cell.h = 0;
     LDraw(cell, gDlgList);
-    LUpdate(dlg->contRgn, gDlgList);
+    LUpdate(((WindowPeek)dlg)->contRgn, gDlgList);
     if (!objCount) {
         emptyMsg = (StringHandle)GetString(340);
         HLock(emptyMsg);

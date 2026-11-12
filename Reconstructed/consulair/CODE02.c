@@ -13,34 +13,8 @@
  *    falls into noEditing, which ends with break; default falls into the Undo and Edit
  *    items and out of the switch; returns branch to the one epilogue;
  *  - the last case of ExportScrap has no break.
- * The declarations below are only what CODE 2 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle MenuHandle;
-typedef struct WindowRecord {
-    char pad0[0x6C];
-    short windowKind;                   /* +$6C */
-    char pad1[0x90 - 0x6E];
-    struct WindowRecord *nextWindow;    /* +$90 */
-} WindowRecord, *WindowPeek;
-typedef char *WindowPtr;
-struct TaskRecord {
-    char pad0[0x12A];
-    long editWindowIndex;               /* +$12A */
-    char pad1[0x19A - 0x12E];
-};
-extern MenuHandle gMenus[4];
-extern short gClipboardState;
-extern Handle gPrivScrap;
-extern long gOpenWSCount;
-extern short gNoKeyFile;
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern short TEToScrap();
-#define TEScrpHandle (*(Handle *)0xAB4)
-#define TEScrpLength (*(short *)0xAB0)
-#define CurTask (gTasks[gCurTask])
+#include "MacAPL.h"
 
 pascal short ReturnZeroPascalGlue(unused)
 long unused;

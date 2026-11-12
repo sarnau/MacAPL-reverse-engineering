@@ -19,65 +19,8 @@
  *    with a fifth, unused short between nLines and caretH (the 2-byte hole at A6-$12);
  *    the default case is 'return', so the one epilogue sits in the middle of the
  *    function and the end branches back to it.
- * The declarations below are only what CODE 3 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct WindowRecord {
-    short device;                       /* +$00 */
-    BitMap portBits;                    /* +$02 */
-    Rect portRect;                      /* +$10 */
-    char pad0[0x6C - 0x18];
-    short windowKind;                   /* +$6C */
-    char pad1[0x9C - 0x6E];
-} WindowRecord, *WindowPeek, *WindowPtr;
-typedef struct TERec {
-    Rect destRect;                      /* +$00 */
-    char pad0[0x18 - 0x08];
-    short lineHeight;                   /* +$18 */
-    char pad1[0x3C - 0x1A];
-    short teLength;                     /* +$3C */
-    char pad2[0x52 - 0x3E];
-    WindowPtr inPort;                   /* +$52 */
-    char pad3[0x5E - 0x56];
-    short nLines;                       /* +$5E */
-    short lineStarts[16001];            /* +$60 */
-} TERec, *TEPtr, **TEHandle;
-typedef Handle ControlHandle;
-typedef struct EventRecord { short what; long message; } EventRecord;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-} APLValue, **APLValueHandle;
-struct TaskRecord {
-    char pad0[0xA4];
-    TEHandle te;                        /* +$A4 */
-    char pad1[0x136 - 0xA8];
-    ControlHandle hScroll;              /* +$136 */
-    ControlHandle vScroll;              /* +$13A */
-    char pad2[0x19A - 0x13E];
-};
-struct EditRecord {
-    char pad0[0xB4];
-    TEHandle te;                        /* +$B4 */
-    char pad1[0xC8 - 0xB8];
-    ControlHandle hScroll;              /* +$C8 */
-    ControlHandle vScroll;              /* +$CC */
-    char pad2[0xD2 - 0xD0];
-};
-extern EventRecord gEvent;
-extern WindowPtr gEventWindow;
-extern struct TaskRecord gTasks[4];
-extern struct EditRecord gEdits[4];
-extern TEHandle gRefTE;
-extern Handle gRefFindStr;
-extern APLValueHandle gPictBitmap;
-extern void UpdateClipboardWindow();
-extern void UpdateSIWindow();
-extern void DrawFnLineNumbers();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 void DoUpdate()
 {
@@ -89,7 +32,7 @@ void DoUpdate()
     SetPort(gEvent.message);
     BeginUpdate(gEventWindow);
     refCon = GetWRefCon(gEventWindow);
-    switch (gEventWindow->windowKind) {
+    switch (((WindowPeek)gEventWindow)->windowKind) {
     case 128:
         TEUpdate(&gEventWindow->portRect, gTasks[refCon].te);
         DrawGrowIcon(gEventWindow);
@@ -178,7 +121,7 @@ TEHandle tE0;
     caretH = textLen - t->lineStarts[nLines - 1];
     caretH = caretH * 6;
 
-    switch (t->inPort->windowKind) {
+    switch (((WindowPeek)t->inPort)->windowKind) {
     case 128:
         delta = GetWRefCon(t->inPort);
         vBar = gTasks[delta].vScroll;

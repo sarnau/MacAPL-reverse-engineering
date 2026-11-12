@@ -29,90 +29,8 @@
  *  - the four "\p" arguments of the two ParamText calls are one literal: Consulair
  *    pools identical string literals (the 2 bytes after the code);
  *  - GetIndString and NumToString are ordinary C calls (D0, D1, D2), not traps.
- * The declarations below are only what CODE 6 needs, with the binary's offsets.
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef char *WindowPtr;
-typedef Handle MenuHandle;
-typedef Handle ControlHandle;
-typedef struct WindowRecord {
-    char pad0[0x6C];
-    short windowKind;                   /* +$6C */
-} WindowRecord, *WindowPeek;
-typedef struct TERec {
-    char pad0[0x3C];
-    short teLength;                     /* +$3C */
-    Handle hText;                       /* +$3E */
-    char pad1[0x60 - 0x42];
-    short lineStarts[16001];            /* +$60 */
-} TERec, *TEPtr, **TEHandle;
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    unsigned long len;                  /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    APLValueHandle wsRoot;              /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad0[0xA4 - 0x8];
-    TEHandle te;                        /* +$A4 */
-    char pad1[0xB8 - 0xA8];
-    Handle inputLine;                   /* +$B8 */
-    char pad2[0x12A - 0xBC];
-    long editWindowIndex;               /* +$12A */
-    WindowPtr siWindow;                 /* +$12E */
-    char pad3[0x136 - 0x132];
-    ControlHandle hScroll;              /* +$136 */
-    ControlHandle vScroll;              /* +$13A */
-    char pad4[0x198 - 0x13E];
-    unsigned flag7 : 1;                 /* +$198, bit 7 */
-    unsigned modified : 1;              /* bit 6 (TF_MODIFIED) */
-};
-struct EditRecord {
-    Handle value;                       /* +$0 */
-    char pad0[0x14 - 0x4];
-    WindowPtr window;                   /* +$14 */
-    char pad1[0xB4 - 0x18];
-    TEHandle te;                        /* +$B4 */
-    char pad2[0xC4 - 0xB8];
-    long ownerTask;                     /* +$C4 */
-    char pad3[0xD2 - 0xC8];
-};
-extern char gErrorJustReported;
-extern WindowPtr gClipWindow;
-extern short gCurTask;
-extern WindowPtr gPictWindow;
-extern APLValueHandle gPictBitmap;
-extern short gNoKeyFile;
-extern long gOpenWSCount;
-extern MenuHandle gMenus[4];
-extern struct TaskRecord gTasks[4];
-extern struct EditRecord gEdits[4];
-extern void HideClipboard();
-extern void HideSIWindow();
-extern void CloseReferenceWindow();
-extern void SetWatchCursor();
-extern void JT334();
-extern long DisposeValue();
-extern long PeekExec();
-extern long PokeExec();
-extern long SetValueCount();
-extern long PushValue();
-extern long NewValue();
-extern long CompileFunctionText();
-extern long DefineName();
-long CloseWorkspace();
-long CloseEditWindow();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long CloseFrontWindow()
 {
@@ -243,7 +161,7 @@ long editIndex;
             return err;
         }
         BlockMove(*te->hText, VData(*text), (long)te->teLength);
-        (*text)->len = (unsigned short)te->teLength;
+        (*text)->shape[0] = (unsigned short)te->teLength;
         err = PushValue(text);
     } else {
         err = NewValue(&text, 0L, 1L, 1L, (long)te->teLength);
@@ -252,7 +170,7 @@ long editIndex;
             return err;
         }
         BlockMove(*te->hText, VData(*text), (long)te->teLength);
-        (*text)->len = (unsigned short)te->teLength;
+        (*text)->shape[0] = (unsigned short)te->teLength;
         err = CompileFunctionText(text, &item, &errLine, 0L);
         if (err != 0) {
             char message[256];

@@ -865,7 +865,9 @@ class Mac:
         if self.verbose: print('    HFS sel %d name %r vref %d dir %d idx %d' % (sel, self.pb_name(), self.r16s(a0 + 22), self.r32(a0 + 48), self.r16s(a0 + 28)))
         if sel == 1:                             # OpenWD
             if not hasattr(self, 'wds'): self.wds = {}
-            dirid = self.r32(a0 + 48) or self.cur_dir
+            # directory 0: relative to the working directory in ioVRefNum (a header in
+            # Includes/ that #includes another opens a WD on Includes/ first)
+            dirid = self.r32(a0 + 48) or self.wd_dir(self.r16s(a0 + 22))
             name = self.pb_name()
             if name:
                 dirid = self.vol.dir_id(self.vol.resolve(name, dirid))

@@ -33,117 +33,11 @@
  *    written 63 < len (unsigned); "reply.good ? 1 : 0" is an if/else;
  *  - MenuOpenWorkspace's locals are where, reply, err, fileType; where.h is set first;
  *  - the File Manager calls are the PBDefs.h macros (pbCall), SFGetFile takes &where.
- * The declarations below are only what CODE 44 needs, with the binary's offsets.
+ * With MacAPL.h, the parameter block is HFSdefs.h's ParamBlockRec (pb.ParamUnion.ioParam
+ * and .fileParam fields, ioNamePtr a StringPtr), the old v union's i and x are
+ * APLScalar's, and its unsigned len is shape[0].
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef Handle StringHandle;
-typedef char *WindowPtr;
-typedef char **TEHandle;
-typedef struct Point { short v, h; } Point;
-typedef struct SFReply {
-    char good, copy;
-    long fType;
-    short vRefNum, version;
-    char fName[64];
-} SFReply;
-typedef struct ParamBlockRec {
-    char pad0[0x12];
-    char *ioNamePtr;                    /* +$12 */
-    short ioVRefNum;                    /* +$16 */
-    short ioRefNum;                     /* +$18 */
-    char ioVersNum;                     /* +$1A */
-    char ioPermssn;                     /* +$1B */
-    union { Ptr misc; short dirIndex; } u1;   /* +$1C */
-    Ptr ioBuffer;                       /* +$20 */
-    long ioReqCount;                    /* +$24 */
-    long ioActCount;                    /* +$28 */
-    short ioPosMode;                    /* +$2C */
-    long ioPosOffset;                   /* +$2E */
-    char pad1[0x4C - 0x32];
-    unsigned long ioFlMdDat;            /* +$4C */
-} ParamBlockRec;
-#define ioMisc u1.misc
-#define ioFDirIndex u1.dirIndex
-typedef struct APLValue {
-    long size;
-    unsigned temporary : 1;             /* +$4, bit 7 */
-    Handle name;                        /* +$8 */
-    unsigned char type;                 /* +$C */
-    unsigned char rank;                 /* +$D */
-    short sysId;                        /* +$E */
-    union { long i; extended x; unsigned long len; } v;   /* +$10 */
-} APLValue, **APLValueHandle;
-typedef struct APLFunction { char hdr[0x14]; APLValueHandle locals; } APLFunction;
-typedef struct Workspace { char hdr[0x14]; Handle symbols, execStack, valueStack; } Workspace;
-typedef struct APLVector { char hdr[0x14]; long i[6]; } APLVector;
-typedef struct ExecItem {
-    APLValueHandle handle;              /* +$0 */
-    short code;                         /* +$4 */
-    long pos;                           /* +$6 */
-    unsigned char a;                    /* +$A */
-    char b;                             /* +$B */
-} ExecItem;
-struct TaskRecord {
-    APLValueHandle wsRoot;              /* +$0 */
-    WindowPtr window;                   /* +$4 */
-    char pad0[0xA4 - 0x8];
-    TEHandle te;                        /* +$A4 */
-    long inputMode;                     /* +$A8 */
-    long outputMode;                    /* +$AC */
-    char pad1[0xD4 - 0xB0];
-    SFReply fileInfo;                   /* +$D4 */
-    char pad2[0x13E - 0x11E];
-    long quadIO;                        /* +$13E */
-    extended quadCT;                    /* +$142 */
-    long quadPP;                        /* +$14C */
-    long quadPW;                        /* +$150 */
-    extended quadRL;                    /* +$154 */
-    char pad3[0x16A - 0x15E];
-    APLValueHandle quadSF;              /* +$16A */
-    short pictTop, pictLeft, pictHeight, pictWidth, pict4, pict5;  /* +$16E */
-    char pad4[0x182 - 0x17A];
-    ExecItem latentItem;                /* +$182 */
-    char pad5[0x190 - 0x18E];
-    char *lineEnd;                      /* +$190 */
-    char *lineCur;                      /* +$194 */
-    unsigned noResultDisplay : 1;       /* +$198, bit 7 */
-    unsigned modified : 1;              /* bit 6 */
-    unsigned zoomed : 1;                /* bit 5 */
-    unsigned init : 1;                  /* bit 4 */
-    unsigned flag3 : 1;                 /* bit 3 */
-    unsigned linePending : 1;           /* bit 2 */
-};
-extern short gCurTask;
-extern struct TaskRecord gTasks[4];
-extern struct ExecItem gCurItem;
-extern short pbCall();
-#define PBClose(pb, a)		pbCall(pb, a, 0xA001)
-#define PBGetFInfo(pb, a)	pbCall(pb, a, 0xA00C)
-#define PBOpen(pb, a)		pbCall(pb, a, 0xA000)
-#define PBRead(pb, a)		pbCall(pb, a, 0xA002)
-#define PBSetFPos(pb, a)	pbCall(pb, a, 0xA044)
-extern SFGetFile();
-extern void SetWatchCursor();
-extern long ValueCount();
-extern long ElementPtr();
-extern long NewWorkspaceTask();
-extern long LookupName();
-extern void PutChar();
-extern long PutChars();
-extern long FormatDateTime();
-extern long TokenizeLine();
-extern long PushExec();
-extern long PeekValue();
-extern long NewValue();
-extern long PopAndDispose();
-extern long PushValue();
-extern long DisposeValue();
-long LoadWorkspaceFile();
-long WS_ReadValueTree();
-long QuadLoadCommon();
-#define CurTask (gTasks[gCurTask])
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
 
 long MenuOpenWorkspace()
 {
@@ -171,15 +65,15 @@ Handle *hOut;
     short osErr;
 
     if (idBuf)
-        pb->ioBuffer = idBuf;
+        pb->ParamUnion.ioParam.ioBuffer = idBuf;
     else
-        pb->ioBuffer = (Ptr)&size;
-    pb->ioReqCount = 4;
+        pb->ParamUnion.ioParam.ioBuffer = (Ptr)&size;
+    pb->ParamUnion.ioParam.ioReqCount = 4;
     osErr = PBRead(pb, 0);
     if (osErr)
         return osErr;
-    pb->ioBuffer = (Ptr)&size;
-    pb->ioReqCount = 4;
+    pb->ParamUnion.ioParam.ioBuffer = (Ptr)&size;
+    pb->ParamUnion.ioParam.ioReqCount = 4;
     osErr = PBRead(pb, 0);
     if (osErr)
         return osErr;
@@ -187,8 +81,8 @@ Handle *hOut;
     if (!*hOut)
         return 3;
     HLock(*hOut);
-    pb->ioBuffer = **hOut;
-    pb->ioReqCount = size;
+    pb->ParamUnion.ioParam.ioBuffer = **hOut;
+    pb->ParamUnion.ioParam.ioReqCount = size;
     osErr = PBRead(pb, 0);
     HUnlock(*hOut);
     return osErr;
@@ -307,10 +201,10 @@ long runLX;
             break;
     }
     SetWatchCursor();
-    pb.ioNamePtr = reply->fName;
+    pb.ioNamePtr = (StringPtr)reply->fName;
     pb.ioVRefNum = reply->vRefNum;
-    pb.ioVersNum = reply->version;
-    pb.ioFDirIndex = 0;
+    pb.ParamUnion.ioParam.ioVersNum = reply->version;
+    pb.ParamUnion.fileParam.ioFDirIndex = 0;
     err = PBGetFInfo(&pb, 0);
 fileError:
     if (err) {
@@ -320,14 +214,14 @@ fileError:
             err = 30;
         return err;
     }
-    modDate = pb.ioFlMdDat;
-    pb.ioPermssn = 1;
-    pb.ioMisc = 0;
+    modDate = pb.ParamUnion.fileParam.ioFlMdDat;
+    pb.ParamUnion.ioParam.ioPermssn = 1;
+    pb.ParamUnion.ioParam.ioMisc = 0;
     err = PBOpen(&pb, 0);
     if (err)
         goto fileError;
-    pb.ioPosMode = 1;
-    pb.ioPosOffset = 0;
+    pb.ParamUnion.ioParam.ioPosMode = 1;
+    pb.ParamUnion.ioParam.ioPosOffset = 0;
     err = PBSetFPos(&pb, 0);
     if (err)
         goto fileError;
@@ -336,8 +230,8 @@ fileError:
     err = NewWorkspaceTask(&CurTask.wsRoot, *str);
     HUnlock(str);
     ReleaseResource(str);
-    pb.ioBuffer = (Ptr)header;
-    pb.ioReqCount = 26;
+    pb.ParamUnion.ioParam.ioBuffer = (Ptr)header;
+    pb.ParamUnion.ioParam.ioReqCount = 26;
     err = PBRead(&pb, 0);
     if (err)
         goto fileError;
@@ -362,23 +256,23 @@ fileError:
     err = LookupName(0, "\302PW", 3, &v, 0, 0);
     if (err)
         return err;
-    CurTask.quadPW = (*v)->v.i;
+    CurTask.quadPW = ((APLScalar *)*v)->v.i;
     err = LookupName(0, "\302RL", 3, &v, 0, 0);
     if (err)
         return err;
-    CurTask.quadRL = (*v)->v.i;
+    CurTask.quadRL = ((APLScalar *)*v)->v.i;
     err = LookupName(0, "\302IO", 3, &v, 0, 0);
     if (err)
         return err;
-    CurTask.quadIO = (*v)->v.i;
+    CurTask.quadIO = ((APLScalar *)*v)->v.i;
     err = LookupName(0, "\302CT", 3, &v, 0, 0);
     if (err)
         return err;
-    CurTask.quadCT = (*v)->v.x;
+    CurTask.quadCT = ((APLScalar *)*v)->v.x;
     err = LookupName(0, "\302PP", 3, &v, 0, 0);
     if (err)
         return err;
-    CurTask.quadPP = (*v)->v.i;
+    CurTask.quadPP = ((APLScalar *)*v)->v.i;
     err = LookupName(0, "\302SF", 3, &v, 0, 0);
     if (err)
         return err;
@@ -386,21 +280,21 @@ fileError:
     err = LookupName(0, "\302PICT", 5, &v, 0, 0);
     if (err)
         return err;
-    CurTask.pictTop = ((APLVector *)*v)->i[0];
-    CurTask.pictLeft = ((APLVector *)*v)->i[1];
-    CurTask.pictHeight = ((APLVector *)*v)->i[2];
-    CurTask.pictWidth = ((APLVector *)*v)->i[3];
-    CurTask.pict4 = ((APLVector *)*v)->i[4];
-    CurTask.pict5 = ((APLVector *)*v)->i[5];
+    CurTask.quadPICT.top = ((APLVector *)*v)->i[0];
+    CurTask.quadPICT.left = ((APLVector *)*v)->i[1];
+    CurTask.quadPICT.height = ((APLVector *)*v)->i[2];
+    CurTask.quadPICT.width = ((APLVector *)*v)->i[3];
+    CurTask.quadPICT.unused4 = ((APLVector *)*v)->i[4];
+    CurTask.quadPICT.unused5 = ((APLVector *)*v)->i[5];
     str = (StringHandle)GetString(332);
     HLock(str);
     TEInsert(*str + 1, (long)**str, CurTask.te);
     HUnlock(str);
     ReleaseResource(str);
-    PutChar(' ');
+    SessionPutChar(' ');
     FormatDateTime(modDate, dateText);
     PutChars(dateText + 1, (char)dateText[0]);
-    PutChar('\r');
+    SessionPutChar('\r');
     if (!runLX)
         return 0;
     err = LookupName(0, "\302LX", 3, &v, 0, 0);
@@ -415,7 +309,7 @@ fileError:
     gCurItem.handle = v;
     (*v)->temporary = 0;
     HLock(v);
-    gCurItem.pos = (*v)->v.len;
+    gCurItem.pos = (*v)->shape[0];
     CurTask.lineCur = VData(*v);
     CurTask.lineEnd = CurTask.lineCur + gCurItem.pos - 1;
     gCurItem.a = 0;
@@ -470,7 +364,7 @@ long runLX;
             err = 1;
         else
             err = 0;
-        (*result)->v.i = err;
+        ((APLScalar *)*result)->v.i = err;
         PopAndDispose();
         PushValue(result);
         return 0;
@@ -479,13 +373,13 @@ long runLX;
         return 12;
     if ((*name)->rank != 1)
         return 8;
-    if (63 < (*name)->v.len)
+    if (63 < (*name)->shape[0])
         return 9;
     err = NewValue(&result, 0, 2, 0, 1);
     if (err)
         return err;
     reply.vRefNum = 0;
-    reply.fName[0] = (*name)->v.len;
+    reply.fName[0] = (*name)->shape[0];
     BlockMove(VData(*name), reply.fName + 1, (long)reply.fName[0]);
     err = LoadWorkspaceFile(&reply, runLX);
     gCurTask = savedTask;
@@ -493,7 +387,7 @@ long runLX;
         DisposeValue(result);
         return err;
     }
-    (*result)->v.i = 1;
+    ((APLScalar *)*result)->v.i = 1;
     PopAndDispose();
     PushValue(result);
     return 0;

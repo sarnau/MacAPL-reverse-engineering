@@ -34,25 +34,8 @@
  * tBits 13, tPictureBits 14, errRank 8, errLength 9, errDomain 12,
  * errNotInThisVersion 17.
  */
-typedef char **Handle;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long gScalarExtent;
-extern char gElemSize[16];
-extern long PeekValue();
-extern long ValueCount();
-extern long NewValue();
-extern long DisposeValue();
-extern long DisposeIfTemp();
-extern long PopAndDispose();
-extern long PushValue();
-extern long ObjToByteBool();
-extern long ObjToPackedBool();
-extern long ObjToPictureBitmap();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long PrimCompress()
 {

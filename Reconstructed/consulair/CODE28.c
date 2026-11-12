@@ -41,33 +41,8 @@
  * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tNested 6, tBits 13, tPictureBits 14,
  * errRank 8, errDomain 12, errNotInThisVersion 17).
  */
-typedef char *Ptr;
-typedef char **Handle;
-typedef struct Rect { short top, left, bottom, right; } Rect;
-typedef struct BitMap { char *baseAddr; short rowBytes; Rect bounds; } BitMap;
-typedef struct GrafPort {
-    short device;
-    BitMap portBits;
-    Rect portRect;                      /* +$10 */
-    char rest[108 - 24];
-} GrafPort;
-typedef struct APLValue {
-    long size; char flags; char flags2; short reserved;
-    char **name; unsigned char type; unsigned char rank; short sysId;
-    long shape[1];                      /* +$10 */
-} APLValue, **APLValueHandle;
-extern long gScalarExtent;
-extern char gElemSize[16];
-extern long PeekValue();
-extern long ValueCount();
-extern long ObjToInteger();
-extern long NewValue();
-extern long DisposeValue();
-extern long PopAndDispose();
-extern long PushValue();
-extern long GetBit();
-extern long SetBit();
-#define VData(p) ((char *)(p) + 0x10 + (unsigned char)((p)->rank << 2))
+#include "MacAPL.h"
+
 
 long PrimDyadicTake()
 {

@@ -33,40 +33,8 @@
  * The declarations below are only what CODE 33 needs, with the binary's offsets
  * (tChar 1, tInt 2, tFloat 3, tBits 13, tPictureBits 14, errDomain 12).
  */
-typedef struct ScalarKernelArgs {
-    long resultType;    /* +$00 */
-    char *dst;          /* +$04 */
-    long dstIndex;      /* +$08 */
-    long dstStep;       /* +$0C */
-    long leftType;      /* +$10 */
-    char *leftData;     /* +$14 */
-    long leftIndex;     /* +$18 */
-    long leftStep;      /* +$1C */
-    long rightType;     /* +$20 */
-    char *rightData;    /* +$24 */
-    long rightIndex;    /* +$28 */
-    long rightStep;     /* +$2C */
-    long count;         /* +$30 */
-} ScalarKernelArgs;
-typedef struct Rect {
-    short top, left, bottom, right;
-} Rect;
-typedef struct BitMap {
-    char *baseAddr;     /* +$00 */
-    short rowBytes;     /* +$04 */
-    Rect bounds;        /* +$06 */
-} BitMap;
-struct TaskRecord {
-    char pad0[0x142];
-    extended quadCT;                    /* +$142 */
-    char pad1[0x19A - 0x14C];
-};
-extern struct TaskRecord gTasks[4];
-extern short gCurTask;
-extern long GetBit();
-extern void SetBit();
-extern void SetWatchCursor();
-extern extended fabs();
+#include "MacAPL.h"
+
 
 long DyEqual(args)
 ScalarKernelArgs *args;
