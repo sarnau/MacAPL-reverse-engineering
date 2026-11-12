@@ -1,4 +1,43 @@
-/* CODE 14 (draft) */
+/* CODE 14 (the SI window, Edit Object, Copy Objects, the lock/erase/hide object lists
+ * and opening an editor window) in the form Consulair Mac C 5.02 compiles into MacAPL's
+ * exact bytes: all 7756 bytes of the segment (fourteen functions, three filter glues and
+ * four literals), the compiler's bytes identical and the 1053 bytes in 440 fields the
+ * linker fills in consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE14.c 14
+ *
+ * Same behaviour as src/CODE14_objdialogs.c, bugs included. What the exact form showed:
+ *  - all three ModalDialog filter glues ($08AA, $154C, $1D0A) are inline '#asm' blocks
+ *    after the dialog function's final 'return 0;', each followed by a bare 'return;'
+ *    (the bra.w to the epilogue after the glue's rts), as in CODE 7;
+ *  - CmdEditObject, CmdCopyObjects, ObjectListCommand, OpenEditWindow, FillObjectList and
+ *    the three filters return long; the early exits are bare 'return;', the success
+ *    exits 'return 0;'; CmdEditObject returns CallSystemName's error (src/: void);
+ *    ShowSIWindow, UpdateSIWindow, HideSIWindow and the three Cmd*Objects are void;
+ *  - CmdEditObject's error loop is a label and gotos (no for/continue); its ModalDialog
+ *    cases are in the source order 1/5, 2, 7, 40, 8; the type switch is case 8 before
+ *    case 1 and a default without break; LSetSelect is given the constant 0L as cell;
+ *    selFlags |= 0x80; the && tests in OpenEditWindow and FillObjectList are nested ifs
+ *    (an && in an if is materialised in D0.b here); the || chains are separate ifs;
+ *  - CmdCopyObjects' item switch has case 1/5 'break' (src/: no case, then a test),
+ *    and case 3 ends in dead code 'itemHit = 0; break;' after its two gotos;
+ *  - a break on a last case gives a second jmp: ObjectListCommand's case 5 (falling
+ *    through from 4) and CmdEditObject's default have none;
+ *  - the value header flags are bit fields in one 32-bit unit at +4 (locked bit 5,
+ *    hidden 4, system 3 of +4; noValue bit 1, permanent bit 0 of +5); btst/bset;
+ *  - UpdateSIWindow's Delay takes one argument (no finalTicks local); err and savedTask
+ *    are longs; HideSIWindow reuses 'front' for the SI window;
+ *  - the filters: the keyDown case first; their "other key" code follows the inner
+ *    switch (no default label); the hilite flags are (char)0 : (char)255;
+ *  - OpenEditWindow: the hScroll rectangle is set top, left, right, bottom; item.b is
+ *    cleared before item.a; the obj/handle compare loads obj first;
+ *  - the for loops step entry++ before i++; FillObjectList has an unused 256-byte local;
+ *  - frame holes kept as unused locals: a short after itemType in the three dialogs,
+ *    8/12 bytes after cell and 12/90 bytes below objCount, a long after dataBounds in
+ *    CmdCopyObjects, two longs before okButton in ObjectListCommand;
+ *  - the literals are "" (pooled, the empty Pascal strings), "\251", "  ", " ".
+ * The declarations below are only what CODE 14 needs, with the binary's offsets.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef Handle StringHandle;
@@ -63,7 +102,6 @@ typedef struct APLValue {
     unsigned flag22 : 1;
     unsigned noValue : 1;               /* +$5, bit 1 */
     unsigned permanent : 1;             /* +$5, bit 0 */
-    short reserved;
     char **name;                        /* +$8 */
     unsigned char type;                 /* +$C */
     unsigned char rank;                 /* +$D */
@@ -418,7 +456,6 @@ again:
     default:
         err = 12;
         goto again;
-        break;
     }
     if ((*obj)->sysId) {
         err = CallSystemName(obj, 0L);
@@ -465,7 +502,7 @@ short *itemHit;
             if (!ListHasSelection(gDlgList)) {
                 GetDItem(dlg, 3, &itemRect.top, &item, &itemRect);
                 GetIText(item, itemText);
-                itemType = itemText[0] ? (char)0 : (char)-1;
+                itemType = itemText[0] ? (char)0 : (char)255;
                 GetDItem(dlg, 1, &itemRect.top, &item, &itemRect);
                 HiliteControl(item, itemType);
                 if (!itemType) {
@@ -506,7 +543,7 @@ short *itemHit;
     else {
         GetDItem(dlg, 3, &itemRect.top, &item, &itemRect);
         GetIText(item, itemText);
-        itemType = itemText[0] ? (char)0 : (char)-1;
+        itemType = itemText[0] ? (char)0 : (char)255;
     }
     GetDItem(dlg, 1, &itemRect.top, &item, &itemRect);
     HiliteControl(item, itemType);
@@ -534,8 +571,9 @@ APLValueHandle obj;
         if (v->type != 8)
             return 12;
         for (depth = 0; !PeekExec(&item, depth++); )
-            if (item.handle && ((long)obj & 0xFFFFFF) == ((long)item.handle & 0xFFFFFF))
-                return 26;
+            if (item.handle)
+                if (((long)obj & 0xFFFFFF) == ((long)item.handle & 0xFFFFFF))
+                    return 26;
     }
     for (gCurEdit = 0; ; gCurEdit++) {
         if (gCurEdit == 4)
@@ -604,8 +642,9 @@ APLValueHandle obj;
     TECalText(gEdits[gCurEdit].te);
     CurTask.outputMode = savedOutputMode;
     CurTask.captureHandle = h;
-    if ((*obj)->type == 8 && (*obj)->shape[0] < 3)
-        TESetSelect(32000L, 32000L, gEdits[gCurEdit].te);
+    if ((*obj)->type == 8)
+        if ((*obj)->shape[0] < 3)
+            TESetSelect(32000L, 32000L, gEdits[gCurEdit].te);
     item.handle = obj;
     item.code = (*obj)->type == 8 ? -22 : -23;
     item.b = 0;
@@ -625,6 +664,7 @@ long CmdCopyObjects()
     char name[256];
     Rect box;
     Rect dataBounds;
+    long unused2;
     Handle itemH;
     long skipExisting;
     ControlHandle checkBox;
@@ -697,8 +737,9 @@ reload:
             continue;
         if (v->noValue)
             continue;
-        if (v->type == 8 && v->sysId)
-            continue;
+        if (v->type == 8)
+            if (v->sysId)
+                continue;
         if (skipExisting) {
             HLock(v->name);
             if (!LookupName(0L, *v->name, GetHandleSize(v->name), 0L, 0L, 0L)) {
@@ -860,8 +901,9 @@ long kind;
             continue;
         switch (kind) {
         case 0:
-            if (!v->sysId && v->hidden)
-                continue;
+            if (!v->sysId)
+                if (v->hidden)
+                    continue;
             if (v->permanent)
                 continue;
             showPrefix = -1;
@@ -953,7 +995,7 @@ long command;
     long unused3;
     ControlHandle okButton;
     Point cell;
-    char unused4[8];
+    char unused4[12];
     long objCount;
     char unused5[90];
 
@@ -1035,7 +1077,6 @@ long command;
             (*value)->locked = 1;
         case 5:
             (*value)->hidden = 1;
-            break;
         }
     } while (LNextCell(-1, -1, &cell, gDlgList));
     LDispose(gDlgList);

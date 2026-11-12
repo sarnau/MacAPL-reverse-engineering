@@ -1,4 +1,63 @@
-/* CODE 21 header (to be written) */
+/* CODE 21 (PrimIndex A[I], AssignName, AssignIndexed N[I]<-V, BuildIndexList_Dead, PrimBranch,
+ * NakedBranchUnwind and two "not in this version" stubs) in the form Consulair Mac C 5.02
+ * compiles into MacAPL's exact bytes: all 7440 bytes of the segment, 6491 decided by the
+ * compiler and identical, 949 filled in by the linker (394 fields: jump-table calls, A5
+ * offsets of the globals and LMULS/LMULU, label displacements), consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE21.c 21
+ *
+ * Same behaviour as src/CODE21_index.c, bugs included; the exact form confirms them as
+ * written in the source: the bound is ValueCount of the whole array (bound-- only for
+ * quad-IO 0), ax->index keeps the original handle (the integer copies leak), a locked
+ * target returns 0, 'if (gScalarExtent > 0x7FFFFFFF)' is in the source as a signed test
+ * with the literal, BuildIndexList_Dead stores through elems/r after ObjDeepCopy, and
+ * PrimBranch reads (*handle)->shape[lineNo + 1] (src/'s lines[lineNo - 2]). What the exact
+ * form showed:
+ *  - PrimIndex and AssignIndexed declare the same list of locals in the same order (from
+ *    A6-$C / A6-$14: index, the array/var, result, axisIndex, then unpacked or srcOrig/
+ *    varOrig, the three APLValue pointers, the two data cursors, ..., err, elemSize, an
+ *    unused long, indexType (ix->type is kept in a local), axisCount, resultRank, axis,
+ *    len, ...); only AssignIndexed has register variables: axes (A4) and ax (A3), which is
+ *    why every call there is wrapped in movem A3/A4 and DisposPtr(axes) reads the pushed
+ *    copy at A6-$B8; PrimIndex keeps axes and ax in the frame;
+ *  - Leptonic reused variables: one char * is the ElementPtr cursor (item -= 4 bytes), the
+ *    result data cursor and the shape source; another is the array data base and the
+ *    shape destination; 'len' is also the position; in AssignIndexed 'axis' also holds
+ *    ValueCount(src) ('axis = ValueCount(src); if (axis == 1)') and the bit from GetBit;
+ *  - the index tests are if (indexType != 6) { V[I] } else { A[I;J] }, and the rank-0
+ *    test holds the shared error exit: if (!a->rank) { rankError: err = 8; unlock: ...
+ *    return err; }, reached by 'goto rankError' (V[I] of a matrix) and 'goto unlock';
+ *  - products are written stride * shape[axis], resultCount * len, len * ax->stride
+ *    (Consulair loads the right factor into D0); stride is unsigned (LMULU), resultCount
+ *    and the AxisDesc stride are signed (LMULS), not src/'s unsigned (same results);
+ *  - pos = ax->data[ax->pos]; pos -= io; as two statements; the elided axis is the else
+ *    (if (axisIndex) ... else ...; if (!ax->data) ... else ...);
+ *  - the loops are while (resultCount--) and for (axis = 0; ...; axis++) with 'ax = ...'
+ *    before the for and 'ax++' / 'ax--' at the end of the body (in the shape loop before
+ *    'base += len');
+ *  - switches: PrimIndex's first one has its bodies in the order tPict (12, falling into)
+ *    13/14, 4 (break), default (no break); the last one 4/13 (packed:), 12/14 (goto
+ *    packed for rank != 2), no default; AssignIndexed's conversion switch has the bodies
+ *    2, 4, 3, 13/14, default, with inner orders (4,13,14), 3 | 2, 3, (13,14) | (2,4,13,14)
+ *    | 4, 2, 3; isBits is a switch (13/14: -1; default: 0); the 0xB2/0xC2 name tests
+ *    are switches on *name with 'unsigned char *name' (AssignName's bodies: quad first);
+ *  - AssignName's frame has two unused longs (after value and after table) and an
+ *    unused short before the short savedSysId; NewValue gets ValueCount(value) as an
+ *    argument; the locked test is the third bit field of the flags (vfLocked, btst #5);
+ *  - PrimBranch writes gCurItem.code = lineNo = *(long *)VData(*target) (the chained
+ *    assignment reads the low word at +2 of the same address) and nests the immediate
+ *    case as if (code > 0) { if (pos < 0) {...} else return err; } else return err;
+ *  - NakedBranchUnwind is not a while loop but a label loop: next: err = PeekExec(..);
+ *    if (err) { while (!PopAndDispose()) ; ... return err; } if (code <= 0) { PopExec;
+ *    goto next; } else goto line; line: ... (the 'else goto' is the jmp to the next
+ *    instruction at $1C80); gCurItem.a is a signed char compared as a word;
+ *  - the trap spelling is DisposPtr (DisposePtr is a C call); labels are file-wide, so
+ *    AssignIndexed's are rankError2/unlock2/done2 (the original names are unknown).
+ * Constants with the binary's values: tInt 2, tFloat 3, tByteBool 4, tNested 6,
+ * tFunction 8, tPict 12, tBits 13, tPictureBits 14, errWSFull 3, errSyntax 6, errIndex 7,
+ * errRank 8, errLength 9, errValue 10, errDomain 12, errNotInThisVersion 17,
+ * errInternalStack 21, errSymbolName 23, errStopPoint 32.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef char *WindowPtr;
@@ -34,6 +93,13 @@ typedef struct AxisDesc {
     APLValueHandle index;               /* +$C */
     long stride;                        /* +$10 */
 } AxisDesc;
+typedef struct ExecItem {
+    APLValueHandle handle;              /* +$0 */
+    short code;                         /* +$4 */
+    long pos;                           /* +$6 */
+    char a;                             /* +$A */
+    char b;                             /* +$B */
+} ExecItem;
 typedef struct SymbolTable {
     char pad0[0x14];
     Handle symbols;                     /* +$14 */
@@ -42,13 +108,26 @@ struct TaskRecord {
     SymbolTableHandle wsRoot;           /* +$0 */
     char pad0[0x13E - 4];
     long quadIO;                        /* +$13E */
-    char pad1[0x198 - 0x142];
-    unsigned flag7 : 1;                 /* +$198, bit 7 */
+    char pad1[0x17E - 0x142];
+    short valueDepth;                   /* +$17E */
+    char pad2[0x198 - 0x180];
+    unsigned noResultDisplay : 1;       /* +$198, bit 7 (TF_NO_RESULT_DISPLAY) */
     unsigned modified : 1;              /* bit 6 (TF_MODIFIED) */
+    unsigned flag5 : 1;
+    unsigned flag4 : 1;
+    unsigned flag3 : 1;
+    unsigned linePending : 1;           /* bit 2 (TF_LINE_PENDING) */
 };
 extern short gCurTask;
 extern struct TaskRecord gTasks[4];
 extern char gElemSize[16];
+extern struct ExecItem gCurItem;
+extern long PopValue();
+extern long SetValueCount();
+extern long ObjDeepCopy();
+extern long PeekExec();
+extern long PokeExec();
+extern long PopExec();
 extern long gScalarExtent;
 extern APLValueHandle gPictBitmap;
 extern WindowPtr gPictWindow;
@@ -808,4 +887,146 @@ done2:
         PushValue(result);
     }
     return err;
+}
+
+long BuildIndexList_Dead()
+{
+    APLValueHandle left;
+    APLValueHandle right;
+    APLValueHandle result;
+    APLValue *r;
+    APLValueHandle *elems;
+    long err;
+    long count;
+
+    err = PeekValue(&left, 0);
+    if (err)
+        return err;
+    err = PeekValue(&right, 1);
+    if (err)
+        return err;
+    r = *right;
+    if (r->temporary && r->type == 6 && r->rank == 1) {
+        result = right;
+        count = ValueCount(right);
+        SetValueCount(right, count + 1);
+        r = *right;
+        elems = (APLValueHandle *)VData(r);
+        BlockMove(elems, elems + 1, count * 4);
+        r->shape[0] = count + 1;
+        ObjDeepCopy(&left);
+        *elems = left;
+        PopValue(&left);
+    } else {
+        err = NewValue(&result, 0, 6, 1, 2);
+        if (err)
+            return err;
+        r = *result;
+        r->shape[0] = 2;
+        ObjDeepCopy(&left);
+        ObjDeepCopy(&right);
+        r->shape[1] = (long)left;
+        r->shape[2] = (long)right;
+        PopValue(&left);
+        PopValue(&right);
+        err = PushValue(result);
+    }
+    return err;
+}
+
+long PrimBranch()
+{
+    long err;
+    long lineNo;
+    APLValueHandle target;
+
+    err = PopValue(&target);
+    if (err)
+        return err;
+    if (!ValueCount(target))
+        return err;
+    err = PeekExec(&gCurItem, 0);
+    err = ObjToInteger(&target);
+    if (err)
+        return err;
+    if (gCurItem.code == -1) {
+        err = PeekExec(&gCurItem, 1);
+        if (err == 21)
+            return 0;
+        if (err)
+            return err;
+        if (gCurItem.code > 0) {
+            if (gCurItem.pos < 0) {
+                err = PopExec(&gCurItem);
+                err = PeekExec(&gCurItem, 0);
+                gCurItem.pos = 0;
+            } else
+                return err;
+        } else
+            return err;
+    } else if (gCurItem.code < 0)
+        return err;
+    HLock(target);
+    gCurItem.code = lineNo = *(long *)VData(*target);
+    HUnlock(target);
+    gCurItem.a = 1;
+    err = PokeExec(&gCurItem, 0);
+    if (err)
+        return err;
+    CurTask.noResultDisplay = 1;
+    err = PeekExec(&gCurItem, 1);
+    target = (APLValueHandle)(*gCurItem.handle)->shape[lineNo + 1];
+    if ((*target)->stop)
+        err = 32;
+    return err;
+}
+
+long NakedBranchUnwind()
+{
+    long err;
+
+    CurTask.linePending = 0;
+    err = PeekExec(&gCurItem, 0);
+    if (gCurItem.code == -1) {
+        err = PopExec(&gCurItem);
+        err = PopExec(&gCurItem);
+    }
+next:
+    err = PeekExec(&gCurItem, 0);
+    if (err) {
+        while (!PopAndDispose())
+            ;
+        if (err == 21)
+            return 0;
+        return err;
+    }
+    if (gCurItem.code <= 0) {
+        err = PopExec(&gCurItem);
+        goto next;
+    } else
+        goto line;
+line:
+    if (gCurItem.pos >= 0) {
+        err = PopExec(&gCurItem);
+        goto next;
+    }
+    err = PeekExec(&gCurItem, 1);
+    if (err)
+        return err;
+    while (gCurItem.a < CurTask.valueDepth) {
+        err = PopAndDispose();
+        if (err)
+            break;
+    }
+    return err;
+}
+
+long StubNotAvailable3()
+{
+    return 17;
+}
+
+long StubNotAvailable4()
+{
+    return 17;
 }
