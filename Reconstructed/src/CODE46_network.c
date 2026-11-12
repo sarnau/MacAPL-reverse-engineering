@@ -139,7 +139,7 @@ APLError NetOpen(long port)
 
         /* AppleTalk needs the printer port: free (bit 7) with no serial use
            configured, or already set to AppleTalk */
-        if ((signed char)PortBUse < 0) {
+        if (PortBUse < 0) {
             switch (SPConfig & 0x0F) {
             case 0:
             case 1:
@@ -261,7 +261,8 @@ APLError QuadPORTS_Get(APLValueHandle value)
     return err;
 }
 
-/* Assigning quad-PORTS does nothing. ($2E052C) */
+/* Assigning quad-PORTS does nothing. The original declares no parameter
+   (no movem of D0 at entry); value is here for the set hooks' type. ($2E052C) */
 APLError QuadPORTS_Set(APLValueHandle value)
 {
     return errNone;

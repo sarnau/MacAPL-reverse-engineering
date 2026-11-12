@@ -36,13 +36,13 @@ long ReadLineChar(APLVectorHandle line)
         len--;
         (*line)->len = len;
         SetValueCount((APLValueHandle)line, len);
-        PutChar((signed char)ch);
+        SessionPutChar(ch);
         return 0;
     case tokCR:
-        PutChar((signed char)ch);
+        SessionPutChar(ch);
         return -1;
     }
-    PutChar((signed char)ch);
+    SessionPutChar(ch);
     if (ch == tokCR)            /* dead: CR was handled above */
         return -1;
     len = ++(*line)->len;

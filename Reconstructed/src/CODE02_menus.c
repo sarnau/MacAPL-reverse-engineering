@@ -16,8 +16,11 @@ enum { iEditObject = 4 };
    the argument popped; see consulair/CODE02.c). Nothing refers to it: perhaps
    a callback stub. It isn't written out here: gcc has no Consulair pascal entry. */
 
-/* A stub; its only caller is the unreferenced glue above. ($20020) */
-short ReturnZero(long unused)
+/* A stub, returning int (32 bits in Consulair). In MacAPL only the
+   unreferenced pascal function above calls it, yet the jump table has an
+   entry for it, which the linker makes only when another segment refers to
+   the name: most likely the missing CODE 47 (consulair/link/README.md). ($20020) */
+long ReturnZero(long unused)
 {
     return 0;
 }

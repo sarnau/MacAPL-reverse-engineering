@@ -105,7 +105,7 @@ CODE_1	0001354a	CharQueueAppend	void CharQueueAppend(Handle h0, char c1)	296	App
 CODE_1	00013672	QuitApp	void QuitApp(void)	14	JT43, then ExitToShell (also the resume proc) [high; A_core]
 CODE_1	00013684	SetKey1TransFlag	void SetKey1TransFlag(void)	24	byte (Key1Trans)+2 := $FF; called by QuitApp/CmdQuit before ExitToShell. ClearKey1TransFlag clears it on
 CODE_2	00020000	ReturnZeroPascalGlue	void ReturnZeroPascalGlue(void)	32	Pascal-convention glue around ReturnZero (stack arg -> D0, word result). Unreferenced
-CODE_2	00020020	ReturnZero	short ReturnZero(long unused)	16	stub [medium; E_ui]
+CODE_2	00020020	ReturnZero	long ReturnZero(long unused)	16	stub [medium; E_ui]
 CODE_2	00020030	ExportScrap	void ExportScrap(void)	116	TEToScrap or PutScrap PICT [high; E_ui]
 CODE_2	000200a4	AdjustMenus	void AdjustMenus(void)	680	enable/disable items by front window [high; E_ui]
 CODE_3	00030000	DoUpdate	void DoUpdate(void)	606	Update-event dispatch by window kind [high; A_core]
@@ -129,11 +129,11 @@ CODE_4	00041900	DeactivateWindow	void DeactivateWindow(void)	422	 [high; E_ui]
 CODE_4	00041aaa	CStrLen	long CStrLen(char *str0)	44	 [high; E_ui]
 CODE_4	00041ad6	ToUpperASCII	char ToUpperASCII(char c0)	54	 [high; E_ui]
 CODE_5	00050000	InputAvailable	long InputAvailable(void)	74	non-zero when the task's input queue has a character
-CODE_5	0005004e	GetInputChar	TokenByte GetInputChar(void)	106	next character from the task's input queue
+CODE_5	0005004e	GetInputChar	long GetInputChar(void)	106	next character from the task's input queue
 CODE_5	000500bc	FlushSessionOutput	void FlushSessionOutput(void)	202	 [high; E_ui]
 CODE_5	00050186	TECurrentColumn	long TECurrentColumn(TEHandle te)	90	Column of the insertion end: 0 if the last character is CR, else teLength - lineStarts[nLines-1]. Reads the byte before the text when teLength = 0.
-CODE_5	000501e0	PutChar	APLError PutChar(TokenCode token)	284	output-mode dispatch, ⎕PW wrap [high; E_ui]
-CODE_5	00050300	PutChars	APLError PutChars(TokenByte *text, long len)	52	PutChar(text[0..len-1]); always returns errNone (D0 = the exhausted counter), PutChar errors are ignored; len < 0 would loop ~2^32 times
+CODE_5	000501e0	SessionPutChar	APLError SessionPutChar(char ch)	284	output-mode dispatch, ⎕PW wrap [high; E_ui]
+CODE_5	00050300	PutChars	APLError PutChars(TokenByte *text, long len)	52	SessionPutChar(text[0..len-1]); defined without a type and returning nothing: D0 is left 0 by the loop test, so callers read errNone; SessionPutChar errors are ignored; len < 0 would loop ~2^32 times
 CODE_5	00050334	NewValue	APLError NewValue(APLValueHandle *result, char *name, APLType type, unsigned char rank, unsigned long count)	956	Create a value: size = $10 + (byte)(4*rank) + data, data = count * gElemSize[type]; for tBits / tPictureBits the width
 CODE_5	00050700	NewWorkspaceTask	APLError NewWorkspaceTask(WorkspaceHandle *wsRootOut, ConstStringPtr title)	1134	Set up gTasks[gCurTask] (NewWorkspace): *wsRootOut = NewValue(tWorkspace, 3 children) named title (a Pascal string
 CODE_5	00050b6e	DisposeValue	APLError DisposeValue(APLValueHandle value)	804	Free a value and what it owns; always errNone.
@@ -163,16 +163,16 @@ CODE_7	00070000	FontLineHeight	short FontLineHeight(void)	30	 [high; E_ui]
 CODE_7	0007001e	FontCharWidth	short FontCharWidth(void)	22	 [high; E_ui]
 CODE_7	00070034	PrinterToPoints	long PrinterToPoints(short w0)	32	x * 72 / 120 (120-dpi units to points). Unreferenced
 CODE_7	00070054	PrintBegin	long PrintBegin(void)	276	 [high; E_ui]
-CODE_7	00070168	PrintEnd	short PrintEnd(void)	78	 [high; E_ui]
-CODE_7	000701b6	PrintStartPage	short PrintStartPage(void)	324	 [high; E_ui]
-CODE_7	000702fa	PrintEndPage	short PrintEndPage(void)	248	 [high; E_ui]
-CODE_7	000703f2	PrintNewLine	short PrintNewLine(void)	92	 [high; E_ui]
-CODE_7	0007044e	PrintChar	short PrintChar(unsigned char c0)	70	 [high; E_ui]
-CODE_7	00070494	PrintBuffer	short PrintBuffer(char *buf, long offset, long count)	88	 [high; E_ui]
+CODE_7	00070168	PrintEnd	long PrintEnd(void)	78	 [high; E_ui]
+CODE_7	000701b6	PrintStartPage	long PrintStartPage(void)	324	 [high; E_ui]
+CODE_7	000702fa	PrintEndPage	long PrintEndPage(void)	248	 [high; E_ui]
+CODE_7	000703f2	PrintNewLine	long PrintNewLine(void)	92	 [high; E_ui]
+CODE_7	0007044e	PrintChar	long PrintChar(unsigned char c0)	70	 [high; E_ui]
+CODE_7	00070494	PrintBuffer	long PrintBuffer(char *buf, long offset, long count)	88	 [high; E_ui]
 CODE_7	000704ec	PrintPicture	long PrintPicture(APLValueHandle value)	274	 [medium; E_ui]
 CODE_7	000705fe	CmdPrintText	long CmdPrintText(void)	326	 [high; E_ui]
 CODE_7	00070756	CmdPrintObjects	long CmdPrintObjects(void)	1398	 [high; E_ui]
-CODE_7	00070ce4	ListDialogFilter	short ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	272	 [high; E_ui]
+CODE_7	00070ce4	ListDialogFilter	long ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	272	 [high; E_ui]
 CODE_8	00080000	SelectScalarKernel	APLError SelectScalarKernel(struct ScalarKernelArgs *args, APLError (**kernelOut)(struct ScalarKernelArgs *args), long *elemSizeOut, TokenByte prim)	862	Kernel and result type for a scalar dyadic (picture bits count as bits): '!' binomial int; '*' power, $AD divide,
 CODE_8	00080362	CallMonadicPrim	APLError CallMonadicPrim(TokenByte prim)	442	Monadic primitive dispatch [high; A_core]
 CODE_8	00080520	CallDyadicPrim	APLError CallDyadicPrim(TokenByte prim)	348	Apply the dyadic primitive prim to the top two values. gCharClass[prim] & ccScalar -> ScalarDyadic(prim).
@@ -185,15 +185,15 @@ CODE_9	00090036	NumToString	void NumToString(void)	10	 [high; E_ui]
 CODE_9	00090040	StringToNum	void StringToNum(void)	16	 [high; E_ui]
 CODE_9	00090050	SFGetFile	void SFGetFile(void)	24	Consulair Mac C library module SFGETFILE
 CODE_9	00090068	SFPutFile	void SFPutFile(void)	20	Consulair Mac C library module SFPUTFILE
-CODE_9	0009007c	PrintDefaultGlue	unsigned char PrintDefaultGlue(void)	8	 [high; E_ui]
-CODE_9	00090084	PrStlDialogGlue	void PrStlDialogGlue(void)	12	 [high; E_ui]
-CODE_9	00090090	PrJobDialogGlue	long PrJobDialogGlue(void)	12	 [high; E_ui]
-CODE_9	0009009c	PrValidateGlue	unsigned char PrValidateGlue(void)	12	 [high; E_ui]
-CODE_9	000900a8	PrPicFileGlue	void PrPicFileGlue(void)	16	 [high; E_ui]
-CODE_9	000900b8	PrOpenDocGlue	void PrOpenDocGlue(void)	16	 [high; E_ui]
-CODE_9	000900c8	PrOpenPageGlue	void PrOpenPageGlue(void)	10	 [high; E_ui]
-CODE_9	000900d2	PrClosePageGlue	void PrClosePageGlue(void)	8	 [high; E_ui]
-CODE_9	000900da	PrCloseDocGlue	void PrCloseDocGlue(void)	8	 [high; E_ui]
+CODE_9	0009007c	C_PrintDefault	unsigned char C_PrintDefault(void)	8	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	00090084	C_PrStlDialog	void C_PrStlDialog(void)	12	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	00090090	C_PrJobDialog	long C_PrJobDialog(void)	12	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	0009009c	C_PrValidate	unsigned char C_PrValidate(void)	12	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	000900a8	C_PrPicFile	void C_PrPicFile(void)	16	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	000900b8	C_PrOpenDoc	void C_PrOpenDoc(void)	16	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	000900c8	C_PrOpenPage	void C_PrOpenPage(void)	10	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	000900d2	C_PrClosePage	void C_PrClosePage(void)	8	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
+CODE_9	000900da	C_PrCloseDoc	void C_PrCloseDoc(void)	8	CODE 9 register-to-Pascal glue -> PrLink (CODE 12). Name: C_ + PrLink's, the only form whose linker hash puts the seven with entries in their jump-table slots (consulair/lib/Glue.c, link/README.md) [high; E_ui]
 CODE_9	000900e2	TEFromScrapGlue	void TEFromScrapGlue(void)	54	 [high; E_ui]
 CODE_9	00090118	TEToScrapGlue	void TEToScrapGlue(void)	54	 [high; E_ui]
 CODE_9	0009014e	IUDateStringGlue	void IUDateStringGlue(void)	14	 [high; E_ui]
@@ -225,7 +225,7 @@ CODE_9	000902de	LAutoScrollGlue	unsigned char LAutoScrollGlue(void)	10	 [high; E
 CODE_9	000902e8	LUpdateGlue	void LUpdateGlue(void)	12	 [high; E_ui]
 CODE_9	000902f4	LActivateGlue	unsigned char LActivateGlue(void)	12	 [high; E_ui]
 CODE_10	000a0000	InitApplication	void InitApplication(void)	960	Toolbox, menus, key file, Finder docs [high; A_core]
-CODE_11	000b0000	FormatDateTime	void FormatDateTime(unsigned long n0, unsigned char *p1)	122	 [high; E_ui]
+CODE_11	000b0000	FormatDateTime	long FormatDateTime(unsigned long n0, unsigned char *p1)	122	 [high; E_ui]
 CODE_11	000b007a	ListHasSelection	long ListHasSelection(ListHandle list)	72	 [high; E_ui]
 CODE_11	000b00c2	CmdPageSetup	long CmdPageSetup(void)	60	 [high; E_ui]
 CODE_11	000b00fe	CmdPageFormat	long CmdPageFormat(void)	820	 [high; E_ui]
@@ -259,14 +259,14 @@ CODE_14	000e028a	CmdExpungeObjects	void CmdExpungeObjects(void)	18	 [high; E_ui]
 CODE_14	000e029c	CmdHideObjects	void CmdHideObjects(void)	18	 [high; E_ui]
 CODE_14	000e02ae	CmdEditObject	void CmdEditObject(void)	1524	Edit Object dialog (DLOG 331), only with a session window in front. Checks gTasks[gCurTask].editWindowIndex < 0
 CODE_14	000e08aa	EditObjectDlgFilterGlue	void EditObjectDlgFilterGlue(void)	20	Pascal-convention ModalDialog filter glue: calls EditObjectDlgFilter with the arguments reversed
-CODE_14	000e08c2	EditObjectDlgFilter	short EditObjectDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	550	Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the name item and enables OK.
+CODE_14	000e08c2	EditObjectDlgFilter	long EditObjectDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	550	Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the name item and enables OK.
 CODE_14	000e0af0	OpenEditWindow	APLError OpenEditWindow(APLValueHandle obj)	1226	Open an editor on obj (CmdEditObject, quad-EDIT). Char scalar/vector, or a function that no item on gCurTask's
 CODE_14	000e0fba	CmdCopyObjects	void CmdCopyObjects(void)	1414	Edit > Copy Objects...: SFGetFile for a workspace, then a dialog listing objects (checkbox 'skip existing names').
-CODE_14	000e1564	CopyObjectsDlgFilter	short CopyObjectsDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	 [high; E_ui]
+CODE_14	000e1564	CopyObjectsDlgFilter	long CopyObjectsDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	 [high; E_ui]
 CODE_14	000e1686	FillObjectList	long FillObjectList(ListHandle list, long kind)	764	 [high; E_ui]
 CODE_14	000e1994	ObjectListCommand	void ObjectListCommand(long n0)	882	expunge/lock/hide [high; E_ui]
 CODE_14	000e1d10	ObjectListDlgFilterGlue	void ObjectListDlgFilterGlue(void)	14	Pascal ModalDialog filter glue -> ObjectListDlgFilter
-CODE_14	000e1d22	ObjectListDlgFilter	short ObjectListDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	Filter for the object-list dialogs (copy/print/erase lists): clicks in the list (item 3) re-hilite OK (item 1) by ListHasSelection; Return/Enter = OK when something is selected (else beep), Tab -> item $28 (toggle), other keys beep
+CODE_14	000e1d22	ObjectListDlgFilter	long ObjectListDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	Filter for the object-list dialogs (copy/print/erase lists): clicks in the list (item 3) re-hilite OK (item 1) by ListHasSelection; Return/Enter = OK when something is selected (else beep), Tab -> item $28 (toggle), other keys beep
 CODE_15	000f0000	PrintInputPrompt	void PrintInputPrompt(void)	24	Print 6 spaces [high; A_core]
 CODE_15	000f0018	ReadLineChar	long ReadLineChar(APLVectorHandle line)	236	Read one queued character into the char vector *line, echoing it: backspace removes the last character (beep when empty); CR ends the line (returns -1); otherwise appended (returns 0). The growth is not checked.
 CODE_16	00100000	ObjDeepCopy	APLError ObjDeepCopy(APLValueHandle *value)	352	Copy *value unless it is a temporary (then *value is unchanged). The copy: name 0, vfTemporary; tNested elements copied recursively and their vfTemporary cleared (so DisposeValue of the copy keeps them); types 7..12 -> errNotInThisVersion (copy kept). NewHandle checked; the original is not freed.
@@ -293,16 +293,16 @@ CODE_16	00101c26	ObjToPictureBitmap	APLError ObjToPictureBitmap(APLValueHandle *
 CODE_16	00101c70	ObjToPackedBool	APLError ObjToPackedBool(APLValueHandle *value)	1044	*value -> tBits (packed bits in an embedded BitMap). tBits: unchanged. tPictureBits: relabelled tBits IN PLACE
 CODE_16	00102088	PackedBoolToIntInPlace	APLError PackedBoolToIntInPlace(Handle h0)	302	Convert a packed-boolean value to int in place (AssignIndexed only): grow the handle, then expand the bits
 CODE_16	001021b6	PackedBoolToFloatInPlace	APLError PackedBoolToFloatInPlace(Handle h0)	336	Convert a packed-boolean value to float in place (AssignIndexed only); the same stack-copy BUG as
-CODE_17	00110000	PrimDyadicDeal_Dead	APLError PrimDyadicDeal_Dead(void)	750	unreachable A?B [high; B_objects]
-CODE_17	001102ee	PrimDecode_NA	APLError PrimDecode_NA(void)	14	⊥ → 17 [high; B_objects]
-CODE_17	001102fc	PrimEncode_NA	APLError PrimEncode_NA(void)	14	⊤ → 17 [high; B_objects]
+CODE_17	00110000	PrimDyadicDeal	APLError PrimDyadicDeal(void)	750	unreachable A?B [high; B_objects]
+CODE_17	001102ee	PrimDecode	APLError PrimDecode(void)	14	⊥ → 17 [high; B_objects]
+CODE_17	001102fc	PrimEncode	APLError PrimEncode(void)	14	⊤ → 17 [high; B_objects]
 CODE_17	0011030a	StubNotAvailable1	APLError StubNotAvailable1(void)	14	returns errNotInThisVersion; unreferenced
 CODE_17	00110318	StubNotAvailable2	APLError StubNotAvailable2(void)	14	returns errNotInThisVersion; unreferenced
 CODE_17	00110326	PrimDyadicRotate	APLError PrimDyadicRotate(void)	1304	A rotate B along the last axis: A (depth 0) rank <= 1 (errRank), counts via ObjToInteger, B via ObjDeepCopy;
 CODE_17	0011083e	PrimDyadicRotateFirst	APLError PrimDyadicRotateFirst(void)	66	A first-axis-rotate B: checks only that A (depth 0) has rank <= 1 (else errNotInThisVersion), then calls
 CODE_17	00110880	PrimMonadicFormat	APLError PrimMonadicFormat(void)	270	format B: outputMode 6 with captureHandle = a new char value, DisplayValue, then the captured text becomes a
 CODE_17	0011098e	PrimMonadicIota	APLError PrimMonadicIota(void)	328	⍳B [high; B_objects]
-CODE_17	00110ad6	PrimDomino_NA	APLError PrimDomino_NA(void)	14	⌹ → 17 [high; B_objects]
+CODE_17	00110ad6	PrimDomino	APLError PrimDomino(void)	14	⌹ → 17 [high; B_objects]
 CODE_17	00110ae4	PrimRavel	APLError PrimRavel(void)	468	ravel B: a rank-1 copy (pictures via ObjToPictureBitmap, bitmaps get a 1 x N BitMap, rowBytes <= $7FFF).
 CODE_17	00110cb8	PrimReverse	APLError PrimReverse(void)	712	reverse B along the last axis: ObjDeepCopy, then swap elements in each row (bits: via byte booleans and back).
 CODE_17	00110f80	PrimReverseFirst	APLError PrimReverseFirst(void)	764	reverse B along the first axis; the same code as PrimReverse with a different stride.
@@ -415,7 +415,7 @@ CODE_23	00171040	QuadPICT_Get	APLError QuadPICT_Get(APLValueHandle value)	16	rea
 CODE_23	00171050	QuadPICT_Set	APLError QuadPICT_Set(APLValueHandle value)	490	assign ⎕PICT [JT280; via CallSystemName]
 CODE_24	00180000	OpenReferenceWindow	APLError OpenReferenceWindow(void)	928	Load the Reference text file [high; A_core]
 CODE_24	001803a0	CloseReferenceWindow	void CloseReferenceWindow(void)	34	Dispose the window [high; A_core]
-CODE_24	001803c2	ReferenceFindKey	long ReferenceFindKey(unsigned long key)	486	Single-char find in the Reference [high; A_core]
+CODE_24	001803c2	ReferenceFindKey	long ReferenceFindKey(unsigned char key)	486	Single-char find in the Reference [high; A_core]
 CODE_24	001805ac	MemEqual	long MemEqual(char *str0, char *str1, long n2)	66	-1 when the n bytes at a and b are equal, else 0. Unreferenced
 CODE_25	00190000	OpScan	APLError OpScan(void)	862	f\B [high; C1_math]
 CODE_25	0019035e	OpReduce	APLError OpReduce(void)	766	f/B along the last axis, right to left (correct order): the last two elements with f, then f of each earlier
@@ -461,7 +461,7 @@ CODE_44	002c0c5a	QuadLoadCommon	APLError QuadLoadCommon(long n0)	504	argument ch
 CODE_45	002d0000	UIntToRadixStr	char *UIntToRadixStr(char *dst, unsigned long value, short radix)	180	Write value in base radix (digits 0-9 then A-Z) at dst, most significant first (recursive); returns the end in A0
 CODE_45	002d00b4	SANE_X2Dec	void SANE_X2Dec(extended80 *x, Decimal *d, DecForm *f)	14	SANE FOB2D: *d = decimal record of *x in format *f
 CODE_45	002d00c2	StrNCopy	char *StrNCopy(char *dst, char *src, short n)	26	strncpy: copy n bytes, padding with NULs after the end of src; returns dst in A0
-CODE_45	002d00dc	FormatExtended	char FormatExtended(char **pp, extended80 *x, char expChar, char general, short digits, short plusSign, short spaceSign, long keepZeros)	974	Format *x as text at *pp (advanced past it); returns the sign char ('-', or '+'/' ' for x >= 0 when plusSign/spaceSign), the sign itself is not written. expChar 0 = fixed with `digits` decimals; else scientific with digits+1 significant digits and that exponent letter, exponent written as sign + at least 2 digits (E+05). general: in scientific mode use fixed when -3 <= exponent <= digits (one recursion), and strip trailing zeros and the point unless keepZeros. Specials: 0, '?', INF, NAN(code). DisplayValue: (&p, x, 'E', -1, quad-PP-1, 0, 0, 0).
+CODE_45	002d00dc	FormatExtended	char FormatExtended(char **pp, extended80 *x, char expChar, char general, short digits, short plusSign, short spaceSign, short keepZeros)	974	Format *x as text at *pp (advanced past it); returns the sign char ('-', or '+'/' ' for x >= 0 when plusSign/spaceSign), the sign itself is not written. expChar 0 = fixed with `digits` decimals; else scientific with digits+1 significant digits and that exponent letter, exponent written as sign + at least 2 digits (E+05). general: in scientific mode use fixed when -3 <= exponent <= digits (one recursion), and strip trailing zeros and the point unless keepZeros. Specials: 0, '?', INF, NAN(code). DisplayValue: (&p, x, 'E', -1, quad-PP-1, 0, 0, 0).
 CODE_45	002d04aa	DisplayValue	APLError DisplayValue(void)	3542	Print the top of the value stack (PeekValue depth 0) by type:
 CODE_45	002d129e	DisplayValueLine	APLError DisplayValueLine(void)	50	DisplayValue + newline [high; D_system]
 CODE_45	002d12d0	PrintFunctionLine	long PrintFunctionLine(TokenByte *tokens, long len, long caretPos)	654	Untokenize: skip &name& delimiters, @ pads and $83/$84; a blank only where a delimiter is directly followed by & or %; a blank before a comment; %hhhh% constants printed by DisplayValue into a capture handle (outputMode 6), quoted when tChar. Returns the output column of byte position caretPos (counting while caretPos > 0).

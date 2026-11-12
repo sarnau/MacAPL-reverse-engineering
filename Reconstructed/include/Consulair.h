@@ -27,7 +27,8 @@ extern extended fabs(extended x);
 extern extended remainder(extended x, extended y);
 extern extended sqrt(extended x);
 extern extended rint(extended x);
-extern extended tint(extended x);          /* round toward zero */
+extern extended tint(extended x);          /* round toward zero: SANE's TruncX; Consulair's
+                                               library calls it tint and has no trunc */
 extern extended scalb(short n, extended x);
 extern extended logb(extended x);
 extern extended copysign(extended x, extended y);
@@ -40,7 +41,8 @@ extern extended exp21(extended x);
 extern extended exp(extended x);
 extern extended exp1(extended x);
 extern extended power(extended x, extended y);
-extern extended ipower(extended x, short i);  /* integer power: i is a 16-bit INTEGER */
+extern extended ipower(extended x, short i);  /* integer power: i is a 16-bit INTEGER. The source
+                                                 passes a long; the XpwrI glue uses its low word */
 extern extended tan(extended x);
 extern extended sin(extended x);
 extern extended cos(extended x);

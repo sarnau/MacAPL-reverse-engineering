@@ -73,7 +73,7 @@ APLError MonMagnitude(void)
 APLError MonCeiling(void)
 {
     APLValueHandle value, result;
-    unsigned long count;
+    long count;
     long rank, i;
     extended *src;
     long *dst;
@@ -129,7 +129,7 @@ APLError MonCeiling(void)
 APLError MonNaturalLog(void)
 {
     APLValueHandle value, result;
-    unsigned long count;
+    long count;
     long rank, i;
     void *src;
     extended *dst;
@@ -190,7 +190,7 @@ APLError MonNaturalLog(void)
 APLError MonExponential(void)
 {
     APLValueHandle value, result;
-    unsigned long count;
+    long count;
     long rank, i;
     void *src;
     extended *dst;
@@ -253,7 +253,7 @@ APLError MonExponential(void)
 APLError MonFactorial(void)
 {
     APLValueHandle value, original, result;
-    unsigned long count, i;
+    long count, i;
     long n, product;
     long *src;
     extended *dst;
@@ -314,7 +314,7 @@ done:
 APLError MonFloor(void)
 {
     APLValueHandle value, result;
-    unsigned long count;
+    long count;
     long rank, i;
     extended *src;
     long *dst;
@@ -392,7 +392,8 @@ APLError MonConjugateIdentity(void)
 APLError MonNegate(void)
 {
     APLValueHandle value, result;
-    unsigned long count, bitIndex;
+    long count;
+    unsigned long bitIndex;
     long rank, i;
     void *src, *dst;
     APLError err;
@@ -470,7 +471,8 @@ APLError MonNegate(void)
 APLError MonPiTimes(void)
 {
     APLValueHandle value, result;
-    unsigned long count, bitIndex;
+    long count;
+    unsigned long bitIndex;
     long rank, i;
     void *src;
     extended *dst;
@@ -582,7 +584,7 @@ APLError MonReciprocal(void)
 APLError MonRoll(void)
 {
     APLValueHandle value, work;
-    unsigned long count;
+    long count;
     long *p;
     long rnd, origin, n;
     APLError err;
@@ -623,7 +625,7 @@ APLError MonRoll(void)
 APLError MonSignum(void)
 {
     APLValueHandle value, result;
-    unsigned long count;
+    long count;
     long rank, i, n;
     void *src;
     long *dst;

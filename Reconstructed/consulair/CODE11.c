@@ -11,7 +11,7 @@
  *    is declared before tail (A6-$60, then tail at A6-$64);
  *  - the end of the date is written dst + 1 + dst[0]: Consulair then loads dst before
  *    the length byte (A0, then A1 for the byte); dst + dst[0] + 1 reads the byte first;
- *  - IUDateString, IUTimeString, LGetSelect, PrStlDialogGlue and TEToScrap (CODE 9),
+ *  - IUDateString, IUTimeString, LGetSelect, C_PrStlDialog and TEToScrap (CODE 9),
  *    PrOpen and PrClose (CODE 12) are library glue (C calls, arguments in D0, D1, D2), not traps; 'true' for
  *    LGetSelect is -1 (moveq #-1);
  *  - ListHasSelection's cell is a plain long cleared with cell = 0;
@@ -77,7 +77,7 @@ long CmdPageSetup()
     if (PrintErr)
         Alert(348, 0L);
     else
-        PrStlDialogGlue(gPrintRec);
+        C_PrStlDialog(gPrintRec);
     PrClose();
     return PrintErr;
 }

@@ -9,7 +9,7 @@ The goal is the C source a Leptonic programmer could have written in 1986 for Co
 - **Keep the bugs.** Never fix one. Mark each with a `/* BUG: … */` comment that says what goes wrong, in the words of `Extracted/MacAPL/ANALYSIS.md` where it has a row. A bug you notice that is not in ANALYSIS.md gets `/* BUG (new): … */` and an address.
 - **Check against the asm when the decompile is unclear.** The decompile can be wrong about types, signedness, byte versus word versus long, or which stack slot is meant. `asm/CODE_n.s` lists each function's frame (A6 offsets) and its instructions.
 - **Width and signedness matter.** Keep `(unsigned char)` truncations, `short` loop counters, sign extensions and unsigned compares when the binary has them (`bcs`/`bhi` are unsigned; `blt`/`bgt` are signed).
-- **Name every function after its Ghidra name, with the same parameters as `include/MacAPLProto.h`.** Give the function's address in a comment above it: `/* … ($2A0000) */`.
+- **Name every function as `include/MacAPLProto.h` does, with the same parameters.** That is the Ghidra name, except where linking `consulair/` showed it can't be right: `SessionPutChar` (Consulair's library defines `PUTCHAR`), and `PrimDecode`, `PrimEncode`, `PrimDomino`, `PrimDyadicDeal` without Ghidra's `_NA`/`_Dead` suffixes. Give the function's address in a comment above it: `/* … ($2A0000) */`.
 
 ## Readability
 

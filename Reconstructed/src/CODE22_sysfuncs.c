@@ -485,6 +485,8 @@ APLError SysDUMP(APLValueHandle value)
     }
     (void)name;                 /* the object found is never dumped */
     return errSymbolName;
+    /* The original has dead code after this return, err = PopAndDispose();
+       return err; (16 bytes at $161058) */
 }
 
 /* quad-MAC B: call the 68000 code in B's data and return D0 as an integer

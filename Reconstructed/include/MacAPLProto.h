@@ -27,7 +27,7 @@ void QuitApp(void);                                                    /* $13672
 void SetKey1TransFlag(void);                                           /* $13684 byte (Key1Trans)+2 := $FF; called by QuitApp/CmdQuit before ExitToShell. ClearKey1Trans... */
 
 /* ---- CODE 2 ---- */
-short ReturnZero(long unused);                                         /* $20020 stub [medium; E_ui] */
+long ReturnZero(long unused);                                          /* $20020 stub [medium; E_ui] */
 void ExportScrap(void);                                                /* $20030 TEToScrap or PutScrap PICT [high; E_ui] */
 void AdjustMenus(void);                                                /* $200A4 enable/disable items by front window [high; E_ui] */
 
@@ -57,11 +57,11 @@ char ToUpperASCII(char c0);                                            /* $41AD6
 
 /* ---- CODE 5 ---- */
 long InputAvailable(void);                                             /* $50000 non-zero when the task's input queue has a character */
-TokenByte GetInputChar(void);                                          /* $5004E next character from the task's input queue */
+long GetInputChar(void);                                               /* $5004E next character from the task's input queue */
 void FlushSessionOutput(void);                                         /* $500BC [high; E_ui] */
 long TECurrentColumn(TEHandle te);                                     /* $50186 Column of the insertion end: 0 if the last character is CR, else teLength - lineStarts[... */
-APLError PutChar(TokenCode token);                                     /* $501E0 output-mode dispatch, ⎕PW wrap [high; E_ui] */
-APLError PutChars(TokenByte *text, long len);                          /* $50300 PutChar(text[0..len-1]); always returns errNone (D0 = the exhausted counter), PutChar e... */
+APLError SessionPutChar(char ch);                                      /* $501E0 output-mode dispatch, ⎕PW wrap [high; E_ui] */
+APLError PutChars(TokenByte *text, long len);                          /* $50300 SessionPutChar(text[0..len-1]); defined without a type and returning nothing: D0 is lef... */
 APLError NewValue(APLValueHandle *result, char *name, APLType type, unsigned char rank, unsigned long count); /* $50334 Create a value: size = $10 + (byte)(4*rank) + data, data = count * gElemSize[type]; for... */
 APLError NewWorkspaceTask(WorkspaceHandle *wsRootOut, ConstStringPtr title); /* $50700 Set up gTasks[gCurTask] (NewWorkspace): *wsRootOut = NewValue(tWorkspace, 3 children) n... */
 APLError DisposeValue(APLValueHandle value);                           /* $50B6E Free a value and what it owns; always errNone. */
@@ -95,16 +95,16 @@ short FontLineHeight(void);                                            /* $70000
 short FontCharWidth(void);                                             /* $7001E [high; E_ui] */
 long PrinterToPoints(short w0);                                        /* $70034 x * 72 / 120 (120-dpi units to points). Unreferenced */
 long PrintBegin(void);                                                 /* $70054 [high; E_ui] */
-short PrintEnd(void);                                                  /* $70168 [high; E_ui] */
-short PrintStartPage(void);                                            /* $701B6 [high; E_ui] */
-short PrintEndPage(void);                                              /* $702FA [high; E_ui] */
-short PrintNewLine(void);                                              /* $703F2 [high; E_ui] */
-short PrintChar(unsigned char c0);                                     /* $7044E [high; E_ui] */
-short PrintBuffer(char *buf, long offset, long count);                 /* $70494 [high; E_ui] */
+long PrintEnd(void);                                                   /* $70168 [high; E_ui] */
+long PrintStartPage(void);                                             /* $701B6 [high; E_ui] */
+long PrintEndPage(void);                                               /* $702FA [high; E_ui] */
+long PrintNewLine(void);                                               /* $703F2 [high; E_ui] */
+long PrintChar(unsigned char c0);                                      /* $7044E [high; E_ui] */
+long PrintBuffer(char *buf, long offset, long count);                  /* $70494 [high; E_ui] */
 long PrintPicture(APLValueHandle value);                               /* $704EC [medium; E_ui] */
 long CmdPrintText(void);                                               /* $705FE [high; E_ui] */
 long CmdPrintObjects(void);                                            /* $70756 [high; E_ui] */
-short ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $70CE4 [high; E_ui] */
+long ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $70CE4 [high; E_ui] */
 
 /* ---- CODE 8 ---- */
 APLError SelectScalarKernel(struct ScalarKernelArgs *args, APLError (**kernelOut)(struct ScalarKernelArgs *args), long *elemSizeOut, TokenByte prim); /* $80000 Kernel and result type for a scalar dyadic (picture bits count as bits): '!' binomial i... */
@@ -119,7 +119,7 @@ APLError CallSystemName(APLValueHandle value, long assign);            /* $80C06
 void InitApplication(void);                                            /* $A0000 Toolbox, menus, key file, Finder docs [high; A_core] */
 
 /* ---- CODE 11 ---- */
-void FormatDateTime(unsigned long n0, unsigned char *p1);              /* $B0000 [high; E_ui] */
+long FormatDateTime(unsigned long n0, unsigned char *p1);              /* $B0000 [high; E_ui] */
 long ListHasSelection(ListHandle list);                                /* $B007A [high; E_ui] */
 long CmdPageSetup(void);                                               /* $B00C2 [high; E_ui] */
 long CmdPageFormat(void);                                              /* $B00FE [high; E_ui] */
@@ -143,13 +143,13 @@ void CmdLockObjects(void);                                             /* $E0278
 void CmdExpungeObjects(void);                                          /* $E028A [high; E_ui] */
 void CmdHideObjects(void);                                             /* $E029C [high; E_ui] */
 void CmdEditObject(void);                                              /* $E02AE Edit Object dialog (DLOG 331), only with a session window in front. Checks gTasks[gCurT... */
-short EditObjectDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E08C2 Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the nam... */
+long EditObjectDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E08C2 Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the nam... */
 APLError OpenEditWindow(APLValueHandle obj);                           /* $E0AF0 Open an editor on obj (CmdEditObject, quad-EDIT). Char scalar/vector, or a function tha... */
 void CmdCopyObjects(void);                                             /* $E0FBA Edit > Copy Objects...: SFGetFile for a workspace, then a dialog listing objects (check... */
-short CopyObjectsDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E1564 [high; E_ui] */
+long CopyObjectsDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E1564 [high; E_ui] */
 long FillObjectList(ListHandle list, long kind);                       /* $E1686 [high; E_ui] */
 void ObjectListCommand(long n0);                                       /* $E1994 expunge/lock/hide [high; E_ui] */
-short ObjectListDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E1D22 Filter for the object-list dialogs (copy/print/erase lists): clicks in the list (item 3... */
+long ObjectListDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit); /* $E1D22 Filter for the object-list dialogs (copy/print/erase lists): clicks in the list (item 3... */
 
 /* ---- CODE 15 ---- */
 void PrintInputPrompt(void);                                           /* $F0000 Print 6 spaces [high; A_core] */
@@ -182,16 +182,16 @@ APLError PackedBoolToIntInPlace(Handle h0);                            /* $10208
 APLError PackedBoolToFloatInPlace(Handle h0);                          /* $1021B6 Convert a packed-boolean value to float in place (AssignIndexed only); the same stack-c... */
 
 /* ---- CODE 17 ---- */
-APLError PrimDyadicDeal_Dead(void);                                    /* $110000 unreachable A?B [high; B_objects] */
-APLError PrimDecode_NA(void);                                          /* $1102EE ⊥ → 17 [high; B_objects] */
-APLError PrimEncode_NA(void);                                          /* $1102FC ⊤ → 17 [high; B_objects] */
+APLError PrimDyadicDeal(void);                                         /* $110000 unreachable A?B [high; B_objects] */
+APLError PrimDecode(void);                                             /* $1102EE ⊥ → 17 [high; B_objects] */
+APLError PrimEncode(void);                                             /* $1102FC ⊤ → 17 [high; B_objects] */
 APLError StubNotAvailable1(void);                                      /* $11030A returns errNotInThisVersion; unreferenced */
 APLError StubNotAvailable2(void);                                      /* $110318 returns errNotInThisVersion; unreferenced */
 APLError PrimDyadicRotate(void);                                       /* $110326 A rotate B along the last axis: A (depth 0) rank <= 1 (errRank), counts via ObjToIntege... */
 APLError PrimDyadicRotateFirst(void);                                  /* $11083E A first-axis-rotate B: checks only that A (depth 0) has rank <= 1 (else errNotInThisVer... */
 APLError PrimMonadicFormat(void);                                      /* $110880 format B: outputMode 6 with captureHandle = a new char value, DisplayValue, then the ca... */
 APLError PrimMonadicIota(void);                                        /* $11098E ⍳B [high; B_objects] */
-APLError PrimDomino_NA(void);                                          /* $110AD6 ⌹ → 17 [high; B_objects] */
+APLError PrimDomino(void);                                             /* $110AD6 ⌹ → 17 [high; B_objects] */
 APLError PrimRavel(void);                                              /* $110AE4 ravel B: a rank-1 copy (pictures via ObjToPictureBitmap, bitmaps get a 1 x N BitMap, ro... */
 APLError PrimReverse(void);                                            /* $110CB8 reverse B along the last axis: ObjDeepCopy, then swap elements in each row (bits: via b... */
 APLError PrimReverseFirst(void);                                       /* $110F80 reverse B along the first axis; the same code as PrimReverse with a different stride. */
@@ -316,7 +316,7 @@ APLError QuadPICT_Set(APLValueHandle value);                           /* $17105
 /* ---- CODE 24 ---- */
 APLError OpenReferenceWindow(void);                                    /* $180000 Load the Reference text file [high; A_core] */
 void CloseReferenceWindow(void);                                       /* $1803A0 Dispose the window [high; A_core] */
-long ReferenceFindKey(unsigned long key);                              /* $1803C2 Single-char find in the Reference [high; A_core] */
+long ReferenceFindKey(unsigned char key);                              /* $1803C2 Single-char find in the Reference [high; A_core] */
 long MemEqual(char *str0, char *str1, long n2);                        /* $1805AC -1 when the n bytes at a and b are equal, else 0. Unreferenced */
 
 /* ---- CODE 25 ---- */
@@ -401,7 +401,7 @@ APLError QuadLoadCommon(long n0);                                      /* $2C0C5
 /* ---- CODE 45 ---- */
 char *UIntToRadixStr(char *dst, unsigned long value, short radix);     /* $2D0000 Write value in base radix (digits 0-9 then A-Z) at dst, most significant first (recursi... */
 char *StrNCopy(char *dst, char *src, short n);                         /* $2D00C2 strncpy: copy n bytes, padding with NULs after the end of src; returns dst in A0 */
-char FormatExtended(char **pp, extended *x, char expChar, char general, short digits, short plusSign, short spaceSign, long keepZeros); /* $2D00DC Format *x as text at *pp (advanced past it); returns the sign char ('-', or '+'/' ' for... */
+char FormatExtended(char **pp, extended *x, char expChar, char general, short digits, short plusSign, short spaceSign, short keepZeros); /* $2D00DC Format *x as text at *pp (advanced past it); returns the sign char ('-', or '+'/' ' for... */
 APLError DisplayValue(void);                                           /* $2D04AA Print the top of the value stack (PeekValue depth 0) by type: */
 APLError DisplayValueLine(void);                                       /* $2D129E DisplayValue + newline [high; D_system] */
 long PrintFunctionLine(TokenByte *tokens, long len, long caretPos);    /* $2D12D0 Untokenize: skip &name& delimiters, @ pads and $83/$84; a blank only where a delimiter ... */

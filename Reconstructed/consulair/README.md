@@ -66,6 +66,7 @@ python3 Converted/tools/macemu/consulair.py compare-range Reconstructed/consulai
 | `CODE05.c` | CODE 5, values and stacks (28 functions, 8476 bytes; includes `ValueCount.c`) | 12 | identical; 391 fields consistent |
 | `CODE16.c` | CODE 16, conversions and the tokenizer (9004 bytes) | 8 | identical; 376 fields consistent |
 | `CODE01.c` | CODE 1 from `$0A04` (after the runtime library): main, the interpreter step, events, scrolling (11416 bytes) | 10 | identical; 1536 fields consistent |
+| `CODE47.c` | CODE 47, a new workspace saver (MacAPL's file has no CODE 47); entries at $0000 and $0010 as MacAPL's jump table has them | — | writes the same files as `src/CODE47_save.c` (no original to compare) |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -168,9 +169,9 @@ work folder (`CONSULAIR_WORK`). Every segment of MacAPL's own code is done.
 **Linked:** [`link/`](link/README.md) links all of it with Consulair's own linker, together
 with `Globals.c` (every A5 global, in A5 order), CODE 9's glue and CODE 12's PrLink
 ([`lib/`](lib/README.md)) and the Standard Library runtime. CODE 255 and CODE 0's header
-come out byte-identical, and every CODE resource is identical up to jump-table numbering.
-That numbering follows the linker's hash of the function names, which are not Leptonic's.
+come out byte-identical, and so does every other CODE resource once the function names
+are fitted to the linker's hash (`include/LinkNames.h`; Leptonic's own names are lost).
 Linking also checks which label each jump takes; that showed three jumps in CODE 4 and
 one in CODE 16, and `compare-segment` now checks label positions too. Not covered yet:
-Leptonic's own names (only bucket windows of the linker's hash are known) and confirming
+Leptonic's own names (only the bucket window each one hashed into is known) and confirming
 that 5.02 is the exact compiler version (nothing points to a different one).

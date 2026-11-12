@@ -98,7 +98,7 @@ long PrintBegin(void)
 }
 
 /* Finish the job: last page, close the document, spool. ($70168) */
-short PrintEnd(void)
+long PrintEnd(void)
 {
     TPrStatus status;
 
@@ -114,7 +114,7 @@ short PrintEnd(void)
 
 /* Open a page and draw its header: the listing title, "Page n" at the
    right, and a rule. On an error the job is closed. ($701B6) */
-short PrintStartPage(void)
+long PrintStartPage(void)
 {
     Str255 pageNumStr;
     short err;
@@ -160,7 +160,7 @@ short PrintStartPage(void)
 
 /* Draw the page footer (a rule, the date and the workspace name, as
    chosen in Page Format) and close the page. ($702FA) */
-short PrintEndPage(void)
+long PrintEndPage(void)
 {
     Str255 dateStr;
     short err;
@@ -189,7 +189,7 @@ short PrintEndPage(void)
 }
 
 /* Next printed line, or the next page when this one is full. ($703F2) */
-short PrintNewLine(void)
+long PrintNewLine(void)
 {
     if (++gPrintLine - 1 > gLinesPerPage) {
         PrintEndPage();
@@ -205,7 +205,7 @@ short PrintNewLine(void)
 }
 
 /* Print one character (output mode 7). ($7044E) */
-short PrintChar(unsigned char c)
+long PrintChar(unsigned char c)
 {
     if (c == tokCR)
         return PrintNewLine();
@@ -214,13 +214,14 @@ short PrintChar(unsigned char c)
         /* BUG (new): returns the address of PrintNewLine instead of calling it
            ($70488), so a long line is never wrapped; the non-zero result
            stops PrintBuffer, so Print Text ends at the first over-long line */
-        return (short)(long)PrintNewLine;
+        return (long)PrintNewLine;
     return 0;
 }
 
 /* Print count bytes of buf from offset; stops at the first non-zero
-   PrintChar result. ($70494) */
-short PrintBuffer(char *buf, long offset, long count)
+   PrintChar result (taken as a short: err is a short, so of PrintChar's
+   bogus address only the low word is tested). ($70494) */
+long PrintBuffer(char *buf, long offset, long count)
 {
     unsigned char *cursor;
     short err;
@@ -237,12 +238,12 @@ short PrintBuffer(char *buf, long offset, long count)
    a new page when it doesn't fit. ($704EC) */
 long PrintPicture(APLValueHandle value)
 {
-    unsigned long lines;
+    long lines;
     BitMap *map;
     Rect dstRect;
 
-    lines = (unsigned long)VShape(*value)[0] / (unsigned short)FontLineHeight() + 1;
-    if ((long)gLinesPerPage < (long)gPrintLine + (long)lines) {
+    lines = (unsigned long)VShape(*value)[0] / (unsigned short)FontLineHeight() + 1;  /* signed: the test is a bge */
+    if (gPrintLine + lines > gLinesPerPage) {
         PrintEndPage();
         if (PrintErr != noErr)
             return PrintErr;
@@ -434,20 +435,20 @@ long CmdPrintObjects(void)
         if ((*value)->type != tFunction) {
             PutChars(sCRSixBlanks, 7);
             if (gPrintFlags & pfShapes) {
-                PutChar(tokRho);
+                SessionPutChar(tokRho);
                 PutChars((TokenByte *)*ListCells + cellOffset, cellLen);
-                PutChar(tokCR);
+                SessionPutChar(tokCR);
                 for (dim = 0; dim < (*value)->rank; dim++) {
                     NumToString(VShape(*value)[dim], objName);
                     PutChars(&objName[1], (signed char)objName[0]);
-                    PutChar(tokSpace);
+                    SessionPutChar(tokSpace);
                 }
                 PutChars(sCRSixBlanks, 7);
             }
             PutChars((TokenByte *)*ListCells + cellOffset, cellLen);
         }
         HUnlock(ListCells);
-        PutChar(tokCR);
+        SessionPutChar(tokCR);
         if (gPrintFlags & pfValues) {
             switch ((*value)->type) {
             case tPict:
@@ -484,7 +485,7 @@ done:
    click in the list goes to LClick and dims OK while nothing is selected;
    Return and Enter press OK (or beep with no selection); Tab gives item 40,
    which the dialog loops ignore. ($70CE4) */
-short ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit)
+long ListDialogFilter(DialogPtr dialog, EventRecord *event, short *itemHit)
 {
     Point where;
     short itemType;

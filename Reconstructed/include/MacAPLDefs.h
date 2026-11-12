@@ -26,7 +26,7 @@ typedef struct CharQueue {
     long count;                     /* characters not yet read */
     long writePos;
     long readPos;
-    unsigned char data[1];
+    char data[1];                   /* plain char: GetInputChar sign-extends it */
 } CharQueue;
 
 /* File > Save As... and File > Save: in CODE 47, which comes with the "MacAPL Key" file */

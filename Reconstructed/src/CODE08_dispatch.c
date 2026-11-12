@@ -109,7 +109,7 @@ APLError SelectScalarKernel(struct ScalarKernelArgs *args, ScalarKernel **kernel
            scalar dyadic: SYNTAX ERROR */
         return errSyntax;
     }
-    *elemSizeOut = (signed char)gElemSize[args->resultType];
+    *elemSizeOut = gElemSize[args->resultType];
     return errNone;
 }
 
@@ -131,7 +131,7 @@ APLError CallMonadicPrim(TokenByte prim)
     case 0xA7: handler = MonCeiling; break;
     case 0xA8: handler = PrimShape; break;          /* rho */
     case 0xAD: handler = MonReciprocal; break;
-    case 0xB1: handler = PrimDomino_NA; break;
+    case 0xB1: handler = PrimDomino; break;
     case 0xB3: handler = PrimExecute; break;
     case 0xB6: handler = MonFloor; break;
     case 0xB8: handler = MonNaturalLog; break;
@@ -173,11 +173,11 @@ APLError CallDyadicPrim(TokenByte prim)
     case 0xAB: handler = PrimMembership; break;     /* epsilon */
     case 0xAC: handler = PrimDyadicDrop; break;
     case 0xB4: handler = PrimDyadicTake; break;
-    case 0xBA: handler = PrimDecode_NA; break;
+    case 0xBA: handler = PrimDecode; break;
     case 0xD3: handler = PrimDyadicRotateFirst; break;
     case 0xD5: handler = PrimDyadicTranspose; break;
     case 0xE9: handler = PrimIndexOf; break;        /* iota */
-    case 0xF6: handler = PrimEncode_NA; break;
+    case 0xF6: handler = PrimEncode; break;
     case 0xF7: handler = PrimDyadicRotate; break;
     case 0xF8: handler = PrimCatenateFirst; break;  /* comma-bar */
     default:

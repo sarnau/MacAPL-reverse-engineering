@@ -39,7 +39,7 @@ void main(void)
 {
     ApplLimit -= 0x3000;                     /* 12 KB more stack */
     /* gMasterCount is only borrowed as the loop counter: 15 MoreMasters */
-    for (gMasterCount = 64; (unsigned long)gMasterCount < 1000; gMasterCount += 64)
+    for (gMasterCount = 64; gMasterCount < 1000; gMasterCount += 64)
         MoreMasters();
     InitApplication();
     UnloadSeg((void *)InitApplication);
@@ -121,7 +121,9 @@ haveTask:
         gLastError = TokenizeLine(&gCurItem.handle);
         UnloadSeg((void *)TokenizeLine);
         if (gLastError != errNone) {
-            /* push it anyway, so that the error is reported at this line */
+            /* push it anyway, so that the error is reported at this line.
+               The original passes a second argument here, PushExec(&gCurItem, 0L)
+               (clr.l D1), which PushExec ignores */
             gCurItem.pos.n = 0;
             PushExec(&gCurItem);
             return;

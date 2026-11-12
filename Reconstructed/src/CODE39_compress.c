@@ -16,7 +16,8 @@ APLError PrimCompress(void)
     char *dst, *src, *mask;
     unsigned long origType;
     long leftCount, cycle, i;
-    unsigned long ones, count, rightRank;
+    long ones, rightRank;               /* signed: ones += *mask sign-extends */
+    unsigned long count;                /* unsigned (LMULU) */
     long elemSize, step;
     APLError err;
     APLValueHandle result, leftOrig, right, left;
@@ -69,7 +70,7 @@ APLError PrimCompress(void)
     }
 
     count = ones;
-    for (i = 0; i < (long)(rightRank - 1); i++)
+    for (i = 0; i < rightRank - 1; i++)
         count = VShape(*right)[i] * count;
     if (rightRank == 0)
         gScalarExtent = 1;
@@ -77,14 +78,14 @@ APLError PrimCompress(void)
         gScalarExtent = VShape(*right)[rightRank - 1];
     if ((err = NewValue(&result, NULL, (*right)->type, rightRank, count)) != errNone)
         goto done;
-    for (i = 0; i < (long)(rightRank - 1); i++)
+    for (i = 0; i < rightRank - 1; i++)
         VShape(*result)[i] = VShape(*right)[i];
     VShape(*result)[i] = ones;
 
     HLock((Handle)left);
     HLock((Handle)right);
     HLock((Handle)result);
-    elemSize = (signed char)gElemSize[(*right)->type];
+    elemSize = gElemSize[(*right)->type];
     mask = VData(*left);
     src = VData(*right);
     dst = VData(*result);
@@ -150,7 +151,8 @@ APLError PrimExpand(void)
     char *dst, *src, *mask;
     unsigned long leftCount, cycle;
     long i;
-    unsigned long ones, count, rightRank;
+    long ones, rightRank;               /* signed: ones += *mask sign-extends */
+    unsigned long count;                /* unsigned (LMULU) */
     long elemSize, step;
     APLError err;
     APLValueHandle result, leftOrig, right, left;
@@ -177,13 +179,13 @@ APLError PrimExpand(void)
         ones += *mask++;
     step = 1;
     HUnlock((Handle)left);
-    if (ones != (unsigned long)VShape(*right)[rightRank - 1]) {
+    if (ones != VShape(*right)[rightRank - 1]) {
         err = errLength;
         goto done;
     }
 
     count = leftCount;
-    for (i = 0; i < (long)(rightRank - 1); i++)
+    for (i = 0; i < rightRank - 1; i++)
         count = VShape(*right)[i] * count;
     if (rightRank == 0)
         gScalarExtent = 1;
@@ -191,14 +193,14 @@ APLError PrimExpand(void)
         gScalarExtent = VShape(*right)[rightRank - 1];
     if ((err = NewValue(&result, NULL, (*right)->type, rightRank, count)) != errNone)
         goto done;
-    for (i = 0; i < (long)(rightRank - 1); i++)
+    for (i = 0; i < rightRank - 1; i++)
         VShape(*result)[i] = VShape(*right)[i];
     VShape(*result)[i] = leftCount;
 
     HLock((Handle)left);
     HLock((Handle)right);
     HLock((Handle)result);
-    elemSize = (signed char)gElemSize[(*right)->type];
+    elemSize = gElemSize[(*right)->type];
     mask = VData(*left);
     src = VData(*right);
     dst = VData(*result);

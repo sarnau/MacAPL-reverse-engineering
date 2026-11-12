@@ -117,8 +117,8 @@ WindowPtr gPictWindow;
 WindowRecord gPictWindowRec;
 /* A5-$462 Bitmap for the kind-134 window [A_core] */
 APLValueHandle gPictBitmap;
-/* A5-$45E bytes per element by APLType: none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0 */
-unsigned char gElemSize[16] = {
+/* A5-$45E bytes per element by APLType (plain char, read sign-extended): none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0 */
+char gElemSize[16] = {
     0x00, 0x01, 0x04, 0x0A, 0x01, 0x01, 0x04, 0x08, 0x04, 0x04, 0x04, 0x0C, 0x04, 0x01, 0x01, 0x00,
 };
 /* A5-$44E CharClass of each APL-font byte */
@@ -178,7 +178,7 @@ unsigned char gKeyMap[256] = {
 /* A5-$14A current token byte in InterpStep; also the scheduler's task-try counter */
 TokenByte gScratchByte;
 /* A5-$144 MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1) */
-long gMasterCount;
+unsigned long gMasterCount;
 /* A5-$140 Error code carried to the next step [A_core] */
 APLError gLastError;
 /* A5-$13C Scratch error code [A_core] */

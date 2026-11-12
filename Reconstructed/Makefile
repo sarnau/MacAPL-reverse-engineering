@@ -58,8 +58,9 @@ build/code47.bin: build/key/entry.o build/key/save.o tools/code47.ld
 	cmp build/key/code47_0.bin build/key/code47_0x10000.bin || { echo "CODE 47 is not position independent"; exit 1; }
 	cp build/key/code47_0.bin $@
 
+# only gcc's own outputs: build/ also holds the Consulair work folders (consulair/)
 clean:
-	rm -rf build
+	rm -rf build/*.o build/key build/code47.bin
 
 .PHONY: check clean key test-key
 

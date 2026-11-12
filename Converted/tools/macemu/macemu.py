@@ -111,7 +111,13 @@ def trap_names():
         if os.path.exists(p):
             for m in re.finditer(r'\.TRAP\s+(_\w+)\s+\$(A[0-9A-Fa-f]{3})', open(p, 'rb').read().decode('mac_roman')):
                 names.setdefault(int(m.group(2), 16), m.group(1))
+    for t, n in EXTRA_TRAP_NAMES.items():
+        names.setdefault(t, n)
     return names
+
+
+# 128K ROM traps that the 1986 trap lists don't name
+EXTRA_TRAP_NAMES = {0xA83A: '_ZoomWindow', 0xA83B: '_TrackBox'}
 
 
 class Volume:
@@ -198,6 +204,10 @@ def fraction_to_ext(v):
     if q >> 64:
         q >>= 1
         e += 1
+    if e + 16383 >= 0x7FFF:
+        return struct.pack('>HQ', sign | 0x7FFF, 0)          # overflow: infinity
+    if e + 16383 <= 0:
+        return struct.pack('>HQ', sign, 0)                   # underflow: zero (no denormals)
     return struct.pack('>HQ', sign | (e + 16383), q)
 
 
@@ -221,14 +231,21 @@ def read_decimal(b):
     """SANE decimal record: sgn (word, high byte), exp (word), sig (Pascal string of digits)"""
     sgn, exp = b[0], struct.unpack('>h', b[2:4])[0]
     digits = b[5:5 + b[4]].decode('latin-1')
-    if not digits or digits[0] in 'NIni':
-        raise StopRun('decimal NaN/infinity: %r' % digits)
+    if not digits:
+        raise StopRun('empty decimal record')
+    if digits[0] in 'NIni':                  # infinity / NaN: a Python float
+        v = float('inf') if digits[0] in 'Ii' else NaN(17)       # NANASCBIN
+        return -v if sgn else v
     v = Fraction(int(digits)) * Fraction(10) ** exp
     return -v if sgn else v
 
 
 def decimal_record(v, style, digits):
     """value -> SANE decimal record (float style: `digits` significant digits)"""
+    if isinstance(v, float):                 # infinity / NaN
+        sig = 'I' if v == v else 'N0011'
+        sgn = 1 if (v < 0 or str(v).startswith('-')) else 0
+        return bytes([sgn, 0, 0, 0, len(sig)]) + sig.encode() + bytes(21 - len(sig))
     sgn = 1 if v < 0 else 0
     v = abs(v)
     if v == 0:
@@ -244,8 +261,16 @@ def decimal_record(v, style, digits):
     else:                                                # FIXEDDECIMAL: `digits` after the point
         q = Mac.round_even(v * Fraction(10) ** digits)
         sig, exp = str(q), -digits
-    sig = sig[:20]
+    if len(sig) > 19:
+        sig = '?'                            # more digits than a decimal record holds
     return bytes([sgn, 0]) + struct.pack('>h', exp) + bytes([len(sig)]) + sig.encode() + bytes(20 - len(sig))
+
+
+class NaN(float):
+    """a SANE NaN: a float NaN that keeps its code (1 sqrt, 2 add, 4 div, 8 mul, 9 rem, 33 trig, 36 log, 37 power)"""
+    def __new__(cls, code=0x11):
+        o = float.__new__(cls, 'nan'); o.code = code & 0xFF
+        return o
 
 
 class StopRun(Exception):
@@ -446,7 +471,9 @@ class Mac:
                     h = self.new_handle(v[2])
                     self.res_handles[key] = h
                     self.handle_res[h] = key
+                self.w16(0xA60, 0)                   # ResErr: every Resource Manager call sets it
                 return h
+        self.w16(0xA60, -192 & 0xFFFF)               # resNotFound
         return 0
 
     # -------- launch
@@ -514,6 +541,7 @@ class Mac:
                 # auto-pop: the trap was reached through a jsr to glue, so the glue's
                 # return address sits above the arguments; return straight to it
                 ret = self.popl() if autopop else pc + 2
+                self.trap_ret = ret
                 newpc = self.toolbox(n, pc)
                 if self.stop_reason:
                     uc.emu_stop(); return
@@ -978,6 +1006,28 @@ class Mac:
         'FlashMenuBar': ('w', 0), 'SetMFlash': ('w', 0), 'DeleteMenu': ('w', 0), 'ClearMenuBar': ('', 0),
         'Secs2Date': None, 'StdText': ('wll', 0),
         'FixRatio': ('ww', 4), 'FixMul': ('ll', 4), 'FixRound': ('l', 2),
+        # for MacAPL: scrap, packages, controls, more windows, menus, QuickDraw, TextEdit
+        'InfoScrap': ('', 4), 'UnlodeScrap': ('', 4), 'LodeScrap': ('', 4), 'ZeroScrap': ('', 4),
+        'PutScrap': ('lll', 4), 'GetScrap': ('lll', 4), 'GetString': ('w', 4), 'NewString': ('l', 4),
+        'InitPack': ('w', 0), 'InitAllPacks': ('', 0), 'GetIcon': ('w', 4), 'PlotIcon': ('ll', 0),
+        'Munger': ('llllll', 4), 'NewControl': ('lllwwwwwl', 4), 'GetCtlValue': ('l', 2),
+        'GetMinCtl': ('l', 2), 'GetMaxCtl': ('l', 2), 'SetMinCtl': ('lw', 0), 'SetMaxCtl': ('lw', 0),
+        'GetCRefCon': ('l', 4), 'SetCRefCon': ('ll', 0), 'HideControl': ('l', 0), 'MoveControl': ('lww', 0),
+        'SizeControl': ('lww', 0), 'KillControls': ('l', 0), 'GetCTitle': ('ll', 0),
+        'BringToFront': ('l', 0), 'HiliteWindow': ('lw', 0), 'ShowHide': ('lw', 0), 'GrowWindow': ('lll', 4),
+        'TrackBox': ('llw', 2), 'ZoomWindow': ('lww', 0), 'DrawGrowIcon': ('l', 0), 'SetWindowPic': ('ll', 0),
+        'GetWindowPic': ('l', 4), 'InsertResMenu': ('llw', 0), 'SetItmMark': ('lww', 0), 'SetItmStyle': ('lww', 0),
+        'InSetRect': ('lww', 0), 'PtInRect': ('ll', 2), 'EqualRect': ('ll', 2), 'EmptyRect': ('l', 2),
+        'UnionRect': ('lll', 0), 'Pt2Rect': ('lll', 0), 'PinRect': ('ll', 4), 'AddPt': ('ll', 0), 'SubPt': ('ll', 0),
+        'EmptyRgn': ('l', 2), 'SectRgn': ('lll', 0), 'UnionRgn': ('lll', 0), 'SetRecRgn': ('lwwww', 0),
+        'SetEmptyRgn': ('l', 0), 'OfSetRgn': ('lww', 0), 'InvalRgn': ('l', 0), 'ValidRgn': ('l', 0),
+        'Line': ('ww', 0), 'LineTo': ('ww', 0), 'Move': ('ww', 0), 'FrameRoundRect': ('lww', 0),
+        'PaintRoundRect': ('lww', 0), 'EraseRoundRect': ('lww', 0), 'FrameOval': ('l', 0), 'PaintOval': ('l', 0),
+        'EraseOval': ('l', 0), 'FillRect': ('ll', 0), 'InverRgn': ('l', 0), 'FrameRgn': ('l', 0),
+        'OpenPicture': ('l', 4), 'ClosePicture': ('', 0), 'KillPicture': ('l', 0), 'SetPBits': ('l', 0),
+        'SetOrigin': ('ww', 0), 'ForeColor': ('l', 0), 'BackColor': ('l', 0), 'GetPen': ('l', 0),
+        'CloseDeskAcc': ('w', 0), 'TEDelete': ('l', 0), 'TECut': ('l', 0), 'TECopy': ('l', 0), 'TEPaste': ('l', 0),
+        'TEClick': ('lwl', 0), 'TESetJust': ('wl', 0), 'TEGetText': ('l', 4), 'GetKeys': ('l', 0),
     }
 
     def toolbox(self, n, pc):
@@ -1113,6 +1163,12 @@ class Mac:
     def t_DetachResource(self, h):
         key = self.handle_res.pop(h, None)
         if key: self.res_handles.pop(key, None)
+        self.w16(0xA60, 0)
+    def t_ReleaseResource(self, h):
+        key = self.handle_res.pop(h, None)
+        if key: self.res_handles.pop(key, None)
+        self.handles.pop(h, None)
+        self.w16(0xA60, 0)
 
     # -------- QuickDraw: stubs; text collected
     def t_InitGraf(self, p):
@@ -1154,39 +1210,341 @@ class Mac:
     def t_GetClip(self, r): pass
 
     # -------- windows and controls
+    #
+    # A window is a real WindowRecord (156 bytes) in the application's storage or
+    # a new pointer; self.windows is the window list, front first. Nothing is
+    # drawn. Showing a window queues an update event, selecting one an activate.
+    windows = ()
+    def make_window(self, st, bounds, title, vis, proc, behind, goaway, refcon):
+        if not st: st = self.new_ptr(156)
+        t, l, b, r = struct.unpack('>hhhh', bounds) if isinstance(bounds, bytes) else struct.unpack('>hhhh', self.r(bounds, 8))
+        w = bytearray(156)
+        struct.pack_into('>hhhh', w, 8, -t, -l, 342 - t, 512 - l)               # portBits.bounds
+        struct.pack_into('>I', w, 2, SCREEN); struct.pack_into('>h', w, 6, 64)
+        struct.pack_into('>hhhh', w, 16, 0, 0, b - t, r - l)                 # portRect
+        struct.pack_into('>II', w, 24, self.t_NewRgn(), self.t_NewRgn())    # visRgn, clipRgn
+        struct.pack_into('>hhh', w, 0x44, 0, 0, 1)                           # txFont, txFace, txMode
+        struct.pack_into('>h', w, 0x4A, 12)                                  # txSize
+        struct.pack_into('>h', w, 108, 8)                                    # windowKind: userKind
+        w[110] = 0xFF if vis & 0xFF00 or vis & 0xFF else 0                  # visible
+        w[112] = 0xFF if goaway else 0
+        for off in (114, 118, 122):
+            struct.pack_into('>I', w, off, self.t_NewRgn())
+        struct.pack_into('>h', w, 126 + 2, proc & 0xFFFF)                    # windowDefProc (variant only)
+        struct.pack_into('>I', w, 134, self.new_handle(bytes([len(title)]) + title))
+        struct.pack_into('>I', w, 152, refcon)
+        self.w(st, w)
+        wl = [x for x in self.windows if x != st]
+        if behind in (0xFFFFFFFF,):
+            wl.insert(0, st)
+        elif behind in wl:
+            wl.insert(wl.index(behind) + 1, st)
+        else:
+            wl.append(st)
+        self.windows = wl
+        self.link_windows()
+        self.window = st
+        if w[110]:
+            self.pending_updates = getattr(self, 'pending_updates', []) + [st]
+        return st
+    def link_windows(self):
+        for i, x in enumerate(self.windows):
+            self.w32(x + 144, self.windows[i + 1] if i + 1 < len(self.windows) else 0)
+        self.w32(0x9D6, self.windows[0] if self.windows else 0)                 # WindowList
     def t_NewWindow(self, st, bounds, title, vis, proc, behind, goaway, refcon):
-        if not st: st = self.new_ptr(156)
-        self.w(st + 16, struct.pack('>hhhh', 0, 0, 300, 480))
-        self.window = st
-        self.output.append(b'[window ' + self.pstr(title) + b']\n')
-        return st
+        title = self.pstr(title)
+        self.output.append(b'[window ' + title + b']\n')
+        return self.make_window(st, bounds, title, vis, proc, behind, goaway, refcon)
     def t_GetNewWindow(self, wid, st, behind):
-        if not st: st = self.new_ptr(156)
-        self.w(st + 16, struct.pack('>hhhh', 0, 0, 300, 480))
-        self.window = st
-        return st
-    def t_FrontWindow(self): return getattr(self, 'window', 0)
-    def t_GetWRefCon(self, w): return 0
-    def t_FindWindow(self, pt, vw): self.w32(vw, 0); return 0
-    def t_GetNewControl(self, cid, w): return self.new_handle(0x40)
+        h = self.get_resource(b'WIND', self.s16(wid))
+        if not h:
+            return self.make_window(st, struct.pack('>hhhh', 40, 0, 340, 480), b'', 0x100, 0, behind, 0, 0)
+        d = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0])
+        proc, vis, goaway, refcon = struct.unpack('>hHHI', d[8:18])
+        return self.make_window(st, d[:8], d[19:19 + d[18]], vis, proc, behind, goaway, refcon)
+    def t_FrontWindow(self):
+        for x in self.windows:
+            if self.r8(x + 110): return x
+        return 0
+    def t_GetWRefCon(self, w): return self.r32(w + 152) if w else 0
+    def t_SetWRefCon(self, w, v):
+        if w: self.w32(w + 152, v)
+    def t_SetWTitle(self, w, s):
+        h = self.r32(w + 134); t = self.r(s, self.r8(s) + 1)
+        if h in self.handles:
+            self.set_handle_size(h, len(t)); self.w(self.r32(h) & 0xFFFFFF, t)
+    def t_GetWTitle(self, w, s):
+        h = self.r32(w + 134)
+        p = self.r32(h) & 0xFFFFFF if h in self.handles else 0
+        self.w(s, self.r(p, self.r8(p) + 1) if p else b'\0')
+    def activate(self, w, on):
+        self.pending_activates = getattr(self, 'pending_activates', []) + [(w, on)]
+    def t_SelectWindow(self, w):
+        if w not in self.windows: return
+        old = self.t_FrontWindow()
+        self.windows = [w] + [x for x in self.windows if x != w]; self.link_windows()
+        if old != w:
+            if old: self.w8(old + 111, 0); self.activate(old, False)
+            self.w8(w + 111, 0xFF); self.activate(w, True)
+    def t_BringToFront(self, w):
+        if w in self.windows:
+            self.windows = [w] + [x for x in self.windows if x != w]; self.link_windows()
+    def t_SendBehind(self, w, behind):
+        if w in self.windows:
+            wl = [x for x in self.windows if x != w]
+            wl.insert(wl.index(behind) + 1 if behind in wl else len(wl), w)
+            self.windows = wl; self.link_windows()
+    def t_ShowWindow(self, w):
+        if w and not self.r8(w + 110):
+            self.w8(w + 110, 0xFF)
+            self.pending_updates = getattr(self, 'pending_updates', []) + [w]
+    def t_HideWindow(self, w):
+        if w: self.w8(w + 110, 0)
+    def t_ShowHide(self, w, show):
+        if show & 0xFF00 or show & 0xFF: self.t_ShowWindow(w)
+        else: self.t_HideWindow(w)
+    def t_HiliteWindow(self, w, on): self.w8(w + 111, 0xFF if on else 0)
+    def t_CloseWindow(self, w):
+        self.windows = [x for x in self.windows if x != w]; self.link_windows()
+        self.pending_updates = [x for x in getattr(self, 'pending_updates', []) if x != w]
+        self.pending_activates = [x for x in getattr(self, 'pending_activates', []) if x[0] != w]
+    t_DisposWindow = t_CloseWindow
+    def t_MoveWindow(self, w, h, v, front):
+        h, v = self.s16(h), self.s16(v)
+        pr = struct.unpack('>hhhh', self.r(w + 16, 8))
+        self.w(w + 8, struct.pack('>hhhh', pr[0] - v, pr[1] - h, pr[2] - v, pr[3] - h))
+        if front & 0xFF00 or front & 0xFF: self.t_SelectWindow(w)
+    def t_SizeWindow(self, w, wd, ht, upd):
+        t, l = struct.unpack('>hh', self.r(w + 16, 4))
+        self.w(w + 16, struct.pack('>hhhh', t, l, t + self.s16(ht), l + self.s16(wd)))
+    def t_FindWindow(self, pt, vw):
+        self.w32(vw, 0); return 0                                    # inDesk: nothing is clicked
+    def t_GrowWindow(self, w, pt, r): return 0
+    def t_TrackBox(self, w, pt, part): return 0
+    def t_ZoomWindow(self, w, part, front): pass
+    def t_DrawGrowIcon(self, w): pass
+    def t_SetWindowPic(self, w, pic): self.w32(w + 148, pic)
+    def t_GetWindowPic(self, w): return self.r32(w + 148)
+
+    # controls: a ControlRecord (296 bytes) in a handle, linked into the window
+    def t_NewControl(self, w, bounds, title, vis, value, mn, mx, proc, refcon):
+        c = self.new_handle(296)
+        p = self.r32(c) & 0xFFFFFF
+        t = self.pstr(title)
+        self.w(p, struct.pack('>II8sBBHHHIIII', self.r32(w + 140) if w else 0, w, self.r(bounds, 8),
+                              0xFF if vis & 0xFFFF else 0, 0, value & 0xFFFF, mn & 0xFFFF, mx & 0xFFFF,
+                              proc & 0xFFFF, 0, 0, refcon) + bytes([len(t)]) + t)
+        if w: self.w32(w + 140, c)
+        return c
+    def t_GetNewControl(self, cid, w):
+        h = self.get_resource(b'CNTL', self.s16(cid))
+        if not h: return self.t_NewControl(w, 0, 0, 0, 0, 0, 0, 0, 0)
+        d = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0])
+        tmp = self.new_ptr(8 + 256)
+        self.w(tmp, d[:8]); self.w(tmp + 8, d[22:23 + d[22]])
+        v, vis, mx, mn, proc, rc = struct.unpack('>hhhhhI', d[8:22])
+        return self.t_NewControl(w, tmp, tmp + 8, vis, v, mn, mx, proc, rc)
+    def ctl(self, c): return self.r32(c) & 0xFFFFFF
+    def t_GetCtlValue(self, c): return self.r16(self.ctl(c) + 18)
+    def t_GetMinCtl(self, c): return self.r16(self.ctl(c) + 20)
+    def t_GetMaxCtl(self, c): return self.r16(self.ctl(c) + 22)
+    def t_SetCtlValue(self, c, v):
+        p = self.ctl(c); v, mn, mx = self.s16(v), self.r16s(p + 20), self.r16s(p + 22)
+        self.w16(p + 18, max(mn, min(mx, v)) if mx >= mn else mn)
+    def t_SetMinCtl(self, c, v):
+        self.w16(self.ctl(c) + 20, v); self.t_SetCtlValue(c, self.r16(self.ctl(c) + 18))
+    def t_SetMaxCtl(self, c, v):
+        self.w16(self.ctl(c) + 22, v); self.t_SetCtlValue(c, self.r16(self.ctl(c) + 18))
+    def t_GetCRefCon(self, c): return self.r32(self.ctl(c) + 36)
+    def t_SetCRefCon(self, c, v): self.w32(self.ctl(c) + 36, v)
+    def t_HiliteControl(self, c, v): self.w8(self.ctl(c) + 17, v)
+    def t_ShowControl(self, c): self.w8(self.ctl(c) + 16, 0xFF)
+    def t_HideControl(self, c): self.w8(self.ctl(c) + 16, 0)
+    def t_MoveControl(self, c, h, v):
+        p = self.ctl(c); t, l, b, r = struct.unpack('>hhhh', self.r(p + 8, 8)); h, v = self.s16(h), self.s16(v)
+        self.w(p + 8, struct.pack('>hhhh', v, h, v + b - t, h + r - l))
+    def t_SizeControl(self, c, wd, ht):
+        p = self.ctl(c); t, l = struct.unpack('>hh', self.r(p + 8, 4))
+        self.w(p + 8, struct.pack('>hhhh', t, l, t + self.s16(ht), l + self.s16(wd)))
+    def t_DisposControl(self, c):
+        p = self.ctl(c); w = self.r32(p + 4)
+        if w:                                                            # unlink from the window
+            a = w + 140
+            while self.r32(a) and self.r32(a) != c:
+                a = self.ctl(self.r32(a))
+            if self.r32(a) == c: self.w32(a, self.r32(p))
+        self.handles.pop(c, None)
     def t_FindControl(self, pt, w, vc): self.w32(vc, 0); return 0
 
-    # -------- menus
-    def t_GetRMenu(self, mid):
-        return self.get_resource(b'MENU', self.s16(mid)) or self.new_handle(64)
-    def t_NewMenu(self, mid, title): return self.new_handle(64)
-    def t_GetMHandle(self, mid): return self.get_resource(b'MENU', self.s16(mid))
-    def t_CountMItems(self, menu):
-        if not menu or menu not in self.handles: return 0
+    # -------- menus: MenuInfo handles (resource MENUs or NewMenu); the menu bar is a list
+    menu_bar = ()
+    def menu_items(self, menu):
+        """[(name, icon, key, mark, style)] of a MenuInfo"""
         b = self.r(self.r32(menu) & 0xFFFFFF, self.handles[menu][0])
-        p = 15 + b[14]; n = 0
+        p = 15 + b[14]; out = []
         while p < len(b) and b[p]:
-            p += b[p] + 5; n += 1
-        return n
+            n = b[p]; out.append([b[p + 1:p + 1 + n]] + list(b[p + 1 + n:p + 5 + n])); p += n + 5
+        return out
+    def menu_store(self, menu, items):
+        p = self.r32(menu) & 0xFFFFFF
+        head = self.r(p, 15 + self.r8(p + 14))
+        body = b''.join(bytes([len(i[0])]) + i[0] + bytes(i[1:5]) for i in items) + b'\0'
+        self.set_handle_size(menu, len(head) + len(body))
+        self.w(self.r32(menu) & 0xFFFFFF, head + body)
+    def t_NewMenu(self, mid, title):
+        t = self.pstr(title)
+        return self.new_handle(struct.pack('>hhhII', mid, 0, 0, 0, 0xFFFFFFFF) + bytes([len(t)]) + t + b'\0')
+    def t_GetRMenu(self, mid):
+        return self.get_resource(b'MENU', self.s16(mid)) or self.t_NewMenu(mid, 0)
+    def t_GetMHandle(self, mid):
+        for m in self.menu_bar:
+            if self.r16s(self.r32(m) & 0xFFFFFF) == self.s16(mid): return m
+        return self.get_resource(b'MENU', self.s16(mid))
+    def t_InsertMenu(self, menu, before):
+        bar = [m for m in self.menu_bar if m != menu]
+        ids = [self.r16s(self.r32(m) & 0xFFFFFF) for m in bar]
+        before = self.s16(before)
+        bar.insert(ids.index(before) if before in ids else len(bar), menu)
+        self.menu_bar = bar
+    def t_DeleteMenu(self, mid):
+        self.menu_bar = [m for m in self.menu_bar if self.r16s(self.r32(m) & 0xFFFFFF) != self.s16(mid)]
+    def t_ClearMenuBar(self): self.menu_bar = []
+    def t_CountMItems(self, menu):
+        return len(self.menu_items(menu)) if menu in self.handles else 0
+    def menu_flags(self, menu, item, on):
+        p = (self.r32(menu) & 0xFFFFFF) + 10
+        f = self.r32(p); bit = 1 << item if item < 32 else 0
+        self.w32(p, f | bit if on else f & ~bit)
+    def t_EnableItem(self, menu, item):
+        if menu in self.handles: self.menu_flags(menu, item, True)
+    def t_DisableItem(self, menu, item):
+        if menu in self.handles: self.menu_flags(menu, item, False)
+    def t_AppendMenu(self, menu, data):
+        items = self.menu_items(menu)
+        for part in re.split(rb'[;\r]', self.pstr(data)):
+            name, key, mark = part, 0, 0
+            m = re.search(rb'/(.)', name)
+            if m: key = m.group(1)[0]; name = name[:m.start()] + name[m.end():]
+            m = re.search(rb'!(.)', name)
+            if m: mark = m.group(1)[0]; name = name[:m.start()] + name[m.end():]
+            off = name.startswith(b'(') ; name = name.lstrip(b'(')
+            name = re.sub(rb'[<^][A-Za-z0-9]', b'', name)
+            items.append([name, 0, key, mark, 0])
+            if off: self.menu_flags(menu, len(items), False)
+        self.menu_store(menu, items)
+    def t_AddResMenu(self, menu, typ): pass                                 # no desk accessories
+    def t_InsertResMenu(self, menu, typ, after): pass
+    def t_GetItem(self, menu, item, sp):
+        items = self.menu_items(menu) if menu in self.handles else []
+        t = items[item - 1][0] if 0 < item <= len(items) else b''
+        self.w(sp, bytes([len(t)]) + t)
+    def t_SetItem(self, menu, item, sp):
+        items = self.menu_items(menu)
+        if 0 < item <= len(items):
+            items[item - 1][0] = self.pstr(sp); self.menu_store(menu, items)
+    def item_field(self, menu, item, k, v=None):
+        items = self.menu_items(menu)
+        if not 0 < item <= len(items): return 0
+        if v is None: return items[item - 1][k]
+        items[item - 1][k] = v & 0xFF; self.menu_store(menu, items)
+    def t_CheckItem(self, menu, item, on): self.item_field(menu, item, 3, 0x12 if on & 0xFF00 or on & 0xFF else 0)
+    def t_SetItmMark(self, menu, item, ch): self.item_field(menu, item, 3, ch)
+    def t_GetItmMark(self, menu, item, mp): self.w16(mp, self.item_field(menu, item, 3))
+    def t_SetItmStyle(self, menu, item, st): self.item_field(menu, item, 4, st)
     def t_MenuSelect(self, pt): return 0
-    def t_MenuKey(self, ch): return 0
-    def t_GetItem(self, menu, item, sp): self.w8(sp, 0)
-    def t_GetItmMark(self, menu, item, mp): self.w16(mp, 0)
+    def t_MenuKey(self, ch):
+        ch = bytes([ch & 0xFF]).upper()[0]
+        for m in self.menu_bar:
+            p = self.r32(m) & 0xFFFFFF
+            flags = self.r32(p + 10)
+            for k, it in enumerate(self.menu_items(m), 1):
+                if it[2] and bytes([it[2]]).upper()[0] == ch and flags & 1 and (k >= 32 or flags & (1 << k)):
+                    return (self.r16(p) << 16) | k
+        return 0
+
+    # -------- QuickDraw geometry
+    def rect(self, a): return struct.unpack('>hhhh', self.r(a, 8))
+    def pt(self, v): return self.s16(v >> 16), self.s16(v & 0xFFFF)       # (v, h) of a Point value
+    def t_InSetRect(self, a, dh, dv):
+        t, l, b, r = self.rect(a); dh, dv = self.s16(dh), self.s16(dv)
+        self.w(a, struct.pack('>hhhh', t + dv, l + dh, b - dv, r - dh))
+    def t_PtInRect(self, p, a):
+        v, h = self.pt(p); t, l, b, r = self.rect(a)
+        return 0x0100 if t <= v < b and l <= h < r else 0
+    def t_EqualRect(self, a, b): return 0x0100 if self.r(a, 8) == self.r(b, 8) else 0
+    def t_EmptyRect(self, a):
+        t, l, b, r = self.rect(a); return 0x0100 if b <= t or r <= l else 0
+    def t_UnionRect(self, a, b, c):
+        t1, l1, b1, r1 = self.rect(a); t2, l2, b2, r2 = self.rect(b)
+        self.w(c, struct.pack('>hhhh', min(t1, t2), min(l1, l2), max(b1, b2), max(r1, r2)))
+    def t_Pt2Rect(self, p1, p2, a):
+        v1, h1 = self.pt(p1); v2, h2 = self.pt(p2)
+        self.w(a, struct.pack('>hhhh', min(v1, v2), min(h1, h2), max(v1, v2), max(h1, h2)))
+    def t_PinRect(self, a, p):
+        v, h = self.pt(p); t, l, b, r = self.rect(a)
+        v, h = max(t, min(b - 1, v)), max(l, min(r - 1, h))
+        return ((v & 0xFFFF) << 16) | (h & 0xFFFF)
+    def t_AddPt(self, src, dst):
+        v, h = self.pt(src); v2, h2 = struct.unpack('>hh', self.r(dst, 4))
+        self.w(dst, struct.pack('>HH', (v + v2) & 0xFFFF, (h + h2) & 0xFFFF))
+    def t_SubPt(self, src, dst):
+        v, h = self.pt(src); v2, h2 = struct.unpack('>hh', self.r(dst, 4))
+        self.w(dst, struct.pack('>HH', (v2 - v) & 0xFFFF, (h2 - h) & 0xFFFF))
+    def port_origin(self):
+        p = self.port
+        return struct.unpack('>hh', self.r(p + 8, 4)) if p else (0, 0)
+    def t_LocalToGlobal(self, a):
+        bt, bl = self.port_origin(); v, h = struct.unpack('>hh', self.r(a, 4))
+        self.w(a, struct.pack('>HH', (v - bt) & 0xFFFF, (h - bl) & 0xFFFF))
+    def t_GlobalToLocal(self, a):
+        bt, bl = self.port_origin(); v, h = struct.unpack('>hh', self.r(a, 4))
+        self.w(a, struct.pack('>HH', (v + bt) & 0xFFFF, (h + bl) & 0xFFFF))
+    def t_EmptyRgn(self, rgn): return 0x0100
+    def t_OpenPicture(self, a): return self.new_handle(struct.pack('>H', 10) + self.r(a, 8))
+    def t_GetIcon(self, iid): return self.get_resource(b'ICON', self.s16(iid))
+    def t_GetString(self, sid): return self.get_resource(b'STR ', self.s16(sid))
+    def t_NewString(self, s): return self.new_handle(self.r(s, self.r8(s) + 1))
+
+    # -------- utilities
+    def t_Munger(self, h, off, p1, n1, p2, n2):
+        """search h from off for p1/n1 and replace it with p2/n2 (IM I-468)"""
+        sz = self.handles[h][0]
+        data = self.r(self.r32(h) & 0xFFFFFF, sz)
+        n1 = n1 - (1 << 32) if n1 & 0x80000000 else n1
+        if p1 == 0:
+            pos, n1 = off, (sz - off if n1 < 0 else n1)
+        else:
+            pos = data.find(self.r(p1, n1) if n1 else b'', off)
+            if pos < 0: return 0xFFFFFFFF
+        if p2 == 0 and n2 == 0 and p1:
+            return pos                                                   # find only
+        rep = self.r(p2, n2) if p2 and n2 else b''
+        new = data[:pos] + rep + data[pos + max(n1, 0):]
+        self.set_handle_size(h, len(new))
+        if new: self.w(self.r32(h) & 0xFFFFFF, new)
+        return pos + len(rep)
+    def raw_Secs2Date(self):
+        import datetime
+        d = datetime.datetime(1904, 1, 1) + datetime.timedelta(seconds=self.reg(D[0]))
+        self.w(self.reg(A[0]), struct.pack('>7h', d.year, d.month, d.day, d.hour, d.minute, d.second,
+                                            d.isoweekday() % 7 + 1))
+    def t_InitPack(self, n): pass
+    def t_InitAllPacks(self): pass
+    def package(self, n):
+        """a package from the application's resource fork (MacAPL brings PACK 0, the List Manager)"""
+        h = self.get_resource(b'PACK', n)
+        if not h: return None
+        base = self.r32(h) & 0xFFFFFF
+        if n not in getattr(self, 'packs_watched', set()):
+            self.packs_watched = getattr(self, 'packs_watched', set()) | {n}
+            self.watch_code(base, base + self.handles[h][0])
+        # the package is entered as from a JSR: the return address above the selector
+        self.push(struct.pack('>I', self.trap_ret))
+        return base
+    def raw_Pack0(self):
+        pc = self.package(0)
+        if pc is None: raise StopRun('Pack0 (List Manager) is not in the resource fork; %s' % self.context())
+        return pc
 
     # -------- events
     max_idle = 2000
@@ -1196,9 +1554,24 @@ class Mac:
         self.w32(0x16A, self.ticks)
         if self.idle > self.max_idle:
             raise StopRun('idle: the application is waiting for input')
+        if self.ticks % 60 == 0:
+            self.w32(0x20C, self.r32(0x20C) + 1)                 # Time, in seconds
         if self.events:
             self.w(ev, self.events.pop(0)); return 0x0100
+        # window events the Window Manager owes: activates first, then updates
+        acts = getattr(self, 'pending_activates', [])
+        if acts and mask & 0x0100:
+            w, on = acts.pop(0)
+            self.w(ev, struct.pack('>HIIIH', 8, w, self.ticks, 0, 1 if on else 0)); return 0x0100
+        ups = getattr(self, 'pending_updates', [])
+        if ups and mask & 0x0040:
+            self.w(ev, struct.pack('>HIIIH', 6, ups.pop(0), self.ticks, 0, 0)); return 0x0100
+        if self.idle_hook:
+            self.idle_hook(self)                                  # may queue events or stop the run
+            if self.events:
+                self.w(ev, self.events.pop(0)); return 0x0100
         self.w(ev, struct.pack('>HIIIH', 0, 0, self.ticks, 0, 0)); return 0
+    idle_hook = None                                              # called on each null event
     def t_EventAvail(self, mask, ev): self.w(ev, bytes(16)); return 0
     def t_TickCount(self):
         self.ticks += 1; self.w32(0x16A, self.ticks); return self.ticks
@@ -1244,13 +1617,176 @@ class Mac:
     def t_CautionAlert(self, aid, f): return self.alert('CautionAlert', aid)
 
     # -------- TextEdit
+    #
+    # A real TERec in a handle (the fields an application reads directly are kept
+    # up to date: teLength, hText, selStart/selEnd, nLines, lineStarts,
+    # lineHeight, destRect); the text lives in hText. Lines break at CRs, and
+    # unless crOnly < 0 also at the destRect width with 6-pixel characters. Text
+    # inserted or typed is also appended to self.output.
+    TE_HEAD = 96
+    TE_LINES = 2000                         # lineStarts room allocated up front
+    def te_ptr(self, te): return self.r32(te) & 0xFFFFFF
+    def te_text(self, te):
+        p = self.te_ptr(te); h = self.r32(p + 62)
+        n = self.r16(p + 60)
+        return self.r(self.r32(h) & 0xFFFFFF, n) if n else b''
+    def te_sel(self, te):
+        p = self.te_ptr(te)
+        return self.r16(p + 32), self.r16(p + 34)
+    def te_store(self, te, text, s0, s1):
+        """replace the whole text and the selection, and lay out the lines"""
+        text = bytes(text[:32767])
+        p = self.te_ptr(te); h = self.r32(p + 62)
+        if h not in self.handles:
+            h = self.new_handle(b''); self.w32(p + 62, h)
+        self.set_handle_size(h, len(text))
+        if text: self.w(self.r32(h) & 0xFFFFFF, text)
+        n = len(text)
+        s0, s1 = max(0, min(n, s0)), max(0, min(n, s1))
+        if s1 < s0: s0, s1 = s1, s0
+        starts = self.te_layout(te, text)
+        need = self.TE_HEAD + 2 * (len(starts) + 2)
+        if self.handles[te][0] < need:
+            self.set_handle_size(te, need + 2 * self.TE_LINES)
+            p = self.te_ptr(te)
+        self.w16(p + 60, n)
+        self.w16(p + 32, s0); self.w16(p + 34, s1)
+        self.w16(p + 94, len(starts) - 1)
+        self.w(p + 96, b''.join(struct.pack('>H', x) for x in starts) + b'\0\0')
+    def te_layout(self, te, text):
+        """lineStarts[0..nLines]: the last one is teLength"""
+        p = self.te_ptr(te)
+        wrap = None
+        if self.r16s(p + 72) >= 0:
+            t, l, b, r = struct.unpack('>hhhh', self.r(p, 8))
+            wrap = max(1, (r - l) // 6)
+        starts, i, n, line = [0], 0, len(text), 0
+        while i < n:
+            c = text[i]
+            i += 1
+            if c == 0x0D:
+                if i < n: starts.append(i)
+                line = i
+            elif wrap and i - line >= wrap and i < n and text[i] != 0x0D:
+                sp = text.rfind(b' ', line, i)
+                line = sp + 1 if sp >= line else i
+                starts.append(line)
+        if n:
+            starts.append(n)                # nLines = len(starts) - 1: no empty line after a final CR
+        return starts
+    def t_TEInit(self):
+        if not self.r32(0xAB4): self.w32(0xAB4, self.new_handle(b''))   # TEScrpHandle
+        self.w16(0xAB0, 0)                                               # TEScrpLength
     def t_TENew(self, dest, view):
-        te = self.new_handle(0x68 + 64)
-        self.w32((self.r32(te) & 0xFFFFFF) + 0x3E, self.new_handle(b''))
+        te = self.new_handle(self.TE_HEAD + 2 * self.TE_LINES)
+        p = self.te_ptr(te)
+        port = self.port
+        size = self.r16s(port + 0x4A) or 12 if port else 12
+        self.w(p, self.r(dest, 8)); self.w(p + 8, self.r(view, 8))
+        asc, desc, lead = 9, 2, 2
+        self.w16(p + 24, asc + desc + lead); self.w16(p + 26, asc)
+        self.w16(p + 72, 0)                                              # crOnly
+        if port:
+            self.w(p + 74, self.r(port + 0x44, 4)); self.w16(p + 78, self.r16(port + 0x48)); self.w16(p + 80, size)
+        self.w32(p + 82, port)
+        self.w32(p + 62, self.new_handle(b''))
+        self.te_store(te, b'', 0, 0)
+        self.te_list = getattr(self, 'te_list', []) + [te]
         return te
-    def t_TEInsert(self, t, n, te): self.output.append(self.r(t, n))
-    def t_TEKey(self, ch, te): self.output.append(bytes([ch & 0xFF]))
+    def t_TEDispose(self, te):
+        if te in self.handles:
+            self.handles.pop(self.r32(self.te_ptr(te) + 62), None); self.handles.pop(te, None)
+    def t_TESetText(self, t, n, te):
+        txt = self.r(t, n) if n else b''
+        self.te_store(te, txt, n, n)
+    def t_TEGetText(self, te): return self.r32(self.te_ptr(te) + 62)
+    def t_TESetSelect(self, a, b, te):
+        a, b = a - (1 << 32) if a & 0x80000000 else a, b - (1 << 32) if b & 0x80000000 else b
+        n = self.r16(self.te_ptr(te) + 60)
+        a, b = max(0, min(n, a)), max(0, min(n, b))
+        if b < a: a, b = b, a
+        p = self.te_ptr(te); self.w16(p + 32, a); self.w16(p + 34, b)
+    def t_TEInsert(self, t, n, te):
+        n = n & 0xFFFF if n < 0x10000 else n
+        ins = self.r(t, n) if n else b''
+        self.output.append(ins)
+        txt = self.te_text(te); s0, s1 = self.te_sel(te)
+        self.te_store(te, txt[:s0] + ins + txt[s0:], s0 + n, s1 + n)
+    def t_TEDelete(self, te):
+        txt = self.te_text(te); s0, s1 = self.te_sel(te)
+        self.te_store(te, txt[:s0] + txt[s1:], s0, s0)
+    def t_TEKey(self, ch, te):
+        ch &= 0xFF
+        txt = self.te_text(te); s0, s1 = self.te_sel(te)
+        if ch == 0x08:
+            self.output.append(b'\x08')
+            if s0 == s1 and s0 > 0: s0 -= 1
+            self.te_store(te, txt[:s0] + txt[s1:], s0, s0)
+        elif ch in (0x1C, 0x1D):                                         # left, right arrow
+            k = max(0, s0 - 1) if ch == 0x1C and s0 == s1 else (s0 if ch == 0x1C else (min(len(txt), s1 + 1) if s0 == s1 else s1))
+            self.te_store(te, txt, k, k)
+        elif ch in (0x1E, 0x1F):                                         # up, down: ignored
+            pass
+        else:
+            self.output.append(bytes([ch]))
+            self.te_store(te, txt[:s0] + bytes([ch]) + txt[s1:], s0 + 1, s0 + 1)
+    def t_TECalText(self, te):
+        s0, s1 = self.te_sel(te); self.te_store(te, self.te_text(te), s0, s1)
+    def t_TEScroll(self, dh, dv, te):
+        p = self.te_ptr(te); dh, dv = self.s16(dh), self.s16(dv)
+        t, l, b, r = struct.unpack('>hhhh', self.r(p, 8))
+        self.w(p, struct.pack('>HHHH', (t + dv) & 0xFFFF, (l + dh) & 0xFFFF, (b + dv) & 0xFFFF, (r + dh) & 0xFFFF))
+    def t_TEActivate(self, te): self.w16(self.te_ptr(te) + 36, 0xFFFF)
+    def t_TEDeactivate(self, te): self.w16(self.te_ptr(te) + 36, 0)
+    def t_TESetJust(self, j, te): self.w16(self.te_ptr(te) + 58, j)
+    def t_TEClick(self, pt, ext, te): pass
+    def te_scrap_set(self, data):
+        h = self.r32(0xAB4)
+        if h not in self.handles:
+            h = self.new_handle(b''); self.w32(0xAB4, h)
+        self.set_handle_size(h, len(data))
+        if data: self.w(self.r32(h) & 0xFFFFFF, data)
+        self.w16(0xAB0, len(data))
+    def t_TECopy(self, te):
+        s0, s1 = self.te_sel(te); self.te_scrap_set(self.te_text(te)[s0:s1])
+    def t_TECut(self, te):
+        self.t_TECopy(te); self.t_TEDelete(te)
+    def t_TEPaste(self, te):
+        h = self.r32(0xAB4); n = self.r16(0xAB0)
+        data = self.r(self.r32(h) & 0xFFFFFF, n) if h in self.handles and n else b''
+        txt = self.te_text(te); s0, s1 = self.te_sel(te)
+        self.te_store(te, txt[:s0] + data + txt[s1:], s0 + len(data), s0 + len(data))
     def t_TextBox(self, t, n, box, just): self.output.append(self.r(t, n) + b'\n')
+
+    # -------- Scrap Manager: one in-memory desk scrap (ScrapInfo at $960)
+    def scrap_handle(self):
+        h = self.r32(0x964)
+        if h not in self.handles:
+            h = self.new_handle(b''); self.w32(0x964, h); self.w32(0x960, 0)
+        return h
+    def t_InfoScrap(self): self.scrap_handle(); return 0x960
+    def t_UnlodeScrap(self): return 0
+    def t_LodeScrap(self): return 0
+    def t_ZeroScrap(self):
+        h = self.scrap_handle(); self.set_handle_size(h, 0); self.w32(0x960, 0)
+        self.w16(0x968, self.r16(0x968) + 1); return 0
+    def t_PutScrap(self, n, typ, src):
+        h = self.scrap_handle(); old = self.handles[h][0]
+        item = struct.pack('>II', typ, n) + self.r(src, n) + bytes(n & 1)
+        self.set_handle_size(h, old + len(item)); self.w((self.r32(h) & 0xFFFFFF) + old, item)
+        self.w32(0x960, old + len(item)); return 0
+    def t_GetScrap(self, dest, typ, offp):
+        h = self.scrap_handle()
+        d = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0]); i = 0
+        while i + 8 <= len(d):
+            t, n = struct.unpack('>II', d[i:i + 8])
+            if t == typ:
+                if dest and dest in self.handles:
+                    self.set_handle_size(dest, n)
+                    if n: self.w(self.r32(dest) & 0xFFFFFF, d[i + 8:i + 8 + n])
+                self.w32(offp, i + 8); return n
+            i += 8 + n + (n & 1)
+        return -102 & 0xFFFFFFFF                                         # noTypeErr
 
     # -------- utilities
     def t_BitTst(self, p, bit): return 0x0100 if self.r8(p + bit // 8) & (0x80 >> (bit % 8)) else 0
@@ -1325,16 +1861,24 @@ class Mac:
             return None
         raise StopRun('Pack6 selector %d not implemented' % sel)
     def raw_FP68K(self): self.fp68k()
-    def raw_Elems68K(self): raise StopRun('Elems68K reached; %s' % self.context())
+    def raw_Elems68K(self): self.elems68k()
     def raw_Pack7(self): self.decstr68k()
 
     # -------- SANE (FP68K). Operands are addresses; formats in bits 11-13 of the opword
     ONE_ADDR = {0x01, 0x03, 0x05, 0x07, 0x0D, 0x0F, 0x12, 0x14, 0x16, 0x17, 0x19, 0x1A, 0x1B}
 
     def fp_load(self, addr, f):
-        if f == 0x0000: return ext_to_fraction(self.r(addr, 10))
-        if f == 0x0800: return Fraction(struct.unpack('>d', self.r(addr, 8))[0])
-        if f == 0x1000: return Fraction(struct.unpack('>f', self.r(addr, 4))[0])
+        if f == 0x0000:
+            b = self.r(addr, 10)
+            v = ext_to_fraction(b)
+            if v is None:                    # infinity / NaN: a Python float
+                se, mant = struct.unpack('>HQ', b)
+                v = NaN((mant >> 48) & 0xFF) if mant & 0x7FFFFFFFFFFFFFFF else float('inf')
+                v = -v if se & 0x8000 else v
+            return v
+        if f in (0x0800, 0x1000):
+            v = struct.unpack('>d', self.r(addr, 8))[0] if f == 0x0800 else struct.unpack('>f', self.r(addr, 4))[0]
+            return v if v != v or v in (float('inf'), float('-inf')) else Fraction(v)
         if f == 0x2000: return Fraction(self.r16s(addr))
         if f == 0x2800: return Fraction(self.r32s(addr))
         if f == 0x3000: return Fraction(struct.unpack('>q', self.r(addr, 8))[0])
@@ -1347,6 +1891,16 @@ class Mac:
         return q + (1 if rem > Fraction(1, 2) or (rem == Fraction(1, 2) and q & 1) else 0)
 
     def fp_store(self, addr, f, v):
+        if isinstance(v, float):                                    # infinity / NaN
+            neg = 0x8000 if str(v).startswith('-') else 0
+            if f == 0x0000:
+                self.w(addr, struct.pack('>HQ', neg | 0x7FFF, 0 if v == v else 0x4000000000000000 | (getattr(v, 'code', 0x11) << 48)))
+            elif f == 0x0800: self.w(addr, struct.pack('>d', v))
+            elif f == 0x1000: self.w(addr, struct.pack('>f', v))
+            elif f == 0x2000: self.w16(addr, 0x8000)                 # integers: the most negative
+            elif f == 0x2800: self.w32(addr, 0x80000000)
+            elif f == 0x3000: self.w(addr, bytes([0x80]) + bytes(7))
+            return
         if f == 0x0000: self.w(addr, fraction_to_ext(v)); return
         if f == 0x0800: self.w(addr, struct.pack('>d', float(fraction_to_float_exact(v)))); return
         if f == 0x1000: self.w(addr, struct.pack('>f', float(v))); return
@@ -1365,26 +1919,46 @@ class Mac:
             if oper in (0x03, 0x07, 0x17): self.w16(a, 0); return   # GetEnv, GetHalt, ProcEntry
             if oper == 0x1B: self.w16(a, 0); return                 # TestXcp: none raised
             x = self.fp_load(a, 0)
+            if isinstance(x, float) or (oper == 0x12 and x < 0):     # infinity / NaN
+                v = -x if oper == 0x0D else abs(x) if oper == 0x0F else x if oper != 0x12 or x > 0 or x != x else NaN(1)
+                self.fp_store(a, 0, v); return
             if oper == 0x0D: v = -x
             elif oper == 0x0F: v = abs(x)
             elif oper == 0x14: v = Fraction(self.round_even(x))
             elif oper == 0x16: v = Fraction(int(x))                 # truncate toward zero
             elif oper == 0x12: v = fraction_sqrt(x)
+            elif oper == 0x1A:                                      # logb: the binary exponent
+                if x == 0: v = float('-inf')
+                else:
+                    e = abs(x).numerator.bit_length() - abs(x).denominator.bit_length()
+                    while Fraction(2) ** e > abs(x): e -= 1
+                    while Fraction(2) ** (e + 1) <= abs(x): e += 1
+                    v = Fraction(e)
             else: raise StopRun('FP68K operation $%04X; %s' % (op, self.context()))
             self.fp_store(a, 0, v); return
         if oper == 0x0B:                                            # binary -> decimal
             dst = self.popl(); src = self.popl(); form = self.popl()
-            self.w(dst, decimal_record(self.fp_load(src, fmt), self.r16(form), self.r16s(form + 2)))
+            self.w(dst, decimal_record(self.fp_load(src, fmt), self.r8(form), self.r16s(form + 2)))   # decform.style is a byte
             return
         dst = self.popl(); src = self.popl()
         if oper == 0x09:                                            # decimal -> binary
             self.fp_store(dst, fmt, read_decimal(self.r(src, 26))); return
         if oper == 0x0E: self.fp_store(dst, 0, self.fp_load(src, fmt)); return
         if oper == 0x10: self.fp_store(dst, fmt, self.fp_load(src, 0)); return
+        if oper == 0x18:                                            # scalb: dst * 2^src (an integer)
+            x, n = self.fp_load(dst, 0), self.r16s(src)
+            self.fp_store(dst, 0, x if isinstance(x, float) else x * Fraction(2) ** n); return
+        if oper == 0x1C:                                            # class of src into the integer dst
+            x = self.fp_load(src, fmt)
+            neg = (x < 0) if not isinstance(x, float) or x == x else False
+            c = 2 if isinstance(x, float) and x != x else 3 if isinstance(x, float) else 4 if x == 0 else 5
+            self.w16(dst, -c if neg else c); return
         if oper == 0x11:                                            # copysign: dst gets src's sign
             x, y = self.fp_load(dst, 0), self.fp_load(src, 0)
             self.fp_store(dst, 0, abs(x) if y >= 0 else -abs(x)); return
         x, y = self.fp_load(dst, 0), self.fp_load(src, fmt)
+        if isinstance(x, float) or isinstance(y, float) or (oper in (0x06, 0x0C) and y == 0):
+            return self.fp_special(op, dst, x, y)
         if oper == 0x00: self.fp_store(dst, 0, x + y)
         elif oper == 0x02: self.fp_store(dst, 0, x - y)
         elif oper == 0x04: self.fp_store(dst, 0, x * y)
@@ -1393,12 +1967,103 @@ class Mac:
             n = self.round_even(x / y); self.fp_store(dst, 0, x - n * y)
         elif oper in (0x08, 0x0A):                                  # compare: CCR as CMP dst,src
             ccr = 0x04 if x == y else (0x08 | 0x01 if x < y else 0x00)
-            self.mu.reg_write(UC_M68K_REG_SR, (self.reg(UC_M68K_REG_SR) & ~0x1F) | ccr)
+            self.set_ccr(ccr)
         else:
             raise StopRun('FP68K operation $%04X; %s' % (op, self.context()))
 
+    def set_ccr(self, ccr):
+        """set the condition codes; writing SR makes Unicorn switch stacks, so A7 is put back"""
+        sp = self.reg(A[7])
+        self.mu.reg_write(UC_M68K_REG_SR, (self.reg(UC_M68K_REG_SR) & ~0x1F) | ccr)
+        self.setreg(A[7], sp)
+
+    def fp_special(self, op, dst, x, y):
+        """an operation with an infinity, a NaN or a zero divisor, in IEEE doubles"""
+        oper = op & 0xFF
+        xf, yf = float(x), float(y)
+        inf = float('inf')
+        nan = NaN({0x00: 2, 0x02: 2, 0x04: 8, 0x06: 4, 0x0C: 9}.get(oper, 0x11))
+        if oper not in (0x08, 0x0A) and (xf != xf or yf != yf):
+            self.fp_store(dst, 0, x if xf != xf else y); return       # a NaN goes through
+        if oper in (0x08, 0x0A):
+            ccr = 0x02 if xf != xf or yf != yf else 0x04 if xf == yf else (0x09 if xf < yf else 0x00)
+            self.set_ccr(ccr); return
+        if oper == 0x06 and yf == 0:
+            v = nan if xf == 0 or xf != xf else (inf if (xf < 0) == str(yf).startswith('-') else -inf)
+        elif oper == 0x0C:
+            v = nan if yf == 0 or xf in (inf, -inf) or xf != xf or yf != yf else (x if yf in (inf, -inf) else nan)
+        else:
+            try:
+                v = {0x00: lambda: xf + yf, 0x02: lambda: xf - yf, 0x04: lambda: xf * yf, 0x06: lambda: xf / yf}[oper]()
+            except KeyError:
+                raise StopRun('FP68K operation $%04X; %s' % (op, self.context()))
+            if v != v: v = nan
+        if v == v and v not in (inf, -inf):
+            v = Fraction(v)
+        self.fp_store(dst, 0, v)
+
+    def elems68k(self):
+        """SANE elementary functions, computed in IEEE doubles (not to the last extended bit)"""
+        import math
+        op = self.popw() & 0xFFFF
+        oper = op & 0xFF
+        inf = float('inf')
+        nan = NaN(33 if oper in (0x18, 0x1A, 0x1C) else 34 if oper == 0x1E else 37 if oper in (0x10, 0x12) else 36)
+        if op & 0x4000:
+            raise StopRun('Elems68K operation $%04X (financial) not implemented; %s' % (op, self.context()))
+        if op & 0x8000:                                             # x^i, x^y: dst x, src i or y
+            dst = self.popl(); src = self.popl()
+            y = self.fp_load(src, 0x2000 if oper == 0x10 else 0)
+        else:
+            dst = self.popl(); y = None
+        x = self.fp_load(dst, 0)
+        if oper == 0x20:                                            # randomx
+            self.fp_store(dst, 0, Fraction((16807 * int(x)) % 2147483647)); return
+        if oper == 0x10 and not isinstance(x, float) and not isinstance(y, float) and (x != 0 or y >= 0) and abs(y) <= 4096:
+            self.fp_store(dst, 0, x ** int(y) if x != 0 or y > 0 else Fraction(1 if y == 0 else 0)); return   # exact
+        def f(xf, yf):
+            if oper == 0x00: return math.log(xf) if xf > 0 else (-inf if xf == 0 else nan)
+            if oper == 0x02: return math.log2(xf) if xf > 0 else (-inf if xf == 0 else nan)
+            if oper == 0x04: return math.log1p(xf) if xf > -1 else (-inf if xf == -1 else nan)
+            if oper == 0x06: return math.log1p(xf) / math.log(2) if xf > -1 else (-inf if xf == -1 else nan)
+            if oper == 0x08: return math.exp(xf)
+            if oper == 0x0A: return 2.0 ** xf
+            if oper == 0x0C: return math.expm1(xf)
+            if oper == 0x0E: return 2.0 ** xf - 1
+            if oper in (0x10, 0x12):
+                if xf == 0: return inf if yf < 0 else (1.0 if yf == 0 else 0.0)
+                if xf < 0 and yf != int(yf): return nan
+                return xf ** yf
+            if oper == 0x18: return math.sin(xf)
+            if oper == 0x1A: return math.cos(xf)
+            if oper == 0x1C: return math.tan(xf)
+            if oper == 0x1E: return math.atan(xf)
+            raise StopRun('Elems68K operation $%04X; %s' % (op, self.context()))
+        try:
+            v = f(float(x), float(y) if y is not None else None)
+        except OverflowError:
+            v = inf
+        except ValueError:
+            v = nan
+        if isinstance(v, complex) or v != v: v = nan
+        if x != x: v = x                                          # a NaN goes through
+        if v == v and v not in (inf, -inf):
+            v = Fraction(v)
+        self.fp_store(dst, 0, v)
+
     def decstr68k(self):
+        """Binary-Decimal Conversion Package: NumToString, StringToNum (registers)"""
         sel = self.popw()
+        if sel == 0:                                               # NumToString(D0, A0)
+            n = self.reg(D[0]); n = n - (1 << 32) if n & 0x80000000 else n
+            s = str(n).encode(); self.w(self.reg(A[0]), bytes([len(s)]) + s); return
+        if sel == 1:                                               # StringToNum(A0) -> D0
+            s = self.pstr(self.reg(A[0])); neg = s[:1] == b'-'
+            if s[:1] in (b'-', b'+'): s = s[1:]
+            v = 0
+            for c in s:                                            # no checking, like the ROM
+                v = (v * 10 + c - 0x30) & 0xFFFFFFFF
+            self.setreg(D[0], -v if neg else v); return
         raise StopRun('Pack7 selector %d not implemented; %s' % (sel, self.context()))
 
 

@@ -16,8 +16,8 @@ the objects; MacAPL.Link there is the link file:
 
 CODE 9 and CODE 12 are library glue: lib/Glue.c and lib/PrLink.Asm, built by
 lib/build.py into Reconstructed/build/consulair-lib (run it first; --stubs links the
-old stand-ins STUB09/STUB12 instead). CODE 47 is not in MacAPL's file; CODE47 stands in
-for its two entry points.
+old stand-ins STUB09/STUB12 instead). CODE 47 is not in MacAPL's file; consulair/CODE47.c is
+a new saver in its place.
 """
 import os, sys, shutil, struct, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -108,7 +108,8 @@ print(out[out.find('Errors'):] if 'Errors in Linking' in out else 'no linking er
 def main():
     if '--compile' in sys.argv:
         for name, path in sources():
-            print(name, consulair.compile_c(path, WORK))
+            rel, errs, why = consulair.compile_c(path, WORK)
+            print('%-8s %s' % (name, '%d bytes' % len(rel) if rel else 'FAILED: ' + (errs or why)))
     setup()
     subprocess.run([sys.executable, '-c', RUN % dict(emu=os.path.join(ROOT, 'Converted', 'tools', 'macemu'),
                                                     linker=LINKER, vol=VOL)], check=True)

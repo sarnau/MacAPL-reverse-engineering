@@ -277,10 +277,10 @@ APLError LoadWorkspaceFile(SFReply *reply, long runLX)
     TEInsert((Ptr)*str + 1, (signed char)(*str)[0], CurTask.te);
     HUnlock((Handle)str);
     ReleaseResource((Handle)str);
-    PutChar(tokSpace);
+    SessionPutChar(tokSpace);
     FormatDateTime(modDate, dateText);
     PutChars(dateText + 1, (signed char)dateText[0]);
-    PutChar(tokCR);
+    SessionPutChar(tokCR);
 
     if (runLX == 0)
         return errNone;

@@ -8,6 +8,8 @@ in `macemu` like the compiler, and compares the result with MacAPL resource by r
 python3 Reconstructed/consulair/lib/build.py               # CODE 9 and CODE 12 first
 python3 Reconstructed/consulair/link/link.py --compile     # compile everything, link, compare
 python3 Reconstructed/consulair/link/link.py               # link and compare existing objects
+python3 Reconstructed/consulair/link/build_app.py          # the whole application, checked
+python3 Reconstructed/consulair/link/run_compare.py        # run original and rebuilt, compare
 python3 Reconstructed/consulair/link/symbols.py OBJDIR     # names that disagree between objects
 python3 Reconstructed/consulair/link/jtpredict.py X.Link   # the jump table a link will get
 ```
@@ -49,29 +51,45 @@ CODE47
   0–124 and emits every flagged symbol of that segment. A symbol is flagged when a module
   of another segment mentions it, so within a segment the order is that of the bucket
   numbers. Details and the code addresses are in `jtpredict.py`.
-- **Consequence:** the jump table's order follows from the *names*. MacAPL's original
-  names are unknown, so `compare_link.py` compares jump-table references through what they
-  point at (segment and offset), not by number. The library entries in CODE 1 carry their
-  real names, and MacAPL's table has them in exact bucket order. So do the eleven Print
-  Manager entries of CODE 12 (Apple's names). Leptonic's own names therefore fall into
-  fixed bucket windows; for example, the first CODE 1 entry's name hashes to bucket 0 or 1.
+- **Consequence:** the jump table's order follows from the *names*. The library entries
+  in CODE 1 carry their real names, and MacAPL's table has them in exact bucket order. So
+  do the eleven entries of CODE 12 (Apple's PrLink names) and the 23 plain Toolbox names
+  of CODE 9's glue. The seven Print glue routines of CODE 9 land in their slots only as
+  `C_PrOpenDoc`, `C_PrJobDialog`, ... (C_ + PrLink's name): no other prefix or suffix
+  among ~1,800 tried fits all seven, so those are the original names.
+- **Link names.** Leptonic's own names are lost. `fit_names.py` keeps a source name when
+  its hash already lands between its neighbours (71 do) and otherwise gives it a link name,
+  the source name plus the shortest suffix that does (183, e.g. `DoOneEvent_AU`).
+  `include/LinkNames.h` `#define`s them, first thing in `MacAPL.h`, so the source keeps its
+  readable names. The suffixes fit the hash; they say nothing about Leptonic's names.
 
 ## Results
 
 `link.py` links the 44 application objects, `Globals`, CODE 9's glue and CODE 12's
 PrLink (`../lib/`), and Standard Library without its Standard File modules (see below).
-There are no link errors, and:
+There are no link errors, and **every CODE resource in MacAPL's file is byte-identical**:
+CODE 0 (header and all 335 jump-table entries, in order), CODE 1–46 and CODE 255.
 
-- **CODE 255 is byte-identical.** `Globals.c` reproduces MacAPL's A5 world: offsets,
-  sizes and every initial-value record.
-- **CODE 0's header is identical** (aboveA5 $0A98, belowA5 $12BC, jtLen $0A78, jtOff $20).
-  **Its 335 entries are the same set** as MacAPL's: the same functions get entries, dead
-  ones included.
-- **Every segment, CODE 1–46, is identical through the jump table.** CODE 9 and CODE 12
-  are byte-identical. In the others, the only differing bytes are jump-table offsets of
-  entries for the same target: 2,466 of 196,140 bytes. 78 of the 335 slots already hold
-  the same entry. The rest is the order the linker's name hash gives our names, not
-  Leptonic's.
+- `Globals.c` reproduces the A5 world: offsets, sizes and every initial-value record.
+- CODE 0 gets the same entries as MacAPL, dead ones included (see below).
+- Without `LinkNames.h`, only 78 of the 335 slots line up; everything else is already
+  identical, and `compare_link.py` compares jump-table references through their targets.
+
+## The application
+
+`build_app.py` takes the linked CODE resources and every other resource from MacAPL's file
+(menus, dialogs, windows, fonts, strings, icons: data, not compiled; they are not rebuilt
+from source). All 137 of MacAPL's resources come out identical, plus the new CODE 47,
+which MacAPL's file lacks (`consulair/CODE47.c`, a new saver in the Consulair dialect; it
+writes the same files as `src/CODE47_save.c`). The file gets MacAPL's type `APPL`, creator
+`APLi` and bundle bit.
+
+`run_compare.py` runs both applications headless in `macemu` (`run_macapl.py` types the
+lines through MacAPL's own keyboard map and reads the session window's text). On its
+standard 22 lines, from `1+2` to errors, `⍴`, `+/`, `⍋`, `○` and `⊥` ("Not available in
+this version"), the rebuilt MacAPL's session text is identical to the original's. With
+byte-identical code that is expected; it shows the assembled file runs. Menus, dialogs and
+the mouse are not driven, so saving is not part of the run (CODE 47 has its own test).
 
 ## What linking showed about the source
 
@@ -107,8 +125,9 @@ There are no link errors, and:
   $0020) that no instruction in MacAPL uses. The linker makes an entry only when a module
   of another segment refers to the symbol; a forward reference within a segment doesn't
   make one (tested). That points to the missing CODE 47. The same is true of SFPutFile
-  (the saver's Save dialog). The stand-in `CODE47.c` refers to both, and keeps MacAPL's
-  two CODE 47 entries at $0 and $10.
+  (the saver's Save As dialog). `consulair/CODE47.c`, a new saver in the Consulair
+  dialect, refers to both and has MacAPL's two CODE 47 entries at $0 (JT334, Save) and
+  $10 (JT333, Save As...). It writes the same files as `src/CODE47_save.c`.
 
 ## Files
 
@@ -119,5 +138,7 @@ There are no link errors, and:
 | `symbols.py` | each object's externals and what they resolve to in MacAPL's bytes; lists names that disagree |
 | `make_globals.py` | writes `consulair/Globals.c` from `src/globals.c` |
 | `jtpredict.py`, `jthash.py`, `relsyms.py` | the linker's symbol table and jump-table order, reproduced and checked against nine test links |
+| `fit_names.py` | writes `include/LinkNames.h`: link names that give MacAPL's jump-table order |
+| `build_app.py` | the rebuilt application: linked CODE plus MacAPL's other resources, as a resource fork, MacBinary and (on macOS) a real file; checks every resource against the original |
+| `run_compare.py` | runs the original and the rebuilt MacAPL headless (`macemu/run_macapl.py`) on the same APL lines and compares the session text |
 | `STUB09.c`, `STUB12.c` | the earlier stand-ins for CODE 9 and CODE 12 (`link.py --stubs`) |
-| `CODE47.c` | stand-in for the missing CODE 47 |

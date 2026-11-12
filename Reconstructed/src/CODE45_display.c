@@ -4,9 +4,14 @@
  * Reconstructed from the 68000 code; behaviour, bugs included, follows the
  * binary. See ANALYSIS.md section 9 for the bugs marked BUG.
  *
- * SANE_X2Dec ($2D00B4) is the seven-instruction FOB2D (Pack4 opword $000B)
- * glue for SANE's decimal conversion; it is the library's num2dec and is
- * called as such here.
+ * SANE_X2Dec ($2D00B4) is a seven-instruction FOB2D (Pack4 opword $000B)
+ * glue inside this segment, not a library routine: in the original it is
+ * '#asm' after UIntToRadixStr, called as X2Dec(x, &dec, &form) with the
+ * arguments in D0-D2 (consulair/CODE45.c). It does what SANE's num2dec
+ * does, and is called as num2dec here. Its decimal record is Leptonic's own
+ * 24 bytes (a word sign, tested by its high byte, a signed char digit count
+ * and 19 digits), not SANE's 26-byte decimal; the fields used are at the
+ * same offsets.
  */
 #include "MacAPL.h"
 
@@ -56,7 +61,7 @@ char *StrNCopy(char *dst, char *src, short n)
    zeros and the point unless keepZeros: printf's %f, %e, %g and '#'.
    ($2D00DC) */
 char FormatExtended(char **pp, extended *x, char expChar, char general, short digits,
-                    short plusSign, short spaceSign, long keepZeros)
+                    short plusSign, short spaceSign, short keepZeros)
 {
     decform form;
     decimal dec;
@@ -110,7 +115,7 @@ char FormatExtended(char **pp, extended *x, char expChar, char general, short di
         dec.exp += pointPos - 1;
         if (general && dec.exp <= digits && dec.exp >= -3)
             return FormatExtended(pp, x, 0, general, digits - dec.exp, plusSign,
-                                  spaceSign, (short)keepZeros);
+                                  spaceSign, keepZeros);
         *p++ = dec.sig.text[0];
         i = 1;
     } else {
@@ -145,14 +150,14 @@ char FormatExtended(char **pp, extended *x, char expChar, char general, short di
         point = p;
     }
 
-    if (general && (short)keepZeros == 0) {
+    if (general && keepZeros == 0) {
         while (p[-1] == '0')
             p--;
         if (p[-1] == '.')
             p--;
     } else {
         if (digits == 0) {
-            if ((short)keepZeros == 0)
+            if (keepZeros == 0)
                 point--;                        /* no decimals: drop the point */
         } else {
             while ((long)digits > p - point)
@@ -188,6 +193,8 @@ APLError DisplayValue(void)
 {
     APLValueHandle value, elem;
     APLValue *v;
+    /* In the original rank, count, row, col and pad are signed longs (only
+       cols and rowsPerPlane are unsigned); the (long) casts give its signed tests */
     unsigned long type, rank, count, cols, rowsPerPlane;
     unsigned long row, col, pad;
     long elemSize, colWidth, len, scratch, width, lineNo;
@@ -216,7 +223,7 @@ APLError DisplayValue(void)
         else
             rowsPerPlane = VShape(v)[rank - 2];
     }
-    elemSize = (signed char)gElemSize[type];
+    elemSize = gElemSize[type];
     count = ValueCount(value);
     data = VData(v);
 
@@ -231,10 +238,10 @@ APLError DisplayValue(void)
             if ((long)count <= 0)
                 break;
             data += cols;
-            err = PutChar(tokCR);
+            err = SessionPutChar(tokCR);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(tokCR);
+                err = SessionPutChar(tokCR);
             }
             if ((err = DoOneEvent()) != errNone)
                 goto done;
@@ -276,11 +283,11 @@ APLError DisplayValue(void)
                 if (numStr[1] == '-')
                     numStr[1] = tokHighMinus;
                 for (pad = colWidth; numStr[0] < pad; pad--)
-                    PutChar(tokSpace);
+                    SessionPutChar(tokSpace);
                 PutChars(numStr + 1, numStr[0]);
                 if (--col == 0)
                     break;
-                PutChar(tokSpace);
+                SessionPutChar(tokSpace);
                 if ((err = DoOneEvent()) != errNone)
                     goto done;
                 if (gErrorJustReported) {
@@ -291,10 +298,10 @@ APLError DisplayValue(void)
             count -= cols;
             if ((long)count <= 0)
                 break;
-            err = PutChar(tokCR);
+            err = SessionPutChar(tokCR);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(tokCR);
+                err = SessionPutChar(tokCR);
             }
         }
         break;
@@ -333,11 +340,11 @@ APLError DisplayValue(void)
                    a matrix it stands at the column's left edge, apart from its
                    digits ($2D0BD8-$2D0C2C) */
                 if (sign == '-')
-                    PutChar(tokHighMinus);
+                    SessionPutChar(tokHighMinus);
                 *p = '\0';
                 data += kExtendedBytes;
                 for (len = colWidth - (sign == '-') - CStrLen((char *)numStr); len > 0; len--)
-                    PutChar(tokSpace);
+                    SessionPutChar(tokSpace);
                 /* BUG: only '-' becomes high minus; the exponent keeps its '+'
                    and leading zero (1.234E+15, 1E¯05) */
                 for (p = (char *)numStr; *p != '\0'; p++)
@@ -346,7 +353,7 @@ APLError DisplayValue(void)
                 PutChars(numStr, CStrLen((char *)numStr));
                 if (--col == 0)
                     break;
-                PutChar(tokSpace);
+                SessionPutChar(tokSpace);
                 err = DoOneEvent();
                 if (gErrorJustReported) {
                     err = errAttention;
@@ -358,10 +365,10 @@ APLError DisplayValue(void)
             count -= cols;
             if ((long)count <= 0)
                 break;
-            err = PutChar(tokCR);
+            err = SessionPutChar(tokCR);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(tokCR);
+                err = SessionPutChar(tokCR);
             }
         }
         break;
@@ -386,10 +393,10 @@ APLError DisplayValue(void)
             count -= cols;
             if ((long)count <= 0)
                 break;
-            err = PutChar(tokCR);
+            err = SessionPutChar(tokCR);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(tokCR);
+                err = SessionPutChar(tokCR);
             }
         }
         break;
@@ -438,7 +445,7 @@ APLError DisplayValue(void)
             HLock((Handle)elem);
             s = *(unsigned char **)elem;
             PutChars(s + 1, s[0]);
-            PutChar(tokAssign);
+            SessionPutChar(tokAssign);
             HUnlock((Handle)elem);
         }
         if (v->flags & vfFnLeftArg) {
@@ -447,7 +454,7 @@ APLError DisplayValue(void)
             s = *(unsigned char **)elem;
             s += (unsigned char)(s[0] + 1);
             PutChars(s + 1, s[0]);
-            PutChar(tokSpace);
+            SessionPutChar(tokSpace);
             HUnlock((Handle)elem);
         }
         elem = (APLValueHandle)v->name;
@@ -459,7 +466,7 @@ APLError DisplayValue(void)
         elem = (APLValueHandle)((APLFunction *)v)->header;
         HLock((Handle)elem);
         if (v->flags & vfFnRightArg) {
-            PutChar(tokSpace);
+            SessionPutChar(tokSpace);
             s = *(unsigned char **)elem;
             s += (unsigned char)(s[0] + 1);
             s += (unsigned char)(s[0] + 1);
@@ -480,13 +487,13 @@ APLError DisplayValue(void)
         data += 8;                              /* skip locals and header: the lines */
         lineNo = 1;
         while (count-- != 0) {
-            PutChar(tokCR);
+            SessionPutChar(tokCR);
             if (numbering) {
-                PutChar(tokLBracket);
+                SessionPutChar(tokLBracket);
                 lineNo++;
                 NumToString(lineNo - 1, numStr);
                 PutChars(numStr + 1, numStr[0]);
-                PutChar(tokRBracket);
+                SessionPutChar(tokRBracket);
                 PutChars(kLinePad, (unsigned char)(3 - numStr[0]));
             }
             elem = *(APLValueHandle *)data;
@@ -569,10 +576,10 @@ APLError DisplayValue(void)
             count -= cols;
             if ((long)count <= 0)
                 break;
-            err = PutChar(tokCR);
+            err = SessionPutChar(tokCR);
             if (++row >= rowsPerPlane) {
                 row = 0;
-                err = PutChar(tokCR);
+                err = SessionPutChar(tokCR);
             }
         }
         break;
@@ -590,7 +597,7 @@ APLError DisplayValueLine(void)
     if ((err = DisplayValue()) != errNone)
         return err;
     if (gHitPart != 0)
-        PutChar(tokCR);
+        SessionPutChar(tokCR);
     return errNone;
 }
 
@@ -619,7 +626,7 @@ long PrintFunctionLine(TokenByte *tokens, long len, long caretPos)
            a constant's closing % is skipped with its handle and never tested,
            and the @ pad hides the delimiter */
         if ((tok == tokName || tok == tokConst) && (*tokens == tokName || *tokens == tokConst)) {
-            PutChar(tokSpace);
+            SessionPutChar(tokSpace);
             if (caretLeft > 0)
                 column++;
         }
@@ -629,12 +636,12 @@ long PrintFunctionLine(TokenByte *tokens, long len, long caretPos)
         if (tok == tokComment) {
             if (tokens >= end)
                 continue;                       /* the closing lamp is dropped */
-            PutChar(tokSpace);
+            SessionPutChar(tokSpace);
             if (caretLeft > 0)
                 column++;
         }
         if (tok != tokConst) {
-            PutChar(tok);
+            SessionPutChar(tok);
             if (caretLeft > 0) {
                 caretLeft--;
                 column++;
@@ -647,7 +654,7 @@ long PrintFunctionLine(TokenByte *tokens, long len, long caretPos)
         constant = *(APLValueHandle *)tokens;
         isChar = (*constant)->type == tChar;
         if (isChar) {
-            PutChar(tokQuote);
+            SessionPutChar(tokQuote);
             if (caretLeft > 0)
                 column++;
         }
@@ -672,7 +679,7 @@ long PrintFunctionLine(TokenByte *tokens, long len, long caretPos)
         if (caretLeft > 0)
             column += capturedLen;
         if (isChar) {
-            PutChar(tokQuote);
+            SessionPutChar(tokQuote);
             if (caretLeft > 0)
                 column++;
         }
@@ -703,7 +710,7 @@ APLError DumpSymbolTable(SymbolTableHandle table)
         v = *entry->value;
         HLock(v->name);
         PutChars((TokenByte *)*v->name, GetHandleSize(v->name));
-        PutChar(tokCR);
+        SessionPutChar(tokCR);
         HUnlock(v->name);
         HUnlock((Handle)entry->value);
         entry++;

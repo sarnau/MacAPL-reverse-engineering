@@ -12,7 +12,7 @@ typedef struct AxisDesc {
     long count;                 /* +$4 positions on this axis (index count or axis length) */
     long pos;                   /* +$8 current position */
     APLValueHandle index;       /* +$C index value, unlocked at the end; NULL = elided */
-    unsigned long stride;       /* +$10 bytes (bits for a bitmap) per step on this axis */
+    long stride;                /* +$10 bytes (bits for a bitmap) per step on this axis (signed: LMULS) */
 } AxisDesc;
 
 /* The APL-font bytes of the two input/output names */
@@ -27,7 +27,8 @@ APLError PrimIndex(void)
     APLValue *a, *ix, *r;
     AxisDesc *axes, *ax;
     long origType, axisCount, axis, resultRank, elemSize, len, pos, bound, io;
-    unsigned long resultCount, stride;
+    long resultCount;
+    unsigned long stride;                /* unsigned (LMULU); resultCount is signed (LMULS) */
     char *base, *src, *dst;
     void *item;
     APLError err;
@@ -64,7 +65,7 @@ APLError PrimIndex(void)
         err = errRank;
         goto unlock;
     }
-    elemSize = (signed char)gElemSize[a->type];
+    elemSize = gElemSize[a->type];
 
     if (ix->type == tNested) {
         /* A[I;J;...]: one entry per axis */
@@ -319,7 +320,8 @@ APLError AssignIndexed(char *name, long len)
     AxisDesc *axes, *ax;
     long axisCount, axis, resultRank, elemSize, srcStep, len2, pos, bound, io, isBits, bit;
     long maxLong;
-    unsigned long resultCount, stride, srcBit, resultBit, dstBit;
+    long resultCount;
+    unsigned long stride, srcBit, resultBit, dstBit;
     char *srcData, *varData, *resultData, *dst;
     void *item;
     APLError err;
@@ -428,12 +430,12 @@ APLError AssignIndexed(char *name, long len)
     HLock((Handle)src);
     s = *src;
     srcData = VData(s);
-    srcStep = (signed char)gElemSize[s->type];
+    srcStep = gElemSize[s->type];
     if (v->rank == 0) {
         err = errRank;
         goto unlock;
     }
-    elemSize = (signed char)gElemSize[v->type];
+    elemSize = gElemSize[v->type];
 
     if (ix->type == tNested) {
         /* N[I;J;...] */
@@ -521,7 +523,7 @@ APLError AssignIndexed(char *name, long len)
 
     if (ValueCount(src) == 1)
         srcStep = 0;                    /* one value for every position */
-    else if ((unsigned long)ValueCount(src) != resultCount) {
+    else if (ValueCount(src) != resultCount) {
         DisposePtr((Ptr)axes);
         return errLength;               /* BUG: N, I and V stay locked; V's copy leaks */
     }

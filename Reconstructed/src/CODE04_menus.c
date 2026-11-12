@@ -583,7 +583,7 @@ report:
            is skipped, so quad-DM ends in "] " and loses its blank below */
         if (err != errStopPoint) {
             PutChars(lineText, CStrLen((char *)lineText));
-            PutChar(tokCR);
+            SessionPutChar(tokCR);
         }
         if (lineNo > 0) {
             /* NAME [n] ; lineText[0] keeps the indent for the caret line */
@@ -603,7 +603,7 @@ report:
             HLock((Handle)line);
             pos = PrintFunctionLine(VData(*line), ValueCount(line), pos);
             HUnlock((Handle)line);
-            PutChar(tokCR);
+            SessionPutChar(tokCR);
             if (pos >= 0 && pos < 100) {
                 /* BUG: the indent is read back sign-extended: a name of about
                    124 characters makes it negative and this loop runs about
@@ -611,11 +611,11 @@ report:
                 lineNo = (signed char)lineText[0];
                 if (lineNo != 0) {
                     while (lineNo-- != 0)
-                        PutChar(tokSpace);
+                        SessionPutChar(tokSpace);
                 } else
                     PutChars(sSixBlanks, 6);
                 while (pos-- != 0)
-                    PutChar(tokSpace);
+                    SessionPutChar(tokSpace);
                 PutChars(sCaretCR, 2);
             }
         }
@@ -644,7 +644,7 @@ report:
         /* None: display quad-DM */
         FlushSessionOutput();
         if (TECurrentColumn(CurTask.te) != 0)
-            PutChar(tokCR);
+            SessionPutChar(tokCR);
         PushValue(quadVar);
         DisplayValueLine();
         PopValue(&quadVar);

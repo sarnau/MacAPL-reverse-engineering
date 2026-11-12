@@ -29,7 +29,7 @@ def init_for(decl, data):
         vals = [int.from_bytes(data[i:i + 2], 'big') for i in range(0, len(data), 2)]
         return '{\n' + ''.join('    ' + ', '.join('0x%04X' % v for v in vals[i:i + 8]) + ',\n'
                                for i in range(0, len(vals), 8)) + '}'
-    if decl.startswith('unsigned char ') and '[' in decl:
+    if decl.startswith(('unsigned char ', 'char ')) and '[' in decl:
         return '{\n' + ''.join('    ' + ', '.join('0x%02X' % v for v in data[i:i + 16]) + ',\n'
                                for i in range(0, len(data), 16)) + '}'
     return None

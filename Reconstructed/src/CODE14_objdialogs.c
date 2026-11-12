@@ -9,7 +9,12 @@
  * and the three arguments into D0-D2, calls the filter and stores its result
  * as the Boolean (EditObjectDlgFilterGlue $E08AA, an unnamed one at $E154C
  * for CopyObjectsDlgFilter, and ObjectListDlgFilterGlue, which really starts
- * at $E1D0A).
+ * at $E1D0A). The filters return long (-1 or 0).
+ *
+ * CmdEditObject, CmdCopyObjects and ObjectListCommand are long functions in
+ * the original, but their early exits are bare 'return;' (D0 is whatever was
+ * last there), CmdEditObject returns CallSystemName's error on one path, and
+ * no caller reads the result; here they are void.
  */
 #include "MacAPL.h"
 
@@ -336,7 +341,7 @@ refill:
    name; Return/Enter is OK if a name is selected or typed (else a beep), Tab
    toggles the radios (item 40), other keys deselect the list. OK is enabled
    while there is a name. ($E08C2) */
-short EditObjectDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
+long EditObjectDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
 {
     short itemType;             /* also the double-click flag and the hilite */
     ControlHandle item;
@@ -709,7 +714,7 @@ refill:
    enables OK while something is selected; Return/Enter is OK when something
    is selected (else a beep), Tab toggles the checkbox (item 40), other keys
    beep. ($E1564) */
-short CopyObjectsDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
+long CopyObjectsDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
 {
     short itemType;
     Handle item;
@@ -945,7 +950,7 @@ void ObjectListCommand(long n0)
 
 /* Filter of the object-list dialogs (list in item 3); as
    CopyObjectsDlgFilter. ($E1D22) */
-short ObjectListDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
+long ObjectListDlgFilter(DialogPtr dlg, EventRecord *event, short *itemHit)
 {
     short itemType;
     Handle item;

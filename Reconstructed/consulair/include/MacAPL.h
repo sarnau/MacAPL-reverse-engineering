@@ -11,6 +11,9 @@
 #ifndef MacAPLLoaded
 #define MacAPLLoaded
 
+/* first: the link names that give MacAPL's jump-table order (link/fit_names.py) */
+#include "LinkNames.h"
+
 /* ---- Macdefs.h, replaced --------------------------------------------------------
  * Consulair's Macdefs.h makes Rect two Points and reaches the sides through macros:
  *   #define top topLeft.v   #define left topLeft.h   (bottom, right likewise)
@@ -135,8 +138,8 @@ typedef ScrapStuff *PScrapStuff;
 #undef PrCtlCall
 #undef PrDrvrDCE
 #undef PrDrvrVers
-extern long PrJobDialogGlue();
-extern GrafPtr PrOpenDocGlue();
+extern long C_PrJobDialog();
+extern GrafPtr C_PrOpenDoc();
 
 /* other Toolbox and library glue MacAPL calls as C functions with a non-int result */
 extern short TEToScrap();

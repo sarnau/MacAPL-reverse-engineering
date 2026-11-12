@@ -17,11 +17,12 @@ APLError PrimDyadicTake(void)
     void *dst, *src;
     unsigned long srcBit, dstBit;
     long isBits;
-    unsigned long rightRank;
+    long rightRank;                     /* signed, like rowBytes and resultCount; stride is unsigned */
     long rows, gap;
-    unsigned long rowBytes;
+    long rowBytes;
     long resultRank, elemSize, offset, n, i;
-    unsigned long stride, resultCount;
+    unsigned long stride;
+    long resultCount;
     APLError err;
     APLValueHandle result, leftOrig, right, left;
 
@@ -35,7 +36,7 @@ APLError PrimDyadicTake(void)
     rightRank = (*right)->rank;
     /* one count per axis, unless B has at most one element */
     if (ValueCount(right) > 1)
-        if (ValueCount(left) != (long)rightRank)
+        if (ValueCount(left) != rightRank)
             return errRank;
     leftOrig = left;
     if ((err = ObjToInteger(&left)) != errNone)
@@ -53,7 +54,7 @@ APLError PrimDyadicTake(void)
     }
     /* the rows to copy: the overlap of A and B on all but B's last axis */
     rows = 1;
-    for (i = 0; i < (long)rightRank - 1; i++) {
+    for (i = 0; i < rightRank - 1; i++) {
         n = counts[i];
         if (n < 0)
             n = -n;
@@ -82,7 +83,7 @@ APLError PrimDyadicTake(void)
         goto done;
 
     /* fill the result, for an over-take */
-    elemSize = (signed char)gElemSize[(*result)->type];
+    elemSize = gElemSize[(*result)->type];
     i = resultCount;
     dst = VData(*result);
     switch ((*right)->type) {
@@ -151,7 +152,7 @@ APLError PrimDyadicTake(void)
     rowBytes = VShape(*result)[resultRank - 1];
     i = (*right)->rank != 0 ? VShape(*right)[resultRank - 1] : 1;
     gap = i - rowBytes;                 /* B's row minus the result's row */
-    if ((long)rowBytes > i)
+    if (rowBytes > i)
         rowBytes = i;
     rowBytes = elemSize * rowBytes;
     gap = elemSize * gap;
@@ -217,10 +218,10 @@ APLError PrimDyadicDrop(void)
     long rows;
     unsigned long skipBytes;
     long rowBytes;
-    unsigned long rank;
+    long rank;                          /* signed, like resultCount; stride is unsigned */
     long elemSize, leftCount, offset, n, j;
     unsigned long stride;
-    unsigned long resultCount;
+    long resultCount;
     APLError err;
     APLValueHandle result, leftOrig, right, left;
 
@@ -272,23 +273,23 @@ APLError PrimDyadicDrop(void)
 
     counts = (long *)VData(*left);
     offset = 0;
-    for (n = 0; n < (long)rank; n++) {
+    for (n = 0; n < rank; n++) {
         stride = 1;
-        for (j = n + 1; j < (long)rank; j++)
+        for (j = n + 1; j < rank; j++)
             stride *= (unsigned long)VShape(*right)[j];
         /* BUG: adds count x stride only for counts <= 0 ($1C0A16) and the counts are
            never negated, so 2↓1 2 3 4 5 gives 1 2 3 (APL: 3 4 5) and ¯2↓ starts
            two elements before the data, in the header */
         offset += (counts[n] > 0 ? 0 : counts[n]) * (long)stride;
     }
-    elemSize = (signed char)gElemSize[(*result)->type];
+    elemSize = gElemSize[(*result)->type];
     rowBytes = VShape(*result)[rank - 1];
-    rows = (long)resultCount / rowBytes;
+    rows = resultCount / rowBytes;
     rowBytes = elemSize * rowBytes;
     /* BUG: the skip between rows is the result's shape[rank-2] instead of the
        number of elements dropped from each row ($1C0AB0), so matrices are
        scrambled; for a vector it is never set, but then there is one row */
-    if ((long)rank > 1)
+    if (rank > 1)
         skipBytes = (unsigned long)VShape(*result)[rank - 2] * elemSize;
     src = VData(*right);
     dst = VData(*result);

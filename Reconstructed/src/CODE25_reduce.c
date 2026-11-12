@@ -21,7 +21,7 @@ APLError OpScan(void)
     ScalarKernel *kernel;
     struct ScalarKernelArgs args;
     long j, i, rows;
-    unsigned long count;
+    long count;                         /* signed: the row count is an LDIVS */
     long rank, axisLen;
     APLError err;
     APLValue *v;
@@ -45,7 +45,7 @@ APLError OpScan(void)
         rank = v->rank;
         axisLen = VShape(v)[rank - 1];
         count = ValueCount(value);
-        rows = (long)count / axisLen;
+        rows = count / axisLen;
         axisLen--;                      /* calls of f per row element */
     }
     args.rightType = v->type;

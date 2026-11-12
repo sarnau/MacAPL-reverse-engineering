@@ -35,8 +35,8 @@
  *    the case bodies are in the source order 128, 132/133, 129, 131, default;
  *  - Consulair's names: TextBox (not TETextBox), GetDItem, LDoDraw, LFind; the Print
  *    Manager calls other than PrOpen/PrClose go through CODE 9's register-to-Pascal
- *    glue (PrOpenDocGlue, ...; the names are the glue's, since PrLink in CODE 12 has the
- *    plain ones); PrOpenDocGlue and LNew return pointers (in A0); PrintChar's c is an unsigned char
+ *    glue (C_PrOpenDoc, ...; the names are the glue's, since PrLink in CODE 12 has the
+ *    plain ones); C_PrOpenDoc and LNew return pointers (in A0); PrintChar's c is an unsigned char
  *    compared with 13; its 'return (long)PrintNewLine;' is the address (pea d16(PC)).
  */
 #include "MacAPL.h"
@@ -75,7 +75,7 @@ long PrintBegin()
         Alert(348, 0L);
         return err;
     }
-    if (!PrJobDialogGlue(gPrintRec)) {
+    if (!C_PrJobDialog(gPrintRec)) {
         PrClose();
         return 1;
     }
@@ -85,10 +85,10 @@ long PrintBegin()
         Alert(348, 0L);
         return err;
     }
-    gPrintPortOrVRFlag = PrOpenDocGlue(gPrintRec, 0L, 0L);
+    gPrintPortOrVRFlag = C_PrOpenDoc(gPrintRec, 0L, 0L);
     if (PrintErr) {
         err = PrintErr;
-        PrCloseDocGlue(gPrintPortOrVRFlag);
+        C_PrCloseDoc(gPrintPortOrVRFlag);
         PrClose();
         Alert(348, 0L);
         gPrintPortOrVRFlag = 0;
@@ -114,9 +114,9 @@ long PrintEnd()
     TPrStatus status;
 
     PrintEndPage();
-    PrCloseDocGlue(gPrintPortOrVRFlag);
+    C_PrCloseDoc(gPrintPortOrVRFlag);
     if ((*gPrintRec)->PrJob.bJDocLoop)
-        PrPicFileGlue(gPrintRec, 0L, 0L, 0L, &status);
+        C_PrPicFile(gPrintRec, 0L, 0L, 0L, &status);
     gPrintPortOrVRFlag = 0;
     PrClose();
     DisposeDialog(gPrintProgressDlg);
@@ -128,11 +128,11 @@ long PrintStartPage()
     char pageNumStr[256];
     short err;
 
-    PrOpenPageGlue(gPrintPortOrVRFlag, 0L);
+    C_PrOpenPage(gPrintPortOrVRFlag, 0L);
     if (PrintErr) {
         err = PrintErr;
-        PrClosePageGlue(gPrintPortOrVRFlag);
-        PrCloseDocGlue(gPrintPortOrVRFlag);
+        C_PrClosePage(gPrintPortOrVRFlag);
+        C_PrCloseDoc(gPrintPortOrVRFlag);
         PrClose();
         return err;
     }
@@ -184,10 +184,10 @@ long PrintEndPage()
         MoveTo(0, gPrintPortOrVRFlag->portRect.bottom - 10);
         DrawText(&CurTask.fileInfo.fName[1], 0, CurTask.fileInfo.fName[0]);
     }
-    PrClosePageGlue(gPrintPortOrVRFlag);
+    C_PrClosePage(gPrintPortOrVRFlag);
     if (PrintErr) {
         err = PrintErr;
-        PrCloseDocGlue(gPrintPortOrVRFlag);
+        C_PrCloseDoc(gPrintPortOrVRFlag);
         PrClose();
         return err;
     }

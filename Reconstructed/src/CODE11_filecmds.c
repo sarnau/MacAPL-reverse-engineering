@@ -19,11 +19,12 @@ enum {
     pfWSName      = 0x0400      /* item 8 */
 };
 
-/* dst := the long date, a blank and the time (no seconds) of secs. ($B0000) */
-void FormatDateTime(unsigned long secs, unsigned char *dst)
+/* dst := the long date, a blank and the time (no seconds) of secs. Always
+   returns 0; the callers ignore it. ($B0000) */
+long FormatDateTime(unsigned long secs, unsigned char *dst)
 {
     unsigned char *tail;
-    Str255 timeStr;
+    unsigned char timeStr[80];      /* 80 bytes in the frame, not a Str255 */
 
     IUDateString(secs, longDate, dst);
     tail = dst + dst[0] + 1;
@@ -32,6 +33,7 @@ void FormatDateTime(unsigned long secs, unsigned char *dst)
     IUTimeString(secs, false, timeStr);
     BlockMove(timeStr + 1, tail, (signed char)timeStr[0]);
     dst[0] += timeStr[0];
+    return 0;
 }
 
 /* -1 when any cell of list is selected, else 0. ($B007A) */

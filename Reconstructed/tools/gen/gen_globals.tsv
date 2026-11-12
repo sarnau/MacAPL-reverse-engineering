@@ -52,11 +52,11 @@
 7ffafe	gPictWindow	WindowPtr gPictWindow	4	picture window (WIND 328, kind kMacAPLPicture), 0 = not open; placed by quad-PICT
 7ffb02	gPictWindowRec	WindowRecord gPictWindowRec	156	picture window storage; its port.portRect is the update rect
 7ffb9e	gPictBitmap	APLValueHandle gPictBitmap	4	Bitmap for the kind-134 window [A_core]
-7ffba2	gElemSize	unsigned char gElemSize[16]	16	bytes per element by APLType: none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0
+7ffba2	gElemSize	char gElemSize[16]	16	bytes per element by APLType (plain char, read sign-extended): none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0
 7ffbb2	gCharClass	CharClass gCharClass[256]	512	CharClass of each APL-font byte
 7ffdb2	gKeyMap	unsigned char gKeyMap[256]	256	typed byte -> APL-font byte (e.g. ^ -> $E9 iota)
 7ffeb6	gScratchByte	TokenByte gScratchByte	1	current token byte in InterpStep; also the scheduler's task-try counter
-7ffebc	gMasterCount	long gMasterCount	4	MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1)
+7ffebc	gMasterCount	unsigned long gMasterCount	4	MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1)
 7ffec0	gLastError	APLError gLastError	4	Error code carried to the next step [A_core]
 7ffec4	gTmpErr	APLError gTmpErr	4	Scratch error code [A_core]
 7ffec8	gScanCount	long gScanCount	4	name length / locals count while scanning

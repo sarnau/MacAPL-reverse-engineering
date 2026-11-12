@@ -7,7 +7,7 @@
 /* low memory $282 SwitcherGlobals : struct SwitcherInfo * - [inferred] Switcher's per-application info (not in the 1986 SysEqu; SwitcherTPtr is $286); see SetSwitcherBackground */
 /* low memory $28E ROM85 : short - ROM version flag */
 /* low memory $290 PortAUse : unsigned char - modem port use (AppleTalk) */
-/* low memory $291 PortBUse : unsigned char - printer port use (AppleTalk) */
+/* low memory $291 PortBUse : char - printer port use (AppleTalk); signed, the sign bit is tested */
 /* low memory $29E Key1Trans : unsigned char * - keyboard translator procedure (SysEqu); MacAPL writes byte +2 of it */
 /* low memory $2F0 DoubleTime : long - double-click interval */
 /* low memory $31A Lo3Bytes : long - $00FFFFFF */
@@ -75,11 +75,11 @@ extern long gRefFindPos;  /* A5-$506 APL Reference window: position of the last 
 extern WindowPtr gPictWindow;  /* A5-$502 picture window (WIND 328, kind kMacAPLPicture), 0 = not open; placed by quad-PICT */
 extern WindowRecord gPictWindowRec;  /* A5-$4FE picture window storage; its port.portRect is the update rect */
 extern APLValueHandle gPictBitmap;  /* A5-$462 Bitmap for the kind-134 window [A_core] */
-extern unsigned char gElemSize[16];  /* A5-$45E bytes per element by APLType: none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0 */
+extern char gElemSize[16];  /* A5-$45E bytes per element by APLType (plain char, read sign-extended): none 0, char 1, int 4, float 10, bytebool 1, tokens 1, nested 4, symtab 8, function 4, workspace 4, valuestack 4, execstack 12, pict 4, bits 1 (bytes), picturebits 1, [15] 0 */
 extern CharClass gCharClass[256];  /* A5-$44E CharClass of each APL-font byte */
 extern unsigned char gKeyMap[256];  /* A5-$24E typed byte -> APL-font byte (e.g. ^ -> $E9 iota) */
 extern TokenByte gScratchByte;  /* A5-$14A current token byte in InterpStep; also the scheduler's task-try counter */
-extern long gMasterCount;  /* A5-$144 MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1) */
+extern unsigned long gMasterCount;  /* A5-$144 MoreMasters counter in main; in InterpStep 1 = 'the line ended without a branch: advance' (A != 1) */
 extern APLError gLastError;  /* A5-$140 Error code carried to the next step [A_core] */
 extern APLError gTmpErr;  /* A5-$13C Scratch error code [A_core] */
 extern long gScanCount;  /* A5-$138 name length / locals count while scanning */

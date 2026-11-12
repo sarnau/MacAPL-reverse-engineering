@@ -4,9 +4,11 @@
  * Reconstructed from the 68000 code; behaviour, bugs included, follows the
  * binary. See ANALYSIS.md section 9 for the bugs marked BUG.
  *
- * DisposeValue, ValueCount, ElementPtr, GetBit and SetBit take their
- * arguments in registers in the binary (hand-optimised entry code); here they
- * are ordinary functions.
+ * DisposeValue, ValueCount, ElementPtr, GetBit and SetBit keep their
+ * arguments in registers in the binary. That is not hand-written entry code:
+ * they are plain C with 'register' parameters, which Consulair leaves in the
+ * registers they arrive in (see consulair/CODE05.c). Here they are ordinary
+ * functions.
  */
 #include "MacAPL.h"
 
@@ -23,8 +25,10 @@ long InputAvailable(void)
     return 0;
 }
 
-/* The next character from the task's input queue, 0 when it is empty. ($5004E) */
-TokenByte GetInputChar(void)
+/* The next character from the task's input queue, 0 when it is empty.
+   The result is a long: the queue's char is sign-extended (ext.w/ext.l).
+   ($5004E) */
+long GetInputChar(void)
 {
     CharQueue *q;
 
@@ -78,13 +82,15 @@ long TECurrentColumn(TEHandle te)
 }
 
 /* Output one character in the task's output mode: 1 session window (wraps at
-   quad-PW), 6 capture into captureHandle, 7 printer. ($501E0) */
-APLError PutChar(TokenCode token)
+   quad-PW), 6 capture into captureHandle, 7 printer. ($501E0)
+   The name is consulair/'s: Leptonic's is unknown, but it can't have been
+   PutChar, since Consulair's Standard Library defines PUTCHAR and the linker
+   refuses a second definition. ch is a char: the code reads the low byte of
+   its parameter slot. */
+APLError SessionPutChar(char ch)
 {
-    char ch;    /* the binary uses the low byte of the parameter slot */
     Handle out;
 
-    ch = (char)token;
     switch (CurTask.outputMode) {
     case 1:
         out = CurTask.outputBuffer;
@@ -96,7 +102,7 @@ APLError PutChar(TokenCode token)
             if (ch == tokCR)
                 FlushSessionOutput();
             else if (TECurrentColumn(CurTask.te) + ((CharQueue *)*out)->count >= CurTask.quadPW)
-                return PutChar(tokCR);
+                return SessionPutChar(tokCR);
         }
         break;
     case 6:
@@ -112,12 +118,15 @@ APLError PutChar(TokenCode token)
     return errNone;
 }
 
-/* PutChar each of the len characters at text. ($50300) */
+/* SessionPutChar each of the len characters at text. ($50300)
+   The original is defined without a type and returns nothing; D0 is left 0
+   by the loop's last test, which is what the callers that read the result
+   (CODE 45) get: errNone. */
 APLError PutChars(TokenByte *text, long len)
 {
-    /* BUG: PutChar's errors are ignored; a negative len loops about 2^32 times */
+    /* BUG: SessionPutChar's errors are ignored; a negative len loops about 2^32 times */
     while (len-- != 0)
-        PutChar((signed char)*text++);
+        SessionPutChar(*text++);
     return errNone;
 }
 
@@ -462,7 +471,7 @@ long ValueCount(APLValueHandle value)
         return (long)map->bounds.right * map->bounds.bottom;
     default:
         /* BUG: gElemSize is 0 for tNone (and type 15): divide by zero */
-        return (long)(p->size - 0x10 - (unsigned char)(p->rank << 2)) / (signed char)gElemSize[p->type];
+        return (long)(p->size - 0x10 - (unsigned char)(p->rank << 2)) / gElemSize[p->type];
     }
 }
 
@@ -477,7 +486,7 @@ APLError ElementPtr(struct APLValue *value, void **elem, long index)
     /* the header size is computed in 8 bits, $10 included, so it wraps
        already at rank 60 (VData wraps at 64) */
     offset = (unsigned char)((value->rank << 2) + 0x10)
-             + index * (signed char)gElemSize[value->type];
+             + index * gElemSize[value->type];
     if (offset >= (unsigned long)value->size)
         return errIndex;
     *elem = (char *)value + offset;
@@ -519,7 +528,7 @@ APLError SetValueCount(APLValueHandle value, long count)
     long elemSize, size, oldCount, delta, newSize;
 
     p = *value;
-    elemSize = (signed char)gElemSize[p->type];
+    elemSize = gElemSize[p->type];
     size = p->size;
     /* BUG: divides by zero for tNone; count * elemSize is not checked for
        overflow and a negative count is accepted */
@@ -557,7 +566,7 @@ APLError AppendData(APLValueHandle value, void *data, long length)
     BlockMove(data, (char *)*value + (*value)->size, length);
     p->size = newSize;
     if (p->rank == 1)                               /* truncating: 0 divides by zero */
-        VShape(p)[0] += length / (signed char)gElemSize[p->type];
+        VShape(p)[0] += length / gElemSize[p->type];
     /* BUG: always unlocks, dropping a lock the caller might hold */
     HUnlock((Handle)value);
     return errNone;
@@ -585,7 +594,7 @@ APLError PopValue(APLValueHandle *value)
 {
     ValueStackHandle stack;
     APLValueHandle *elem, popped;
-    long count;
+    unsigned long count;                /* unsigned: the original tests count <= 0 (bhi) */
     APLError err;
 
     stack = (*CurTask.wsRoot)->valueStack;
@@ -621,7 +630,7 @@ APLError PeekValue(APLValueHandle *value, long depth)
 {
     ValueStackHandle stack;
     APLValueHandle *elem;
-    long n;
+    unsigned long n;
     APLError err;
 
     stack = (*CurTask.wsRoot)->valueStack;
@@ -638,7 +647,7 @@ APLError PeekValue(APLValueHandle *value, long depth)
 APLError PushExec(struct ExecItem *item)
 {
     ExecStackHandle stack;
-    long count;
+    unsigned long count;
     APLError err;
 
     stack = (*CurTask.wsRoot)->execStack;
@@ -658,7 +667,7 @@ APLError PopExec(struct ExecItem *item)
 {
     ExecStackHandle stack;
     struct ExecItem *elem, popped;
-    long count;
+    unsigned long count;
     APLError err;
 
     stack = (*CurTask.wsRoot)->execStack;
@@ -686,7 +695,7 @@ APLError PeekExec(struct ExecItem *item, long depth)
 {
     ExecStack *s;
     struct ExecItem *elem;
-    long n;
+    unsigned long n;
     APLError err;
 
     s = *(*CurTask.wsRoot)->execStack;
@@ -704,7 +713,7 @@ APLError PokeExec(struct ExecItem *item, long depth)
 {
     ExecStack *s;
     struct ExecItem *elem;
-    long n;
+    unsigned long n;
     APLError err;
 
     s = *(*CurTask.wsRoot)->execStack;

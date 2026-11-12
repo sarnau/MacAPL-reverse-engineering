@@ -93,7 +93,7 @@ APLError PrimReshape(void)
     n = ValueCount(data);
     if ((long)total < (long)n)
         n = total;
-    chunkBytes = (signed char)gElemSize[(*data)->type] * (long)n;
+    chunkBytes = gElemSize[(*data)->type] * (long)n;
     while ((long)total > 0) {
         /* BUG: the last pass copies a whole chunk, past the end of the result when
            count R doesn't divide total; with an empty R, n = 0 and this never ends */

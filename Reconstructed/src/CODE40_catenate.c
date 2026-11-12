@@ -26,7 +26,8 @@ APLError PrimCatenateFirst(void)
    ($280024) */
 APLError CatenateAlongAxis(long axis)
 {
-    unsigned long resultCount, rank;
+    unsigned long resultCount;
+    long rank;                          /* signed, like i, leftRank and rightRank; the counts and strides are unsigned (LMULU) */
     long resultType;
     unsigned long rows, rightChunk, leftChunk, rightStride, leftStride;
     long i;
@@ -194,7 +195,7 @@ converted:
             resultCount = 1;
             rows = 1;
             rank = (*right)->rank;
-            for (i = 0; i < (long)rank; i++) {
+            for (i = 0; i < rank; i++) {
                 if (i == axis)
                     resultCount = (VShape(*right)[i] + 1) * resultCount;
                 else {
@@ -204,7 +205,7 @@ converted:
             }
             if ((err = NewValue(&result, NULL, resultType, rank, resultCount)) != errNone)
                 goto done;
-            for (i = 0; i < (long)rank; i++) {
+            for (i = 0; i < rank; i++) {
                 if (i == axis)
                     VShape(*result)[i] = VShape(*right)[i] + 1;
                 else
@@ -222,7 +223,7 @@ converted:
         resultCount = 1;
         rows = 1;
         rank = (*left)->rank;
-        for (i = 0; i < (long)rank; i++) {
+        for (i = 0; i < rank; i++) {
             if (i == axis)
                 resultCount = (VShape(*left)[i] + 1) * resultCount;
             else {
@@ -232,7 +233,7 @@ converted:
         }
         if ((err = NewValue(&result, NULL, resultType, rank, resultCount)) != errNone)
             goto done;
-        for (i = 0; i < (long)rank; i++) {
+        for (i = 0; i < rank; i++) {
             if (i == axis)
                 VShape(*result)[i] = VShape(*left)[i] + 1;
             else
@@ -252,7 +253,7 @@ converted:
         if ((err = NewValue(&result, NULL, resultType, rank, resultCount)) != errNone)
             goto done;
         rows = 1;
-        for (i = 0; i < (long)rank; i++) {
+        for (i = 0; i < rank; i++) {
             if (i == axis) {
                 leftRank = (*left)->rank;
                 rightRank = (*right)->rank;

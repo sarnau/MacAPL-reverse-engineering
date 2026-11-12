@@ -116,8 +116,9 @@ void InitApplication(void)
         if (*(OSType *)(fileEntry + 2) == 'APLw') {
             reply.vRefNum = *(short *)fileEntry;
             BlockMove(fileEntry + 8, reply.fName, 64);
-            /* The run-LX argument (D1) is never loaded: it is whatever the
-               register last held, which is never 0, so the LX always runs */
+            /* The original calls LoadWorkspaceFile(&reply) with one argument
+               (consulair/CODE10.c), so the run-LX argument (D1) is whatever the
+               register last held, which is never 0: the LX always runs */
             err = LoadWorkspaceFile(&reply, -1);
             if (err == errNone) {
                 opened++;

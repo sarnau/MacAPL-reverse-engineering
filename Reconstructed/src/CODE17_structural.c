@@ -13,7 +13,7 @@
 
 /* A ? B: deal A distinct integers from iota B. Nothing calls it: dyadic ?
    is classed as scalar, and SelectScalarKernel has no kernel for it. ($110000) */
-APLError PrimDyadicDeal_Dead(void)
+APLError PrimDyadicDeal(void)
 {
     APLValueHandle left, right, leftOrig, rightOrig, result;
     long count, range, io, pick;
@@ -78,13 +78,13 @@ APLError PrimDyadicDeal_Dead(void)
 }
 
 /* A decode B: not in this version. ($1102EE) */
-APLError PrimDecode_NA(void)
+APLError PrimDecode(void)
 {
     return errNotInThisVersion;
 }
 
 /* A encode B: not in this version. ($1102FC) */
-APLError PrimEncode_NA(void)
+APLError PrimEncode(void)
 {
     return errNotInThisVersion;
 }
@@ -106,7 +106,7 @@ APLError StubNotAvailable2(void)
 APLError PrimDyadicRotate(void)
 {
     APLValueHandle left, right, leftOrig, copy, unpacked;
-    unsigned long origType, rank;
+    long origType, rank;
     long count, leftCount, lastLen, prod, elemSize, rowBytes, rows, i;
     long shift, leftward, leftStep;
     long *amounts;
@@ -171,14 +171,14 @@ APLError PrimDyadicRotate(void)
     else {
         leftStep = 1;
         prod = 1;
-        for (i = 0; i < (long)rank - 1; i++)
+        for (i = 0; i < rank - 1; i++)
             prod = (unsigned long)VShape(*copy)[i] * (unsigned long)prod;
         if (leftCount != prod) {
             err = errLength;    /* BUG: the copy leaks ($11054A) */
             goto done;
         }
     }
-    elemSize = (signed char)gElemSize[(*copy)->type];
+    elemSize = gElemSize[(*copy)->type];
     rows = count / lastLen;
     rowBytes = elemSize * lastLen;
     HLock((Handle)left);
@@ -325,7 +325,7 @@ APLError PrimMonadicIota(void)
 }
 
 /* domino: not in this version. ($110AD6) */
-APLError PrimDomino_NA(void)
+APLError PrimDomino(void)
 {
     return errNotInThisVersion;
 }
@@ -385,7 +385,8 @@ APLError PrimRavel(void)
 APLError PrimReverse(void)
 {
     APLValueHandle value, orig, unpacked;
-    unsigned long origType, rows, rank;
+    unsigned long rows;
+    long origType, rank;
     long i, lastIndex, elemSize;
     unsigned char tmpElem[10];
     char *row, *lo, *hi;
@@ -421,12 +422,12 @@ APLError PrimReverse(void)
     err = ObjDeepCopy(&value);  /* BUG: the error is not checked ($110D98) */
     rank = (*value)->rank;
     rows = 1;
-    for (i = 0; i < (long)rank - 1; i++)
+    for (i = 0; i < rank - 1; i++)
         rows = (unsigned long)VShape(*value)[i] * rows;
     /* BUG: no rank-0 case: for a scalar shape slot 0 is the data, so reverse 5
        swaps 5 elements in a 1-element block ($110DFC) */
     lastIndex = VShape(*value)[i] - 1;
-    elemSize = (signed char)gElemSize[(*value)->type];
+    elemSize = gElemSize[(*value)->type];
     HLock((Handle)value);
     row = VData(*value);
     while (rows-- != 0) {
@@ -467,6 +468,9 @@ APLError PrimReverse(void)
 rotateExit:
     /* The binary branches into PrimDyadicRotate's exit ($11081E), which runs on
        this frame: its left / leftOrig / err slots are value / unpacked / origType.
+       In the original this is a plain 'goto' to rotate's label: Consulair's
+       labels are file-wide, and it compiles a goto into another function
+       without a word (consulair/CODE17.c).
        BUG: the original type number (4, 12, 13 or 14) is returned as the error,
        and the copy leaks */
     if (value != unpacked)
@@ -478,7 +482,8 @@ rotateExit:
 APLError PrimReverseFirst(void)
 {
     APLValueHandle value, orig, unpacked;
-    unsigned long origType, rows, rank;
+    unsigned long rows;
+    long origType, rank;
     long i, lastIndex, elemSize;
     unsigned char tmpElem[10];
     char *row, *lo, *hi;
@@ -518,11 +523,11 @@ APLError PrimReverseFirst(void)
     err = ObjDeepCopy(&value);  /* BUG: the error is not checked ($111094) */
     rank = (*value)->rank;
     rows = 1;
-    for (i = 0; i < (long)rank - 1; i++)
+    for (i = 0; i < rank - 1; i++)
         rows = (unsigned long)VShape(*value)[i] * rows;
     /* BUG: no rank-0 case: a scalar's data is read as its length ($1110EA) */
     lastIndex = VShape(*value)[i] - 1;
-    elemSize = (signed char)gElemSize[(*value)->type];
+    elemSize = gElemSize[(*value)->type];
     HLock((Handle)value);
     row = VData(*value);
     while (rows-- != 0) {
@@ -674,7 +679,7 @@ APLError PrimMonadicTranspose(void)
     if (rankB > 2)
         return errNotInThisVersion;
     count = ValueCount(b);
-    elemSize = (signed char)gElemSize[(*b)->type];
+    elemSize = gElemSize[(*b)->type];
     if (rankB == 1)
         gScalarExtent = 1;
     else

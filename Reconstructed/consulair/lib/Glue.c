@@ -118,8 +118,13 @@ SFPutFile()
 	#endasm
 }
 
-/* the Print Manager, through PrLink (CODE 12) */
-PrintDefaultGlue()
+/* the Print Manager, through PrLink (CODE 12). The names are C_ + PrLink's: MacAPL's
+ * jump table orders each segment's entries by the linker's hash of their names
+ * (link/README.md), and the seven of these that have entries land in their slots only
+ * as C_PrOpenDoc, C_PrJobDialog, C_PrPicFile, C_PrClosePage, C_PrStlDialog,
+ * C_PrCloseDoc and C_PrOpenPage; no other prefix or suffix tried fits all seven. The
+ * other 23 CODE 9 entries, the plain Toolbox names, are in hash order as they are. */
+C_PrintDefault()
 {
 	#asm
 	MOVE.L	D0,-(SP)
@@ -127,7 +132,7 @@ PrintDefaultGlue()
 	#endasm
 }
 
-PrStlDialogGlue()
+C_PrStlDialog()
 {
 	#asm
 	CLR.B	-(SP)
@@ -137,7 +142,7 @@ PrStlDialogGlue()
 	#endasm
 }
 
-PrJobDialogGlue()
+C_PrJobDialog()
 {
 	#asm
 	CLR.B	-(SP)
@@ -147,7 +152,7 @@ PrJobDialogGlue()
 	#endasm
 }
 
-PrValidateGlue()
+C_PrValidate()
 {
 	#asm
 	CLR.B	-(SP)
@@ -157,7 +162,7 @@ PrValidateGlue()
 	#endasm
 }
 
-PrPicFileGlue()
+C_PrPicFile()
 {
 	#asm
 	MOVE.L	D0,-(SP)
@@ -169,7 +174,7 @@ PrPicFileGlue()
 	#endasm
 }
 
-PrOpenDocGlue()
+C_PrOpenDoc()
 {
 	#asm
 	CLR.L	-(SP)
@@ -181,7 +186,7 @@ PrOpenDocGlue()
 	#endasm
 }
 
-PrOpenPageGlue()
+C_PrOpenPage()
 {
 	#asm
 	MOVE.L	D0,-(SP)
@@ -190,7 +195,7 @@ PrOpenPageGlue()
 	#endasm
 }
 
-PrClosePageGlue()
+C_PrClosePage()
 {
 	#asm
 	MOVE.L	D0,-(SP)
@@ -198,7 +203,7 @@ PrClosePageGlue()
 	#endasm
 }
 
-PrCloseDocGlue()
+C_PrCloseDoc()
 {
 	#asm
 	MOVE.L	D0,-(SP)

@@ -1,0 +1,62 @@
+"""Put the rebuilt MacAPL together: the CODE resources the Consulair Linker made (link.py)
+and every other resource from MacAPL's own file (menus, dialogs, fonts, strings, ...;
+those are data, not compiled), and check it against the original.
+
+    python3 Reconstructed/consulair/link/build_app.py
+
+Writes Reconstructed/build/MacAPL-rebuilt/: MacAPL.rsrc (the resource fork), MacAPL.bin
+(MacBinary, type APPL, creator APLi, as the original) and, on macOS, MacAPL (a real file
+with that resource fork and Finder info, for an emulator or a classic Mac).
+"""
+import os, struct, sys, subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, os.path.join(ROOT, 'Converted', 'tools', 'macemu'))
+import macemu
+ORIG = os.path.join(ROOT, 'Extracted', 'MacAPL', 'MacAPL.rsrc')
+LINKED = os.path.join(ROOT, 'Reconstructed', 'build', 'consulair-link', 'MacAPL.rsrc')
+OUT = os.path.join(ROOT, 'Reconstructed', 'build', 'MacAPL-rebuilt')
+FINDER = b'APPLAPLi' + b'\x21\x00' + bytes(22)      # type, creator, flags (bundle bit)
+
+
+def macbinary(name, rsrc):
+    h = bytearray(128)
+    h[1] = len(name); h[2:2 + len(name)] = name
+    h[65:73] = FINDER[:8]
+    h[73] = FINDER[8]
+    struct.pack_into('>II', h, 83, 0, len(rsrc))
+    return bytes(h) + rsrc + bytes((-len(rsrc)) % 128)
+
+
+def main():
+    orig = macemu.parse_resource_fork(open(ORIG, 'rb').read())
+    linked = macemu.parse_resource_fork(open(LINKED, 'rb').read())
+    res = {k: v for k, v in orig.items() if k[0] != b'CODE'}
+    for k, v in linked.items():
+        if k[0] == b'CODE':                     # the original's attributes and names
+            res[k] = [orig[k][0], orig[k][1], v[2]] if k in orig else v
+    fork = macemu.build_resource_fork(res)
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, 'MacAPL.rsrc'), 'wb').write(fork)
+    open(os.path.join(OUT, 'MacAPL.bin'), 'wb').write(macbinary(b'MacAPL', fork))
+    app = os.path.join(OUT, 'MacAPL')
+    if sys.platform == 'darwin':
+        open(app, 'wb').close()
+        open(app + '/..namedfork/rsrc', 'wb').write(fork)
+        subprocess.run(['xattr', '-wx', 'com.apple.FinderInfo', FINDER.hex(), app], check=True)
+    back = macemu.parse_resource_fork(fork)
+    same = [k for k in orig if k in back and back[k][2] == orig[k][2] and back[k][:2] == orig[k][:2]]
+    differ = [k for k in orig if k not in same]
+    new = [k for k in back if k not in orig]
+    codes = sum(1 for k in orig if k[0] == b'CODE')
+    print('%d resources: %d of MacAPL\'s identical (%d CODE), %d differ, %d new %s' % (
+        len(back), len(same), sum(1 for k in same if k[0] == b'CODE'), len(differ), len(new),
+        ' '.join('%s %d' % (k[0].decode('mac_roman'), k[1]) for k in new)))
+    if differ:
+        print('differ:', ' '.join('%s %d' % (k[0].decode('mac_roman'), k[1]) for k in differ))
+    print('wrote', OUT)
+    return 1 if differ or codes != sum(1 for k in same if k[0] == b'CODE') else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

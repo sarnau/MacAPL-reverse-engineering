@@ -138,8 +138,9 @@ void CloseReferenceWindow(void)
    Backspace shortens it, Enter leaves it, any other key replaces it. Then
    scroll to the first line that starts with the string's first character,
    or beep and go to the top. Returns 0 for an empty find string, else -1;
-   the callers ignore it. ($1803C2) */
-long ReferenceFindKey(unsigned long key)
+   the callers ignore it. key is an unsigned char (the low byte of its slot);
+   the original has no ch, it overwrites key with gKeyMap[key]. ($1803C2) */
+long ReferenceFindKey(unsigned char key)
 {
     unsigned char ch;
     long line, nLines, size;
@@ -150,7 +151,7 @@ long ReferenceFindKey(unsigned long key)
         gRefFindPos = 0;
     }
     line = gRefFindPos;             /* overwritten before it is used */
-    ch = gKeyMap[(unsigned char)key];
+    ch = gKeyMap[key];
     switch (ch) {
     case 3:                         /* Enter */
         break;
