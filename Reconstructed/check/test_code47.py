@@ -9,14 +9,15 @@ emulated heap, saved by calling JT334/JT333 exactly as MacAPL does
 WS_ReadValueTree (CODE 44, $2C0158). The Toolbox and File Manager traps are
 emulated in Python. The test compares the two object graphs.
 
-usage: python3 test_roundtrip.py   (after build.sh; needs the unicorn module)
+usage: make test-key   (or python3 check/test_code47.py after make key; needs the unicorn module)
 """
 import os, struct, sys
 from unicorn import Uc, UC_ARCH_M68K, UC_MODE_BIG_ENDIAN, UC_HOOK_INTR, UC_HOOK_CODE
 from unicorn.m68k_const import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+REC = os.path.dirname(HERE)
+ROOT = os.path.dirname(REC)
 RAW = os.path.join(ROOT, 'Extracted', 'MacAPL', 'raw', 'CODE')
 A5WORLD = os.path.join(ROOT, 'Extracted', 'MacAPL', 'ghidra', 'A5World.bin')
 A5, A5BASE = 0x800000, 0x7FED44
@@ -36,7 +37,7 @@ class Mac:
         for n in range(1, 47):
             p = os.path.join(RAW, '%d.bin' % n)
             mu.mem_write(0x10000 * n, open(p, 'rb').read()[4:])
-        mu.mem_write(0x2F0000, open(os.path.join(HERE, 'build', 'code47.bin'), 'rb').read())
+        mu.mem_write(0x2F0000, open(os.path.join(REC, 'build', 'code47.bin'), 'rb').read())
         mu.mem_write(A5BASE, open(A5WORLD, 'rb').read())
         mu.hook_add(UC_HOOK_INTR, self.trap)
         # Consulair's pbCall ($102B4) writes the trap word into its own code and

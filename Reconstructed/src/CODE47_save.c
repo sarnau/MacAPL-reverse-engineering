@@ -6,11 +6,11 @@
  * It is written to fit the binary exactly:
  *
  *  - Entry points: JT334 (Save) at segment offset $0000 and JT333 (Save As)
- *    at $0010; entry.s puts a branch at each. Both are called with no
+ *    at $0010; CODE47_entry.s puts a branch at each. Both are called with no
  *    arguments and return an APLError in D0, which is all the Consulair
  *    convention asks of them (gcc also keeps D2-D7/A2-A6, more than needed).
  *  - It uses MacAPL's globals like every other segment. Built on its own for
- *    the key file (Key/build.sh), MACAPL_A5_GLOBALS turns each one into its
+ *    the key file (make key), MACAPL_A5_GLOBALS turns each one into its
  *    offset from A5 (MacAPLGlobals.h), the same offsets the rest of MacAPL
  *    uses: gTasks A5-$ED0, gCurTask A5-$ED2, gErrorJustReported A5-$1240.
  *  - The file is exactly what LoadWorkspaceFile/WS_ReadValueTree (CODE 44)
@@ -33,7 +33,7 @@
  *    the reader reads it back from the variable.
  *
  * Built for the key file, the code must be position independent: it is
- * compiled with -mpcrel, has no static data, and Key/build.sh links it at two
+ * compiled with -mpcrel, has no static data, and make key links it at two
  * addresses to prove that.
  */
 #include "MacAPL.h"

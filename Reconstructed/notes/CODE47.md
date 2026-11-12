@@ -1,16 +1,16 @@
 # CODE 47 and a "MacAPL Key" file
 
-MacAPL 2.11 can't save workspaces as released. File ▸ Save and Save As… call two jump-table entries, JT334 and JT333, that point into a CODE 47 the release doesn't have. At start-up MacAPL opens a resource file called **"MacAPL Key"**, which a registered copy supplied, and the Segment Loader finds CODE 47 in it. Without the file, Save and Save As report "Not available in the runtime version". See [`Extracted/MacAPL/ANALYSIS.md`](../Extracted/MacAPL/ANALYSIS.md) §8.
+MacAPL 2.11 can't save workspaces as released. File ▸ Save and Save As… call two jump-table entries, JT334 and JT333, that point into a CODE 47 the release doesn't have. At start-up MacAPL opens a resource file called **"MacAPL Key"**, which a registered copy supplied, and the Segment Loader finds CODE 47 in it. Without the file, Save and Save As report "Not available in the runtime version". See [`Extracted/MacAPL/ANALYSIS.md`](../../Extracted/MacAPL/ANALYSIS.md) §8.
 
-This folder builds a **new** CODE 47, written for this project, into a key file. Its source is part of the reconstruction, [`Reconstructed/src/CODE47_save.c`](../Reconstructed/src/CODE47_save.c), where it uses MacAPL's globals and headers like every other segment. It is not the lost original. It is written to fit MacAPL's binary exactly, so that MacAPL's own loader (CODE 44) reads its files back.
+The reconstruction has a **new** CODE 47, written for this project, in [`src/CODE47_save.c`](../src/CODE47_save.c), and `make key` builds it into a key file. The source uses MacAPL's globals and headers like every other segment. It is not the lost original. It is written to fit MacAPL's binary exactly, so that MacAPL's own loader (CODE 44) reads its files back.
 
 ## Using it
 
-Put **`MacAPL Key`** in the same folder as the MacAPL application, then start MacAPL. Save and Save As are then enabled, and so is "Save changes?" when a modified workspace is closed.
+`make key` writes the key file into `Reconstructed/`. Put **`MacAPL Key`** in the same folder as the MacAPL application, then start MacAPL. Save and Save As are then enabled, and so is "Save changes?" when a modified workspace is closed.
 
 - `MacAPL Key.bin` is the file as MacBinary II, for copying into an emulator (for example, Mini vMac's `ImportFl`) or onto a classic Mac.
 - `MacAPL Key.rsrc` is the bare resource fork.
-- `MacAPL Key` itself has its resources in the macOS resource fork. `build.sh` creates it; git doesn't store resource forks, so it isn't in the repository.
+- `MacAPL Key` itself has its resources in the macOS resource fork. `make key` creates it; git doesn't store resource forks, so it isn't in the repository.
 
 ## What it does
 
@@ -33,20 +33,20 @@ Put **`MacAPL Key`** in the same folder as the MacAPL application, then start Ma
 
 ## How it's built
 
-`./build.sh` uses Retro68 (`~/Retro68-build/toolchain`).
+`make key`, in `Reconstructed/`, uses Retro68 (`~/Retro68-build/toolchain`).
 
-- **Compile.** `../Reconstructed/src/CODE47_save.c` is compiled for the 68000 with `-mpcrel`, with A5 kept out of the register allocator, and with no static writable data.
+- **Compile.** `src/CODE47_save.c` is compiled for the 68000 with `-mpcrel`, with A5 kept out of the register allocator, and with no static writable data.
 - **Globals.** The segment is built on its own, so it can't link against `globals.c`. `MACAPL_A5_GLOBALS` makes `MacAPLGlobals.h` define each global as its offset from A5 (for example, `gCurTask` becomes `-$ED2(a5)`), so the source writes `CurTask` and `gErrorJustReported` as usual.
 - **Layout.** `MACAPL_LAYOUT_CHECK` is set, so that `extended` is the 10-byte SANE type and the shared headers in `../Reconstructed/include/` give every record the binary's layout. `TaskRecord` is asserted to be `$19A` bytes. A 12-byte `extended` would shift every task after the first.
-- **Entry points.** `entry.s` puts a `bra.w` at `$0000` and another at `$0010`.
-- **Link.** `code47.ld` links everything into one block, twice, at different base addresses. The two images must be identical, which proves the code is position independent.
-- **Wrap.** `make_key.py` wraps the code as resource `'CODE'` 47, purgeable like MacAPL's own segments. Its header is `$0A68 0002`: the offset of JT333 in the jump table (8 × 333) and the two entries. It then writes the three forms of the key file.
+- **Entry points.** `src/CODE47_entry.s` puts a `bra.w` at `$0000` and another at `$0010`.
+- **Link.** `tools/code47.ld` links everything into one block, twice, at different base addresses. The two images must be identical, which proves the code is position independent.
+- **Wrap.** `tools/make_key.py` wraps the code as resource `'CODE'` 47, purgeable like MacAPL's own segments. Its header is `$0A68 0002`: the offset of JT333 in the jump table (8 × 333) and the two entries. It then writes the three forms of the key file.
 
 MacAPL calls the entry points the Consulair way: no arguments, result in D0, only A5, A6 and SP preserved. The gcc code returns its result in D0 and preserves more registers than Consulair requires. Through `MACAPL_A5_GLOBALS` it reaches MacAPL's globals at the A5 offsets the rest of MacAPL uses: `gTasks` at −$ED0, `gCurTask` at −$ED2, `gErrorJustReported` at −$1240.
 
 ## How it's tested
 
-`python3 test_roundtrip.py` (it needs the `unicorn` module) runs everything on an emulated 68000:
+`make test-key` runs `check/test_code47.py` (it needs the `unicorn` module), which runs everything on an emulated 68000:
 - MacAPL's 46 CODE segments are loaded at `$10000 × n`.
 - The A5 world, with the loaded jump table from the Ghidra project, is at A5 = `$800000`.
 - The new CODE 47 is at `$2F0000`, where MacAPL's jump table already points.

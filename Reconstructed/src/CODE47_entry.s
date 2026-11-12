@@ -1,4 +1,4 @@
-| CODE 47 entry points, at the segment offsets MacAPL's jump table expects:
+| CODE47_entry.s - CODE 47 entry points (assembled by make key), at the segment offsets MacAPL's jump table expects:
 |   JT334 (File > Save)    -> offset $0000
 |   JT333 (File > Save As) -> offset $0010
 	.section .entry,"ax"

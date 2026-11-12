@@ -347,7 +347,7 @@ given that the manual documents them.
 ---
 
 
-**A replacement CODE 47.** [`Key/`](../../Key/README.md) has a new CODE 47 written for this project, and a "MacAPL Key" file that contains it. Its entry points are at the offsets the jump table expects (`$0000` Save, `$0010` Save As), and it writes the format `LoadWorkspaceFile` reads. On an emulated 68000, MacAPL's own `WS_ReadValueTree` reads its output back unchanged. It is not the lost original.
+**A replacement CODE 47.** The reconstruction has a new CODE 47 written for this project ([`Reconstructed/src/CODE47_save.c`](../../Reconstructed/src/CODE47_save.c), see [`notes/CODE47.md`](../../Reconstructed/notes/CODE47.md)), and `make key` builds a "MacAPL Key" file that contains it. Its entry points are at the offsets the jump table expects (`$0000` Save, `$0010` Save As), and it writes the format `LoadWorkspaceFile` reads. On an emulated 68000, MacAPL's own `WS_ReadValueTree` reads its output back unchanged. It is not the lost original.
 ## 9. Bugs found
 
 | Bug | Where | Status |

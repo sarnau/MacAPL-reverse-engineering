@@ -5,7 +5,9 @@ The CODE header is the one MacAPL's jump table implies: the first entry's offset
 in the table ($0A68 = 8 x 333, JT333) and the number of entries (2, JT333 and
 JT334). The resource is purgeable, like MacAPL's own segments.
 
-Writes, next to this script:
+usage: make_key.py code47.bin outdir      (make key does this)
+
+Writes, into outdir:
   MacAPL Key        empty data fork, the resources in the native macOS resource
                     fork, Finder type 'rsrc' and creator 'RSED'
   MacAPL Key.rsrc   the resource fork as a plain file
@@ -13,7 +15,6 @@ Writes, next to this script:
 """
 import os, struct, subprocess, sys, time
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = 'MacAPL Key'
 FTYPE, FCREATOR = b'rsrc', b'RSED'
 JT_FIRST, JT_COUNT = 8 * 333, 2
@@ -73,15 +74,16 @@ def macbinary(name, ftype, creator, data, rsrc):
 
 def main():
     code = open(sys.argv[1], 'rb').read()
+    out = sys.argv[2]
     # the two entry points must be branches at $0000 and $0010
     assert code[0:2] == b'\x60\x00' and code[0x10:0x12] == b'\x60\x00', 'entry branches missing'
     seg = struct.pack('>HH', JT_FIRST, JT_COUNT) + code
     fork = resource_fork([(b'CODE', 47, 0x20, seg)])
 
-    rsrc_path = os.path.join(HERE, NAME + '.rsrc')
+    rsrc_path = os.path.join(out, NAME + '.rsrc')
     open(rsrc_path, 'wb').write(fork)
-    open(os.path.join(HERE, NAME + '.bin'), 'wb').write(macbinary(NAME, FTYPE, FCREATOR, b'', fork))
-    key = os.path.join(HERE, NAME)
+    open(os.path.join(out, NAME + '.bin'), 'wb').write(macbinary(NAME, FTYPE, FCREATOR, b'', fork))
+    key = os.path.join(out, NAME)
     open(key, 'wb').close()
     try:
         open(key + '/..namedfork/rsrc', 'wb').write(fork)
