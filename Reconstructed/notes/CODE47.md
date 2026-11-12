@@ -19,7 +19,7 @@ The reconstruction has a **new** CODE 47, written for this project, in [`src/COD
 | JT334 | `$0000` | File ▸ Save; Yes in "Save changes?" | Saves to the workspace's file. A workspace never saved or loaded (file volume 0) goes to Save As. |
 | JT333 | `$0010` | File ▸ Save As… | Asks for a name with `SFPutFile`, saves, then makes that file the workspace's: copies the reply into the task record, renames the window. |
 
-**The file** is exactly what `LoadWorkspaceFile` and `WS_ReadValueTree` read:
+**The file** is exactly what `LoadWorkspaceFile` and `WS_ReadValueTree` read, as described in [`workspace-format.md`](../../Extracted/MacAPL/workspace-format.md):
 - type `'APLw'`, creator `'APLi'` (MacAPL's signature);
 - a 26-byte header whose first word is 6;
 - then the object graph, depth first, as `{handle, size, block}` records. Each value is followed by its name and then its children, in the reader's order: the constants of a tokenized line, the entries of a symbol table, a function's locals, header and lines, the workspace's three parts, and a picture's PicHandle.

@@ -347,6 +347,8 @@ given that the manual documents them.
 ---
 
 
+**The file format** that the loader reads is in [workspace-format.md](workspace-format.md).
+
 **A replacement CODE 47.** The reconstruction has a new CODE 47 written for this project ([`Reconstructed/src/CODE47_save.c`](../../Reconstructed/src/CODE47_save.c), see [`notes/CODE47.md`](../../Reconstructed/notes/CODE47.md)), and `make key` builds a "MacAPL Key" file that contains it. Its entry points are at the offsets the jump table expects (`$0000` Save, `$0010` Save As), and it writes the format `LoadWorkspaceFile` reads. It is written to the loader's code, case by case, so that it can't write anything the loader would misread. On an emulated 68000, MacAPL's own code builds a workspace (`NewWorkspace`, `CompileFunctionText`), CODE 47 saves it, and MacAPL's own `LoadWorkspaceFile` loads it back equal. It is not the lost original.
 ## 9. Bugs found
 

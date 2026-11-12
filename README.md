@@ -19,6 +19,7 @@ The repository holds:
 | How the interpreter works, area by area | [`Extracted/MacAPL/analysis/`](Extracted/MacAPL/analysis/) — core interpreter, values and parser, scalar math, primitives, system/workspace/network, user interface |
 | What is in the Ghidra project and how it was typed | [`Extracted/MacAPL/ghidra/README.md`](Extracted/MacAPL/ghidra/README.md) |
 | C source reconstructed from the binary, one file per segment | [`Reconstructed/`](Reconstructed/README.md) |
+| The workspace file format (`'APLw'`), from the loading code | [`Extracted/MacAPL/workspace-format.md`](Extracted/MacAPL/workspace-format.md) |
 | A new CODE 47 (Save / Save As) and a "MacAPL Key" file to enable it | [`Reconstructed/notes/CODE47.md`](Reconstructed/notes/CODE47.md) |
 | The resources (menus, dialogs, strings, fonts, icons) | [`Extracted/MacAPL/INDEX.md`](Extracted/MacAPL/INDEX.md); as Rez source in [`Extracted/MacAPL/rez/`](Extracted/MacAPL/rez/MacAPL.r) |
 | The original manual and reference card, as text | [`Converted/`](Converted/README.md) |
@@ -31,7 +32,7 @@ MacAPL/                    its contents: the application, the APL font, the summ
 MacAPL.gpr, MacAPL.rep/    the Ghidra project (program "MacAPL")
 Converted/
   MacAPL Summary.md, Reference.txt, images/   the documents converted to Unicode/Markdown
-  tools/                   Python tools: resource decoder, Rez decompiler (derez.py), 68000 disassembler, Consulair runtime matcher,
+  tools/                   Python tools: resource decoder, Rez decompiler (derez.py), workspace file dumper (aplw_dump.py), 68000 disassembler, Consulair runtime matcher,
                            Ghidra preparation and loader (ghidra_load.py)
   tools/ghidra/            the Ghidra Java scripts that build and type the program, in load order
 Reconstructed/             C source rebuilt from the binary (include/, src/, check/, tools/), and the new CODE 47 with its "MacAPL Key" file (make key)
@@ -42,6 +43,7 @@ Extracted/MacAPL/
   ghidra/                  Ghidra inputs (symbols, segments, A5 world), the decompiled C (decomp/), README
   analysis/                the per-area analysis notes
   ANALYSIS.md              the findings table
+  workspace-format.md      the workspace file format, as the loader reads it
   bug-summary.html         the bug report page
 ```
 
