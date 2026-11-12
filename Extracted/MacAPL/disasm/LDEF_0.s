@@ -1,13 +1,15 @@
 ; LDEF 0 (146 bytes)
+; reconstructed as C in Reconstructed/src/LDEF0_textlist.c
 
 
 entry:
-  000000  600a                 bra.b    loc_000C
-  000002  00004c44             ori.b    #$44, d0
-  000006  4546                 dc.w $4546
-  000008  00000000             ori.b    #$0, d0
+  000000  600a                 bra.b    TextListDef
+  000002  0000                 dc.w     $0000                           ; header: flags
+  000004  4c444546             dc.b     'LDEF'                          ; header: resource type
+  000008  0000                 dc.w     0                               ; header: resource id
+  00000A  0000                 dc.w     0                               ; header: version
 
-loc_000C:
+TextListDef:
   00000C  4e560000             link.w   a6, #$0
   000010  48e71f38             movem.l  d3-d7/a2-a4, -(a7)
   000014  286e0008             movea.l  $8(a6), a4

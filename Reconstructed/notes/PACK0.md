@@ -34,10 +34,8 @@ each with its address.
 
 ## Uncertain
 - **SelectRange $5A0**: LSetSelect is passed `{v = D1, h = D3}`, but the loop's row is D5.
-  D1 at that point is whatever the ROM's `PtInRect` (called just before) left there. If
-  PtInRect pops the point's v into D1 this is correct by side effect; otherwise shift- and
-  command-click range selection set the wrong rows. Without a 64K ROM image this can't be
-  settled. The C passes the row, with a `BUG?` comment.
+  D1 at that point is whatever the ROM's `PtInRect` (called just before) left there. Without a
+  64K ROM image this can't be settled. The C passes the row, with a `BUG?` comment.
 - **AdjustOneBar**: `sle d0` sets only the low byte, but `HiliteControl` gets the whole
   word. The high byte comes from the previous trap's D0. The C passes 255/0.
 - **LockDefProc $6E6**: HLock gets the handle in A0 *after* LoadResource, so it relies on
@@ -46,31 +44,11 @@ each with its address.
   caller's stale D3. All callers then return, so the C leaves it unchanged.
 - **IndexToCell $103E**: `divu` overflow (quotient > 65535, or a negative offset) leaves D7
   unchanged in the asm. The C divides normally. This only matters for broken offsets.
-- **Plain click on a selected cell** ($43A): other selected cells are only deselected when
-  the clicked cell was *not* selected. This contradicts IM IV ("all others deselected"),
-  but may be on purpose, so that a double click keeps a multiple selection. Marked
-  `BUG (new, possibly intended)`.
+- **Plain click on a selected cell** ($43A): possibly intended, so that a double click keeps a
+  multiple selection. Marked `BUG (new, possibly intended)`.
 
-## New bugs (marked in the source)
-- $EE LLastClick leaves the package locked (skips the exit stub).
-- $16A LActivate ignores the call entirely while drawing is off, lActive included.
-- $1BE RedrawBar: ValidRect through a pointer into the unlocked control, taken before
-  ShowControl.
-- $360 LClick reads the selection bit past the end of cellArray for a click below or right
-  of the last cell.
-- $5A0 see above (D1 as row).
-- $6F6 UnlockDefProc's `beq` after `movea.l` tests stale flags, so the LDEF may stay locked.
-- $872 LNew doubles the cell count with `lsl.w`: 32K cells or more give a wrong size and
-  maxIndex.
-- $87E LNew doesn't check NewHandleClear for the record.
-- $956 LNew: if the cells handle fails, it returns NIL and leaks the record and the
-  scroll bars.
-- $AD4 ResizeList: word size arithmetic with `ext.l`, and no check of SetHandleSize.
-- $C72 LRect: a negative column leaves `right` as the caller had it.
-- $E5E RedrawBarInRgn passes &contrlRect of an unlocked control to a routine that calls
-  NewRgn first.
-- $EFE LSetSelect with lNoNilHilite won't deselect an empty cell either.
-- $114A LSearch doesn't check GetResource('PACK', 6).
+## Bugs
+- The bugs marked in the source are in ANALYSIS.md §9 (PACK 0 row).
 - LDispose (`clr.l 8(a6)`, $9EC) on purpose makes the epilogue write the saved flags byte
   to address 0. This is a trick, not marked as a bug.
 

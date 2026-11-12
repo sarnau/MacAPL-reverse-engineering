@@ -10,6 +10,7 @@ Annotated disassembly of every code resource in `MacAPL/MacAPL`. It was produced
 - A-line traps are named from the Retro68/multiversal interface headers. OS-trap flag bits are shown after the name, as `,IMMED`, `,SYS/ASYNC` or `,CLEAR`.
 - **Selectors:** for `Pack4` (SANE FP68K) and `Pack5` (Elems68K) calls, the pushed selector is decoded, as in `FOADD.ext` or `FOCPX.ext`. The format suffix after the dot is `ext`, `dbl`, `sgl`, `int`, `comp` or `long`. `Pack0` (List Manager) and other package selectors are named when the selector is pushed right before the trap.
 - `jsr $xxx(a5)` calls through the jump table are resolved to `-> CODE n JTk`. The full table is in `CODE_000_jumptable.txt`.
+- **LDEF 0 and PACK 0** begin with the 12-byte code-resource header (`bra.s` to the entry, flags, type, id, version), listed as data. PACK 0's selector table at `$36` (26 word offsets, one per List Manager routine) is listed as data too. The routines carry the names of the reconstructed C (`Pack0_LNew`, `TextListDef`, …).
 
 ## Compiler and runtime names
 
@@ -97,5 +98,5 @@ MacAPL was built with **Consulair Mac C** (5.x era). The Consulair runtime routi
 | CODE 45 | 5748 | 1660 | 3 | 5 | 44 | HUnlock, HLock, GetHandleSize, SetPort, InvalRect, SetWindowPic | [CODE_045.s](CODE_045.s) |
 | CODE 46 | 1366 | 390 | 3 | 5 | 10 | GetString, BlockMove, ReleaseResource, NewPtr, SetHandleSize, DisposePtr | [CODE_046.s](CODE_046.s) |
 | CODE 255 | 3710 | 0 | 0 | 0 | 0 |  | [CODE_255_data.txt](CODE_255_data.txt) |
-| LDEF 0 | 146 | 52 | 0 | 0 | 8 | InvertRect, GetFontInfo, AddPt, MoveTo, PenNormal, EraseRect | [LDEF_0.s](LDEF_0.s) |
-| PACK 0 | 4542 | 1593 | 0 | 42 | 118 | Pack0, HLock, ValidRect, PtInRect, ShowControl, NewRgn | [PACK_0.s](PACK_0.s) |
+| LDEF 0 | 146 | 49 | 0 | 0 | 8 | InvertRect, GetFontInfo, AddPt, MoveTo, PenNormal, EraseRect | [LDEF_0.s](LDEF_0.s) |
+| PACK 0 | 4542 | 1575 | 0 | 42 | 118 | Pack0, HLock, ValidRect, PtInRect, ShowControl, NewRgn | [PACK_0.s](PACK_0.s) |

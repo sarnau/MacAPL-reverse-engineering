@@ -1,8 +1,7 @@
 # CODE 44 notes
 
-## Header problems
-- `LoadWorkspaceFile` ($2C0484) copies the 74-byte `SFReply` to `TaskRecord.fileInfoValid` (+$D4), which means TaskRecord +$D4..+$11D is an SFReply (good, copy, fType, vRefNum, version, fName). MacAPLTypes.h still declares only a byte there.
+## Headers
+- `LoadWorkspaceFile` ($2C0484) copies the 74-byte `SFReply` to `TaskRecord.fileInfoValid` (+$D4), so TaskRecord +$D4..+$11D is an SFReply. MacAPLTypes.h declares its fields one by one (`fileInfoValid` = good, `pad_D5` = copy, `fileType`, `fileVRefNum`, `fileVersion`, `wsName` = fName); the C copies with `BlockMove(reply, &CurTask.fileInfoValid, sizeof(SFReply))`.
 
-## New bugs
-- `LoadWorkspaceFile` $2C0658: `NewWorkspaceTask` has just stored a new tWorkspace value (with its three children) in `wsRoot`. `WS_ReadValueTree(&pb, &wsRoot)` then overwrites the slot with the loaded root without freeing that value, so every load leaks it.
-- `QuadLoadCommon` $2C0DC0: for a named load, the SFReply on the stack gets only `vRefNum` and `fName`. `version` stays uninitialised; LoadWorkspaceFile passes its low byte to `_GetFileInfo`/`_Open` as `ioVersNum` and copies it into `fileVersion`.
+## Bugs
+- `LoadWorkspaceFile` (wsRoot leak), `QuadLoadCommon` (reply.version): in ANALYSIS.md §9.

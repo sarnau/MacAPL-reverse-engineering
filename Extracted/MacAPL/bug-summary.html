@@ -86,7 +86,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>167 findings</strong> in total: 155 checked instruction by instruction in the 68000 code, and 12 more found while reconstructing the C source. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>168 findings</strong> in total: 155 checked instruction by instruction in the 68000 code, and 13 more found while reconstructing the C source. None has been run in an emulator yet, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
@@ -391,7 +391,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </section>
 
   <footer>
-    <p class="fine">This page lists the 81 items with the most user-visible impact. The full table of 167 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 81 items with the most user-visible impact. The full table of 168 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>

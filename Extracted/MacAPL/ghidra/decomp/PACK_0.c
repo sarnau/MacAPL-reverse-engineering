@@ -129,10 +129,14 @@ void GetScrollExtent(void)
 /* Not entered through the shared prologue: it copies lastClick into the result and returns with
    `rts` straight to the caller. */
 
-void Pack0_LLastClick(void)
+Point __toolboxtrap Pack0_LLastClick(ListHandle lHandle)
 
 {
-  return;
+  Point PVar1;
+  
+  PVar1.v = ((*lHandle)->lastClick).v;
+  PVar1.h = ((*lHandle)->lastClick).h;
+  return PVar1;
 }
 
 
@@ -279,8 +283,7 @@ void AdjustOneBar(short param_1)
 
 /*  */
 
-void Pack0_LActivate(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                    code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LActivate(Boolean act,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -288,7 +291,12 @@ void Pack0_LActivate(undefined4 param_1,undefined4 param_2,undefined4 param_3,un
   int extraout_A3_00;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined1 in_stack_00000009;
+  undefined4 in_stack_0000000a;
+  undefined4 in_stack_0000000e;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -312,8 +320,9 @@ void Pack0_LActivate(undefined4 param_1,undefined4 param_2,undefined4 param_3,un
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT31(CONCAT21(lHandle._2_2_,act),in_stack_00000009),in_stack_0000000a,
+             in_stack_0000000e,in_stack_00000012);
   return;
 }
 
@@ -374,18 +383,20 @@ void RedrawBar(void)
 
 /* WARNING: Removing unreachable block (ram,0x00e101e6) */
 /* WARNING: Removing unreachable block (ram,0x00e101ee) */
-/* WARNING: Heritage AFTER dead removal. Example location: s0xfffffff0 : 0x00e100aa */
+/* WARNING: Heritage AFTER dead removal. Example location: s0x00000002 : 0x00e100ac */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 /*  */
 
-void Pack0_LAutoScroll(undefined4 param_1,code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LAutoScroll(ListHandle lHandle)
 
 {
   int extraout_A3;
   undefined4 extraout_A4;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_00000008;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 local_10;
   undefined2 uStack_e;
   undefined2 local_c;
@@ -409,8 +420,8 @@ void Pack0_LAutoScroll(undefined4 param_1,code *UNRECOVERED_JUMPTABLE)
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
             (CONCAT22(uStack_e,local_c),CONCAT22(uStack_a,uStack_8),
-             CONCAT31(CONCAT21(uStack_6,1),0xe1),CONCAT22(0x1ca,in_stack_00000000),in_stack_00000002
-             ,param_1);
+             CONCAT31(CONCAT21(uStack_6,1),0xe1),CONCAT22(0x1ca,in_stack_00000000),
+             CONCAT22(in_stack_00000002,lHandle._0_2_),CONCAT22(lHandle._2_2_,in_stack_00000008));
   return;
 }
 
@@ -431,7 +442,7 @@ void PtInVisible(void)
 
 /*  */
 
-void Pack0_LClick(void)
+Boolean __toolboxtrap Pack0_LClick(Point pt,short modifiers,ListHandle lHandle)
 
 {
   code *pcVar1;
@@ -478,6 +489,7 @@ void Pack0_LClick(void)
   undefined2 *puVar25;
   bool bVar26;
   undefined8 uVar27;
+  Boolean in_stack_0000000e;
   undefined2 local_32;
   undefined4 uStack_30;
   short local_2c;
@@ -755,7 +767,7 @@ LAB_00e10436:
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)(uVar13,uVar10,uVar12,uVar14,uVar16,uVar18);
-  return;
+  return in_stack_0000000e;
 }
 
 
@@ -1183,14 +1195,17 @@ void SendHiliteMsg(undefined4 param_1)
 
 /*  */
 
-void Pack0_LDraw(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LDraw(Point theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_0000000c;
+  undefined4 in_stack_0000000e;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -1204,8 +1219,9 @@ void Pack0_LDraw(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell.v),CONCAT22(theCell.h,in_stack_0000000c),
+             in_stack_0000000e,in_stack_00000012);
   return;
 }
 
@@ -1425,8 +1441,7 @@ undefined4 UnlockDefProc(void)
 
 /*  */
 
-void Pack0_LCellSize(undefined4 param_1,undefined4 param_2,undefined4 param_3,
-                    code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LCellSize(Point cSize,ListHandle lHandle)
 
 {
   undefined4 extraout_D7;
@@ -1434,7 +1449,10 @@ void Pack0_LCellSize(undefined4 param_1,undefined4 param_2,undefined4 param_3,
   undefined4 extraout_A4;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_0000000c;
+  undefined4 in_stack_0000000e;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_8;
   undefined2 uStack_6;
   undefined2 local_4;
@@ -1454,7 +1472,8 @@ void Pack0_LCellSize(undefined4 param_1,undefined4 param_2,undefined4 param_3,
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
             (CONCAT22(uStack_6,local_4),CONCAT22((short)extraout_A4,in_stack_00000000),
-             in_stack_00000002,param_1,param_2,param_3);
+             CONCAT22(in_stack_00000002,lHandle._0_2_),CONCAT22(lHandle._2_2_,cSize.v),
+             CONCAT22(cSize.h,in_stack_0000000c),in_stack_0000000e);
   return;
 }
 
@@ -1511,7 +1530,7 @@ void VisibleEnd(uint param_1)
 
 /*  */
 
-void Pack0_LSize(void)
+void __toolboxtrap Pack0_LSize(short listWidth,short listHeight,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -1699,7 +1718,7 @@ void PlaceScrollBar(void)
 
 /*  */
 
-void Pack0_LDoDraw(void)
+void __toolboxtrap Pack0_LDoDraw(Boolean drawIt,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -1748,28 +1767,28 @@ void Pack0_LDoDraw(void)
 
 /* Builds its own frame and locks the new list through $6A. */
 
-void Pack0_LNew(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined2 param_7,undefined2 param_8,
-               undefined2 param_9,undefined4 param_10,undefined2 param_11,short param_12,
-               ushort param_13,short *param_14,undefined4 *param_15)
+ListHandle __toolboxtrap
+Pack0_LNew(Rect *rView,Rect *dataBounds,Point cSize,short theProc,WindowPtr theWindow,Boolean drawIt
+          ,Boolean hasGrow,Boolean scrollHoriz,Boolean scrollVert)
 
 {
-  int iVar1;
+  ushort uVar1;
+  int iVar2;
   undefined2 extraout_D7w;
   int *in_A0;
-  code *pcVar2;
+  code *pcVar3;
   undefined4 *extraout_A2;
   undefined4 *extraout_A3;
   int extraout_A3_00;
   int extraout_A3_01;
   int extraout_A3_02;
-  undefined1 *extraout_A4;
-  undefined1 *extraout_A4_00;
-  undefined1 *extraout_A4_01;
-  undefined1 *puVar3;
-  undefined4 *puVar4;
-  bool bVar5;
-  undefined1 *puStack0000001e;
+  ListHandle extraout_A4;
+  ListHandle extraout_A4_00;
+  ListHandle extraout_A4_01;
+  ListHandle ppLVar4;
+  undefined4 *puVar5;
+  bool bVar6;
+  ListHandle ppLVar7;
   undefined1 auStack_8c [20];
   undefined2 local_78;
   undefined2 local_76;
@@ -1777,109 +1796,101 @@ void Pack0_LNew(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefin
   undefined4 uStack_72;
   undefined4 local_6e;
   undefined2 local_6a;
+  Boolean local_64;
   undefined2 local_62;
   short local_60;
   short sStack_5e;
   short local_5c;
   ushort local_5a;
   undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
   undefined4 uStack_8;
   
-  puStack0000001e = (undefined1 *)0x0;
-  iVar1 = (uint)(ushort)(param_14[3] - param_14[1]) * (uint)(ushort)(param_14[2] - *param_14);
+  iVar2 = (uint)(ushort)(dataBounds->right - dataBounds->left) *
+          (uint)(ushort)(dataBounds->bottom - dataBounds->top);
   __m68k_trap(0xa322);
-  *(undefined4 *)(*in_A0 + 8) = param_10;
+  *(WindowPtr *)(*in_A0 + 8) = theWindow;
   uStack_58 = 0xe1088c;
-  uStack_54 = param_1;
-  uStack_50 = param_2;
-  uStack_4c = param_3;
-  uStack_48 = param_4;
-  uStack_44 = param_5;
-  uStack_40 = param_6;
-  EnterListFromLNew(CONCAT22((short)((uint)iVar1 >> 0x10),(short)iVar1 << 1) + 0x58);
+  EnterListFromLNew(CONCAT22((short)((uint)iVar2 >> 0x10),(short)iVar2 << 1) + 0x58);
   extraout_A3[0x12] = *extraout_A2;
   extraout_A3[0x13] = extraout_A2[1];
   *(undefined2 *)(extraout_A3 + 0x15) = extraout_D7w;
-  *extraout_A3 = *param_15;
-  extraout_A3[1] = param_15[1];
+  *extraout_A3 = *(undefined4 *)rView;
+  extraout_A3[1] = *(undefined4 *)&rView->bottom;
   extraout_A3[3] = 0;
   __m68k_trap(0xa88b);
-  if (param_12 == 0) {
+  if (cSize.v == 0) {
     local_60 = (short)((uint)&local_5c >> 0x10);
     sStack_5e = (short)&local_5c;
-    param_12 = local_5a + sStack_5e + local_60;
+    cSize.v = local_5a + sStack_5e + local_60;
   }
-  local_5a = param_13;
-  if (param_13 == 0) {
-    local_5a = *(short *)((int)param_15 + 6) - *(short *)((int)param_15 + 2);
-    if ((ushort)(param_14[3] - param_14[1]) != 0) {
-      local_5a = local_5a / (ushort)(param_14[3] - param_14[1]);
+  local_5a = cSize.h;
+  if (cSize.h == 0) {
+    local_5a = rView->right - rView->left;
+    uVar1 = dataBounds->right - dataBounds->left;
+    if (uVar1 != 0) {
+      local_5a = local_5a / uVar1;
     }
   }
-  extraout_A3[5] = *(undefined4 *)param_14;
+  extraout_A3[5] = *(undefined4 *)dataBounds;
   local_62 = 0x14;
   __m68k_trap(0xa9e7);
   *(undefined1 *)((int)extraout_A3 + 0x25) = 1;
+  local_64 = drawIt;
   local_6a = 0x2c;
   __m68k_trap(0xa9e7);
-  if (param_9._0_1_ != '\0') {
+  if (hasGrow != 0) {
     *(byte *)((int)extraout_A3 + 0x26) = *(byte *)((int)extraout_A3 + 0x26) | 2;
   }
-  local_5c = param_12;
-  if (param_8._0_1_ != '\0') {
+  local_5c = cSize.v;
+  if (scrollHoriz != 0) {
     uStack_72 = 0xe10924;
     NewScrollBar(0);
     *(undefined4 *)(extraout_A3_00 + 0x20) = local_6e;
     *(byte *)(extraout_A3_00 + 0x27) = *(byte *)(extraout_A3_00 + 0x27) | 1;
   }
-  if (param_7._0_1_ != '\0') {
+  if (scrollVert != 0) {
     uStack_72 = 0xe1093c;
     NewScrollBar(2);
     *(undefined4 *)(extraout_A3_01 + 0x1c) = local_6e;
     *(byte *)(extraout_A3_01 + 0x27) = *(byte *)(extraout_A3_01 + 0x27) | 2;
   }
   uStack_72 = 0xe1094c;
-  iVar1 = UpdateScrollBars();
-  puVar4 = &local_6e;
+  iVar2 = UpdateScrollBars();
+  puVar5 = &local_6e;
   *(uint *)(extraout_A3_02 + 0x38) = ~*(uint *)(extraout_A3_02 + 0x38);
   __m68k_trap(0xa322);
-  puVar3 = extraout_A4;
-  if (iVar1 != 0) {
-    *(int *)(extraout_A3_02 + 0x50) = iVar1;
+  ppLVar4 = extraout_A4;
+  ppLVar7 = (ListHandle)0x0;
+  if (iVar2 != 0) {
+    *(int *)(extraout_A3_02 + 0x50) = iVar2;
     uStack_74 = 0x4546;
     __m68k_trap(0xa9a0);
-    *(int *)(extraout_A3_02 + 0x40) = CONCAT22(param_11,0x4c44);
-    bVar5 = CONCAT22(param_11,0x4c44) == 0;
+    *(int *)(extraout_A3_02 + 0x40) = CONCAT22(theProc,0x4c44);
+    bVar6 = CONCAT22(theProc,0x4c44) == 0;
     local_78 = 0xe1;
     local_76 = 0x974;
-    pcVar2 = (code *)LockDefProc(iVar1);
-    puVar4 = (undefined4 *)&uStack_74;
-    puVar3 = extraout_A4_00;
-    if (!bVar5) {
+    pcVar3 = (code *)LockDefProc(iVar2);
+    puVar5 = (undefined4 *)&uStack_74;
+    ppLVar4 = extraout_A4_00;
+    if (!bVar6) {
       local_76 = 0;
-      (*pcVar2)();
+      (*pcVar3)();
       UnlockDefProc();
-      puVar4 = (undefined4 *)(auStack_8c + 4);
-      puVar3 = extraout_A4_01;
+      puVar5 = (undefined4 *)(auStack_8c + 4);
+      ppLVar4 = extraout_A4_01;
     }
-    puStack0000001e = puVar3;
+    ppLVar7 = ppLVar4;
   }
-  *(undefined4 *)((int)puVar4 + -4) = uStack_8;
+  *(undefined4 *)((int)puVar5 + -4) = uStack_8;
   __m68k_trap(0xa873);
-  *puVar3 = *(undefined1 *)((int)puVar4 + -4);
+  *(undefined1 *)ppLVar4 = *(undefined1 *)((int)puVar5 + -4);
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)((int)puVar4 + 0x1a))
-            (*(undefined4 *)((int)puVar4 + -2),*(undefined4 *)((int)puVar4 + 2),
-             *(undefined4 *)((int)puVar4 + 6),*(undefined4 *)((int)puVar4 + 10),
-             *(undefined4 *)((int)puVar4 + 0xe),*(undefined4 *)((int)puVar4 + 0x12));
-  return;
+  (**(code **)((int)puVar5 + 0x1a))
+            (*(undefined4 *)((int)puVar5 + -2),*(undefined4 *)((int)puVar5 + 2),
+             *(undefined4 *)((int)puVar5 + 6),*(undefined4 *)((int)puVar5 + 10),
+             *(undefined4 *)((int)puVar5 + 0xe),*(undefined4 *)((int)puVar5 + 0x12));
+  return ppLVar7;
 }
 
 
@@ -1923,14 +1934,18 @@ void ScrollBarRect(short param_1)
 
 /*  */
 
-void Pack0_LDispose(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                   code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LDispose(ListHandle lHandle)
 
 {
   undefined4 uVar1;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_00000008;
+  undefined4 in_stack_0000000a;
+  undefined4 in_stack_0000000e;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -1945,8 +1960,9 @@ void Pack0_LDispose(undefined4 param_1,undefined4 param_2,undefined4 param_3,und
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,in_stack_00000008),in_stack_0000000a,in_stack_0000000e,
+             in_stack_00000012);
   return;
 }
 
@@ -2013,7 +2029,7 @@ undefined4 DisposeList(void)
 
 /*  */
 
-void Pack0_LAddRow(void)
+short __toolboxtrap Pack0_LAddRow(short count,short rowNum,ListHandle lHandle)
 
 {
   short *psVar1;
@@ -2051,6 +2067,7 @@ void Pack0_LAddRow(void)
   int iVar13;
   int unaff_A6;
   bool bVar14;
+  short in_stack_0000000c;
   undefined1 auStack_30 [8];
   undefined2 uStack_28;
   undefined4 uStack_1a;
@@ -2146,7 +2163,7 @@ void Pack0_LAddRow(void)
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)(uVar4,uVar5,uVar6,uVar7,uVar8,uVar9);
-  return;
+  return in_stack_0000000c;
 }
 
 
@@ -2154,7 +2171,7 @@ void Pack0_LAddRow(void)
 
 /*  */
 
-void Pack0_LAddColumn(void)
+short __toolboxtrap Pack0_LAddColumn(short count,short colNum,ListHandle lHandle)
 
 {
   short *psVar1;
@@ -2192,6 +2209,7 @@ void Pack0_LAddColumn(void)
   int iVar13;
   int unaff_A6;
   bool bVar14;
+  short in_stack_0000000c;
   undefined1 auStack_30 [8];
   undefined2 uStack_28;
   undefined4 uStack_1a;
@@ -2287,7 +2305,7 @@ void Pack0_LAddColumn(void)
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)(uVar4,uVar5,uVar6,uVar7,uVar8,uVar9);
-  return;
+  return in_stack_0000000c;
 }
 
 
@@ -2464,7 +2482,7 @@ void HomeVisible(void)
 
 /*  */
 
-void Pack0_LDelRow(void)
+void __toolboxtrap Pack0_LDelRow(short count,short rowNum,ListHandle lHandle)
 
 {
   short *psVar1;
@@ -2662,7 +2680,7 @@ LeaveList:
 
 /*  */
 
-void Pack0_LDelColumn(void)
+void __toolboxtrap Pack0_LDelColumn(short count,short colNum,ListHandle lHandle)
 
 {
   short *psVar1;
@@ -3171,8 +3189,7 @@ undefined4 DeleteAllCells(short param_1)
 
 /* Row and column relative to visible, word arithmetic. */
 
-void Pack0_LRect(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LRect(Rect *cellRect,Point theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -3181,7 +3198,10 @@ void Pack0_LRect(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
   undefined4 *extraout_A3;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_00000010;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -3204,8 +3224,9 @@ void Pack0_LRect(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell.v),CONCAT22(theCell.h,cellRect._0_2_),
+             CONCAT22(cellRect._2_2_,in_stack_00000010),in_stack_00000012);
   return;
 }
 
@@ -3248,7 +3269,7 @@ void PinPoint(undefined4 param_1,short *param_2)
 
 /*  */
 
-void Pack0_LScroll(void)
+void __toolboxtrap Pack0_LScroll(short dCols,short dRows,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -3426,7 +3447,7 @@ undefined4 ScrollDelta(void)
 
 /* Only cells in dataBounds are drawn; the rest of rView is not erased. */
 
-void Pack0_LUpdate(void)
+void __toolboxtrap Pack0_LUpdate(RgnHandle theRgn,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -3693,8 +3714,7 @@ void HiliteCellAt(void)
 
 /*  */
 
-void Pack0_LSetSelect(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                     code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LSetSelect(Boolean setIt,Point theCell,ListHandle lHandle)
 
 {
   byte *pbVar1;
@@ -3706,7 +3726,11 @@ void Pack0_LSetSelect(undefined4 param_1,undefined4 param_2,undefined4 param_3,u
   int unaff_A6;
   undefined1 in_ZF;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined1 in_stack_0000000d;
+  undefined4 in_stack_0000000e;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -3740,8 +3764,9 @@ LeaveList:
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar2,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar2,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell.v),CONCAT31(CONCAT21(theCell.h,setIt),in_stack_0000000d)
+             ,in_stack_0000000e,in_stack_00000012);
   return;
 }
 
@@ -3750,8 +3775,7 @@ LeaveList:
 
 /*  */
 
-void Pack0_LGetSelect(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                     code *UNRECOVERED_JUMPTABLE)
+Boolean __toolboxtrap Pack0_LGetSelect(Boolean next,Point *theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -3763,7 +3787,11 @@ void Pack0_LGetSelect(undefined4 param_1,undefined4 param_2,undefined4 param_3,u
   int unaff_A6;
   bool bVar3;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined1 in_stack_0000000d;
+  Boolean BStack0000000e;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -3798,9 +3826,11 @@ LAB_00e10f58:
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
-  return;
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell._0_2_),
+             CONCAT31(CONCAT21(theCell._2_2_,next),in_stack_0000000d),_BStack0000000e,
+             in_stack_00000012);
+  return BStack0000000e;
 }
 
 
@@ -3808,8 +3838,7 @@ LAB_00e10f58:
 
 /*  */
 
-void Pack0_LNextCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                    code *UNRECOVERED_JUMPTABLE)
+Boolean __toolboxtrap Pack0_LNextCell(Boolean hNext,Boolean vNext,Point *theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -3824,7 +3853,11 @@ void Pack0_LNextCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,un
   int unaff_A6;
   bool bVar6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined1 in_stack_0000000d;
+  undefined3 in_stack_0000000f;
+  undefined4 in_stack_00000012;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -3866,9 +3899,10 @@ LAB_00e10fbe:
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
-  return;
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell._0_2_),
+             CONCAT31(CONCAT21(theCell._2_2_,vNext),in_stack_0000000d),_hNext,in_stack_00000012);
+  return in_stack_0000000f._1_1_;
 }
 
 
@@ -3876,8 +3910,7 @@ LAB_00e10fbe:
 
 /* Retro68: LGetCellDataLocation. -1/-1 for a cell outside dataBounds. */
 
-void Pack0_LFind(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LFind(short *offset,short *len,Point theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -3888,7 +3921,9 @@ void Pack0_LFind(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
   undefined2 uVar3;
   int unaff_A6;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_00000014;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -3910,8 +3945,9 @@ void Pack0_LFind(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefi
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell.v),CONCAT22(theCell.h,len._0_2_),
+             CONCAT22(len._2_2_,offset._0_2_),CONCAT22(offset._2_2_,in_stack_00000014));
   return;
 }
 
@@ -3997,7 +4033,7 @@ void IndexToCell(void)
 /* Not a call: it pops its return address, list and cell, pushes a NIL pointer and a 0 length under
    them and falls into LSetCell, which then pops 14 bytes. */
 
-void Pack0_LClrCell(undefined2 param_1)
+void __toolboxtrap Pack0_LClrCell(Point theCell,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -4026,7 +4062,7 @@ void Pack0_LClrCell(undefined2 param_1)
   undefined2 uStack_2;
   
   uVar9 = 1;
-  uStack_2 = param_1;
+  uStack_2 = (undefined2)((uint)lHandle >> 0x10);
   uStack_a = 0xe11068;
   EnterList();
   uStack_a = 0xe1106c;
@@ -4068,7 +4104,7 @@ void Pack0_LClrCell(undefined2 param_1)
 
 /* The Munger and offset shift are not checked for failure. */
 
-void Pack0_LSetCell(void)
+void __toolboxtrap Pack0_LSetCell(Ptr dataPtr,short dataLen,Point theCell,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -4133,7 +4169,7 @@ void Pack0_LSetCell(void)
 
 /*  */
 
-void Pack0_LAddToCell(void)
+void __toolboxtrap Pack0_LAddToCell(Ptr dataPtr,short dataLen,Point theCell,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -4223,8 +4259,7 @@ void ShiftOffsets(short param_1)
 /* dataLen is not touched for a cell outside dataBounds. A negative *dataLen reaches BlockMove as a
    negative count.  */
 
-void Pack0_LGetCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                   code *UNRECOVERED_JUMPTABLE)
+void __toolboxtrap Pack0_LGetCell(Ptr dataPtr,short *dataLen,Point theCell,ListHandle lHandle)
 
 {
   undefined4 uVar1;
@@ -4232,7 +4267,9 @@ void Pack0_LGetCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,und
   int unaff_A6;
   undefined1 in_ZF;
   undefined2 in_stack_00000000;
-  undefined4 in_stack_00000002;
+  undefined2 in_stack_00000002;
+  undefined2 in_stack_00000014;
+  code *UNRECOVERED_JUMPTABLE;
   undefined1 uStack_4;
   undefined2 uStack_2;
   
@@ -4255,8 +4292,9 @@ void Pack0_LGetCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,und
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)
-            (CONCAT22((short)uVar1,in_stack_00000000),in_stack_00000002,param_1,param_2,param_3,
-             param_4);
+            (CONCAT22((short)uVar1,in_stack_00000000),CONCAT22(in_stack_00000002,lHandle._0_2_),
+             CONCAT22(lHandle._2_2_,theCell.v),CONCAT22(theCell.h,dataLen._0_2_),
+             CONCAT22(dataLen._2_2_,dataPtr._0_2_),CONCAT22(dataPtr._2_2_,in_stack_00000014));
   return;
 }
 
@@ -4267,7 +4305,8 @@ void Pack0_LGetCell(undefined4 param_1,undefined4 param_2,undefined4 param_3,und
    Utilities, for IUMagIDString) and the cells are locked for the search and their flags bytes put
    back afterwards. */
 
-void Pack0_LSearch(void)
+Boolean __toolboxtrap
+Pack0_LSearch(Ptr dataPtr,short dataLen,ProcPtr searchProc,Point *theCell,ListHandle lHandle)
 
 {
   undefined1 *puVar1;
@@ -4295,6 +4334,7 @@ void Pack0_LSearch(void)
   short *psVar10;
   short *psVar11;
   undefined1 uVar12;
+  Boolean in_stack_00000016;
   undefined1 local_e [2];
   undefined2 local_c;
   undefined2 uStack_a;
@@ -4370,7 +4410,7 @@ LeaveList:
                     /* WARNING: Could not recover jumptable at 0x00e100b8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
   (*UNRECOVERED_JUMPTABLE)(uVar2,uVar3,uVar4,uVar5,uVar7,uVar8);
-  return;
+  return in_stack_00000016;
 }
 
 

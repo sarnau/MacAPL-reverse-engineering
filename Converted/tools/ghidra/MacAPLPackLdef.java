@@ -2,7 +2,8 @@
 // blocks: LDEF 0 at $E00000 and PACK 0 at $E10000, offsets as in the resource. Functions are named
 // as in Reconstructed/src/LDEF0_textlist.c and PACK0_listmgr.c (the 26 List Manager routines as
 // Pack0_L..., the helpers by what they do). These are Pascal-convention code resources, not
-// Consulair code. Idempotent. Run after MacAPLReconFixes.
+// Consulair code: the entry points get their Inside Macintosh Pascal signatures (stack arguments,
+// result slot above them, callee pops). Idempotent. Run after MacAPLReconFixes.
 // @category MacAPL
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
@@ -40,6 +41,74 @@ public class MacAPLPackLdef extends GhidraScript {
         if (f == null) { println("could not create " + name); return; }
         f.setName(name, SourceType.USER_DEFINED);
         f.setComment(comment);
+    }
+
+    DataType t(String name) {
+        java.util.List<DataType> l = new java.util.ArrayList<>();
+        currentProgram.getDataTypeManager().findDataTypes(name, l);
+        if (l.isEmpty()) throw new RuntimeException("no type " + name);
+        return l.get(0);
+    }
+
+    // Pascal convention: arguments pushed left to right, so the last one is at SP+4; BOOLEAN
+    // and INTEGER take a word (a BOOLEAN's value in its high byte); records larger than 4 bytes
+    // and VAR arguments are passed by address; the result slot lies above the arguments; the
+    // callee pops the arguments (the dispatcher has already removed the selector).
+    void pascal(String fn, Object ret, Object... params) throws Exception {
+        Function f = getGlobalFunctions(fn).get(0);
+        java.util.List<ParameterImpl> ps = new java.util.ArrayList<>();
+        int off = 4;
+        java.util.List<Object[]> rev = new java.util.ArrayList<>();
+        for (int i = params.length - 2; i >= 0; i -= 2) rev.add(new Object[] {params[i], params[i + 1]});
+        java.util.Map<String, ParameterImpl> byName = new java.util.HashMap<>();
+        for (Object[] p : rev) {
+            DataType dt = (DataType) p[1];
+            int len = dt.getLength(), slot = len <= 2 ? 2 : 4;
+            byName.put((String) p[0], new ParameterImpl((String) p[0], dt,
+                new VariableStorage(currentProgram, off, len), currentProgram));
+            off += slot;
+        }
+        for (int i = 0; i < params.length; i += 2) ps.add(byName.get((String) params[i]));
+        ReturnParameterImpl rp = ret == null
+            ? new ReturnParameterImpl(VoidDataType.dataType, currentProgram)
+            : new ReturnParameterImpl((DataType) ret, new VariableStorage(currentProgram, off, ((DataType) ret).getLength()), currentProgram);
+        f.updateFunction("__toolboxtrap", rp, ps, Function.FunctionUpdateType.CUSTOM_STORAGE, true, SourceType.USER_DEFINED);   // the project's Pascal-stack convention
+        f.setStackPurgeSize(off - 4);
+    }
+
+    void typePascal() throws Exception {
+        DataType b = t("Boolean"), sh = ShortDataType.dataType, lh = t("ListHandle"), cell = t("Point");
+        DataType rp = new PointerDataType(t("Rect"), currentProgram.getDataTypeManager());
+        DataType ptr = t("Ptr"), shp = new PointerDataType(sh, currentProgram.getDataTypeManager());
+        DataType cellp = new PointerDataType(cell, currentProgram.getDataTypeManager());
+        pascal("TextListDef", null, "lMessage", sh, "lSelect", b, "lRect", rp, "lCell", cell, "lDataOffset", sh, "lDataLen", sh, "lHandle", lh);
+        pascal("Pack0_LActivate", null, "act", b, "lHandle", lh);
+        pascal("Pack0_LAddColumn", sh, "count", sh, "colNum", sh, "lHandle", lh);
+        pascal("Pack0_LAddRow", sh, "count", sh, "rowNum", sh, "lHandle", lh);
+        pascal("Pack0_LAddToCell", null, "dataPtr", ptr, "dataLen", sh, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LAutoScroll", null, "lHandle", lh);
+        pascal("Pack0_LCellSize", null, "cSize", cell, "lHandle", lh);
+        pascal("Pack0_LClick", b, "pt", cell, "modifiers", sh, "lHandle", lh);
+        pascal("Pack0_LClrCell", null, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LDelColumn", null, "count", sh, "colNum", sh, "lHandle", lh);
+        pascal("Pack0_LDelRow", null, "count", sh, "rowNum", sh, "lHandle", lh);
+        pascal("Pack0_LDispose", null, "lHandle", lh);
+        pascal("Pack0_LDoDraw", null, "drawIt", b, "lHandle", lh);
+        pascal("Pack0_LDraw", null, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LFind", null, "offset", shp, "len", shp, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LGetCell", null, "dataPtr", ptr, "dataLen", shp, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LGetSelect", b, "next", b, "theCell", cellp, "lHandle", lh);
+        pascal("Pack0_LLastClick", cell, "lHandle", lh);
+        pascal("Pack0_LNew", lh, "rView", rp, "dataBounds", rp, "cSize", cell, "theProc", sh, "theWindow", t("WindowPtr"),
+               "drawIt", b, "hasGrow", b, "scrollHoriz", b, "scrollVert", b);
+        pascal("Pack0_LNextCell", b, "hNext", b, "vNext", b, "theCell", cellp, "lHandle", lh);
+        pascal("Pack0_LRect", null, "cellRect", rp, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LScroll", null, "dCols", sh, "dRows", sh, "lHandle", lh);
+        pascal("Pack0_LSearch", b, "dataPtr", ptr, "dataLen", sh, "searchProc", t("ProcPtr"), "theCell", cellp, "lHandle", lh);
+        pascal("Pack0_LSetCell", null, "dataPtr", ptr, "dataLen", sh, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LSetSelect", null, "setIt", b, "theCell", cell, "lHandle", lh);
+        pascal("Pack0_LSize", null, "listWidth", sh, "listHeight", sh, "lHandle", lh);
+        pascal("Pack0_LUpdate", null, "theRgn", t("RgnHandle"), "lHandle", lh);
     }
 
     public void run() throws Exception {
@@ -152,6 +221,7 @@ public class MacAPLPackLdef extends GhidraScript {
             {0xED0L, "CallLDraw", "LocateCell, then LDraw(D7, A4) through _Pack0 (selector $30)"},
             {0xEEAL, "HiliteCellAt", "HiliteCell for cell D7 of list A4 (from LSetSelect)"}};
         for (Object[] x : bits) fn(0xE10000L + (Long) x[0], (String) x[1], (String) x[2]);
+        typePascal();
         println("LDEF 0 and PACK 0 loaded");
     }
 }

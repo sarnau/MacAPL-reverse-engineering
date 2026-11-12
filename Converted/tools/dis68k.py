@@ -38,10 +38,16 @@ for k in range(jt_len // 8):
 ENTRIES = {}
 for a5, (seg, off, k) in JT.items(): ENTRIES.setdefault(seg, {})[off] = f'JT{k}'
 md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000 | CS_MODE_BIG_ENDIAN); md.detail = False
-def disasm(code, origin, labels, seg=None):
-    """linear sweep; returns list of (addr, bytes, text, comment)"""
+def disasm(code, origin, labels, seg=None, data=None):
+    """linear sweep; returns list of (addr, bytes, text, comment). data maps an offset
+    to (length, [(text, comment)...]) for bytes that are not instructions."""
     lines = []; pc = 0; prev = b''
     while pc < len(code):
+        if data and pc in data:
+            n, items = data[pc]
+            for k, (txt, cmt, size) in enumerate(items):
+                lines.append((pc, code[pc:pc + size], txt, cmt)); pc += size
+            prev = b''; continue
         w = struct.unpack('>H', code[pc:pc+2])[0] if pc + 1 < len(code) else None
         if w is None: lines.append((pc, code[pc:pc+1], 'dc.b', '')); pc += 1; continue
         if w & 0xF000 == 0xA000:
@@ -97,6 +103,15 @@ def render(lines, labels, header, seg=None):
         hexb = b.hex()
         o.append(f'  {pc:06X}  {hexb:<20s} {txt:<40s}' + (f' ; {cmt}' if cmt else ''))
     return '\n'.join(l.rstrip() for l in o) + '\n'
+# names of the PACK 0 / LDEF 0 routines, as in the reconstructed C (from the Ghidra loader)
+PACK0_SELECTORS = ['Pack0_' + n for n in ('LActivate LAddColumn LAddRow LAddToCell LAutoScroll LCellSize LClick LClrCell LDelColumn '
+                   'LDelRow LDispose LDoDraw LDraw LFind LGetCell LGetSelect LLastClick LNew LNextCell LRect LScroll '
+                   'LSearch LSetCell LSetSelect LSize LUpdate').split()]
+CODE_RES_NAMES = {('LDEF', 0): {0x0C: 'TextListDef'}, ('PACK', 0): {0x0C: 'Pack0_Dispatch', 0x2C: 'Pack0_RestoreState'}}
+_pl = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ghidra', 'MacAPLPackLdef.java')
+if os.path.exists(_pl):
+    for m in re.finditer(r'\{0x([0-9A-F]+)L, "(\w+)"', open(_pl).read()):
+        CODE_RES_NAMES[('PACK', 0)].setdefault(int(m.group(1), 16), m.group(2))
 os.makedirs(out, exist_ok=True)
 summary = []
 # CODE 0: jump table listing
@@ -124,10 +139,28 @@ for (t, rid), (name, d) in sorted(R.items(), key=lambda x: (x[0][0], x[0][1])):
         bad = sum(1 for l in lines if l[2].startswith('dc.w') and not l[3])
         summary.append((f'CODE {rid}', len(code), len(lines), traps, bad, f'CODE_{rid:03d}.s'))
     elif t in ('PACK', 'LDEF'):
+        # the 12-byte code-resource header: bra.s entry; flags; type; id; version
+        flags, rtype, hid, ver = struct.unpack('>H4shH', d[2:12])
+        data = {2: (10, [(f'dc.w     ${flags:04X}', 'header: flags', 2),
+                         (f"dc.b     '{rtype.decode('mac_roman')}'", 'header: resource type', 4),
+                         (f'dc.w     {hid}', 'header: resource id', 2), (f'dc.w     {ver}', 'header: version', 2)])}
         labels = {0: 'entry'}
-        lines = disasm(d, 0, labels); lines = disasm(d, 0, labels)
+        names = CODE_RES_NAMES.get((t, rid), {})
+        if (t, rid) == ('PACK', 0):
+            # the selector table at $36: 26 word offsets from $36, indexed by selector/2
+            tab = []
+            for k, nm in enumerate(PACK0_SELECTORS):
+                o = struct.unpack('>h', d[0x36 + 2 * k:0x38 + 2 * k])[0]
+                tab.append((f'dc.w     ${o & 0xFFFF:04X}', f'selector {4 * k}: {nm} at ${0x36 + o:04X}', 2))
+                names.setdefault(0x36 + o, nm)
+            data[0x36] = (2 * len(tab), tab)
+            labels[0x36] = 'selector_table'
+        labels.update(names)
+        lines = disasm(d, 0, labels, data=data); lines = disasm(d, 0, labels, data=data)
         fn = f'{t}_{rid}.s'
-        open(f'{out}/{fn}', 'w').write(render(lines, labels, f'; {t} {rid} ({len(d)} bytes)'))
+        hdr = f'; {t} {rid} ({len(d)} bytes)' + ('\n; reconstructed as C in Reconstructed/src/' + {'PACK': 'PACK0_listmgr.c', 'LDEF': 'LDEF0_textlist.c'}[t]
+                                                if rid == 0 else '')
+        open(f'{out}/{fn}', 'w').write(render(lines, labels, hdr))
         summary.append((f'{t} {rid}', len(d), len(lines), sum(1 for l in lines if l[3].startswith('trap')), sum(1 for l in lines if l[2].startswith('dc.w') and not l[3]), fn))
 json.dump(summary, open(f'{out}/.summary.json', 'w'))
 for s in summary: print(*s)
