@@ -16,6 +16,10 @@ operating system and Toolbox are Python:
 
 Toolbox traps that aren't implemented stop the run with their name, so that the
 host grows only by what the application really calls.
+
+It runs the Consulair compiler (C) and linker (Link): a program that asks for its
+file through Standard File gets it from `sf_queue`. Resource forks are host files
+NAME.rsrc; Resource Manager writes (AddResource, UpdateResFile, ...) are saved there.
 """
 import os, re, struct, sys
 from fractions import Fraction
@@ -67,6 +71,35 @@ def parse_resource_fork(fork):
                 name = m[p + 1:p + 1 + m[p]]
             out[(t, rid)] = [attr, name, fork[doff + off + 4:doff + off + 4 + ln]]
     return out
+
+
+def build_resource_fork(res):
+    """{(type, id): [attrs, name, data]} -> the bytes of a resource fork"""
+    data, offs = b'', {}
+    for key in sorted(res, key=lambda k: (k[0], k[1])):
+        offs[key] = len(data)
+        d = res[key][2]
+        data += struct.pack('>I', len(d)) + d
+    types = {}
+    for key in sorted(res, key=lambda k: (k[0], k[1])):
+        types.setdefault(key[0], []).append(key)
+    names = b''
+    typelist = struct.pack('>h', len(types) - 1)
+    reflists = b''
+    base = 2 + 8 * len(types)
+    for t, keys in types.items():
+        typelist += t + struct.pack('>hH', len(keys) - 1, base + len(reflists))
+        for k in keys:
+            attrs, name = res[k][0], res[k][1]
+            no = -1
+            if name is not None:
+                no = len(names); names += bytes([len(name)]) + name
+            reflists += struct.pack('>hhIi', k[1], no, (attrs << 24) | offs[k], 0)
+    tl_off = 28
+    nl_off = tl_off + len(typelist) + len(reflists)
+    mapd = bytes(16) + bytes(4) + bytes(2) + struct.pack('>HHH', 0, tl_off, nl_off) + typelist + reflists + names
+    head = struct.pack('>IIII', 256, 256 + len(data), len(data), len(mapd))
+    return head + bytes(240) + data + head + mapd[16:]
 
 
 def trap_names():
@@ -378,11 +411,26 @@ class Mac:
         return HEAP_HI - self.blk_next
 
     # -------- Resource Manager
-    def open_resource_data(self, fork, label):
+    def open_resource_data(self, fork, label, path=None):
         ref = 2 + 2 * len(self.resfiles)
         self.resfiles[ref] = parse_resource_fork(fork)
         self.res_chain.insert(0, ref)
+        if not hasattr(self, 'res_paths'):
+            self.res_paths = {}
+        if path:
+            self.res_paths[ref] = path
         return ref
+
+    def flush_resfile(self, ref):
+        """write a resource file opened or created here back to its host .rsrc file"""
+        path = getattr(self, 'res_paths', {}).get(ref)
+        if not path:
+            return
+        res = self.resfiles[ref]
+        for (rref, t, i), h in list(self.res_handles.items()):
+            if rref == ref and (t, i) in res and h in self.handles:
+                res[(t, i)][2] = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0])
+        open(path, 'wb').write(build_resource_fork(res))
 
     def get_resource(self, rtype, rid=None, name=None, only=None):
         files = [only] if only is not None else self.res_chain[self.res_chain.index(self.cur_res):] \
@@ -463,15 +511,13 @@ class Mac:
                 n = w & 0x3FF
                 autopop = w & 0x0400
                 self.log('TB', w)
+                # auto-pop: the trap was reached through a jsr to glue, so the glue's
+                # return address sits above the arguments; return straight to it
+                ret = self.popl() if autopop else pc + 2
                 newpc = self.toolbox(n, pc)
                 if self.stop_reason:
                     uc.emu_stop(); return
-                if newpc is not None:
-                    self.setreg(UC_M68K_REG_PC, newpc)
-                elif autopop:
-                    self.setreg(UC_M68K_REG_PC, self.popl())
-                else:
-                    self.setreg(UC_M68K_REG_PC, pc + 2)
+                self.setreg(UC_M68K_REG_PC, newpc if newpc is not None else ret)
             else:
                 n = w & 0xFF
                 self.log('OS', w)
@@ -526,6 +572,8 @@ class Mac:
     def os_45(self, w): return self.fs_done(0)                 # FlushFile
     def os_60(self, w): return self.fs_hfs(w)                  # HFSDispatch
 
+    def os_1A(self, w): self.setreg(A[0], self.r32(0x118)); self.setreg(D[0], 0)    # GetZone
+    def os_1B(self, w): self.setreg(D[0], 0)                                         # SetZone
     def os_1E(self, w):                                        # NewPtr
         self.setreg(A[0], self.new_ptr(self.reg(D[0]))); self.setreg(D[0], 0); self.w16(0x220, 0)
     def os_1F(self, w):                                        # DisposPtr
@@ -627,6 +675,8 @@ class Mac:
         hfs = w & 0x0200
         path = self.pb_path(self.r32(a0 + 48) if hfs else None)
         if rsrc_fork:
+            if os.path.isfile(path) and not os.path.exists(path + '.rsrc'):
+                open(path + '.rsrc', 'wb').close()   # every file has a resource fork, maybe empty
             path = path + '.rsrc'
         if not os.path.isfile(path):
             if self.verbose: print('    open failed:', path)
@@ -921,9 +971,11 @@ class Mac:
         'TextMode': ('w', 0), 'TextSize': ('w', 0), 'TextWidth': ('lww', 2), 'TickCount': ('', 4),
         'TrackControl': ('lll', 2), 'TrackGoAway': ('ll', 2), 'UnLoadSeg': ('l', 0), 'UpdateResFile': ('w', 0),
         'UseResFile': ('w', 0), 'ValidRect': ('l', 0), 'WaitMouseUp': ('', 2), 'WriteResource': ('l', 0),
+        'ChangedResData': ('l', 0),
         'BitTst': ('ll', 2), 'BitSet': ('ll', 0), 'BitClr': ('ll', 0), 'HiWord': ('l', 2), 'LoWord': ('l', 2),
         'FlashMenuBar': ('w', 0), 'SetMFlash': ('w', 0), 'DeleteMenu': ('w', 0), 'ClearMenuBar': ('', 0),
         'Secs2Date': None, 'StdText': ('wll', 0),
+        'FixRatio': ('ww', 4), 'FixMul': ('ll', 4), 'FixRound': ('l', 2),
     }
 
     def toolbox(self, n, pc):
@@ -993,7 +1045,6 @@ class Mac:
         elif ref == 0: self.cur_res = self.res_chain[-1]
     def t_ResError(self): return self.r16(0xA60)
     def t_SizeRsrc(self, h): return self.handles.get(h, [0])[0]
-    def t_GetResAttrs(self, h): return 0
     def t_CountResources(self, t):
         t = struct.pack('>I', t)
         return len({i for ref in self.res_chain for (tt, i) in self.resfiles[ref] if tt == t})
@@ -1011,10 +1062,55 @@ class Mac:
     def t_OpenResFile(self, np):
         path = self.vol.resolve(self.pstr(np), self.cur_dir) + '.rsrc'
         if not os.path.exists(path):
-            self.w16(0xA60, -43); return 0xFFFF
-        ref = self.open_resource_data(open(path, 'rb').read(), path)
+            self.w16(0xA60, -193 & 0xFFFF); return 0xFFFF
+        for ref, pth in getattr(self, 'res_paths', {}).items():
+            if pth == path and ref in self.res_chain:
+                self.cur_res = ref; self.w16(0xA60, 0); return ref
+        ref = self.open_resource_data(open(path, 'rb').read(), path, path)
         self.cur_res = ref
+        self.w16(0xA60, 0)
         return ref
+    def t_CreateResFile(self, np):
+        base = self.vol.resolve(self.pstr(np), self.cur_dir)
+        if not os.path.exists(base):
+            open(base, 'wb').close()
+        if not os.path.exists(base + '.rsrc'):
+            open(base + '.rsrc', 'wb').write(build_resource_fork({}))
+        self.w16(0xA60, 0)
+    def t_CloseResFile(self, ref):
+        ref = self.s16(ref)
+        self.flush_resfile(ref)
+        if ref in self.res_chain and ref != self.app_ref:
+            self.res_chain.remove(ref)
+            if self.cur_res == ref:
+                self.cur_res = self.res_chain[0]
+    def t_UpdateResFile(self, ref): self.flush_resfile(self.s16(ref))
+    def t_AddResource(self, h, t, rid, np):
+        t = struct.pack('>I', t); rid = self.s16(rid)
+        name = self.pstr(np) if np else None
+        if name == b'': name = None
+        data = self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0]) if h in self.handles else b''
+        self.resfiles[self.cur_res][(t, rid)] = [0, name, data]
+        self.res_handles[(self.cur_res, t, rid)] = h
+        self.handle_res[h] = (self.cur_res, t, rid)
+        self.w16(0xA60, 0)
+    def t_SetResAttrs(self, h, attrs):
+        key = self.handle_res.get(h)
+        if key: self.resfiles[key[0]][(key[1], key[2])][0] = attrs & 0xFF
+    def t_GetResAttrs(self, h):
+        key = self.handle_res.get(h)
+        return self.resfiles[key[0]][(key[1], key[2])][0] if key else 0
+    def t_RmveResource(self, h):
+        key = self.handle_res.pop(h, None)
+        if key:
+            self.resfiles[key[0]].pop((key[1], key[2]), None)
+            self.res_handles.pop(key, None)
+    def t_ChangedResource(self, h): pass
+    def t_ChangedResData(self, h): pass
+    def t_WriteResource(self, h): pass
+    def t_DetachResource(self, h):
+        key = self.handle_res.pop(h, None)
+        if key: self.res_handles.pop(key, None)
 
     # -------- QuickDraw: stubs; text collected
     def t_InitGraf(self, p):
@@ -1040,11 +1136,11 @@ class Mac:
     def t_TextWidth(self, buf, first, n): return 6 * n
     def t_GetFontInfo(self, p): self.w(p, struct.pack('>hhhh', 9, 2, 6, 2))
     def t_GetFNum(self, np, vp): self.w16(vp, 0)
-    def t_SetRect(self, p, l, t, r, b): self.w(p, struct.pack('>HHHH', t, l, b, r))
+    def t_SetRect(self, p, l, t, r, b): self.w(p, struct.pack('>HHHH', t & 0xFFFF, l & 0xFFFF, b & 0xFFFF, r & 0xFFFF))
     def t_OffSetRect(self, p, dh, dv):
         t, l, b, r = struct.unpack('>hhhh', self.r(p, 8)); dh, dv = self.s16(dh), self.s16(dv)
-        self.w(p, struct.pack('>hhhh', t + dv, l + dh, b + dv, r + dh))
-    def t_SetPt(self, p, h, v): self.w(p, struct.pack('>HH', v, h))
+        self.w(p, struct.pack('>HHHH', (t + dv) & 0xFFFF, (l + dh) & 0xFFFF, (b + dv) & 0xFFFF, (r + dh) & 0xFFFF))
+    def t_SetPt(self, p, h, v): self.w(p, struct.pack('>HH', v & 0xFFFF, h & 0xFFFF))
     def t_SectRect(self, a, b, c):
         t1, l1, b1, r1 = struct.unpack('>hhhh', self.r(a, 8)); t2, l2, b2, r2 = struct.unpack('>hhhh', self.r(b, 8))
         t, l, bb, rr = max(t1, t2), max(l1, l2), min(b1, b2), min(r1, r2)
@@ -1158,6 +1254,16 @@ class Mac:
     def t_BitTst(self, p, bit): return 0x0100 if self.r8(p + bit // 8) & (0x80 >> (bit % 8)) else 0
     def t_BitSet(self, p, bit): a = p + bit // 8; self.w8(a, self.r8(a) | (0x80 >> (bit % 8)))
     def t_BitClr(self, p, bit): a = p + bit // 8; self.w8(a, self.r8(a) & ~(0x80 >> (bit % 8)))
+    def t_FixRatio(self, n, d):
+        n, d = self.s16(n), self.s16(d)
+        return 0x7FFFFFFF if d == 0 else int(n * 65536 / d) & 0xFFFFFFFF
+    def t_FixMul(self, a, b):
+        a = a - (1 << 32) if a & 0x80000000 else a
+        b = b - (1 << 32) if b & 0x80000000 else b
+        return (a * b >> 16) & 0xFFFFFFFF
+    def t_FixRound(self, x):
+        x = x - (1 << 32) if x & 0x80000000 else x
+        return ((x + 0x8000) >> 16) & 0xFFFF
     def t_HiWord(self, x): return x >> 16
     def t_LoWord(self, x): return x & 0xFFFF
     def t_GetAppParms(self, np, rp, pp):
