@@ -24,12 +24,29 @@ The reconstruction has a **new** CODE 47, written for this project, in [`src/COD
 - a 26-byte header whose first word is 6;
 - then the object graph, depth first, as `{handle, size, block}` records. Each value is followed by its name and then its children, in the reader's order: the constants of a tokenized line, the entries of a symbol table, a function's locals, header and lines, the workspace's three parts, and a picture's PicHandle.
 
+The loader is the specification: every rule below comes from its code (`WS_ReadValueTree` `$2C0158`, `LoadWorkspaceFile` `$2C0484`), and each one is tested.
+- **The writer finds each child where the loader puts it back:**
+  - a function's locals at +$14;
+  - its header and lines as elements 1, 2, … (`ElementPtr`);
+  - symbol-table entries every 8 bytes from the data;
+  - a workspace's three parts at +$14, +$18 and +$1C;
+  - a picture's PicHandle at the data.
+- **⎕PW, ⎕RL, ⎕IO, ⎕CT, ⎕PP and ⎕PICT are written from the task record.** After loading, the loader copies these six variables into the task record from fixed offsets: the long at +$10, ⎕CT's 10 bytes at +$10, and ⎕PICT's six low words from +$16. The task record is what the session runs on, and the variable can be stale:
+  - `?` advances the seed in the task record only;
+  - `⎕PICT←` with floats stores the floats in the variable but converts a copy for the task;
+  - an indexed assignment runs only the get hook.
+- **The empty function that the Edit Object dialog defines for a new name is left out.** The dialog defines it with count 0 before anything is typed, so it is there whenever a new function's editor is open. The loader would read its locals past the end of its 20-byte block. It holds nothing, so leaving it out loses nothing.
+
 **Errors** come back as MacAPL error codes: DISK FULL, DISK LOCKED, FILE LOCKED, or DISK I/O ERROR for the rest. A failed or cancelled save also sets `gErrorJustReported` (A5−$1240). `CloseWorkspace` and Quit test that flag rather than the result, so the workspace isn't closed and nothing is lost.
 
 **Limits, forced by the reader:**
-- **The control stack and the value stack are saved empty.** The reader doesn't follow the handles in them, so a saved workspace loads with no suspended functions. That is what a fresh workspace looks like.
-- **A workspace containing a nested array is refused** with NOT IN THIS VERSION, before the file is touched. The reader has no case for nested arrays and would lose their elements.
-- **`⎕RL` is saved as its variable holds it,** the last value assigned to it. That is where the loader reads it from.
+- **The control stack and the value stack are saved empty,** as `NewValue` makes them. The loader leaves the task's `execDepth` and `valueDepth` at the 0 that `NewWorkspaceTask` sets, and it doesn't follow the handles in the stacks. So a saved workspace loads with no suspended functions, as a fresh workspace has.
+- **What the loader can't restore is refused** with NOT IN THIS VERSION, before the file is touched:
+  - **a nested array.** The loader has no case for it, so the elements would come back as dangling handles.
+  - **a function whose definition is only its header line** (count 2). The loader reads the header only when there is at least one line, but the display and `DisposeValue` use it. The loaded function would hold a stale handle, and erasing it would free that handle.
+  - **a `%` in a comment of a function line.** The tokenizer copies comments as they are, and the loader takes every `%` for a constant marker. It would read a value there and write its handle into the comment, or past the end of the line.
+  - **a missing handle** wherever the loader reads one.
+- **⎕TT isn't restored by any save.** The loader doesn't read it back, so the task keeps whatever its slot held before.
 
 ## How it's built
 
@@ -52,11 +69,40 @@ MacAPL calls the entry points the Consulair way: no arguments, result in D0, onl
 - The new CODE 47 is at `$2F0000`, where MacAPL's jump table already points.
 - The Toolbox and File Manager traps are emulated in Python.
 
-It builds a workspace in an emulated heap: variables of several types, a system variable, a picture, a packed-bit array, a system function, and a defined function with locals, a header, and a constant inside one of its lines. Then it checks:
+The heap emulation:
+- handles can grow, move and be freed;
+- freeing a handle twice is recorded as an error.
+
+The File Manager reads and writes at the position the parameter block asks for, and returns the new mark as the real File Manager does.
+
+**First, a workspace built by the test.** It has variables of several types, a system variable, a picture, a packed-bit array, a system function, and a defined function with locals, a header, and a constant inside one of its lines. Then it checks:
 
 1. **Save to the workspace's file.** Called through `jsr $A92(A5)`, as File ▸ Save does. It must write an `'APLw'` file and clear the modified flag. **MacAPL's own `WS_ReadValueTree` then reads the file back,** and the object graph must equal the saved one, apart from the emptied control stack.
 2. **Save As.** Called through `jsr $A8A(A5)`, with an emulated Standard File reply. The reply must end up in the task record, and the window must be renamed.
 3. **A cancelled Save As.** Nothing is written, and `gErrorJustReported` is set.
 4. **A nested array.** The save is refused with error 17, and no file is made.
 
-All four pass. They don't replace a run on a real or emulated Mac: the file system, Standard File and the menus are emulated here, and the workspaces are built by the test, not by MacAPL.
+**Then a workspace made by MacAPL's own code.**
+- **Building it:**
+  - `NewWorkspace` makes the workspace, with all its system names.
+  - `NewValue` and `DefineName` add two variables.
+  - `CompileFunctionText` compiles a function with a result, an argument, a local, a label, a string constant that has a `%` in it, and a comment.
+  - The test defines the empty function that the Edit Object dialog leaves.
+  - In the task record, it advances ⎕RL and sets ⎕PICT apart from the variables.
+- **Saving and loading:** JT334 saves the workspace, and **MacAPL's own `LoadWorkspaceFile`** loads it into the next task slot, header check and all.
+- **Checks:**
+  - The empty function is left out. Every other global comes back equal, and MacAPL's own `LookupName` finds each one.
+  - The six ⎕ values in the new task record equal the saved task's, including the current ⎕RL seed.
+  - Both stacks are empty and keep their names.
+  - The loaded graph shares no handle with the saved one.
+  - Saving and loading the loaded workspace again gives an identical graph.
+  - MacAPL's own `DisposeValue` frees both workspaces without freeing any handle twice.
+- **Refusals:** a header-only function and a `%` in a comment are each refused before a file is made.
+
+**A negative control:** the same tests run against the previous writer find all of its faults:
+- it crashes on the empty function;
+- ⎕RL and ⎕PICT reload wrong;
+- it saves a header-only function;
+- it crashes on a `%` in a comment.
+
+All of the tests pass. They don't replace a run on a real or emulated Mac: the file system, Standard File, TextEdit and the menus are emulated here, and so are the few SANE conversions MacAPL uses.

@@ -28,6 +28,21 @@ D = [UC_M68K_REG_D0 + i for i in range(8)]
 A = [UC_M68K_REG_A0 + i for i in range(8)]
 
 
+def ext_from_int(i):
+    """an integer as a SANE extended (10 bytes)"""
+    if i == 0: return bytes(10)
+    sign, m = (0x8000 if i < 0 else 0), abs(i)
+    e = m.bit_length() - 1
+    return struct.pack('>HQ', sign | (16383 + e), m << (63 - e))
+
+
+def ext_to_float(b):
+    se, m = struct.unpack('>HQ', b)
+    if se & 0x7FFF == 0 and m == 0: return 0.0
+    v = m * 2.0 ** ((se & 0x7FFF) - 16383 - 63)
+    return -v if se & 0x8000 else v
+
+
 class Mac:
     def __init__(self):
         mu = self.mu = Uc(UC_ARCH_M68K, UC_MODE_BIG_ENDIAN)
@@ -37,15 +52,21 @@ class Mac:
         for n in range(1, 47):
             p = os.path.join(RAW, '%d.bin' % n)
             mu.mem_write(0x10000 * n, open(p, 'rb').read()[4:])
-        mu.mem_write(0x2F0000, open(os.path.join(REC, 'build', 'code47.bin'), 'rb').read())
+        mu.mem_write(0x2F0000, open(os.environ.get('CODE47_BIN', os.path.join(REC, 'build', 'code47.bin')), 'rb').read())
         mu.mem_write(A5BASE, open(A5WORLD, 'rb').read())
         mu.hook_add(UC_HOOK_INTR, self.trap)
         # Consulair's pbCall ($102B4) writes the trap word into its own code and
         # runs it; the emulator would run the stale word, so do the call here
         mu.hook_add(UC_HOOK_CODE, self.pbcall, begin=0x102B4, end=0x102B4)
-        self.mp, self.block, self.sizes = MP_BASE, BLOCK_BASE, {}
+        self.mp, self.block, self.sizes, self.caps = MP_BASE, BLOCK_BASE, {}, {}
         self.files, self.open, self.calls = {}, {}, []
         self.sfreply = None
+        self.output = b''
+        self.disposed, self.bad_dispose = set(), []
+        self.strings = {}                                # MacAPL's own STR resources (Pascal strings)
+        sdir = os.path.join(ROOT, 'Extracted', 'MacAPL', 'raw', 'STR_')
+        for fn in os.listdir(sdir):
+            self.strings[int(fn.split('_')[0])] = open(os.path.join(sdir, fn), 'rb').read()
 
     # memory helpers
     def r(self, a, n): return bytes(self.mu.mem_read(a, n))
@@ -59,11 +80,21 @@ class Mac:
     def pstr(self, a): return self.r(a + 1, self.r(a, 1)[0])
 
     def new_handle(self, data):
+        """A handle with room to grow in place (MacAPL grows locked handles)"""
         h, b = self.mp, self.block
+        cap = (len(data) + 256 + 7) & ~7
         self.mp += 4
-        self.block += (len(data) + 15) & ~7
-        self.w32(h, b); self.w(b, data); self.sizes[h] = len(data)
+        self.block += cap
+        self.w32(h, b); self.w(b, data); self.sizes[h] = len(data); self.caps[h] = cap
         return h
+
+    def set_handle_size(self, h, n):
+        if n > self.caps[h]:                             # move the block
+            old = self.r(self.r32(h), self.sizes[h])
+            b, cap = self.block, (n + 256 + 7) & ~7
+            self.block += cap
+            self.w(b, old); self.w32(h, b); self.caps[h] = cap
+        self.sizes[h] = n
 
     def pbcall(self, uc, addr, size, ud):
         self.setreg(A[0], self.reg(D[0]))
@@ -91,6 +122,12 @@ class Mac:
         self.calls.append('OS$%02X' % n)
         if n == 0x25:                                    # GetHandleSize
             self.setreg(D[0], self.sizes[a0]); return
+        if n == 0x24:                                    # SetHandleSize
+            self.set_handle_size(a0, self.reg(D[0])); self.setreg(D[0], 0); return
+        if n == 0x23:                                    # DisposeHandle
+            if a0 not in self.sizes: self.bad_dispose.append(a0)
+            else: del self.sizes[a0]; self.disposed.add(a0)
+            self.setreg(D[0], 0); return
         if n == 0x22:                                    # NewHandle
             h = self.new_handle(bytes(self.reg(D[0])))
             self.setreg(A[0], h); self.setreg(D[0], 0); return
@@ -106,17 +143,21 @@ class Mac:
         elif n == 0x0C:                                  # GetFileInfo
             f = self.files.get(name())
             if f is None: err = -43
-            else: self.w(a0 + 32, f['type'] + f['creator'])
+            else: self.w(a0 + 32, f['type'] + f['creator']); self.w32(a0 + 76, 0xA0000000)   # ioFlMdDat
         elif n == 0x0D:                                  # SetFileInfo
             f = self.files[name()]; f['type'], f['creator'] = self.r(a0 + 32, 4), self.r(a0 + 36, 4)
         elif n == 0x00:                                  # Open
             ref = 10 + len(self.open); self.open[ref] = [name(), 0]; self.w16(a0 + 24, ref)
         elif n == 0x12:                                  # SetEOF
             f = self.open[self.r16(a0 + 24)]; self.files[f[0]]['data'] = self.files[f[0]]['data'][:self.r32(a0 + 28)]
+        elif n == 0x44:                                  # SetFPos
+            f = self.open[self.r16(a0 + 24)]; f[1] = self.position(a0, f)
+            self.w32(a0 + 46, f[1])
         elif n in (0x02, 0x03):                          # Read, Write
             f = self.open[self.r16(a0 + 24)]
             buf, cnt = self.r32(a0 + 32), self.r32(a0 + 36)
             data = self.files[f[0]]['data']
+            f[1] = self.position(a0, f)
             if n == 0x03:
                 data = data[:f[1]] + self.r(buf, cnt) + data[f[1] + cnt:]
                 self.files[f[0]]['data'] = data
@@ -124,7 +165,7 @@ class Mac:
                 chunk = data[f[1]:f[1] + cnt]; self.w(buf, chunk)
                 if len(chunk) < cnt: err = -39           # eofErr
                 cnt = len(chunk)
-            f[1] += cnt; self.w32(a0 + 40, cnt)
+            f[1] += cnt; self.w32(a0 + 40, cnt); self.w32(a0 + 46, f[1])   # ioPosOffset = the new mark
         elif n == 0x01:                                  # Close
             self.open.pop(self.r16(a0 + 24))
         elif n == 0x13:                                  # FlushVol
@@ -132,6 +173,22 @@ class Mac:
         else:
             raise RuntimeError('OS trap $%02X' % n)
         self.w16(a0 + 16, err); self.setreg(D[0], err)
+
+    def position(self, a0, f):
+        """The position a Read/Write/SetFPos starts at (ioPosMode, ioPosOffset)"""
+        mode, off = self.r16(a0 + 44) & 3, struct.unpack('>i', self.r(a0 + 46, 4))[0]
+        return [f[1], off, len(self.files[f[0]]['data']) + off, f[1] + off][mode]
+
+    def te_append(self, te, text):
+        """TextEdit, as far as MacAPL's output reads it: hText (+$3E), teLength (+$3C), the selection"""
+        p = self.r32(te); ht = self.r32(p + 0x3E); old = self.sizes[ht]
+        self.set_handle_size(ht, old + len(text)); self.w(self.r32(ht) + old, text)
+        n = old + len(text); self.w16(p + 0x3C, n); self.w16(p + 0x20, n); self.w16(p + 0x22, n)
+        self.output += text
+
+    def popl(self): return struct.unpack('>I', self.pop(4))[0]
+    def popw(self): return struct.unpack('>h', self.pop(2))[0]
+    def result(self, v, n=4): self.w(self.reg(A[7]), struct.pack('>I' if n == 4 else '>H', v & (0xFFFFFFFF if n == 4 else 0xFFFF)))
 
     def toolbox(self, n):
         self.calls.append('TB$%03X' % n)
@@ -143,6 +200,50 @@ class Mac:
             pass
         elif n == 0x11A:                                 # SetWTitle(w, title)
             t = struct.unpack('>I', self.pop(4))[0]; self.pop(4); self.title = self.pstr(t)
+        elif n == 0x1BA:                                 # GetString(id): StringHandle
+            sid = self.popw(); self.result(self.new_handle(self.strings[sid]))
+        elif n in (0x1A3, 0x073, 0x070, 0x11F, 0x115, 0x1D0, 0x128, 0x1F1):
+            self.pop(4)                                  # ReleaseResource SetPort LocalToGlobal SelectWindow ShowWindow TECalText InvalRect UnloadSeg
+        elif n == 0x087:                                 # TextFont
+            self.pop(2)
+        elif n == 0x1BD:                                 # GetNewWindow(id, storage, behind): WindowPtr
+            self.pop(4); st = self.popl(); self.popw()
+            self.w(st + 16, struct.pack('>hhhh', 0, 0, 300, 500)); self.result(st)
+        elif n == 0x118:                                 # SetWRefCon(w, refCon)
+            self.pop(8)
+        elif n == 0x11B:                                 # MoveWindow(w, h, v, front)
+            self.pop(10)
+        elif n == 0x1D2:                                 # TENew(dest, view): TEHandle, with an empty hText
+            self.pop(8); te = self.new_handle(bytes(0x200))
+            self.w32(self.r32(te) + 0x3E, self.new_handle(b'')); self.result(te)
+        elif n == 0x154:                                 # NewControl(...): ControlHandle
+            self.pop(26); self.result(self.new_handle(bytes(0x40)))
+        elif n == 0x1DE:                                 # TEInsert(text, length, h)
+            te = self.popl(); ln = self.popl(); t = self.popl(); self.te_append(te, self.r(t, ln))
+        elif n == 0x1DC:                                 # TEKey(key, h)
+            te = self.popl(); self.te_append(te, bytes([self.popw() & 0xFF]))
+        elif n == 0x1D1:                                 # TESetSelect(start, end, h)
+            self.pop(12)
+        elif n == 0x1DD:                                 # TEScroll(dh, dv, h)
+            self.pop(8)
+        elif n == 0x124:                                 # FrontWindow: WindowPtr
+            self.result(0)
+        elif n == 0x1EF:                                 # PtrAndHand: A0 ptr, A1 handle, D0 length
+            h, ln = self.reg(A[1]), self.reg(D[0])
+            old = self.sizes[h]; self.set_handle_size(h, old + ln)
+            self.w(self.r32(h) + old, self.r(self.reg(A[0]), ln)); self.setreg(D[0], 0)
+        elif n == 0x1E3:                                 # PtrToHand: A0 ptr, D0 length -> A0 handle
+            h = self.new_handle(self.r(self.reg(A[0]), self.reg(D[0]))); self.setreg(A[0], h); self.setreg(D[0], 0)
+        elif n in (0x05D, 0x05E, 0x05F):                 # BitTst / BitSet / BitClr(ptr, bitNum)
+            bit = self.popl(); ptr = self.popl()
+            a, m = ptr + bit // 8, 0x80 >> (bit % 8); b = self.r(a, 1)[0]
+            if n == 0x05D: self.result(0x100 if b & m else 0, 2)
+            else: self.w(a, bytes([b | m if n == 0x05E else b & ~m]))
+        elif n == 0x1EB:                                 # Pack4 (FP68K): opword, dst, src
+            self.fp68k()
+        elif n == 0x1ED:                                 # Pack6 (International Utilities)
+            sel = self.popw(); res = self.popl(); self.pop(2); self.pop(4)
+            self.w(res, b'\x081/1/1989' if sel == 0 else b'\x0512:00')
         elif n == 0x1EA:                                 # Pack3: SFPutFile
             sel = struct.unpack('>H', self.pop(2))[0]; assert sel == 1
             reply = struct.unpack('>I', self.pop(4))[0]; self.pop(16)
@@ -151,18 +252,33 @@ class Mac:
         else:
             raise RuntimeError('Toolbox trap $%03X' % n)
 
-    def call(self, addr, d0=0, d1=0):
+    def fp68k(self):
+        """The SANE conversions MacAPL's own code needs here, through Python"""
+        op = self.popw() & 0xFFFF; dst = self.popl(); src = self.popl()
+        fmt, oper = op & 0x3800, op & 0x00FF
+        if oper == 0x0E and fmt == 0x2800:               # FL2X: long -> extended
+            self.w(dst, ext_from_int(struct.unpack('>i', self.r(src, 4))[0]))
+        elif oper == 0x0E and fmt == 0x2000:             # FI2X: integer -> extended
+            self.w(dst, ext_from_int(self.r16(src)))
+        elif oper == 0x0E and fmt == 0x0000:             # FX2X
+            self.w(dst, self.r(src, 10))
+        elif oper == 0x10 and fmt == 0x2800:             # FX2L
+            self.w(dst, struct.pack('>i', round(ext_to_float(self.r(src, 10)))))
+        else:
+            raise RuntimeError('FP68K opword $%04X' % op)
+
+    def call(self, addr, *dregs):
         sp = 0x3F0000 - 4
         self.w32(sp, SENTINEL)
         self.setreg(A[7], sp); self.setreg(A[5], A5); self.setreg(A[6], 0)
-        self.setreg(D[0], d0); self.setreg(D[1], d1)
-        self.mu.emu_start(addr, SENTINEL, count=5_000_000)
+        for i, v in enumerate(dregs): self.setreg(D[i], v)
+        self.mu.emu_start(addr, SENTINEL, count=50_000_000)
         assert self.reg(UC_M68K_REG_PC) == SENTINEL, 'did not return'
         return struct.unpack('>i', struct.pack('>I', self.reg(D[0])))[0]
 
     # APL values
     def value(self, typ, shape, data, name=None, sysid=0, flags=0):
-        nh = self.new_handle(name + b'\0') if name else 0
+        nh = self.new_handle(name) if name else 0
         hdr = struct.pack('>IBBHIBBH', 0x10 + 4 * len(shape) + len(data), flags, 0, 0, nh, typ, len(shape), sysid)
         return self.new_handle(hdr + b''.join(struct.pack('>I', s) for s in shape) + data)
 
@@ -202,6 +318,7 @@ def build_workspace(m, nested=False):
     m.w16(A5 - 0xED2, 0)                                 # gCurTask
     m.w(A5 - 0x1240, b'\0')                              # gErrorJustReported
     m.w(task(m, 0x198), b'\x40')                         # flags: TF_MODIFIED
+    m.w32(task(m, 0x13E), 1)                             # quadIO, as the variable holds it
     return root
 
 
@@ -225,7 +342,7 @@ def tree(m, h, kind='value'):
         node['data'], node['kids'] = bytes(out), kids
     elif typ == 7:
         node['kids'] = [(tree(m, struct.unpack('>I', data[j:j + 4])[0]), data[j + 4:j + 8]) for j in range(0, len(data), 8)]
-    elif typ == 8 and sysid == 0:
+    elif typ == 8 and sysid == 0 and len(data) >= 8:
         hs = struct.unpack('>%dI' % (len(data) // 4), data)
         node['kids'] = [tree(m, hs[0]), tree(m, hs[1], 'plain')] + [tree(m, x) for x in hs[2:]]
     elif typ == 9:
@@ -245,6 +362,193 @@ def read_back(m, data):
     m.w(pb, bytes(80)); m.w16(pb + 24, 99); m.w32(slot, 0)
     err = m.call(0x2C0158, pb, slot)
     return err, m.r32(slot)
+
+
+# ---- a workspace made by MacAPL itself, loaded by LoadWorkspaceFile
+
+SCRATCH = 0x3D0000
+ARROW, LAMP, CR = b'\xd2', b'\xc7', b'\r'
+QUADS = {b'\xc2PW': 0x150, b'\xc2RL': 0x154, b'\xc2IO': 0x13E, b'\xc2CT': 0x142, b'\xc2PP': 0x14C, b'\xc2PICT': 0x16E}
+
+
+class Session:
+    """Drive MacAPL's own routines: NewWorkspace, NewValue, DefineName, CompileFunctionText"""
+    def __init__(self, m):
+        self.m, self.scratch = m, SCRATCH
+        m.w(A5 - 0xED0, bytes(4 * 0x19A))                # every task slot free
+        err = m.call(0x2B0000)                           # NewWorkspace
+        assert err == 0, 'NewWorkspace: %d' % err
+
+    def mem(self, data):
+        a = self.scratch; self.scratch += (len(data) + 8) & ~3
+        self.m.w(a, data); return a
+
+    def new_value(self, name, typ, rank, count):
+        res = self.mem(bytes(4))
+        err = self.m.call(0x50334, res, self.mem(name + b'\0') if name else 0, typ, rank, count)
+        assert err == 0, 'NewValue: %d' % err
+        return self.m.r32(res)
+
+    def define(self, h):
+        err = self.m.call(0x51D26, 0, h, 0, 0)           # DefineName(NULL, value)
+        assert err == 0, 'DefineName: %d' % err
+
+    def variable(self, name, typ, shape, data):
+        h = self.new_value(name, typ, len(shape), len(data) // {1: 1, 2: 4}[typ])
+        p = self.m.r32(h)
+        for i, n in enumerate(shape): self.m.w32(p + 16 + 4 * i, n)
+        self.m.w(p + 16 + 4 * len(shape), data)
+        self.define(h)
+        return h
+
+    def function(self, text):
+        t = self.new_value(None, 1, 1, len(text))
+        p = self.m.r32(t); self.m.w32(p + 16, len(text)); self.m.w(p + 20, text)
+        fn, line = self.mem(bytes(4)), self.mem(bytes(4))
+        err = self.m.call(0x160000, t, fn, line, 0)      # CompileFunctionText
+        assert err == 0, 'CompileFunctionText: %d at line %d' % (err, self.m.r32(line))
+        self.define(self.m.r32(fn))
+        return self.m.r32(fn)
+
+
+def handles(m, h, kind='value', out=None):
+    """every handle in the graph at h, followed the way the loader follows it"""
+    out = set() if out is None else out
+    if h == 0 or h in out:
+        return out
+    out.add(h)
+    if kind == 'plain':
+        return out
+    p = m.r32(h)
+    size, _, _, _, name, typ, rank, sysid = struct.unpack('>IBBHIBBH', m.r(p, 16))
+    data = m.r(p + 16 + 4 * rank, size - 16 - 4 * rank)
+    if name: out.add(name)
+    if typ == 5:
+        i = 0
+        while i < len(data):
+            if data[i] == 0x25 and i + 5 < len(data):
+                handles(m, struct.unpack('>I', data[i + 1:i + 5])[0], out=out); i += 6
+            else: i += 1
+    elif typ == 7:
+        for j in range(0, len(data), 8): handles(m, struct.unpack('>I', data[j:j + 4])[0], out=out)
+    elif typ == 8 and sysid == 0 and len(data) >= 8:
+        hs = struct.unpack('>%dI' % (len(data) // 4), data)
+        handles(m, hs[0], out=out); handles(m, hs[1], 'plain', out)
+        for x in hs[2:]: handles(m, x, out=out)
+    elif typ == 9:
+        for x in struct.unpack('>III', data): handles(m, x, out=out)
+    elif typ == 12:
+        handles(m, struct.unpack('>I', data[:4])[0], 'plain', out)
+    return out
+
+
+def globals_of(m, root):
+    """name -> tree, for the global symbol table of the workspace at root"""
+    syms = m.r32(m.r32(root) + 0x14)
+    t = tree(m, syms)
+    return {k[0]['name']: k[0] for k in t['kids']}
+
+
+def made_by_macapl(m, extra=None):
+    s = Session(m)
+    s.variable(b'V', 2, [3], struct.pack('>3i', 1, 2, 3))
+    s.variable(b'S', 1, [5], b'hello')
+    # a function with a result, an argument, a local, a label, a string
+    # constant (with a % in it: the constant is a value of its own) and a comment
+    s.function(b'Z' + ARROW + b'F X;A' + CR + b"A" + ARROW + b"'a%b'" + CR
+               + b'L1:Z' + ARROW + b'A ' + LAMP + b' no percent here' + CR)
+    # the empty function the Edit Object dialog defines for a new name
+    if not os.environ.get('NO_EMPTY_FUNCTION'):
+        s.define(s.new_value(b'P', 8, 1, 0))
+    if extra: extra(s)
+    return s
+
+
+def task_quads(m, slot):
+    t = A5 - 0xED0 + 0x19A * slot
+    return {n: m.r(t + off, {b'\xc2RL': 10, b'\xc2CT': 10, b'\xc2PICT': 12}.get(n, 4)) for n, off in QUADS.items()}
+
+
+def save_and_load(m, name):
+    """JT334 on the current task, then LoadWorkspaceFile into a free slot"""
+    t = A5 - 0xED0 + 0x19A * m.r16(A5 - 0xED2)
+    m.w16(t + 0xDA, 0xFFFF); m.w(t + 0xDE, bytes([len(name)]) + name)
+    err = m.call(A5 + 0xA92)
+    if err != 0:
+        return err, None
+    reply = SCRATCH + 0xF000
+    m.w(reply, bytes([1, 0]) + b'APLw' + struct.pack('>hh', -1, 0) + bytes([len(name)]) + name + bytes(63 - len(name)))
+    m.output = b''
+    err = m.call(0x2C0484, reply, 0)                     # LoadWorkspaceFile(reply, no quad-LX)
+    return err, m.r16(A5 - 0xED2)
+
+
+def test_macapl_workspace(check):
+    print("A workspace made by MacAPL's own code, loaded by LoadWorkspaceFile:")
+    m = Mac()
+    made_by_macapl(m)
+    t0 = A5 - 0xED0
+    m.w(t0 + 0x154, ext_from_int(987654321))             # quad-RL after some rolls
+    m.w(t0 + 0x16E, struct.pack('>6h', 10, 20, -30, 40, 0, 2))   # quad-PICT as assigned
+    root0 = m.r32(t0)
+    before = globals_of(m, root0)
+    err, slot = save_and_load(m, b'WS')
+    check(err == 0, 'saved and loaded without error (got %d)' % err)
+    if err:
+        return
+    check(slot == 1, 'into the next free task slot')
+    root1 = m.r32(A5 - 0xED0 + 0x19A * slot)
+    after = globals_of(m, root1)
+    check(b'P' not in after, 'the empty function P is left out')
+    check(set(after) == set(before) - {b'P'}, 'every other global is there (%d)' % len(after))
+    same = [n for n in after if n not in QUADS and after[n] == before[n]]
+    check(len(same) == len(after) - len(QUADS), 'and equal to the saved one, function F included (%d of %d)'
+          % (len(same), len(after) - len(QUADS)))
+    syms1 = tree(m, m.r32(m.r32(root1) + 0x14))
+    check(syms1['shape'] == (len(syms1['kids']),), 'the global table\'s count matches its entries')
+    found = 0
+    for n, node in after.items():                       # MacAPL's LookupName (a binary search) in the loaded task
+        res = SCRATCH + 0xE000
+        nm = SCRATCH + 0xE100; m.w(nm, n)
+        if m.call(0x51AB0, 0, nm, len(n), res, 0, 0) == 0 and tree(m, m.r32(res)) == node:
+            found += 1
+    check(found == len(after), "MacAPL's LookupName finds every global of the loaded workspace (%d)" % found)
+    q0, q1 = task_quads(m, 0), task_quads(m, slot)
+    check(q0 == q1, 'quad-PW RL IO CT PP PICT come back into the task record as they were')
+    check(m.r(A5 - 0xED0 + 0x19A * slot + 0x154, 10) == ext_from_int(987654321), 'quad-RL is the current seed, not the variable')
+    w1 = tree(m, root1)
+    check(w1['kids'][1]['shape'] == (0,) and w1['kids'][2]['shape'] == (0,)
+          and w1['kids'][1]['name'] == b'$WSI' and w1['kids'][2]['name'] == b'$Wos', 'both stacks empty, with their names')
+    check(m.output == b'Saved 1/1/1989 12:00\r', 'LoadWorkspaceFile prints "Saved" and the date, as after any load')
+
+    # the loaded workspace saved again must load back identical, quad variables included
+    err, slot2 = save_and_load(m, b'WS2')
+    root2 = m.r32(A5 - 0xED0 + 0x19A * slot2) if err == 0 else 0
+    check(err == 0 and tree(m, root2) == tree(m, root1), 'saved again and reloaded: identical')
+
+    # nothing in the loaded graph may still be a handle of the saving session
+    check(not handles(m, root0) & handles(m, root1), 'the loaded graph shares no handle with the saved one (%d handles)'
+          % len(handles(m, root1)))
+    # MacAPL's DisposeValue frees the saving session's workspace, then the loaded
+    # one: a stale handle in the loaded one would be freed twice
+    m.bad_dispose = []
+    m.call(0x50B6E, root0)
+    m.call(0x50B6E, root1)
+    check(not m.bad_dispose, "MacAPL's DisposeValue frees both, and no handle twice")
+
+
+def test_refusals(check):
+    print('What the loader cannot restore is refused before the file is made:')
+    for what, extra in [
+            ('a function with only its header line', lambda s: s.function(b'Z' + ARROW + b'H X' + CR)),
+            ('a % in a comment', lambda s: s.function(b'G' + CR + LAMP + b' 10% off' + CR))]:
+        m = Mac()
+        try:
+            made_by_macapl(m, extra)
+        except AssertionError as e:
+            check(False, '%s: %s' % (what, e)); continue
+        err, _ = save_and_load(m, b'WS')
+        check(err == 17 and b'WS' not in m.files, '%s: NOT IN THIS VERSION, no file (got %d)' % (what, err))
 
 
 def main():
@@ -298,6 +602,12 @@ def main():
     err = m.call(A5 + 0xA92)
     check(err == 17 and not m.files, 'NOT IN THIS VERSION (17), before any file is made (got %d)' % err)
     check(m.r(A5 - 0x1240, 1)[0] == 0xFF, 'and gErrorJustReported is set')
+
+    for test in (test_macapl_workspace, test_refusals):
+        try:
+            test(check)
+        except Exception as e:                           # a crash in the emulated code is a failure too
+            check(False, 'stopped: %s: %s' % (type(e).__name__, e))
 
     print('all passed' if ok else 'FAILED')
     sys.exit(0 if ok else 1)
