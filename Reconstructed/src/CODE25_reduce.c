@@ -252,7 +252,7 @@ APLError CopyScalarConvert(struct ScalarKernelArgs *args)
             case tFloat:
                 src = (extended *)args->leftData + srcIndex;
                 x = *(extended *)src;
-                n = (long)x;            /* _X2L: rounds to nearest */
+                n = (long)x;            /* _X2L: truncates toward zero */
                 tmp = x;
                 tmp -= (extended)n;
                 x = tmp;

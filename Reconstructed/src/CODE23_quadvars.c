@@ -451,7 +451,7 @@ APLError QuadRL_Get(APLValueHandle value)
     long rl;
 
     rlX = CurTask.quadRL;
-    rl = (long)rlX;                 /* _X2L: rounds to nearest */
+    rl = (long)rlX;                 /* _X2L: truncates toward zero */
     ((APLScalar *)*value)->v.i = rl;
     return errNone;
 }

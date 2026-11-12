@@ -119,32 +119,23 @@ static short QuadVarKind(Handle name)
     return qvNone;
 }
 
-/* (long) of a SANE extended, rounded to nearest-even as _X2L does (QuadRL_Get),
-   without floating point; out of range gives $80000000 */
+/* (long) of a SANE extended, truncated toward zero as _X2L does (QuadRL_Get: the
+   runtime does FOTTI, then FX2L), without floating point; out of range gives $80000000 */
 static long ExtendedToLong(const void *x)
 {
     const unsigned char *b = x;
     unsigned short se = (b[0] << 8) | b[1];
     unsigned long hi = ((unsigned long)b[2] << 24) | ((unsigned long)b[3] << 16) | (b[4] << 8) | b[5];
-    unsigned long lo = ((unsigned long)b[6] << 24) | ((unsigned long)b[7] << 16) | (b[8] << 8) | b[9];
-    short e = (short)(se & 0x7FFF) - 16383;    /* value = hi.lo * 2^(e - 63) */
-    unsigned long ip, rest;
+    short e = (short)(se & 0x7FFF) - 16383;    /* value = hi.(low 32 bits) * 2^(e - 63) */
+    unsigned long ip;
     short k;
 
-    if (e < -1)
-        return 0;                               /* |x| < 0.5, also zero */
+    if (e < 0)
+        return 0;                               /* |x| < 1, also zero */
     if (e > 31)
         return (long)0x80000000;                /* also infinities and NaNs */
-    k = 63 - e - 32;                            /* hi >> k is the integer part; 0..32 */
-    ip = k == 32 ? 0 : hi >> k;
-    if (k > 0) {
-        rest = k == 32 ? hi : hi & ((1UL << k) - 1);
-        /* round: above half, or exactly half and odd */
-        if ((rest >> (k - 1)) & 1) {
-            if ((rest & ((1UL << (k - 1)) - 1)) != 0 || lo != 0 || (ip & 1))
-                ip++;
-        }
-    }
+    k = 63 - e - 32;                            /* hi >> k is the integer part; 0..31 */
+    ip = hi >> k;
     if (se & 0x8000)
         return ip > 0x80000000UL ? (long)0x80000000 : -(long)ip;
     return ip > 0x7FFFFFFFUL ? (long)0x80000000 : (long)ip;

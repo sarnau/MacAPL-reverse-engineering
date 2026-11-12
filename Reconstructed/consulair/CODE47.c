@@ -32,9 +32,8 @@
  *    makes them (rank 1, shape 0);
  *  - quad-PW, RL, IO, CT, PP and PICT are written from the task record, which is what
  *    LoadWorkspaceFile copies them back into (the variable can be stale); quad-RL goes
- *    through _X2L as QuadRL_Get (CODE 23) converts it. _X2L truncates (FTINTX) where
- *    the gcc saver rounds, but quad-RL only ever holds integers (QuadRL_Set, the
- *    16807 of a new workspace, randomx), so the two write the same bytes;
+ *    through _X2L as QuadRL_Get (CODE 23) converts it; _X2L truncates (FOTTI, then
+ *    FX2L), and so does the gcc saver;
  *  - the empty function the Edit Object dialog defines (count 0) is left out of the
  *    global symbol table;
  *  - refused with NOT IN THIS VERSION (17) before the file is touched: a nested array,

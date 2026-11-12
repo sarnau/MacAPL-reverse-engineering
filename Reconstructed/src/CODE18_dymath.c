@@ -11,8 +11,8 @@
  * scalar). Bit operands keep a running bit index and are read with GetBit.
  * A type pair that has no leaf gives errDomain.
  *
- * Conversions from extended to long round (SANE FX2L in the current rounding
- * mode, normally to nearest); they do not truncate.
+ * Conversions from extended to long (_X2L) truncate toward zero: the runtime
+ * does FOTTI ($0016, truncate to integer) before FX2L, whatever the rounding mode.
  */
 #include "MacAPL.h"
 

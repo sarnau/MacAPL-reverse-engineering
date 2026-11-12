@@ -96,8 +96,8 @@ CODE_1	00012624	DoOneEvent	APLError DoOneEvent(void)	602	One event: SystemTask, 
 CODE_1	000128a4	DoMouseDown	APLError DoMouseDown(void)	1608	FindWindow dispatch [high; A_core]
 CODE_1	00012f10	HScrollAction	void HScrollAction(ControlHandle control0, short w1)	330	TrackControl action proc, horizontal [high; A_core]
 CODE_1	00013070	VScrollAction	void VScrollAction(ControlHandle control0, short w1)	328	TrackControl action proc, vertical [high; A_core]
-CODE_1	000131ce	ScrollStepAction	void ScrollStepAction(ControlHandle control0, short w1)	268	TrackControl action: inUpButton -1, inDownButton +1, inPageUp -10, inPageDown +10, clamped to min/max. Reached only through ScrollStepActionGlue (no reference found)
-CODE_1	000132dc	ScrollStepActionGlue	void ScrollStepActionGlue(void)	20	Pascal actionProc glue (ControlHandle, part) -> ScrollStepAction; no reference found
+CODE_1	000131ce	ScrollStepAction	void ScrollStepAction(ControlHandle control0, short w1)	268	TrackControl action: inUpButton -1, inDownButton +1, inPageUp -10, inPageDown +10, clamped to min/max. Reached through ScrollStepActionGlue ($132DA), the action procedure DoMouseDown passes to TrackControl for the SI window's Speed slider
+CODE_1	000132da	ScrollStepActionGlue	unsigned char ScrollStepActionGlue(void)	22	TrackControl action glue for the SI window's Speed slider (DoMouseDown): pops (control, part) into D0/D1 and calls ScrollStepAction
 CODE_1	000132f0	IsDoubleClick	long IsDoubleClick(void)	32	when − prev.when ≤ DoubleTime [high; A_core]
 CODE_1	00013310	SetWatchCursor	void SetWatchCursor(void)	26	SetCursor(GetCursor(4)) [high; A_core]
 CODE_1	0001332a	DoKeyDown	long DoKeyDown(void)	544	MenuKey, or keymap and route by window kind [high; A_core]
@@ -234,15 +234,25 @@ CODE_12	000c0000	PrOpenDoc	void PrOpenDoc(void)	30	 [high; E_ui]
 CODE_12	000c001e	PrCloseDoc	void PrCloseDoc(void)	8	 [high; E_ui]
 CODE_12	000c0026	PrOpenPage	void PrOpenPage(void)	8	 [high; E_ui]
 CODE_12	000c002e	PrClosePage	void PrClosePage(void)	14	 [high; E_ui]
+CODE_12	000c003c	PrCfgDialog	void PrCfgDialog(void)	10	PrLink entry: PDEF 6, routine 0 (D1 = $8000: no parameter bytes, unlock afterwards). Not called by MacAPL
+CODE_12	000c0046	PrLinkPDEF7	void PrLinkPDEF7(void)	10	PrLink entry without a label (in PrLink.Asm too): PDEF 7, routine 0, 12 parameter bytes (D1 = $C8000). Not called by MacAPL
 CODE_12	000c0050	PrintDefault	void PrintDefault(void)	8	 [high; E_ui]
 CODE_12	000c0058	PrStlDialog	void PrStlDialog(void)	8	 [high; E_ui]
 CODE_12	000c0060	PrJobDialog	void PrJobDialog(void)	8	 [high; E_ui]
+CODE_12	000c0068	PrStlInit	void PrStlInit(void)	8	PrLink entry: PDEF 4, routine $0C. Not called by MacAPL
+CODE_12	000c0070	PrJobInit	void PrJobInit(void)	8	PrLink entry: PDEF 4, routine $10. Not called by MacAPL
+CODE_12	000c0078	PrDlgMain	void PrDlgMain(void)	8	PrLink entry: PDEF 4, routine $14. Not called by MacAPL
 CODE_12	000c0080	PrValidate	void PrValidate(void)	12	 [high; E_ui]
+CODE_12	000c0088	PrJobMerge	void PrJobMerge(void)	6	PrLink entry: PDEF 4, routine $1C. Not called by MacAPL
 CODE_12	000c0092	PrPicFile	void PrPicFile(void)	90	 [high; E_ui]
 CODE_12	000c00f8	PrDrvrOpen	void PrDrvrOpen(void)	30	 [high; E_ui]
+CODE_12	000c011e	PrDrvrClose	void PrDrvrClose(void)	16	PrLink entry: close the .Print driver (PBClose refNum -3). Not called by MacAPL
+CODE_12	000c012e	PrCtlCall	void PrCtlCall(void)	44	PrLink entry: PrCtlCall(iWhichCtl, lParam1, lParam2, lParam3), a .Print Control call. Not called by MacAPL
 CODE_12	000c015a	PrOpen	void PrOpen(void)	8	 [high; E_ui]
 CODE_12	000c0162	PrClose	void PrClose(void)	60	 [high; E_ui]
-CODE_12	000c0196	PrSetErrFromResErr	void PrSetErrFromResErr(void)	12	PrintErr := ResErr (after the Print Manager resource calls in PrClose)
+CODE_12	000c0196	Pr_12	void Pr_12(void)	12	Pr_12 (PrLink.Asm's label; not an entry point): PrintErr := ResErr, after the resource calls in PrOpen/PrClose; on an error it pops its caller's return address (addq #4,SP), so PrClose returns at once
+CODE_12	000c01aa	PrError	void PrError(void)	8	PrLink entry: PrError := PrintErr. Not called by MacAPL
+CODE_12	000c01b2	PrSetError	void PrSetError(void)	8	PrLink entry: PrintErr := iErr. Not called by MacAPL
 CODE_13	000d0000	EditUndo	APLError EditUndo(void)	254	 [high; E_ui]
 CODE_13	000d00fe	EditCut	APLError EditCut(void)	266	 [high; E_ui]
 CODE_13	000d020c	EditCopy	void EditCopy(void)	152	 [high; E_ui]
@@ -262,10 +272,11 @@ CODE_14	000e08aa	EditObjectDlgFilterGlue	void EditObjectDlgFilterGlue(void)	20	P
 CODE_14	000e08c2	EditObjectDlgFilter	long EditObjectDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	550	Filter for the Edit Object (quad-EDIT name) dialog: on keys and item hits reads the name item and enables OK.
 CODE_14	000e0af0	OpenEditWindow	APLError OpenEditWindow(APLValueHandle obj)	1226	Open an editor on obj (CmdEditObject, quad-EDIT). Char scalar/vector, or a function that no item on gCurTask's
 CODE_14	000e0fba	CmdCopyObjects	void CmdCopyObjects(void)	1414	Edit > Copy Objects...: SFGetFile for a workspace, then a dialog listing objects (checkbox 'skip existing names').
+CODE_14	000e154c	CopyObjectsDlgFilterGlue	unsigned char CopyObjectsDlgFilterGlue(void)	20	ModalDialog filter glue (CmdCopyObjects): pops (dialog, event, itemHit) into D0-D2, calls CopyObjectsDlgFilter, stores its D0 as the Pascal result
 CODE_14	000e1564	CopyObjectsDlgFilter	long CopyObjectsDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	 [high; E_ui]
 CODE_14	000e1686	FillObjectList	long FillObjectList(ListHandle list, long kind)	764	 [high; E_ui]
 CODE_14	000e1994	ObjectListCommand	void ObjectListCommand(long n0)	882	expunge/lock/hide [high; E_ui]
-CODE_14	000e1d10	ObjectListDlgFilterGlue	void ObjectListDlgFilterGlue(void)	14	Pascal ModalDialog filter glue -> ObjectListDlgFilter
+CODE_14	000e1d0a	ObjectListDlgFilterGlue	unsigned char ObjectListDlgFilterGlue(void)	20	ModalDialog filter glue (ObjectListCommand): pops (dialog, event, itemHit) into D0-D2, calls ObjectListDlgFilter, stores its D0 as the Pascal result
 CODE_14	000e1d22	ObjectListDlgFilter	long ObjectListDlgFilter(DialogPtr dialog, EventRecord *event, short *itemHit)	282	Filter for the object-list dialogs (copy/print/erase lists): clicks in the list (item 3) re-hilite OK (item 1) by ListHasSelection; Return/Enter = OK when something is selected (else beep), Tab -> item $28 (toggle), other keys beep
 CODE_15	000f0000	PrintInputPrompt	void PrintInputPrompt(void)	24	Print 6 spaces [high; A_core]
 CODE_15	000f0018	ReadLineChar	long ReadLineChar(APLVectorHandle line)	236	Read one queued character into the char vector *line, echoing it: backspace removes the last character (beep when empty); CR ends the line (returns -1); otherwise appended (returns 0). The growth is not checked.

@@ -72,8 +72,8 @@ APLError ScalarKernelCircle(struct ScalarKernelArgs *args)
         break;
 
     case tFloat:
-        /* BUG: the selector is converted with _X2L, which rounds to nearest with
-           no integer check, so 1.7○X computes 2○X */
+        /* BUG: the selector is converted with _X2L, which truncates toward zero
+           with no integer check, so 1.7○X computes 1○X and ¯2.7○X computes ¯2○X */
         leftP = (extended *)args->leftData + args->leftIndex;
         switch (args->rightType) {
         case tInt:

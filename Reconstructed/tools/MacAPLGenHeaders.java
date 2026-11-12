@@ -69,7 +69,7 @@ public class MacAPLGenHeaders extends GhidraScript {
   // globals
   PrintWriter g=new PrintWriter(dir+"gen_globals.h"); PrintWriter gt=new PrintWriter(dir+"gen_globals.tsv");
   SymbolIterator it=currentProgram.getSymbolTable().getAllSymbols(true);
-  while (it.hasNext()) { Symbol s=it.next(); long a=s.getAddress().getOffset(); if (!s.isPrimary()||s.getSymbolType()!=SymbolType.LABEL) continue;
+  while (it.hasNext()) { Symbol s=it.next(); long a=s.getAddress().getOffset(); if (!s.isPrimary()||s.getSymbolType()!=SymbolType.LABEL||s.getSource()==SourceType.DEFAULT) continue;  // DAT_ labels: unnamed
    Data dd=getDataAt(s.getAddress()); String cm=currentProgram.getListing().getComment(CodeUnit.EOL_COMMENT,s.getAddress());
    String ty=dd==null?"unsigned char":cn(dd.getDataType(),"");
    if (s.getName().contains(".")||s.getName().contains("+")||s.getName().contains("[")) continue;

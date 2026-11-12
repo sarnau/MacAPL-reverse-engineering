@@ -8,7 +8,7 @@
  * Most of them follow one pattern: peek the argument (it stays on the value
  * stack), lock it, make a result of the same rank and count, fill it, copy
  * the shape, unlock, then replace the argument by the result. Conversions
- * from extended to long round (SANE FX2L); they do not truncate.
+ * from extended to long (_X2L) truncate toward zero: FOTTI ($0016), then FX2L.
  */
 #include "MacAPL.h"
 
@@ -175,7 +175,8 @@ APLError MonNaturalLog(void)
             src = (char *)src + 1;
         }
         break;
-    default:                                    /* bitmaps and pictures too */
+    default:    /* BUG: no tBits case, so every packed boolean (a literal 0 or 1, a
+                   comparison result) is a DOMAIN ERROR; bitmaps and pictures too */
         HUnlock((Handle)value);
         return errDomain;
     }
@@ -236,7 +237,8 @@ APLError MonExponential(void)
             src = (char *)src + 1;
         }
         break;
-    default:
+    default:    /* BUG: no tBits case, so every packed boolean (a literal 0 or 1, a
+                   comparison result) is a DOMAIN ERROR; bitmaps and pictures too */
         HUnlock((Handle)value);
         return errDomain;
     }
