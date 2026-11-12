@@ -7,7 +7,7 @@ usage: derez.py <resource fork file> <outdir> [--notes INDEX.md] [--verify]
 The templates are period ones (Inside Macintosh I-III, MPW Types.r of 1986),
 written to <outdir>/Types1986.r. They differ from Retro68's System 7 era Types.r, which
 adds an auto-position word to ALRT, DLOG and WIND. Types with no template here
-(PACK, FONT, FOND) are written as hex data; CODE and LDEF are left out (see SKIP). Strings keep their bytes:
+(FONT, FOND) are written as hex data; the code resources CODE, LDEF and PACK are left out (see SKIP). Strings keep their bytes:
 everything outside printable ASCII is a \\0xNN escape, and strings that use the
 APL font get a comment showing them in APL characters.
 
@@ -24,8 +24,8 @@ from aplmap import APL  # noqa: E402
 
 REZ = os.path.expanduser('~/Retro68-build/toolchain/bin/Rez')
 
-# not written: the CODE segments and LDEF 0 are in the disassembly and the reconstructed C
-SKIP = {b'CODE', b'LDEF'}
+# not written: the code resources (CODE, LDEF 0, PACK 0) are in the disassembly and the reconstructed C
+SKIP = {b'CODE', b'LDEF', b'PACK'}
 
 ATTRS = [(0x40, 'sysheap'), (0x20, 'purgeable'), (0x10, 'locked'), (0x08, 'protected'), (0x04, 'preload')]
 
@@ -541,7 +541,7 @@ def write(res, outdir, base, notes, force_hex=frozenset()):
     files = []
     fallback = []
     for t in sorted(by_type):
-        code = t in (b'CODE', b'PACK', b'LDEF')
+        code = False
         out = ['/* %s resources of %s, decompiled by Converted/tools/derez.py.%s */' % (
                    t.decode('mac_roman'), base,
                    '\n * 68000 code, as hex: the annotated disassembly is in ../disasm/, and C source\n'

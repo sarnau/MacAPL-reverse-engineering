@@ -13,7 +13,6 @@
 #include "ICN#.r"
 #include "ICON.r"
 #include "MENU.r"
-#include "PACK.r"
 #include "SIZE.r"
 #include "STR.r"
 #include "STR#.r"

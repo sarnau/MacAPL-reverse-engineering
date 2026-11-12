@@ -8,6 +8,7 @@ It is not the original source, which is lost. Names, local variables, comments a
 
 - **322 functions** in 44 segment files, about 20,000 lines. That is every function MacAPL's own code has: CODE 1 from `$10A04`, CODE 2–8, 10, 11 and 13–46.
 - **The list definition procedure** `LDEF` 0 in `src/LDEF0_textlist.c`. It draws one line of text per cell for the object lists. It is a separate code resource with the Pascal calling convention, almost certainly Apple's standard text LDEF, and its compiled code takes its arguments at the same offsets as the original.
+- **The List Manager** `PACK` 0 in `src/PACK0_listmgr.c`. MacAPL carries it for Macs with the 64K ROM. It is hand-written Apple assembly with a 26-entry selector dispatch, written here as 26 `pascal` routines (`Pack0_LNew` …) and their internal helpers. The bugs it contains (for example `LLastClick` leaves the package locked) are marked, and `notes/PACK0.md` lists the places that depend on register contents left over from ROM traps.
 - **About 400 `BUG` comments.** They cover every bug in ANALYSIS.md that falls in a reconstructed function, plus 62 new ones the reconstruction found. The new ones are in ANALYSIS.md too, marked *reconstruction*.
 - **77 globals** with their initial values, and **171 checked struct offsets**.
 
@@ -43,6 +44,7 @@ include/
 src/
   CODEnn_<area>.c   one file per CODE segment, functions in address order
   LDEF0_textlist.c  the list definition procedure (resource LDEF 0)
+  PACK0_listmgr.c   the List Manager package (resource PACK 0)
   globals.c         every global, with its initial value from CODE 255     (generated)
 check/
   layout_check.c    asserts every struct field offset and size against the binary (generated)
@@ -54,7 +56,6 @@ CONVENTIONS.md      the rules the source follows
 ## What is not here
 
 - **The Consulair runtime and SANE glue** (CODE 1 below `$10A04`). This is `START`, `__GetGlobals`, `CatchSignal`/`Signal`, `LMULS`/`LDIVS`, the float conversions and the SANE wrappers. It matches the compiler's `Standard Library.Rel` byte for byte. The source uses it implicitly (`*`, `/` and `extended` arithmetic) or by name (`sqrt`, `log`, `CatchSignal`).
-- **PACK 0, the List Manager** that MacAPL carries for the 64K ROM (Apple's code).
 - **The Toolbox package glue of CODE 9** (List Manager, Standard File, `GetIndString`, `NumToString`, …) **and the Print Manager library of CODE 12.** The source calls the Toolbox routines directly.
 - **Jump-table thunks and branch islands.**
 - **CODE 47, the workspace saver.** It is not in the release; it comes with the "MacAPL Key" file.
