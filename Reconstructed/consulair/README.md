@@ -46,6 +46,9 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE25.c` | CODE 25, reduce and scan (3294 bytes) | 7 | identical; 157 fields consistent |
 | `CODE28.c` | CODE 28, take and drop (3150 bytes) | 15 | identical; 154 fields consistent |
 | `CODE40.c` | CODE 40, catenate (4194 bytes) | 8 | identical; 163 fields consistent |
+| `CODE08.c` | CODE 8, scalar dispatch and CallSystemName (3904 bytes) | 9 | identical; 371 fields consistent |
+| `CODE23.c` | CODE 23, the quad-variable hooks (46 functions, 4692 bytes) | 11 | identical; 235 fields consistent |
+| `CODE44.c` | CODE 44, the workspace loader (3700 bytes) | 8 | identical; 207 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -107,6 +110,10 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 - **Signedness shows:** a counter that is `unsigned` multiplies through `LMULU`, a signed one
   through `LMULS`; `ones += *mask++` sign-extends into a signed long only. Read it off the
   runtime call and the `ext`/`and` before deciding a type.
+- **A register variable that is never used** still costs: Consulair saves and restores
+  its register around every call and stack trap (`move.l a4,-(sp)` / `movea.l (sp)+,a4`).
+  A call through a register function pointer pushes the register and calls the pushed copy,
+  which in a disassembly looks like a jump through an uninitialised local below the frame.
 - **Returns:** many functions return nothing (`return;`, or fall off the end) where `src/`
   returns a value; the callers don't use it.
 - **Variables:** Leptonic reused one variable for several jobs, declared locals inside
@@ -117,7 +124,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 19 segments (about 140
+work folder (`CONSULAIR_WORK`). The remaining work is the other 16 segments (about 110
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and

@@ -1,4 +1,40 @@
-/* CODE 44 draft */
+/* CODE 44 (the workspace loader: File > Open, the record and value-tree readers,
+ * LoadWorkspaceFile, quad-LOAD and quad-XLOAD) in the form Consulair Mac C 5.02 compiles
+ * into MacAPL's exact bytes: all 3700 bytes of the segment (seven functions and the eight
+ * quad-name literals), the compiler's bytes identical and the 486 bytes in 207 fields the
+ * linker fills in consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE44.c 44
+ *
+ * Same behaviour as src/CODE44_wsload.c, bugs included. What the exact form showed:
+ *  - the quad names given to LookupName are string literals ("\302PW", ...: C strings
+ *    after the code, reached by lea d16(pc)), not src/'s static arrays (those would be
+ *    globals);
+ *  - LoadWorkspaceFile declares a register pointer it never uses (A4): Consulair saves it
+ *    around every call and stack trap (the move.l A4,-(SP) / movea.l (SP)+,A4 pairs),
+ *    but not around _L2X or the struct copy; its frame also has 28 never-used bytes
+ *    between str (A6-$14) and v (A6-$34); locals str, (unused), v, err, pb, header,
+ *    dateText, modDate;
+ *  - the reply is copied into the task record by a struct assignment,
+ *    CurTask.fileInfo = *reply (the exg A0,A1 + inline _BlockMove), not a BlockMove call;
+ *  - the error mapping (nsvErr/fnfErr -> 2, other negatives -> 30) sits right after
+ *    PBGetFInfo under a label: "err = PBGetFInfo(..); fileError: if (err) {..return err;}",
+ *    and every later File Manager failure is a backward "goto fileError" (bra). The
+ *    version test ("header[0] != 6") returns 24 directly, not through $2C0508 as
+ *    ANALYSIS.md's bug entry says (the file stays open either way);
+ *  - WS_ReadValueTree has one pointer (A6-$16) for the value, then the function's line
+ *    slots (v += 4) and the symbol-table entries (v += 8): a char * cast at each field use;
+ *    ElementPtr(v, &v, 1) writes into it; the token scan has its own tok; the cases are in
+ *    the source order tWorkspace, tFunction, tSymbolTable, tTokens, tPict, and the error
+ *    exits inside them are "goto done" (jmp to the HUnlock); the token loop is
+ *    "if (*tok != '%') { tok++; continue; }"; the name test is savedName != v->name;
+ *  - QuadLoadCommon has no runLX copy: its parameter goes to LoadWorkspaceFile; the
+ *    locals are reply, where, err, typeList, savedTask, result, name; the length test is
+ *    written 63 < len (unsigned); "reply.good ? 1 : 0" is an if/else;
+ *  - MenuOpenWorkspace's locals are where, reply, err, fileType; where.h is set first;
+ *  - the File Manager calls are the PBDefs.h macros (pbCall), SFGetFile takes &where.
+ * The declarations below are only what CODE 44 needs, with the binary's offsets.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef Handle StringHandle;
