@@ -35,7 +35,7 @@ Converted/
                            Ghidra preparation and loader (ghidra_load.py)
   tools/ghidra/            the Ghidra Java scripts that build and type the program, in load order
 Reconstructed/             C source rebuilt from the binary (include/, src/, check/, tools/)
-Key/                       a new CODE 47 (saving workspaces) and the "MacAPL Key" file that supplies it
+Key/                       builds the new CODE 47 (Reconstructed/src/CODE47_save.c) into the "MacAPL Key" file
 Extracted/MacAPL/
   MacAPL.rsrc, raw/, decoded.json, images/    the resource fork, each resource, structured decodes, icons and fonts
   rez/                     every resource but the code (CODE, LDEF, PACK) as Rez source (.r), which recompiles to the identical resources

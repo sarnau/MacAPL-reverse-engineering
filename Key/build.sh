@@ -10,8 +10,9 @@ T=${RETRO68:-$HOME/Retro68-build/toolchain}/bin
 mkdir -p build
 CFLAGS="-std=gnu17 -Os -mcpu=68000 -mpcrel -ffixed-a5 -ffreestanding -fno-builtin \
  -fno-tree-loop-distribute-patterns -fno-asynchronous-unwind-tables -Wall -Wextra \
- -DMACAPL_LAYOUT_CHECK -I../Reconstructed/include"
-$T/m68k-apple-macos-gcc $CFLAGS -c -o build/save.o CODE47_save.c
+ -DMACAPL_LAYOUT_CHECK -DMACAPL_A5_GLOBALS -I../Reconstructed/include"
+# the source is part of the reconstruction; MACAPL_A5_GLOBALS reaches MacAPL's globals through A5
+$T/m68k-apple-macos-gcc $CFLAGS -c -o build/save.o ../Reconstructed/src/CODE47_save.c
 $T/m68k-apple-macos-as -m68000 -o build/entry.o entry.s
 # link twice, at different addresses: identical bytes prove the code is position independent
 for base in 0 0x10000; do

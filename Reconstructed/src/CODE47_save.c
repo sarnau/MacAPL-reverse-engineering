@@ -9,8 +9,10 @@
  *    at $0010; entry.s puts a branch at each. Both are called with no
  *    arguments and return an APLError in D0, which is all the Consulair
  *    convention asks of them (gcc also keeps D2-D7/A2-A6, more than needed).
- *  - Globals are reached through A5, at the offsets the rest of MacAPL uses:
- *    gTasks A5-$ED0, gCurTask A5-$ED2, gErrorJustReported A5-$1240.
+ *  - It uses MacAPL's globals like every other segment. Built on its own for
+ *    the key file (Key/build.sh), MACAPL_A5_GLOBALS turns each one into its
+ *    offset from A5 (MacAPLGlobals.h), the same offsets the rest of MacAPL
+ *    uses: gTasks A5-$ED0, gCurTask A5-$ED2, gErrorJustReported A5-$1240.
  *  - The file is exactly what LoadWorkspaceFile/WS_ReadValueTree (CODE 44)
  *    read back: type 'APLw', a 26-byte header whose first word is 6, then the
  *    object graph depth first as {handle, size, block} records, the children
@@ -30,30 +32,22 @@
  *  - quad-RL is saved as its variable holds it (the last value assigned), as
  *    the reader reads it back from the variable.
  *
- * The code must be position independent: it is built with -mpcrel, has no
- * static data, and build.sh links it at two addresses to prove that.
+ * Built for the key file, the code must be position independent: it is
+ * compiled with -mpcrel, has no static data, and Key/build.sh links it at two
+ * addresses to prove that.
  */
-#include "MacAPLTypes.h"
-#include "MacAPLMacros.h"
+#include "MacAPL.h"
 
-/* Built with MACAPL_LAYOUT_CHECK, so extended is the 10-byte SANE type and the
-   records have the binary's layout (no floating point is used here). */
+#ifdef MACAPL_A5_GLOBALS
+/* The key-file build needs the binary's layouts: extended must be the 10-byte
+   SANE type (no floating point is used here), or every task after the first
+   would be at the wrong offset. */
+#ifndef MACAPL_LAYOUT_CHECK
+#error "build CODE 47 for the key file with MACAPL_LAYOUT_CHECK"
+#endif
 _Static_assert(sizeof(struct TaskRecord) == 0x19A, "TaskRecord layout");
 _Static_assert(sizeof(SFReply) == 74, "SFReply layout");
-
-/* ---- MacAPL's globals, through A5 */
-
-static char *A5(void)
-{
-    char *a5;
-    __asm__ volatile ("move.l %%a5,%0" : "=r" (a5));
-    return a5;
-}
-
-#define gCurTaskG           (*(short *)(A5() - 0xED2))
-#define gTasksG             ((struct TaskRecord *)(A5() - 0xED0))
-#define gErrorJustReportedG (*(unsigned char *)(A5() - 0x1240))
-#define Task                (gTasksG[gCurTaskG])
+#endif
 
 /* The element count, as ValueCount (CODE 5) computes it: the data bytes over
    gElemSize[type]. The writer only counts tokens (1 byte), function parts
@@ -218,7 +212,7 @@ static APLError WriteWorkspace(StringPtr name, short vRefNum, short version)
     /* first pass: refuse before touching the file */
     w.scan = true;
     w.err = noErr;
-    if ((err = PutValueTree(&w, (Handle)Task.wsRoot)) != errNone)
+    if ((err = PutValueTree(&w, (Handle)CurTask.wsRoot)) != errNone)
         return err;
 
     SetCursor(*GetCursor(watchCursor));
@@ -251,7 +245,7 @@ static APLError WriteWorkspace(StringPtr name, short vRefNum, short version)
         header[0] = 6;                  /* the only version the loader accepts */
         Put(&w, header, sizeof header);
         if (w.err == noErr)
-            err = PutValueTree(&w, (Handle)Task.wsRoot);
+            err = PutValueTree(&w, (Handle)CurTask.wsRoot);
     }
     {
         OSErr closeErr = PBCloseSync(&w.pb);
@@ -281,19 +275,19 @@ APLError JT333(void)
 
     where.v = 80;
     where.h = 100;
-    SFPutFile(where, prompt, Task.wsName, NULL, &reply);
+    SFPutFile(where, prompt, CurTask.wsName, NULL, &reply);
     if (!reply.good) {
-        gErrorJustReportedG = 0xFF;     /* cancelled: Close and Quit must not go on */
+        gErrorJustReported = 0xFF;     /* cancelled: Close and Quit must not go on */
         return errNone;
     }
     if ((err = WriteWorkspace(reply.fName, reply.vRefNum, reply.version)) != errNone) {
-        gErrorJustReportedG = 0xFF;
+        gErrorJustReported = 0xFF;
         return err;
     }
     /* the reply becomes the workspace's file info, as after a load */
-    BlockMove(&reply, &Task.fileInfoValid, sizeof(SFReply));
-    SetWTitle(Task.window, reply.fName);
-    Task.flags &= ~TF_MODIFIED;
+    BlockMove(&reply, &CurTask.fileInfoValid, sizeof(SFReply));
+    SetWTitle(CurTask.window, reply.fName);
+    CurTask.flags &= ~TF_MODIFIED;
     return errNone;
 }
 
@@ -303,12 +297,12 @@ APLError JT334(void)
 {
     APLError err;
 
-    if (Task.fileVRefNum == 0)
+    if (CurTask.fileVRefNum == 0)
         return JT333();
-    if ((err = WriteWorkspace(Task.wsName, Task.fileVRefNum, Task.fileVersion)) != errNone) {
-        gErrorJustReportedG = 0xFF;
+    if ((err = WriteWorkspace(CurTask.wsName, CurTask.fileVRefNum, CurTask.fileVersion)) != errNone) {
+        gErrorJustReported = 0xFF;
         return err;
     }
-    Task.flags &= ~TF_MODIFIED;
+    CurTask.flags &= ~TF_MODIFIED;
     return errNone;
 }
