@@ -62,6 +62,8 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE18.c` | CODE 18, the dyadic math kernels (14770 bytes) | 4 | identical; 679 fields consistent |
 | `CODE04.c` | CODE 4, menu commands, error reports, zoom (6960 bytes) | 12 | identical; 582 fields consistent |
 | `CODE22.c` | CODE 22, the system functions and the function compiler (9870 bytes) | 5 | identical; 495 fields consistent |
+| `CODE05.c` | CODE 5, values and stacks (28 functions, 8476 bytes; includes `ValueCount.c`) | 12 | identical; 391 fields consistent |
+| `CODE16.c` | CODE 16, conversions and the tokenizer (9004 bytes) | 8 | identical; 376 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -87,6 +89,9 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   "glue" at CODE 7 `$0CCC` is one, placed after `return err;` and reached through its label.
 - **`pascal` functions** get a compiled entry that saves D3–D7/A2–A4 and pops their
   arguments: what the analysis had taken for hand-written glue at CODE 2 `$0000`.
+- **`register` parameters** stay in the registers they arrive in (a pointer is moved to A4,
+  A3, …); with every parameter a register one, the entry is just `move.l a6,-4(a6)`. That is
+  what `src/` had taken for hand-optimised entry code in `GetBit`, `SetBit`, `ElementPtr`.
 - **Calls:** a C function's arguments go in D0, D1, … (so "D1 never loaded" in a call is a
   missing argument); its entry saves them with `movem` into the frame. Each frame reserves a
   fixed area below A6 (the A5 slot and 40 bytes) before the memory locals, which follow in
@@ -150,8 +155,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 3 segments (about 40
-functions). Not covered yet: linking with Consulair's own linker (which would
+work folder (`CONSULAIR_WORK`). The remaining segment is CODE 1's application code; then linking. Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and
 confirming that 5.02 is the exact compiler version (the trial gives no sign of a

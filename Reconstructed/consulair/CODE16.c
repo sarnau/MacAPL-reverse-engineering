@@ -1,4 +1,68 @@
-/* CODE 16 (draft) */
+/* CODE 16 (value copies and type conversions: ObjDeepCopy, ObjCopyIntoVar, the ObjTo...
+ * conversions and the ...InPlace ones, TextToCharMatrix, IsValidAPLName; the line
+ * tokenizer TokenizeLine and the numeric literal parser ParseNumericLiteral) in the form
+ * Consulair Mac C 5.02 compiles into MacAPL's exact bytes: all 9004 bytes of the segment
+ * (24 functions, then the string and extended literals), 8102 decided by the compiler and
+ * identical, 902 filled in by the linker (376 fields: jump-table calls, A5 offsets of
+ * gTasks, gCurTask, gKeyMap, gCharClass, gScalarExtent, gTmpValue and the runtime/SANE
+ * glue LMULS/_L2X/_X2L/_X2C/_C2X/_NEGX/_SETBITS/RintX/TruncX/Dec2X, label displacements),
+ * consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE16.c 16
+ *
+ * Same behaviour as src/CODE16_convert.c, bugs included (the uninitialised err of an
+ * empty nested copy, the loose float tests, the stack-argument SetBit call with an
+ * extended bit, the doubled-quote strings, the 24-bit string handles, the dead GrafPort,
+ * ResErr tests, the stack BitMap copy), with one exception, see the first point.
+ * What the exact form showed:
+ *  - ObjToInteger's range bound is the 10-byte literal $401D FFFFFFF0 00000000 =
+ *    2147483640.0, not src/'s kMaxLong 2147483647.0 (a literal after the code, not a
+ *    static: written x > 2147483640.0 || x < -2147483640.0, the negation by _NEGX); so
+ *    floats in (2147483640, 2147483647] are a DOMAIN ERROR in MacAPL, unlike src/;
+ *  - the literals after the code are the strings "&", "@", "%", "\307" (each once), then
+ *    the extended 1.0, 2147483640.0 and 0.0, in that order;
+ *  - the float tests are written 'rounded != tint(x + tolerance)' and
+ *    'r < 0.0 || r > 1.0 || r != tint(x + tolerance)' with SANE.H's rint/tint (RintX/
+ *    TruncX), tolerance = 1.0 - gTasks[gCurTask].quadCT;
+ *  - ObjToByteBool and ObjToPackedBool test an integer element with a switch on an
+ *    assignment, switch (i = *(long *)srcData) { case 0: case 1: ...; break; default:
+ *    ... return 12; }: the loop index i doubles as the element (src/'s elem); case
+ *    bodies are in the order 13/14, 2, 3, 6, default (ObjToByteBool) and 2, 4, 3, 12,
+ *    default (ObjToPackedBool); ObjToFloatInPlace's are 3, 2, 13/14 falling into 4,
+ *    and its default ends in 'break'; ObjToInteger's tFloat case leaves through
+ *    'goto domain' to the default's label;
+ *  - ObjCopyIntoVar's six saved flags are a local struct of 1-bit fields set and put
+ *    back by bit-field assignments (btst/sne/neg, _SETBITS), declared first: locals keep,
+ *    sysId, name, an unused long, size, d;
+ *  - TokenizeLine has two register variables, text (A4) and p (A3), hence the
+ *    movem A3/A4 around every call and HLock/HUnlock(text) reading the pushed copy at
+ *    A6-$70; p is set by p = (unsigned char *)*text + 0x10 + (unsigned char)(rank << 2)
+ *    (the cast on the base, not on the VData sum); the label scan and the main scan are
+ *    label loops (labelLoop:, scan:, append:, number:, notLabel:, finish:, fail:), each
+ *    token kind an 'if' ending in 'goto scan', the name, number, string and comment
+ *    scans for (;;) loops; the scalar-or-vector argument is n == 1 ? 0 : 1, and its
+ *    frame has unused slots (a long after tokens, one after err, a char after ch, a
+ *    long after constant);
+ *  - ParseNumericLiteral's NewValue gets 'count > 1 ? 1 : 0' (a plain comparison
+ *    compiles to sgt/neg); its locals from A6-$14: result, ints, err, i, count,
+ *    tokenLen, intVal, x, buf[30], ch, cur, dst, end, dec, validPrefix, parseIndex,
+ *    isFloat, inBlank; str2dec, CtoPStr and StringToNum are C calls (D0...),
+ *    dec2num returns its extended through a pushed address;
+ *  - products: SetHandleSize(text, width * rows + 0x18) and dst = src + rows * width + 4
+ *    (Consulair puts the right factor in D0); the in-place growths are written
+ *    newSize += count * 4 - count, 10 * count - count, 10 * count - count * 4, and
+ *    rank * 4 + 16 + count * 4 (byte arithmetic, widened with andi.l #$FF); typed
+ *    pointers (dst += count - 1, *dst-- = *src--) in the ...InPlace conversions, char *
+ *    with explicit scaling in the ObjTo... ones;
+ *  - TextToCharMatrix's back scan is while (*src != '\r') { if (src < data) break; ...};
+ *    ObjToPackedBool's baseAddr is (Ptr)bitmap + 14 and its mask Lo3Bytes & (long)bitmap;
+ *  - ObjToChar and the six other stubs have three locals, the third unused.
+ * The declarations below are only what CODE 16 needs, with the binary's offsets
+ * (tChar 1, tInt 2, tFloat 3, tByteBool 4, tTokens 5, tNested 6, tPict 12, tBits 13,
+ * tPictureBits 14; errWSFull 3, errLabel 5, errSyntax 6, errRank 8, errDomain 12,
+ * errNotInThisVersion 17, errIllegalChar 22); ResErr ($A60) and Lo3Bytes ($31A) are
+ * low-memory globals.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef struct Rect { short top, left, bottom, right; } Rect;

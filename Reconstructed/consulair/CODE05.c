@@ -1,4 +1,53 @@
-/* CODE 5 (draft) */
+/* CODE 5 (the session I/O queues, values and the value/exec stacks, the symbol tables:
+ * InputAvailable ... NewValue, NewWorkspaceTask, DisposeValue, ValueCount, ElementPtr,
+ * GetBit/SetBit, SetValueCount, AppendData, Push/Pop/PeekValue, Push/Pop/Peek/PokeExec,
+ * SymTabSearch, LookupName, DefineName, RemoveName) in the form Consulair Mac C 5.02
+ * compiles into MacAPL's exact bytes: all 8476 bytes of the segment (28 functions and the
+ * five pooled literals "$Wsy" "$WSI" "$Wos" "$Wst" ""), 876 bytes in 391 fields filled by
+ * the linker and consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE05.c 5
+ *
+ * ValueCount is ValueCount.c unchanged. Same behaviour as src/CODE05_values.c, bugs
+ * included (SetValueCount/AppendData test ResErr at $A60, NewWorkspaceTask's unchecked
+ * NewHandles, DisposeValue's '%' scan, the stale rowBytes, DefineName's copies of the
+ * locked bit, PopExec reading elem after the shrink). What the exact form showed:
+ *  - DisposeValue, ElementPtr, GetBit and SetBit are not hand-written entry code (as
+ *    src/ says): they are plain C with register parameters. Consulair moves a register
+ *    pointer parameter to A4/A3 and leaves a register long where it arrives (index in
+ *    D2 for ElementPtr, D1 for GetBit/SetBit); with every parameter register there is no
+ *    movem, only move.l A6,-4(A6). DisposeValue has one register Handle h (A3), one
+ *    char *p (A2, stepped by 1, 4 or 8) and one long n (D6) for all its cases;
+ *  - InputAvailable and GetInputChar are switch (CurTask.inputMode) { case 1: ... }
+ *    then return 0; the jmp after the last case of every switch is the compiler's own,
+ *    and a final 'break' adds a second one (none of these switches ends with break);
+ *  - GetInputChar returns long (ext.w/ext.l), q is register, data[q->readPos++];
+ *    PutChar's parameter is a char (the low byte of its slot); PutChars and SetBit
+ *    return nothing; FlushSessionOutput tests 'if (len = buf->count)';
+ *  - multiplication operands: the right one goes to D0 (gElemSize[type] * count,
+ *    gElemSize[t] * index, elemSize * (count - oldCount), quotient * rowBytes);
+ *    GetBit/SetBit's address is (index / width) * rowBytes + (long)bits + 14, and
+ *    SetBit's width is loaded with (unsigned) (a (unsigned short) cast goes through D0);
+ *  - NewValue clears the flag word at +4 with one clr.l (a long over the bit fields);
+ *    rowBytes = size = size * 2; size *= count / gScalarExtent; one counter n for the
+ *    name length and the shape loop; p becomes the BitMap pointer; an unused long at
+ *    A6-$24; locals h, (unused), size, n, p, ws, fn, err, rowBytes;
+ *  - NewWorkspaceTask, PushValue and PopValue have an unused long at the bottom of
+ *    the frame; GetNewWindow's behind is -1L (move.l #-1, not pea);
+ *  - DisposeValue's cases are in the order 5, 6/10, 8, 9, 7, 12; DisposHandle is the
+ *    trap spelling (DisposeHandle compiles to a C call);
+ *  - the stack counts are unsigned: 'if (count <= 0)' is the bhi; Peek*: n = t->count;
+ *    n -= depth (a depth past the top is not caught either); ++count / --count go into
+ *    the calls; Push/Pop/PokeExec: if (code > -10) if (siw = CurTask.siWindow) ...;
+ *  - SymTabSearch keeps t = *table; 'if (len == storedLen && len <= 4) goto match;'
+ *    (the && is materialised in D0.b), the later test is two nested ifs, the found
+ *    handle goes through obj; key is a long/4-byte union, foldCase a char;
+ *  - LookupName's function case is two ifs (err != 10, hit), not '||';
+ *  - DefineName: n = (*tbl)->count++ (addq, load, subq); frame holes at A6-$34 and
+ *    A6-$3C; the bit copies are one-bit field assignments (_SETBITS); RemoveName passes
+ *    index++ to ElementPtr.
+ * The declarations below are only what CODE 5 needs, with the binary's offsets.
+ */
 typedef char *Ptr;
 typedef char **Handle;
 typedef struct Rect { short top, left, bottom, right; } Rect;
@@ -170,12 +219,11 @@ long InputAvailable()
     case 1:
         FlushSessionOutput();
         return (*(CharQueue **)CurTask.inputQueue)->count;
-        break;
     }
     return 0;
 }
 
-char GetInputChar()
+long GetInputChar()
 {
     register CharQueue *q;
 
@@ -187,7 +235,6 @@ char GetInputChar()
             return q->data[q->readPos++];
         }
         return 0;
-        break;
     }
     return 0;
 }
@@ -201,8 +248,7 @@ void FlushSessionOutput()
 
     out = CurTask.outputBuffer;
     buf = *(CharQueue **)out;
-    len = buf->count;
-    if (buf->count != 0) {
+    if (len = buf->count) {
         HLock(out);
         te = CurTask.te;
         TESetSelect(0x7FFF, 0x7FFF, te);
@@ -296,7 +342,7 @@ unsigned long count;
         }
         size += 14;
     } else
-        size = count * gElemSize[type];
+        size = gElemSize[type] * count;
     size += (unsigned char)(rank << 2);
     size += 0x10;
     h = (APLValueHandle)NewHandle(size);
@@ -369,7 +415,6 @@ unsigned long count;
         ((BitMap *)p)->bounds.right = gScalarExtent;
         ((BitMap *)p)->bounds.bottom = count / gScalarExtent;
         ((BitMap *)p)->rowBytes = rowBytes & 0x7FFF;
-        break;
     }
     *result = h;
     err = 0;
@@ -388,12 +433,13 @@ char *title;
     WindowPtr w;
     Rect viewRect;
     Rect destRect;
+    long unused;
 
     err = NewValue(&ws, title, 9, 1, 3);
     if (err)
         return err;
     *wsRootOut = ws;
-    w = (WindowPtr)GetNewWindow(323, &CurTask.windowRecord, (WindowPtr)-1);
+    w = (WindowPtr)GetNewWindow(323, &CurTask.windowRecord, -1L);
     CurTask.window = w;
     ((WindowPeek)w)->windowKind = 128;
     SetWRefCon(w, (long)gCurTask);
@@ -481,7 +527,7 @@ register APLValueHandle value;
     }
     h = (*value)->name;
     if (h)
-        DisposeHandle(h);
+        DisposHandle(h);
     switch ((*value)->type) {
     case 5:
         HLock(value);
@@ -523,13 +569,13 @@ register APLValueHandle value;
         p = VData(*value);
         h = *(Handle *)p;
         if (h)
-            DisposeHandle(h);
+            DisposHandle(h);
         if (n < 2)
             break;
         p += 4;
         h = *(Handle *)p;
         if (h)
-            DisposeHandle(h);
+            DisposHandle(h);
         n -= 2;
         while (n--) {
             p += 4;
@@ -554,10 +600,9 @@ register APLValueHandle value;
         break;
     case 12:
         h = ((struct PictValue *)*value)->pic;
-        DisposeHandle(h);
-        break;
+        DisposHandle(h);
     }
-    DisposeHandle(value);
+    DisposHandle(value);
     return 0;
 }
 
@@ -606,7 +651,7 @@ register long index;
 
     if (index < 0)
         return 12;
-    offset = (unsigned char)((value->rank << 2) + 0x10) + index * gElemSize[value->type];
+    offset = (unsigned char)((value->rank << 2) + 0x10) + gElemSize[value->type] * index;
     if (offset >= value->size)
         return 7;
     *elem = (char *)value + offset;
@@ -617,7 +662,7 @@ long GetBit(bits, index)
 register BitMap *bits;
 register unsigned long index;
 {
-    return BitTst((long)bits + 14 + (unsigned short)bits->rowBytes * (index / (unsigned short)bits->bounds.right),
+    return BitTst(index / (unsigned short)bits->bounds.right * (unsigned short)bits->rowBytes + (long)bits + 14,
                   index % (unsigned short)bits->bounds.right) ? 1 : 0;
 }
 
@@ -626,11 +671,11 @@ register BitMap *bits;
 register unsigned long index;
 long on;
 {
-    register long n;
+    register unsigned long n;
     long bit;
 
-    n = (unsigned short)bits->bounds.right;
-    n = (long)bits + 14 + index / n * (unsigned short)bits->rowBytes;
+    n = (unsigned)bits->bounds.right;
+    n = index / n * (unsigned short)bits->rowBytes + (long)bits + 14;
     bit = index % (unsigned short)bits->bounds.right;
     if (on)
         BitSet(n, bit);
@@ -657,7 +702,7 @@ long count;
     x = size - 0x10;
     x -= (unsigned char)(p->rank << 2);
     oldCount = x / gElemSize[p->type];
-    delta = (count - oldCount) * elemSize;
+    delta = elemSize * (count - oldCount);
     if (delta == 0)
         return 0;
     handleSize = GetHandleSize(value);
@@ -934,7 +979,9 @@ long *index;
         }
         obj = entry->value;
         storedLen = GetHandleSize((*obj)->name);
-        if (!(len == storedLen && len <= 4)) {
+        if (len == storedLen && len <= 4)
+            goto match;
+        {
             cmp = 0;
             for (j = 4; j < len; j++) {
                 if (j >= storedLen) {
@@ -953,8 +1000,9 @@ long *index;
                     cmp = 1;
                 break;
             }
-            if (cmp == 0 && len < storedLen)
-                cmp = -1;
+            if (cmp == 0)
+                if (len < storedLen)
+                    cmp = -1;
             if (cmp == -1)
                 break;
             if (cmp == 1) {
@@ -962,12 +1010,15 @@ long *index;
                 continue;
             }
         }
+match:
         if ((*obj)->f.b.noValue)
             err = 10;
         else
             err = 0;
-        if (found)
-            *found = obj = entry->value;
+        if (found) {
+            obj = entry->value;
+            *found = obj;
+        }
         break;
     }
     HUnlock(table);
@@ -1047,7 +1098,6 @@ long *index;
         break;
     default:
         return 17;
-        break;
     }
     if (found)
         *found = hit;

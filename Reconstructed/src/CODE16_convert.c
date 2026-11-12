@@ -14,7 +14,10 @@
 /* Puts one flag bit back from a saved bit field (Consulair _SETBITS) */
 #define PutFlag(flags, bit, on)  ((on) ? ((flags) |= (bit)) : ((flags) &= ~(bit)))
 
-static const extended kMaxLong = 2147483647.0;     /* $102318 */
+/* BUG (new): the bound is 2147483640.0, not 2^31-1, so a float in
+   (2147483640, 2147483647] gives DOMAIN ERROR ($102318; the constant's bytes,
+   and consulair/CODE16.c, which compiles to them) */
+static const extended kMaxLong = 2147483640.0;     /* $102318 */
 
 /* Copy *value unless it is a temporary (then *value is unchanged). The copy
    is a nameless temporary; nested elements are copied recursively and lose
