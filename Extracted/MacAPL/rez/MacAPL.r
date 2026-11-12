@@ -12,7 +12,6 @@
 #include "FREF.r"
 #include "ICN#.r"
 #include "ICON.r"
-#include "LDEF.r"
 #include "MENU.r"
 #include "PACK.r"
 #include "SIZE.r"

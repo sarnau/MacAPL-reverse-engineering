@@ -36,7 +36,7 @@ Converted/
 Reconstructed/             C source rebuilt from the binary (include/, src/, check/, tools/)
 Extracted/MacAPL/
   MacAPL.rsrc, raw/, decoded.json, images/    the resource fork, each resource, structured decodes, icons and fonts
-  rez/                     every resource but CODE as Rez source (.r), which recompiles to the identical resources
+  rez/                     every resource but CODE and LDEF as Rez source (.r), which recompiles to the identical resources
   disasm/                  annotated disassembly of every CODE segment
   ghidra/                  Ghidra inputs (symbols, segments, A5 world), the decompiled C (decomp/), README
   analysis/                the per-area analysis notes
