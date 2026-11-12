@@ -7,7 +7,8 @@ those are data, not compiled), and check it against the original.
 Without options it is MacAPL's file exactly: CODE 0-46 and 255 from the link, and no
 CODE 47 (MacAPL has none; a "MacAPL Key" file supplies it). --saver builds the
 application with the saver inside: link.py --saver's link (CODE 10 compiled with
-BUILTIN_SAVER, no key check) and CODE 47, into Reconstructed/build/MacAPL-saver/.
+BUILTIN_SAVER, no key check), CODE 47 and the ALRT 326 the key file supplied, into
+Reconstructed/build/MacAPL-saver/.
 
 --rmaker takes the other resources from RMaker instead (Reconstructed/resources/build.py
 compiles Reconstructed/resources/MacAPL.r with Consulair's RMaker) and writes
@@ -33,6 +34,10 @@ if SAVER:
 if RMAKER:
     OUT = os.path.join(ROOT, 'Reconstructed', 'build', 'MacAPL-saver-rmaker' if SAVER else 'MacAPL-rmaker')
     RMADE = os.path.join(ROOT, 'Reconstructed', 'build', 'rmaker', 'MacAPL.rsrc.rsrc')
+# --saver also adds ALRT 326 ("Save changes?", CODE 6 CloseWorkspace): MacAPL has only its
+# items (DITL 327) and the key file supplied the alert; the same reconstruction as
+# tools/make_key.py's (rect (80,130)-(196,380), DITL 327, Yes the default).
+ALRT_326 = [0x20, b'Chg', bytes.fromhex('0050008200c4017c0147') + b'\x44\x44']
 FINDER = b'APPLAPLi' + b'\x21\x00' + bytes(22)      # type, creator, flags (bundle bit)
 
 
@@ -59,6 +64,8 @@ def main():
             continue                            # MacAPL has no CODE 47: the key file does
         if k[0] == b'CODE':                     # the original's attributes and names
             res[k] = [orig[k][0], orig[k][1], v[2]] if k in orig else v
+    if SAVER:
+        res[(b'ALRT', 326)] = ALRT_326
     fork = macemu.build_resource_fork(res)
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, 'MacAPL.rsrc'), 'wb').write(fork)

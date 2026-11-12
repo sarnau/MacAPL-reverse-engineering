@@ -95,6 +95,40 @@ byte-identical code that is expected; it shows the assembled file runs. Menus ar
 through their Command keys and Standard File through `--sf` answers; see the saver
 section below for the save test.
 
+`run_compare.py --dialogs` drives the parts of MacAPL that need dialogs, on both
+applications, and compares everything they show and do: the session, every dialog and
+alert (texts after `ParamText`, controls, edit texts, the item hit, the object list after
+each click), the pages printed and the files written. `macemu` has a Dialog Manager for
+this (real DialogRecords from DLOG/DITL; `ModalDialog` answers from a queue and calls
+MacAPL's filterProcs, which the object lists need for `LClick`) and a fake printer (the
+`.Print` driver, STR −8192, a printer resource file whose PDEFs trap back into the
+emulator; the text drawn into the printing port is kept per page). `run_macapl.py`
+takes the answers as `--dialog item:N`, `text:N:TEXT`, `key:K`, `list:CELL,...`,
+`alert:N`, `print:ok|cancel`, and menu clicks as `menu:ID:ITEM` inputs; see its
+docstring. The tests:
+
+| Test | What it does |
+|---|---|
+| about | Apple > About MacAPL (ALRT 314 with the APLi version numbers) |
+| editor | Edit Object… on a new name, the function typed into the editor, ⌘L defines it, then it runs; the same dialog on that function; a bad name (ALRT 344); a syntax error (ALRT 349) and Undo (ALRT 328); a character vector edited |
+| expunge, lock, hide | the object-list dialog (DLOG 347) with one or two objects selected |
+| copy | Copy Objects… (disabled in the menu, so clicked with `menu!:`): SFGetFile, DLOG 345 |
+| print text, print objects | to the fake printer: header, page number, rules, date and workspace name |
+| page setup and format | PrStlDialog; DLOG 342 (check boxes, the heading); Print Objects with the new format; a cancelled job |
+| close, quit | ⌘L and ⌘Q on a changed workspace without the key file: no question |
+| save | Close of a changed workspace: without a key file, in the saver build (Yes, No, Cancel), and in the original with the key file |
+
+All of them are identical for the original and the rebuilt MacAPL.
+
+The `save` cases first showed that **"Save changes?" couldn't appear**. CODE 6 calls
+`Alert(326)`, but MacAPL has no ALRT 326, only its items (DITL 327); in `macemu` the
+call then returns −1 and CloseWorkspace closes without saving. So the key file supplied
+the alert, as ANALYSIS.md had guessed. The saver build (`build_app.py --saver`) and
+our key file (`make key`) now carry a reconstructed ALRT 326: rect (80,130)–(196,380),
+DITL 327, Yes the default. With it, Yes saves through CODE 47 (Save As, since the
+workspace has no file yet), and the original opens the file. No and Cancel save
+nothing. The saver build and the original with the key file write the same file.
+
 ## The saver built in: `BUILTIN_SAVER`
 
 MacAPL looks for CODE 47 in a "MacAPL Key" file. At start-up CODE 10 calls
@@ -107,8 +141,9 @@ file, and the saver is in the application itself. `consulair.compile_c` takes de
 (`CONSULAIR_DEFINES=BUILTIN_SAVER` on the command line).
 - `link.py --saver` compiles CODE 10 with the define (40 bytes shorter) into its own
   folder and links into `build/consulair-link-saver/`.
-- `build_app.py --saver` writes `build/MacAPL-saver/`: MacAPL's resources and CODE 47
-  (`consulair/CODE47.c`). Every other CODE resource, CODE 0 included, is MacAPL's.
+- `build_app.py --saver` writes `build/MacAPL-saver/`: MacAPL's resources, CODE 47
+  (`consulair/CODE47.c`) and the ALRT 326 the key file supplied (see above). Every other
+  CODE resource, CODE 0 included, is MacAPL's.
 - Without the define, CODE 10 is MacAPL's, and `build_app.py` writes MacAPL's file
   exactly: 137 of 137 resources and no CODE 47, as MacAPL shipped.
 

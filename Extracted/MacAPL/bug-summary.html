@@ -87,7 +87,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   <header>
     <div class="eyebrow">Reverse-engineering notes · MacAPL 2.11 (Leptonic Systems, 1987) · 68000 / Consulair Mac C</div>
     <h1>MacAPL 2.11 Bug Report</h1>
-    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>170 findings</strong> in total, all checked instruction by instruction in the 68000 code: 13 of them were found while reconstructing the C source and then traced a second time. Items marked <em>run</em> were also reproduced on an emulated 68000: four workspace-loading items with MacAPL’s own loader, two by running MacAPL itself headless (<code>macemu/run_macapl.py</code>); nothing else has been run, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
+    <p class="lede">The headline bugs from a function-by-function review of the interpreter in Ghidra, grouped by what they do to a user. <strong>173 findings</strong> in total, all checked instruction by instruction in the 68000 code: 13 of them were found while reconstructing the C source and then traced a second time. Items marked <em>run</em> were also reproduced on an emulated 68000: four workspace-loading items with MacAPL’s own loader, five by running MacAPL itself headless (<code>macemu/run_macapl.py</code>, with its dialogs answered); nothing else has been run, so effects marked <em>inferred</em> follow from the code but haven’t been observed.</p>
     <ul class="legend" aria-label="Confidence">
       <li><span class="pill asm">asm</span> confirmed in the 68000 code</li>
       <li><span class="pill inf">inferred</span> mechanism confirmed, visible effect inferred</li>
@@ -97,9 +97,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <nav class="strip" aria-label="Groups">
     <a href="#memory" data-sev="crit"><span class="n">20</span><span class="l">Memory corruption, crashes, hangs</span></a>
-    <a href="#results" data-sev="high"><span class="n">32</span><span class="l">Wrong results without an error</span></a>
-    <a href="#functions" data-sev="high"><span class="n">9</span><span class="l">User functions and the interpreter</span></a>
-    <a href="#features" data-sev="med"><span class="n">9</span><span class="l">Missing or refused features</span></a>
+    <a href="#results" data-sev="high"><span class="n">33</span><span class="l">Wrong results without an error</span></a>
+    <a href="#functions" data-sev="high"><span class="n">10</span><span class="l">User functions and the interpreter</span></a>
+    <a href="#features" data-sev="med"><span class="n">10</span><span class="l">Missing or refused features</span></a>
     <a href="#leaks" data-sev="med"><span class="n">17</span><span class="l">Leaks, printing, editor, workspaces</span></a>
   </nav>
 
@@ -174,7 +174,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="results">
     <div class="sec-head">
-      <h2>Wrong results without an error <span class="count">32 headline items</span></h2>
+      <h2>Wrong results without an error <span class="count">33 headline items</span></h2>
       <p>Expressions that quietly return the wrong answer. Several concern <code>⎕CT</code>, which MacAPL uses as an absolute tolerance (default ≈ 1.42×10⁻¹⁴), not the relative one APL defines.</p>
     </div>
     <ol class="bugs">
@@ -223,6 +223,9 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="high"><h3>Odd circle functions lose their sign; <code>¯1○</code> is wrong from 0.5</h3>
         <p>For ¯7, ¯5, 5 and 7 the <code>copysign</code> result is discarded, so <span class="ex">5○¯1</span> gives 1.175. Arcsine of |x| ≥ 0.5 uses (1−|x|)² for 1−x²: <span class="ex">¯1○0.5</span> gives 0.785.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 29 CircleFunctionEval $1D0902, $1D0D6E</span></div></li>
+      <li class="bug" data-sev="med"><h3><code>⎕NL 2</code> leaves out boolean variables</h3>
+        <p>After <span class="ex">A←1</span>, <span class="ex">B←2</span>, <span class="ex">C←1 0 1</span>, <span class="ex">⎕NL 2</span> lists only B: packed booleans have no case.</p>
+        <div class="meta"><span class="pill run">run</span><span class="where">CODE 22 NLCollectFromSymtab $162438</span></div></li>
       <li class="bug" data-sev="med"><h3>A float circle selector is truncated, not checked</h3>
         <p>The left argument goes through <code>_X2L</code>, which truncates toward zero, with no integer test: <span class="ex">1.7○0</span> computes <code>1○0</code> (0) and <span class="ex">2.7○0</span> computes <code>2○0</code> (1).</p>
         <div class="meta"><span class="pill run">run</span><span class="where">CODE 29 ScalarKernelCircle $1D0000</span></div></li>
@@ -279,10 +282,13 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="functions">
     <div class="sec-head">
-      <h2>User functions and the interpreter <span class="count">9 headline items</span></h2>
+      <h2>User functions and the interpreter <span class="count">10 headline items</span></h2>
       <p>Defined functions don’t behave the way APL specifies once they get longer, recursive or suspended.</p>
     </div>
     <ol class="bugs">
+      <li class="bug" data-sev="med"><h3>Closing the variable editor breaks the next line</h3>
+        <p>After editing a variable through Edit Object… and closing the editor, <span class="ex">1+1</span> gives DOMAIN ERROR once: the editor leaves the edited value on the stack, which only <code>⎕EDIT</code> takes off.</p>
+        <div class="meta"><span class="pill run">run</span><span class="where">CODE 6 CloseEditWindow</span></div></li>
       <li class="bug" data-sev="high"><h3>Functions of 128 lines or more return after line 1</h3>
         <p>The line count is a signed byte, so from 128 lines the end-of-function test fires early.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 1 InterpStep $121D4</span></div></li>
@@ -315,10 +321,13 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
 
   <section id="features">
     <div class="sec-head">
-      <h2>Missing or refused features <span class="count">9 headline items</span></h2>
+      <h2>Missing or refused features <span class="count">10 headline items</span></h2>
       <p>Things the parser or the documentation promise that the code doesn’t deliver, usually with a misleading error.</p>
     </div>
     <ol class="bugs">
+      <li class="bug" data-sev="high"><h3><code>×</code> refuses a boolean with an integer</h3>
+        <p><span class="ex">1×2</span> and <span class="ex">1 0×5 6</span> give DOMAIN ERROR; <span class="ex">(1+0)×2</span> and <span class="ex">1×2.5</span> work. The float path that is always used has no boolean–integer pair, so <span class="ex">FOO 1</span> fails for <code>Z←X×2</code>.</p>
+        <div class="meta"><span class="pill run">run</span><span class="where">CODE 31 ScalarKernelMultiply $1F0000</span></div></li>
       <li class="bug" data-sev="med"><h3><code>*</code> and <code>⍟</code> refuse every boolean</h3>
         <p>Any value of only 0s and 1s is a packed boolean, literal or comparison result, and these two have no case for it: <span class="ex">*1</span>, <span class="ex">⍟1</span> and <span class="ex">*(0=0)</span> give DOMAIN ERROR, while <span class="ex">*0+0</span> gives 1.</p>
         <div class="meta"><span class="pill run">run</span><span class="where">CODE 19 MonNaturalLog $130504, MonExponential $130814</span></div></li>
@@ -343,8 +352,8 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
       <li class="bug" data-sev="med"><h3>System-variable ranges differ from the manual</h3>
         <p><code>⎕PP</code> accepts 4–19 (manual 3–19), <code>⎕PW</code> 0–120 (manual 12–255), and <code>⎕NC</code> never returns 1 for labels.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 23 set hooks</span></div></li>
-      <li class="bug" data-sev="med"><h3>Copy Objects… copies nothing</h3>
-        <p>The dialog lists the <em>current</em> workspace’s names instead of the chosen file’s, always draws “(empty list)”, and on OK returns without copying.</p>
+      <li class="bug" data-sev="med"><h3>Copy Objects… can’t be chosen, and copies nothing</h3>
+        <p>The menu item is disabled in MENU 320 and nothing enables it, so neither the menu nor ⌘Y reaches it. Called anyway, the dialog lists the <em>current</em> workspace’s names instead of the chosen file’s, always draws “(empty list)”, and on OK returns without copying.</p>
         <div class="meta"><span class="pill asm">asm</span><span class="where">CODE 14 CmdCopyObjects $E0FBA</span></div></li>
     </ol>
   </section>
@@ -410,7 +419,7 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; fl
   </section>
 
   <footer>
-    <p class="fine">This page lists the 87 items with the most user-visible impact. The full table of 170 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
+    <p class="fine">This page lists the 90 items with the most user-visible impact. The full table of 173 findings, with exact addresses and the reasoning for each, is in <code>Extracted/MacAPL/ANALYSIS.md</code>; the per-function analysis is in the Ghidra project “MacAPL” and its scripts in <code>Converted/tools/ghidra/</code>.</p>
     <p class="fine">Addresses are Ghidra addresses: CODE segment <em>n</em> is loaded at $n0000 (hex <em>n</em>), the A5 world at $800000.</p>
   </footer>
 </div>

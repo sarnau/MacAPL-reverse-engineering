@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wrap build/code47.bin into resource 'CODE' 47 and write the "MacAPL Key" file.
+"""Wrap build/code47.bin into resource 'CODE' 47 and write the "MacAPL Key" file, with
+the ALRT 326 ("Save changes?") the application asks the key file for.
 
 The CODE header is the one MacAPL's jump table implies: the first entry's offset
 in the table ($0A68 = 8 x 333, JT333) and the number of entries (2, JT333 and
@@ -18,6 +19,12 @@ import os, struct, subprocess, sys, time
 NAME = 'MacAPL Key'
 FTYPE, FCREATOR = b'rsrc', b'RSED'
 JT_FIRST, JT_COUNT = 8 * 333, 2
+# ALRT 326, "Save changes?": CloseWorkspace (CODE 6) calls Alert(326) when the key file
+# is there, but MacAPL has no ALRT 326 (only its item list, DITL 327 "Chg"), so the key
+# file must have carried it. Reconstructed: rect (80,130)-(196,380), DITL 327, stages
+# $4444 (item 1, Yes, the default in every stage). Without it the alert never appears
+# and Close drops the changes.
+ALRT_326 = bytes.fromhex('0050008200c4017c0147') + b'\x44\x44'
 
 
 def resource_fork(resources):
@@ -78,7 +85,7 @@ def main():
     # the two entry points must be branches at $0000 and $0010
     assert code[0:2] == b'\x60\x00' and code[0x10:0x12] == b'\x60\x00', 'entry branches missing'
     seg = struct.pack('>HH', JT_FIRST, JT_COUNT) + code
-    fork = resource_fork([(b'CODE', 47, 0x20, seg)])
+    fork = resource_fork([(b'CODE', 47, 0x20, seg), (b'ALRT', 326, 0x20, ALRT_326)])
 
     rsrc_path = os.path.join(out, NAME + '.rsrc')
     open(rsrc_path, 'wb').write(fork)

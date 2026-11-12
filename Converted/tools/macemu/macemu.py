@@ -10,8 +10,12 @@ operating system and Toolbox are Python:
   - Memory Manager: handles and pointers in one heap (never compacted)
   - Resource Manager: the application's own resource fork, plus extra files
   - File Manager (MFS and HFS calls): one volume, mapped to a host directory
-  - QuickDraw, Window, Menu, Dialog, TextEdit, Event Manager: stubs; text drawn
-    into windows is collected as the application's output
+  - QuickDraw, Window, Menu, TextEdit, Event Manager: real records, nothing drawn;
+    text drawn into windows is collected as the application's output
+  - Dialog Manager: real DialogRecords and item lists; ModalDialog and alerts take
+    their answers from `dialog_queue` and call the application's filterProc
+  - Print Manager: the .Print driver and a printer resource file of PDEF stubs; the
+    text drawn into the printing port is kept per page (`printed`)
   - SANE (_FP68K, _DecStr68K): exact arithmetic on 80-bit extended in Python
 
 Toolbox traps that aren't implemented stop the run with their name, so that the
@@ -36,6 +40,9 @@ HEAP_LO, HEAP_HI = 0x020000, 0x5F0000
 STACK_BASE = 0x6F0000           # CurStackBase; the A5 world sits above it
 SCREEN = 0x7A0000               # 512 x 342 x 1 bit
 EXIT_ADDR = 0x000F00            # returning here ends the run (ExitToShell)
+TRAMP = 0x000F10                # the return address of a call into the application (call68k)
+SYS_REF = 1                     # the System file's refNum (its resources: Mac.SYSTEM_RES)
+PRINT_TRAP = 0xA0FD             # the trap of the fake printer's PDEF routines (Mac.os_FD)
 VREF = -1                       # the one volume
 
 
@@ -315,8 +322,10 @@ class Mac:
         self.lowmem()
 
     # -------- memory helpers
-    def r(self, a, n): return bytes(self.mu.mem_read(a, n))
-    def w(self, a, b): self.mu.mem_write(a, bytes(b))
+    # a 68000 has 24 address lines: the high byte of an address (a master pointer's
+    # flags, for instance) is not looked at
+    def r(self, a, n): return bytes(self.mu.mem_read(a & 0xFFFFFF, n))
+    def w(self, a, b): self.mu.mem_write(a & 0xFFFFFF, bytes(b))
     def r8(self, a): return self.r(a, 1)[0]
     def r16(self, a): return struct.unpack('>H', self.r(a, 2))[0]
     def r16s(self, a): return struct.unpack('>h', self.r(a, 2))[0]
@@ -364,6 +373,7 @@ class Mac:
         w32(0xA06, 0xFFFFFFFF)               # MinusOne
         w32(0xA02, 0x00010001)               # OneOne
         w16(0x28E, 0x7FFF)                   # ROM85: 128K ROM
+        w16(0x100, 0xFFFF)                   # MonkeyLives: negative, the Monkey isn't running
         w16(0x3F6, 94)                       # FSFCBLen: HFS present
         w32(0x824, SCREEN)                   # ScrnBase
         w16(0x106, 64)                       # ScreenRow
@@ -386,6 +396,7 @@ class Mac:
         w32(0x10C, STACK_BASE)               # BufPtr (set again at launch)
         # an exit trampoline: _ExitToShell
         w16(EXIT_ADDR, 0xA9F4)
+        w16(TRAMP, 0xA0FE)                   # an A-line word: returning there traps (call68k)
 
     # -------- Memory Manager
     def new_handle(self, data_or_size, clear=True):
@@ -475,8 +486,19 @@ class Mac:
                     self.handle_res[h] = key
                 self.w16(0xA60, 0)                   # ResErr: every Resource Manager call sets it
                 return h
+        if only is None and (rtype, rid) in self.SYSTEM_RES:       # the System file, last in the chain
+            key = (SYS_REF, rtype, rid)
+            h = self.res_handles.get(key)
+            if h is None or h not in self.handles:
+                h = self.new_handle(self.SYSTEM_RES[(rtype, rid)])
+                self.res_handles[key] = h; self.handle_res[h] = key
+            self.w16(0xA60, 0)
+            return h
         self.w16(0xA60, -192 & 0xFFFF)               # resNotFound
         return 0
+    # the System file has one resource: STR -8192, the printer resource file's name
+    PRINTER = b'Fake Printer'
+    SYSTEM_RES = {(b'STR ', -8192): bytes([len(PRINTER)]) + PRINTER}
 
     # -------- launch
     def launch(self, documents=()):
@@ -555,10 +577,47 @@ class Mac:
             uc.emu_stop()
 
     # -------- traps
+    # -------- calling the application's code from a trap (ModalDialog's filterProc)
+    #
+    # call68k pushes a Pascal call (result space, arguments) with TRAMP as its return
+    # address and continues at the routine; when it returns to TRAMP, cont(result bytes)
+    # gives the next PC: another call, or the trap's own return address.
+    callbacks = ()
+
+    def call68k(self, addr, args, rsize, cont):
+        if rsize:
+            self.push(bytes(rsize))
+        for size, v in args:
+            self.push(struct.pack('>I', v & 0xFFFFFFFF) if size == 4 else struct.pack('>H', v & 0xFFFF))
+        self.push(struct.pack('>I', TRAMP))
+        self.callbacks = list(self.callbacks) + [(rsize, cont)]
+        return addr
+
+    def _trampoline(self):
+        cbs = list(self.callbacks)
+        rsize, cont = cbs.pop()
+        self.callbacks = cbs
+        return cont(self.pop(rsize) if rsize else b'')
+
+    CALLEE_SAVED = [D[3], D[4], D[5], D[6], D[7], A[2], A[3], A[4], A[5], A[6]]
+
+    def save_regs(self): return [self.reg(r) for r in self.CALLEE_SAVED]
+    def restore_regs(self, regs):
+        for r, v in zip(self.CALLEE_SAVED, regs): self.setreg(r, v)
+
     def _interrupt(self, uc, intno, ud):
         pc = self.reg(UC_M68K_REG_PC)
         if intno != 10:
             self.stop(('exception %d at PC=%06X; ' % (intno, pc)) + self.context())
+            return
+        if pc == TRAMP and self.callbacks:
+            try:
+                newpc = self._trampoline()
+            except StopRun as e:
+                self.stop(str(e)); return
+            if self.stop_reason:
+                uc.emu_stop(); return
+            self.setreg(UC_M68K_REG_PC, newpc)
             return
         w = self.r16(pc)
         try:
@@ -734,6 +793,9 @@ class Mac:
 
     def fs_open(self, w, rsrc_fork):
         a0 = self.reg(A[0])
+        if not rsrc_fork and self.pb_name() == b'.Print':        # the printer driver: refNum -3
+            self.w16(a0 + 24, -3 & 0xFFFF)
+            return self.fs_done(0)
         hfs = w & 0x0200
         path = self.pb_path(self.r32(a0 + 48) if hfs else None)
         if rsrc_fork:
@@ -753,6 +815,8 @@ class Mac:
 
     def fs_close(self, w):
         a0 = self.reg(A[0])
+        if self.r16s(a0 + 24) == -3:                            # the printer driver
+            return self.fs_done(0)
         ref = self.r16(a0 + 24)
         f = self.fcbs.pop(ref, None)
         if f is None:
@@ -1015,9 +1079,9 @@ class Mac:
         'InitCursor': ('', 0), 'InitDialogs': ('l', 0), 'InitFonts': ('', 0), 'InitGraf': ('l', 0),
         'InitMenus': ('', 0), 'InitWindows': ('', 0), 'InsertMenu': ('lw', 0), 'InvalRect': ('l', 0),
         'InverRect': ('l', 0), 'IsDialogEvent': ('l', 2), 'LoadResource': ('l', 0), 'LocalToGlobal': ('l', 0),
-        'MenuKey': ('w', 4), 'MenuSelect': ('l', 4), 'ModalDialog': ('ll', 0), 'MoveTo': ('ww', 0),
+        'MenuKey': ('w', 4), 'MenuSelect': ('l', 4), 'MoveTo': ('ww', 0),
         'MoveWindow': ('lwww', 0), 'NewMenu': ('wl', 4), 'NewRgn': ('', 4),
-        'NewWindow': ('lllwwlwl', 4), 'NoteAlert': ('wl', 2), 'ObscureCursor': ('', 0), 'OffSetRect': ('lww', 0),
+        'NewWindow': ('lllwwlwl', 4), 'NewDialog': ('lllwwlwll', 4), 'NoteAlert': ('wl', 2), 'ObscureCursor': ('', 0), 'OffSetRect': ('lww', 0),
         'OpenDeskAcc': ('l', 2), 'OpenPort': ('l', 0), 'OpenResFile': ('l', 2), 'PaintRect': ('l', 0),
         'PaintRgn': ('l', 0), 'ParamText': ('llll', 0), 'PenMode': ('w', 0), 'PenNormal': ('', 0),
         'PenPat': ('l', 0), 'PenSize': ('ww', 0), 'PicComment': ('wwl', 0), 'PortSize': ('ww', 0),
@@ -1088,7 +1152,9 @@ class Mac:
     # -------- Segment Loader (raw: re-executes the jump-table entry)
     def raw_LoadSeg(self):
         seg = self.popw()
-        h = self.get_resource(b'CODE', seg, only=self.app_ref)
+        # the application's own segment first; else GetResource through the resource
+        # chain, as the Segment Loader does (MacAPL's CODE 47 comes from "MacAPL Key")
+        h = self.get_resource(b'CODE', seg, only=self.app_ref) or self.get_resource(b'CODE', seg)
         if not h:
             raise StopRun('CODE %d missing' % seg)
         base = self.r32(h) & 0xFFFFFF
@@ -1148,6 +1214,8 @@ class Mac:
             nm = self.resfiles.get(ref, {}).get((t, i), [0, None])[1] or b''
             self.w(np, bytes([len(nm)]) + nm)
     def t_OpenResFile(self, np):
+        if self.pstr(np) == self.PRINTER:
+            return self.open_printer_file()
         path = self.vol.resolve(self.pstr(np), self.cur_dir) + '.rsrc'
         if not os.path.exists(path):
             self.w16(0xA60, -193 & 0xFFFF); return 0xFFFF
@@ -1225,9 +1293,33 @@ class Mac:
         self.w32(self.qd_thePort, p)
     def t_GetPort(self, vp): self.w32(vp, self.port)
     def t_GetWMgrPort(self, vp): self.w32(vp, self.port)
-    def t_DrawString(self, s): self.output.append(self.pstr(s))
-    def t_DrawChar(self, c): self.output.append(bytes([c & 0xFF]))
-    def t_DrawText(self, buf, first, n): self.output.append(self.r(buf + first, n))
+    def t_DrawString(self, s): self.draw(self.pstr(s))
+    def t_DrawChar(self, c): self.draw(bytes([c & 0xFF]))
+    def t_DrawText(self, buf, first, n): self.draw(self.r(buf + first, n))
+    CHAR_W = 6                                   # every character is 6 pixels wide (StringWidth)
+    def draw(self, text):
+        """text drawn at the pen: to the output, or the printed page; the pen moves on"""
+        v, h = self.pen()
+        if self.port and self.port == self.print_port and self.print_page is not None:
+            self.print_page.append(('text', v, h, text))
+        else:
+            self.output.append(text)
+        self.set_pen(v, h + self.CHAR_W * len(text))
+    # the pen: pnLoc of the current port (+48)
+    def pen(self): return struct.unpack('>hh', self.r(self.port + 48, 4)) if self.port else (0, 0)
+    def set_pen(self, v, h):
+        if self.port: self.w(self.port + 48, struct.pack('>HH', v & 0xFFFF, h & 0xFFFF))
+    def t_MoveTo(self, h, v): self.set_pen(self.s16(v), self.s16(h))
+    def t_Move(self, dh, dv):
+        v, h = self.pen(); self.set_pen(v + self.s16(dv), h + self.s16(dh))
+    def t_LineTo(self, h, v):
+        v0, h0 = self.pen(); v, h = self.s16(v), self.s16(h)
+        if self.port and self.port == self.print_port and self.print_page is not None and v == v0:
+            self.print_page.append(('rule', v, min(h0, h), max(h0, h)))
+        self.set_pen(v, h)
+    def t_Line(self, dh, dv):
+        v, h = self.pen(); self.t_LineTo(h + self.s16(dh), v + self.s16(dv))
+    def t_GetPen(self, p): self.w(p, self.r(self.port + 48, 4) if self.port else bytes(4))
     def t_StringWidth(self, s): return 6 * self.r8(s)
     def t_CharWidth(self, c): return 6
     def t_TextWidth(self, buf, first, n): return 6 * n
@@ -1357,7 +1449,10 @@ class Mac:
         t, l = struct.unpack('>hh', self.r(w + 16, 4))
         self.w(w + 16, struct.pack('>hhhh', t, l, t + self.s16(ht), l + self.s16(wd)))
     def t_FindWindow(self, pt, vw):
-        self.w32(vw, 0); return 0                                    # inDesk: nothing is clicked
+        self.w32(vw, 0)
+        if self.menu_pick and self.pt(pt)[0] < self.r16s(0xBAA):
+            return 1                                                 # inMenuBar
+        return 0                                                     # inDesk: nothing is clicked
     def t_GrowWindow(self, w, pt, r): return 0
     def t_TrackBox(self, w, pt, part): return 0
     def t_ZoomWindow(self, w, part, front): pass
@@ -1490,7 +1585,19 @@ class Mac:
     def t_SetItmMark(self, menu, item, ch): self.item_field(menu, item, 3, ch)
     def t_GetItmMark(self, menu, item, mp): self.w16(mp, self.item_field(menu, item, 3))
     def t_SetItmStyle(self, menu, item, st): self.item_field(menu, item, 4, st)
-    def t_MenuSelect(self, pt): return 0
+    menu_pick = None                        # (menu ID, item, force): what MenuSelect returns next
+    def t_MenuSelect(self, pt):
+        pick, self.menu_pick = self.menu_pick, None
+        if not pick: return 0
+        mid, item, force = pick
+        for m in self.menu_bar:
+            p = self.r32(m) & 0xFFFFFF
+            if self.r16s(p) == mid:
+                flags = self.r32(p + 10)
+                if force or (flags & 1 and (item >= 32 or flags & (1 << item))):
+                    return (mid << 16) | item
+                self.output.append(b'[menu %d item %d is disabled]\n' % (mid, item))
+        return 0
     def t_MenuKey(self, ch):
         ch = bytes([ch & 0xFF]).upper()[0]
         for m in self.menu_bar:
@@ -1508,7 +1615,11 @@ class Mac:
         t, l, b, r = self.rect(a); dh, dv = self.s16(dh), self.s16(dv)
         self.w(a, struct.pack('>hhhh', t + dv, l + dh, b - dv, r - dh))
     def t_PtInRect(self, p, a):
+        # the ROM pops the point's v into D1 and h into D0, and they stay there: the List
+        # Manager (MacAPL's PACK 0, SelectRange $5A0) passes D1 on as the row of a cell
         v, h = self.pt(p); t, l, b, r = self.rect(a)
+        self.setreg(D[1], (self.reg(D[1]) & 0xFFFF0000) | (v & 0xFFFF))
+        self.setreg(D[0], (self.reg(D[0]) & 0xFFFF0000) | (h & 0xFFFF))
         return 0x0100 if t <= v < b and l <= h < r else 0
     def t_EqualRect(self, a, b): return 0x0100 if self.r(a, 8) == self.r(b, 8) else 0
     def t_EmptyRect(self, a):
@@ -1614,42 +1725,503 @@ class Mac:
     def t_EventAvail(self, mask, ev): self.w(ev, bytes(16)); return 0
     def t_TickCount(self):
         self.ticks += 1; self.w32(0x16A, self.ticks); return self.ticks
-    def t_GetMouse(self, p): self.w32(p, 0)
+    mouse_global = None                     # (v, h) of the last mouse-down a dialog answer posted
+    def t_GetMouse(self, p):
+        if self.mouse_global is None: self.w32(p, 0); return
+        bt, bl = self.port_origin(); v, h = self.mouse_global
+        self.w(p, struct.pack('>HH', (v + bt) & 0xFFFF, (h + bl) & 0xFFFF))
     def t_SystemEvent(self, ev): return 0
     def t_IsDialogEvent(self, ev): return 0
     def t_DialogSelect(self, ev, vd, vi): return 0
     def t_SysEdit(self, cmd): return 0
 
-    # -------- dialogs and alerts
-    def t_GetNewDialog(self, did, st, behind):
-        if not st: st = self.new_ptr(170)
-        self.w(st + 16, struct.pack('>hhhh', 0, 0, 200, 400))
-        self.dialog_id = self.s16(did)
-        return st
-    def t_GetDItem(self, dlg, item, vt, vh, vbox):
-        self.w16(vt, 0); self.w32(vh, self.new_handle(16)); self.w(vbox, bytes(8))
-    def t_GetIText(self, h, sp): self.w8(sp, 0)
-    def t_SetIText(self, h, s): self.output.append(b'[text] ' + self.pstr(s) + b'\n')
-    def t_ModalDialog(self, filt, vi):
-        raise StopRun('ModalDialog (dialog %s) needs a user; %s' % (getattr(self, 'dialog_id', '?'), self.context()))
-    def t_ParamText(self, a, b, c, d): self.param_text = [self.pstr(x) for x in (a, b, c, d)]
-    def alert(self, kind, aid):
-        aid = self.s16(aid)
-        text = b''
-        ah = self.get_resource(b'ALRT', aid)
-        if ah:
-            dh = self.get_resource(b'DITL', self.r16s((self.r32(ah) & 0xFFFFFF) + 8))
-            if dh:
-                b = self.r(self.r32(dh) & 0xFFFFFF, self.handles[dh][0])
-                c = struct.unpack('>h', b[:2])[0] + 1; p = 2
-                for _ in range(c):
-                    ln = b[p + 13]
-                    if b[p + 12] & 0x7F == 8: text += b[p + 14:p + 14 + ln] + b' '
-                    p += 14 + ln + (ln & 1)
+    # -------- Print Manager: a fake printer
+    #
+    # MacAPL's PrLink (CODE 12) opens the .Print driver (refNum -3 here), reads the
+    # printer resource file's name from STR -8192 in the System file, opens it, and
+    # calls the routines of its PDEF resources (PDEF n + offset). That file is made
+    # here: each PDEF is a table of PRINT_TRAP, RTS pairs, and os_FD does the routine:
+    # PDEF 0-3 PrOpenDoc, PrCloseDoc, PrOpenPage, PrClosePage; PDEF 4 PrintDefault,
+    # PrStlDialog, PrJobDialog, PrStlInit, PrJobInit, PrDlgMain, PrValidate, PrJobMerge;
+    # PDEF 5 PrPicFile. The page is 8 by 10.5 inches at 72 dpi; the dialogs take
+    # ('print', ok) from dialog_queue, else OK. Text drawn into the printing port
+    # while a page is open is kept in self.printed, a list of pages, each a list of
+    # ('text', v, h, bytes) and ('rule', v, h1, h2); page_lines() lays a page out.
+    print_port = None
+    print_page = None
+    printer_ref = None
+    PAGE = (0, 0, 756, 576)                       # rPage: top, left, bottom, right
+    PDEF_ROUTINES = {
+        0: {0: ('PrOpenDoc', 'lll', 4), 4: ('PrCloseDoc', 'l', 0), 8: ('PrOpenPage', 'll', 0),
+            12: ('PrClosePage', 'l', 0)},
+        4: {0: ('PrintDefault', 'l', 0), 4: ('PrStlDialog', 'l', 2), 8: ('PrJobDialog', 'l', 2),
+            12: ('PrStlInit', 'l', 4), 16: ('PrJobInit', 'l', 4), 20: ('PrDlgMain', 'll', 2),
+            24: ('PrValidate', 'l', 2), 28: ('PrJobMerge', 'll', 0)},
+        5: {0: ('PrPicFile', 'lllll', 0)},
+        6: {0: ('PrCfgDialog', '', 0)},
+    }
+    for _k in (1, 2, 3):
+        PDEF_ROUTINES[_k] = PDEF_ROUTINES[0]
+
+    def open_printer_file(self):
+        for ref in self.res_chain:
+            if ref == self.printer_ref:
+                self.cur_res = ref; self.w16(0xA60, 0); return ref
+        code = struct.pack('>HH', PRINT_TRAP, 0x4E75) * 8
+        res = {(b'PDEF', i): [0, None, code] for i in self.PDEF_ROUTINES}
+        ref = self.open_resource_data(build_resource_fork(res), b'(printer)')
+        self.printer_ref = ref
+        self.cur_res = ref
+        self.w16(0xA60, 0)
+        return ref
+
+    def os_FD(self, w):
+        pc = self.reg(UC_M68K_REG_PC)
+        for (ref, t, i), h in self.res_handles.items():
+            if t == b'PDEF' and h in self.handles:
+                base = self.r32(h) & 0xFFFFFF
+                if base <= pc < base + self.handles[h][0]:
+                    break
+        else:
+            raise StopRun('printer trap outside a PDEF; %s' % self.context())
+        name, spec, rsize = self.PDEF_ROUTINES[i][pc - base]
+        ret = self.popl()                                       # into PrLink: Pascal, the callee pops
+        args = [self.popl() if c == 'l' else self.popw() for c in reversed(spec)][::-1]
+        self.w16(0x944, 0)                                      # PrintErr
+        v = getattr(self, 'pr_' + name, lambda *a: 0)(*args)
+        if rsize: self.result(v or 0, rsize)
+        self.push(struct.pack('>I', ret))
+        self.setreg(D[0], 0)
+
+    def print_defaults(self, hp, force=False):
+        p = self.r32(hp) & 0xFFFFFF
+        if not force and self.r16(p) == 3:
+            return False
+        t, l, b, r = self.PAGE
+        rec = bytearray(120)
+        struct.pack_into('>hhhh4h', rec, 0, 3, 0, 72, 72, t, l, b, r)          # iPrVersion, prInfo
+        struct.pack_into('>4h', rec, 16, t - 18, l - 18, b + 18, r + 18)       # rPaper
+        struct.pack_into('>hhh4h', rec, 32, 0, 72, 72, t, l, b, r)             # prInfoPT
+        struct.pack_into('>hhh', rec, 62, 1, 9999, 1)                          # prJob: pages, copies
+        self.w(p, rec)                                          # bJDocLoop 0: draft printing
+        return True
+
+    def print_dialog(self, kind, hp):
+        self.print_defaults(hp)
+        e = self.queue_next(('print',))
+        ok = e[1] if e else True
+        self.dlog(b'[%s] -> %s' % (kind, b'OK' if ok else b'Cancel'))
+        return 0x0100 if ok else 0
+
+    def pr_PrintDefault(self, hp): self.print_defaults(hp, True)
+    def pr_PrValidate(self, hp): return 0x0100 if self.print_defaults(hp) else 0
+    def pr_PrStlDialog(self, hp): return self.print_dialog(b'Page Setup dialog', hp)
+    def pr_PrJobDialog(self, hp): return self.print_dialog(b'Print job dialog', hp)
+    def pr_PrDlgMain(self, hp, init): return self.print_dialog(b'Print dialog', hp)
+
+    def pr_PrOpenDoc(self, hp, port, iobuf):
+        if not port: port = self.new_ptr(180)
+        t, l, b, r = self.PAGE
+        g = bytearray(108)
+        struct.pack_into('>hIh4h4h', g, 0, 0, 0, 72, t, l, b, r, t, l, b, r)   # device, portBits, portRect
+        struct.pack_into('>II', g, 24, self.t_NewRgn(), self.t_NewRgn())
+        struct.pack_into('>hh', g, 52, 1, 1)                                   # pnSize
+        struct.pack_into('>hhhh', g, 68, 0, 0, 1, 12)                          # txFont, txFace, txMode, txSize
+        self.w(port, g)
+        self.print_port = port
+        self.printed = getattr(self, 'printed', [])
+        self.t_SetPort(port)
+        return port
+    def pr_PrCloseDoc(self, port):
+        self.print_page = None
+    def pr_PrOpenPage(self, port, frame):
+        self.print_page = []
+        self.printed = getattr(self, 'printed', []) + [self.print_page]
+        self.set_pen(0, 0)
+    def pr_PrClosePage(self, port):
+        self.print_page = None
+
+    def page_lines(self, page, line_height=14):
+        """a printed page as lines of text: each pen height a line (blank lines for gaps),
+        each character in a 6-pixel column, a rule as hyphens"""
+        rows = {}
+        for item in page:
+            rows.setdefault(item[1], []).append(item)
+        out, last = [], None
+        for v in sorted(rows):
+            if last is not None and v - last > line_height * 3 // 2:
+                out += [b''] * ((v - last) // line_height - 1)
+            last = v
+            line = bytearray()
+            for item in rows[v]:
+                col = max(0, item[2] // self.CHAR_W)
+                text = item[3] if item[0] == 'text' else b'-' * max(1, (item[3] - item[2]) // self.CHAR_W)
+                if len(line) < col: line += b' ' * (col - len(line))
+                line[col:col + len(text)] = text
+            out.append(bytes(line).rstrip())
+        return out
+
+    # -------- Dialog Manager
+    #
+    # A dialog is a real DialogRecord (170 bytes): a window (windowKind dialogKind) with
+    # items (+156), textH (+160, not used: 0), editField (+164) and aDefItem (+168). The
+    # item list is the DITL with each item's handle filled in: a ControlHandle for a
+    # button, check box or radio button, a text handle for static and edit text, the
+    # resource for an icon or picture, 0 (no proc) for a user item. Nothing is drawn.
+    # Showing a dialog writes its texts (after ParamText) to the output and dialog_log.
+    #
+    # ModalDialog answers from dialog_queue, one entry at a time, each an event that
+    # first goes to the filterProc, as the Toolbox does (with a null event before it):
+    #   ('item', n)          a click in the middle of item n
+    #   ('text', n, s)       select all of edit item n and type s, a key-down per character
+    #   ('key', ch)          a key-down (a character code: 13 Return, 3 Enter, 9 Tab)
+    #   ('list', [cells])    clicks in the List Manager list of the dialog: the first plain,
+    #                        the others with Command; a cell is a row or the cell's text
+    # Without a filter, or when it doesn't take the event: a click in an enabled item
+    # (a control only if active) returns it, a click in an edit item makes it the edit
+    # field, a key goes to the edit field (and returns it if enabled); with no filter
+    # Return and Enter give item 1. With no answer left, ModalDialog stops the run.
+    # Alerts take ('alert', n) when it is next in the queue, else the default item.
+    # Print Manager dialogs take ('print', True/False), else OK.
+    dialog_queue = ()
+    dialogs = None                                  # dialog -> {'id', 'edit', 'sel', 'mark'}
+
+    def queue_next(self, kinds):
+        q = list(self.dialog_queue)
+        if q and q[0][0] in kinds:
+            e = q.pop(0); self.dialog_queue = q
+            return e
+        return None
+
+    def dlog(self, line):
+        self.dialog_log = getattr(self, 'dialog_log', []) + [line]
+        self.output.append(line + b'\n')
+
+    def param(self, text):
         for i, s in enumerate(getattr(self, 'param_text', [b''] * 4)):
             text = text.replace(b'^%d' % i, s)
-        self.output.append(b'[%s %d] %s\n' % (kind.encode(), aid, text))
-        return 1
+        return text
+
+    def ditl_parse(self, b):
+        """[(offset in the list, handle, rect, type, data)] of an item list"""
+        out, p = [], 2
+        if len(b) < 2:
+            return out
+        n = struct.unpack('>h', b[:2])[0] + 1
+        for _ in range(max(0, n)):
+            if p + 14 > len(b):
+                break
+            ln = b[p + 13]
+            out.append((p, struct.unpack('>I', b[p:p + 4])[0], b[p + 4:p + 12], b[p + 12], b[p + 14:p + 14 + ln]))
+            p += 14 + ln + (ln & 1)
+        return out
+
+    def hdata(self, h):
+        return self.r(self.r32(h) & 0xFFFFFF, self.handles[h][0]) if h in self.handles else b''
+
+    def hset(self, h, data):
+        self.set_handle_size(h, len(data))
+        if data: self.w(self.r32(h) & 0xFFFFFF, data)
+
+    def dlg_items(self, dlg):
+        return self.ditl_parse(self.hdata(self.r32(dlg + 156)))
+
+    def make_dialog(self, st, bounds, title, vis, proc, behind, goaway, refcon, ditl, did):
+        if not st: st = self.new_ptr(170)
+        mark = self.mp_next
+        self.make_window(st, bounds, title, vis, proc, behind, goaway, refcon)
+        self.pending_updates = [x for x in getattr(self, 'pending_updates', []) if x != st]
+        self.w16(st + 108, 2)                                            # dialogKind
+        items = bytearray(ditl)
+        edit = -1
+        for off, _, rect, typ, data in self.ditl_parse(ditl):
+            t = typ & 0x7F
+            h = 0
+            if t & 4:                                                    # ctrlItem
+                if t & 3 == 3:
+                    h = self.t_GetNewControl(struct.unpack('>h', data[:2])[0], st)
+                    self.w(self.ctl(h) + 8, rect)
+                else:
+                    tmp = self.new_ptr(8 + 256); self.w(tmp, rect); self.w(tmp + 8, bytes([len(data)]) + data)
+                    h = self.t_NewControl(st, tmp, tmp + 8, 0x0100, 0, 0, 1, t & 3, 0)
+            elif t & 8 or t & 16:                                        # statText, editText
+                h = self.new_handle(data)
+                if t & 16 and edit < 0: edit = off
+            elif t & 32:
+                h = self.get_resource(b'ICON', struct.unpack('>h', data[:2])[0])
+            elif t & 64:
+                h = self.get_resource(b'PICT', struct.unpack('>h', data[:2])[0])
+            struct.pack_into('>I', items, off, h)
+        self.w32(st + 156, self.new_handle(bytes(items)))
+        self.w32(st + 160, 0)
+        num = [k for k, it in enumerate(self.ditl_parse(ditl)) if it[0] == edit]
+        self.w16(st + 164, num[0] if num else -1)
+        self.w16(st + 166, 0); self.w16(st + 168, 1)
+        if self.dialogs is None: self.dialogs = {}
+        self.dialogs[st] = {'id': did, 'edit': num[0] + 1 if num else 0, 'sel': (0, 32767), 'mark': mark,
+                            'shown': False}
+        return st
+
+    def show_dialog(self, dlg):
+        """the dialog's texts to the log, when it is first drawn (as the user sees it)"""
+        st = self.dialogs.get(dlg) if self.dialogs else None
+        if st and not st['shown'] and self.r8(dlg + 110):
+            st['shown'] = True
+            self.dlog(b'[Dialog %d] %s' % (st['id'], self.dialog_text(dlg)))
+
+    def dialog_text(self, dlg, values=False):
+        parts = []
+        for k, (off, h, rect, typ, data) in enumerate(self.dlg_items(dlg), 1):
+            t = typ & 0x7F
+            if t & 4 and h in self.handles:
+                p = self.ctl(h); title = self.pstr(p + 40)
+                v = self.r16s(p + 18)
+                parts.append(b'<' + title + b'>' if t & 3 == 0 else
+                             (b'[x] ' if v else b'[ ] ') + title if t & 3 == 1 else
+                             (b'(*) ' if v else b'( ) ') + title if t & 3 == 2 else title)
+            elif t & 8:
+                if not values: parts.append(self.param(self.hdata(h)))
+            elif t & 16:
+                parts.append(b'{' + self.hdata(h) + b'}')
+        return b' | '.join(parts)
+
+    def t_GetNewDialog(self, did, st, behind):
+        did = self.s16(did)
+        dh = self.get_resource(b'DLOG', did)
+        if not dh:
+            raise StopRun('GetNewDialog: no DLOG %d; %s' % (did, self.context()))
+        d = self.hdata(dh)
+        proc, vis, goaway, refcon, iid = struct.unpack('>hHHIh', d[8:20])
+        ih = self.get_resource(b'DITL', iid)
+        if not ih:
+            raise StopRun('GetNewDialog %d: no DITL %d; %s' % (did, iid, self.context()))
+        return self.make_dialog(st, d[:8], d[21:21 + d[20]], vis, proc, behind, goaway, refcon, self.hdata(ih), did)
+    def t_NewDialog(self, st, bounds, title, vis, proc, behind, goaway, refcon, items):
+        return self.make_dialog(st, self.r(bounds, 8), self.pstr(title), vis, proc, behind, goaway, refcon,
+                                self.hdata(items), 0)
+    def t_CloseDialog(self, dlg):
+        self.show_dialog(dlg)                                           # shown, never drawn
+        self.t_CloseWindow(dlg)
+        if self.dialogs: self.dialogs.pop(dlg, None)
+    t_DisposDialog = t_CloseDialog
+    def t_DrawDialog(self, dlg): self.show_dialog(dlg)
+    def t_GetDItem(self, dlg, item, vt, vh, vbox):
+        its = self.dlg_items(dlg)
+        if not 0 < item <= len(its):
+            self.w16(vt, 0); self.w32(vh, 0); self.w(vbox, bytes(8)); return
+        off, h, rect, typ, data = its[item - 1]
+        self.w16(vt, typ); self.w32(vh, h); self.w(vbox, rect)
+    def t_SetDItem(self, dlg, item, typ, h, box):
+        ih = self.r32(dlg + 156); its = self.dlg_items(dlg)
+        if 0 < item <= len(its):
+            p = (self.r32(ih) & 0xFFFFFF) + its[item - 1][0]
+            self.w32(p, h); self.w(p + 4, self.r(box, 8)); self.w8(p + 12, typ)
+    def t_GetIText(self, h, sp):
+        t = self.hdata(h)[:255]; self.w(sp, bytes([len(t)]) + t)
+    def t_SetIText(self, h, s):
+        if h in self.handles: self.hset(h, self.pstr(s))
+    def t_SelIText(self, dlg, item, s0, s1):
+        st = (self.dialogs or {}).get(dlg)
+        if st is not None:
+            st['edit'] = item; st['sel'] = (s0, s1); self.w16(dlg + 164, item - 1)
+    def t_ParamText(self, a, b, c, d): self.param_text = [self.pstr(x) for x in (a, b, c, d)]
+
+    def front_dialog(self):
+        for x in self.windows:
+            if self.r8(x + 110) and self.dialogs and x in self.dialogs: return x
+        return 0
+
+    def raw_ModalDialog(self):
+        vi = self.popl(); filt = self.popl()
+        dlg = self.front_dialog()
+        if not dlg:
+            raise StopRun('ModalDialog with no dialog on the screen; %s' % self.context())
+        self.show_dialog(dlg)
+        regs, sp, ret = self.save_regs(), self.reg(A[7]), self.trap_ret
+        def done():
+            self.restore_regs(regs); self.setreg(A[7], sp); self.mouse_global = None
+            return ret
+        return self.run_gen(self.modal_gen(dlg, filt, vi), done)
+
+    def run_gen(self, gen, done, send=None):
+        """drive a generator that yields calls into the application (addr, args, rsize)"""
+        try:
+            req = gen.send(send)
+        except StopIteration:
+            return done()
+        addr, args, rsize = req
+        return self.call68k(addr, args, rsize, lambda res: self.run_gen(gen, done, res))
+
+    def ev_record(self, what, msg=0, where=(0, 0), mods=0):
+        return struct.pack('>HIIhhH', what, msg, self.ticks, where[0], where[1], mods | 0x0080)
+
+    def to_global(self, dlg, v, h):
+        bt, bl = struct.unpack('>hh', self.r(dlg + 8, 4))
+        return v - bt, h - bl
+
+    def dialog_events(self, dlg):
+        """the events of the next answer for dialog dlg: (kind, event bytes or a function)"""
+        q = list(self.dialog_queue)
+        st = self.dialogs[dlg]
+        if not q or q[0][0] not in ('item', 'text', 'key', 'list'):
+            raise StopRun('ModalDialog (dialog %d) and no answer for it in the dialog queue; %s'
+                          % (st['id'], self.context()))
+        e = q.pop(0); self.dialog_queue = q
+        evs = [('event', self.ev_record(0))]
+        its = self.dlg_items(dlg)
+        if e[0] == 'item':
+            n = e[1]
+            if not 0 < n <= len(its):
+                raise StopRun('dialog %d has no item %d' % (st['id'], n))
+            t, l, b, r = struct.unpack('>hhhh', its[n - 1][2])
+            evs.append(('event', self.ev_record(1, 0, self.to_global(dlg, (t + b) // 2, (l + r) // 2))))
+        elif e[0] == 'key':
+            evs.append(('event', self.ev_record(3, e[1] & 0xFF)))
+        elif e[0] == 'text':
+            n, s = e[1], e[2]
+            def focus(n=n):
+                st['edit'] = n; st['sel'] = (0, 32767); self.w16(dlg + 164, n - 1)
+            evs.append(('do', focus))
+            evs += [('event', self.ev_record(3, c)) for c in s]
+        elif e[0] == 'list':
+            for k, cell in enumerate(e[1]):
+                evs.append(('list', (cell, 0 if k == 0 else 0x0100)))
+        return e, evs
+
+    def modal_gen(self, dlg, filt, vi):
+        st = self.dialogs[dlg]
+        evbuf = getattr(self, 'ev_buf', None) or self.new_ptr(16); self.ev_buf = evbuf
+        while True:
+            answer, evs = self.dialog_events(dlg)
+            for kind, ev in evs:
+                if kind == 'do':
+                    ev(); continue
+                if kind == 'list':
+                    ev = self.list_click_event(dlg, *ev)
+                self.mouse_global = struct.unpack('>hh', ev[10:14]) if ev[:2] == b'\0\1' else None
+                self.w(evbuf, ev)
+                if filt:
+                    res = yield (filt, [(4, dlg), (4, evbuf), (4, vi)], 2)
+                    if kind == 'list':
+                        self.dlog(b'[List] ' + self.list_text(self.dialog_list(dlg)))
+                    if res[0]:
+                        item = self.r16s(vi)
+                        self.dlog(b'[Dialog %d -> %d] %s' % (st['id'], item, self.dialog_text(dlg, True)))
+                        return
+                item = self.dialog_standard(dlg, self.r(evbuf, 16), not filt)
+                if item:
+                    self.w16(vi, item)
+                    self.dlog(b'[Dialog %d -> %d] %s' % (st['id'], item, self.dialog_text(dlg, True)))
+                    return
+
+    def dialog_standard(self, dlg, ev, no_filter):
+        """what DialogSelect (and the standard filter) does with an event: the item hit or 0"""
+        st = self.dialogs[dlg]
+        what, msg, _, v, h, mods = struct.unpack('>HIIhhH', ev)
+        its = self.dlg_items(dlg)
+        if what == 1:
+            bt, bl = struct.unpack('>hh', self.r(dlg + 8, 4))
+            lv, lh = v + bt, h + bl
+            for k, (off, ih, rect, typ, data) in enumerate(its, 1):
+                t, l, b, r = struct.unpack('>hhhh', rect)
+                if not (t <= lv < b and l <= lh < r): continue
+                enabled = not typ & 0x80
+                tt = typ & 0x7F
+                if tt & 16:
+                    st['edit'] = k; st['sel'] = (32767, 32767); self.w16(dlg + 164, k - 1)
+                if tt & 4 and (ih not in self.handles or self.r8(self.ctl(ih) + 17) == 255):
+                    return 0                                             # an inactive control
+                return k if enabled else 0
+            return 0
+        if what == 3:
+            ch = msg & 0xFF
+            if no_filter and ch in (3, 13):
+                return self.r16s(dlg + 168) or 1
+            k = st['edit']
+            if k and 0 < k <= len(its):
+                ih = its[k - 1][1]
+                txt = self.hdata(ih); s0, s1 = st['sel']
+                s0, s1 = min(s0, len(txt)), min(s1, len(txt))
+                if ch == 8:
+                    if s0 == s1 and s0: s0 -= 1
+                    txt = txt[:s0] + txt[s1:]; c = s0
+                else:
+                    txt = txt[:s0] + bytes([ch]) + txt[s1:]; c = s0 + 1
+                self.hset(ih, txt); st['sel'] = (c, c)
+                return k if not its[k - 1][3] & 0x80 else 0
+        return 0
+
+    # the List Manager list of a dialog: the newest ListRec whose port is the dialog
+    def dialog_list(self, dlg):
+        mark = self.dialogs[dlg]['mark']
+        best = 0
+        for h, (size, cap, fl) in self.handles.items():
+            if h >= mark and size >= 88 and h > best and self.r32((self.r32(h) & 0xFFFFFF) + 8) == dlg:
+                best = h
+        return best
+
+    def list_cells(self, lh):
+        """[(row, col, text, selected)] of a ListRec"""
+        p = self.r32(lh) & 0xFFFFFF
+        t, l, b, r = struct.unpack('>hhhh', self.r(p + 72, 8))
+        cols, rows = max(0, r - l), max(0, b - t)
+        cells = self.hdata(self.r32(p + 80))
+        offs = [self.r16(p + 86 + 2 * i) for i in range(rows * cols + 1)]
+        out = []
+        for i in range(rows * cols):
+            a, z = offs[i] & 0x7FFF, offs[i + 1] & 0x7FFF
+            out.append((t + i // cols, l + i % cols, cells[a:z], bool(offs[i] & 0x8000)))
+        return out
+
+    def list_text(self, lh):
+        if not lh: return b'(no list)'
+        return b' | '.join((b'*' if s else b'') + txt for _, _, txt, s in self.list_cells(lh)) or b'(empty)'
+
+    def list_click_event(self, dlg, cell, mods):
+        lh = self.dialog_list(dlg)
+        if not lh:
+            raise StopRun('a list answer, but dialog %d has no list' % self.dialogs[dlg]['id'])
+        cells = self.list_cells(lh)
+        if isinstance(cell, int):
+            hit = [c for c in cells if c[0] == cell and c[1] == 0]
+        else:
+            name = cell if isinstance(cell, bytes) else cell.encode('mac_roman')
+            hit = [c for c in cells if name in (c[2], c[2][1:], c[2][2:])]
+        if not hit:
+            raise StopRun('list answer %r: no such cell in %s' % (cell, self.list_text(lh).decode('mac_roman')))
+        row, col = hit[0][0], hit[0][1]
+        p = self.r32(lh) & 0xFFFFFF
+        rt, rl, rb, rr = struct.unpack('>hhhh', self.r(p, 8))
+        cv, ch = struct.unpack('>hh', self.r(p + 16, 4))
+        vt, vl = struct.unpack('>hh', self.r(p + 20, 4))
+        lv, lhh = rt + (row - vt) * cv + cv // 2, rl + (col - vl) * ch + min(5, ch // 2)
+        if not (rt <= lv < rb and rl <= lhh < rr):
+            raise StopRun('list answer %r: the cell is scrolled out of view' % (cell,))
+        return self.ev_record(1, 0, self.to_global(dlg, lv, lhh), mods)
+
+    # -------- alerts: no window; the texts go to the output, the answer from the queue
+    def alert(self, kind, aid):
+        aid = self.s16(aid)
+        ah = self.get_resource(b'ALRT', aid)
+        if not ah:
+            self.dlog(b'[%s %d: no ALRT resource] -> -1' % (kind.encode(), aid))
+            return 0xFFFF
+        a = self.hdata(ah)
+        stage1 = struct.unpack('>H', a[10:12])[0] & 0xF
+        dh = self.get_resource(b'DITL', struct.unpack('>h', a[8:10])[0])
+        parts = []
+        for off, h, rect, typ, data in (self.ditl_parse(self.hdata(dh)) if dh else []):
+            t = typ & 0x7F
+            if t & 8: parts.append(self.param(data))
+            elif t & 4: parts.append(b'<' + data + b'>')
+            elif t & 16: parts.append(b'{' + data + b'}')
+        if not stage1 & 4:                                              # stage 1 draws no box
+            self.dlog(b'[%s %d: no box] -> -1' % (kind.encode(), aid))
+            return 0xFFFF
+        e = self.queue_next(('alert',))
+        item = e[1] if e else 2 if stage1 & 8 else 1
+        self.dlog(b'[%s %d] %s -> %d' % (kind.encode(), aid, b' | '.join(parts), item))
+        return item
     def t_Alert(self, aid, f): return self.alert('Alert', aid)
     def t_StopAlert(self, aid, f): return self.alert('StopAlert', aid)
     def t_NoteAlert(self, aid, f): return self.alert('NoteAlert', aid)
@@ -1886,10 +2458,10 @@ class Mac:
             name = q.pop(0).encode('mac_roman'); self.sf_queue = q
             t = self.vol.meta.get(self.vol.resolve(name), [b'TEXT', b''])[0]
             self.w(reply, bytes([1, 0]) + t + struct.pack('>hh', VREF, 0) + bytes([len(name)]) + name)
-            self.output.append(b'[Standard File: ' + name + b']\n')
+            self.dlog(b'[Standard File: ' + name + b']')
         else:
             self.w(reply, bytes(10))             # good = false: Cancel
-            self.output.append(b'[Standard File: Cancel]\n')
+            self.dlog(b'[Standard File: Cancel]')
             if self.stop_at_prompt:
                 raise StopRun('done: Standard File prompt with nothing left to open')
     def raw_Pack6(self):

@@ -10,6 +10,35 @@ window's text (its TextEdit record) is printed, decoded from the APL font.
 An input of ⌘ and a letter is a Command key instead (a menu command: ⌘S Save, ⌘A
 Save As..., ⌘O Open...), and each --sf NAME answers one Standard File dialog, in
 order, with that file on the volume (then Cancel). With --volume DIR the files stay.
+Two more kinds of input: "menu:ID:ITEM" clicks that menu item in the menu bar
+(MenuSelect returns it if it is enabled; "menu!:ID:ITEM" even if not), and
+"key:K" posts one key as it is, without the key map or Return (K: a character,
+a code, or return, enter, tab, esc, backspace, space).
+
+Dialogs: each --dialog answers, in order, the next modal dialog or alert:
+  item:N           a click in the middle of item N (a control only if it is active)
+  text:N:TEXT      select all of edit-text item N, then type TEXT (a key-down each)
+  key:K            a key-down (K as for "key:" inputs), e.g. key:return
+  list:CELL[,...]  clicks in the dialog's List Manager list: the first plain, the
+                   others with Command; a CELL is a row (0 = the first) or the text
+                   of the cell, with or without its one- or two-byte prefix
+  alert:N          the item an alert returns (an alert without one: its default item)
+  print:ok|cancel  the answer of the Print Manager's Page Setup or job dialog (else OK)
+Every answer is one event that goes to the dialog's filterProc first, as the Toolbox
+does, with a null event before it; MacAPL's list dialogs need their filters for
+the List Manager. One ModalDialog call may take several answers (a list click, typing,
+a dimmed button) until one of them makes it return an item. A ModalDialog with no
+answer left stops the run. --show-dialogs then prints every dialog and alert shown
+(its texts after ParamText, its buttons, check boxes [x] and radio buttons (*), edit
+texts {...}), each item hit, each list after a click (* = selected), Standard File
+answers, the windows left and why the run stopped. --show-printed prints the pages
+printed to macemu's fake printer, one line per pen position, 6 pixels a column.
+
+For example, to define a function through Commands > Edit Object... and run it:
+    run_macapl.py APP.bin -i ⌘E -d text:3:FOO -d item:1 -i key:backspace -i key:backspace \
+        -i key:backspace -i "Z←FOO X" -i "Z←X×2" -i ⌘L -i "FOO 21" --show-dialogs
+(a new function's editor holds its name, hence the three backspaces; ⌘L closes the
+editor, which defines the function).
 
 Typing: each character is mapped to the APL-font byte that shows it, then to a
 byte that MacAPL's own key table (gKeyMap, A5-$24E, read from the running
@@ -109,12 +138,57 @@ class Typist:
     def events(self, line, when):
         if len(line) == 2 and line[0] == '⌘':      # a Command key: a menu command, no Return
             return [key_event(0, ord(line[1].lower()), 0x0100, when)]
+        if line.startswith('key:'):                 # one key, as it is (no key map, no Return)
+            return [key_event(0, parse_key(line[4:]), 0, when)]
         out = []
         for ch in line:
             code, mods, b = self.key_for(ch)
             out.append(key_event(code, b, mods, when))
         out.append(key_event(RETURN_KEY[0], RETURN_KEY[1], 0, when))
         return out
+
+
+KEY_NAMES = {'return': 13, 'enter': 3, 'tab': 9, 'esc': 27, 'backspace': 8, 'space': 32}
+
+
+def parse_key(k):
+    if k.lower() in KEY_NAMES:
+        return KEY_NAMES[k.lower()]
+    if k.isdigit() and len(k) > 1:
+        return int(k)
+    return k.encode('mac_roman')[0]
+
+
+def parse_dialog(spec):
+    """a --dialog answer -> a macemu dialog_queue entry (see the module docstring)"""
+    kind, _, rest = spec.partition(':')
+    if kind == 'item':
+        return ('item', int(rest))
+    if kind == 'text':
+        n, _, text = rest.partition(':')
+        return ('text', int(n), text.encode('mac_roman'))
+    if kind == 'key':
+        return ('key', parse_key(rest))
+    if kind == 'list':
+        return ('list', [int(c) if c.isdigit() else font_bytes(c) for c in rest.split(',')])
+    if kind == 'alert':
+        return ('alert', int(rest))
+    if kind == 'print':
+        return ('print', rest.lower() in ('ok', 'yes', '1', ''))
+    raise SystemExit('--dialog %r: expected item:N, text:N:TEXT, key:K, list:CELL[,CELL], alert:N or print:ok|cancel' % spec)
+
+
+def font_bytes(text):
+    """text in the APL font: each character to its first font byte"""
+    out = bytearray()
+    for ch in text:
+        for b in range(256):
+            u = FONT_TO_UNICODE.get(b) or (chr(b) if 0x20 <= b < 0x7F else bytes([b]).decode('mac_roman'))
+            if u == ch:
+                out.append(b); break
+        else:
+            out += ch.encode('mac_roman')
+    return bytes(out)
 
 
 def key_event(code, char, mods, when):
@@ -150,9 +224,12 @@ class Session:
                         return te
         return None
 
+    snapshot = b''                                  # the session text before the last input
+
     def text(self):
+        """the session window's text; when there is none (closed, or Quit), the last seen"""
         te = self.session_te()
-        return self.m.te_text(te) if te else b''
+        return self.m.te_text(te) if te else self.snapshot
 
     max_passes = 200_000                            # event-loop passes before giving up
 
@@ -178,11 +255,28 @@ class Session:
         line = self.inputs.pop(0)
         if self.verbose:
             print('[typing %r]' % line, file=sys.stderr)
+        self.snapshot = self.text()
+        if line.startswith(('menu:', 'menu!:')):    # a click in the menu bar, MenuSelect's choice
+            _, mid, item = line.split(':')
+            m.menu_pick = (int(mid), int(item), line.startswith('menu!'))
+            m.events.append(struct.pack('>HIIhhH', 1, 0, m.ticks, 10, 10, 0x0080))
+            return
         m.events.extend(self.typist.events(line, m.ticks))
 
     def run(self, max_insns):
         self.m.launch([])
         return self.m.run(max_insns)
+
+
+WINDOW_KINDS = {2: 'dialog', 128: 'session', 129: 'clipboard', 130: 'state indicator', 131: 'reference',
+                132: 'function editor', 133: 'variable editor', 134: 'picture'}
+
+
+def window_desc(m, w):
+    kind = m.r16s(w + 108)
+    th = m.r32(w + 134)
+    title = m.pstr(m.r32(th) & 0xFFFFFF) if th in m.handles else b''
+    return '%s "%s"' % (WINDOW_KINDS.get(kind, 'kind %d' % kind), decode(title))
 
 
 def main():
@@ -191,6 +285,11 @@ def main():
     ap.add_argument('--input', '-i', action='append', default=[], help='an APL line to type (repeatable)')
     ap.add_argument('--sf', action='append', default=[],
                     help='a file name Standard File answers with, in order (repeatable); then Cancel')
+    ap.add_argument('--dialog', '-d', action='append', default=[],
+                    help='a dialog answer, in order (repeatable): item:N, text:N:TEXT, key:K, '
+                         'list:CELL[,CELL...], alert:N, print:ok|cancel')
+    ap.add_argument('--show-dialogs', action='store_true', help='then print the dialogs and alerts shown')
+    ap.add_argument('--show-printed', action='store_true', help='then print the pages printed')
     ap.add_argument('--volume', help='host directory for the Mac volume (default: an empty temporary one)')
     ap.add_argument('--idle', type=int, default=40, help='event-loop passes without work that count as idle')
     ap.add_argument('--max-insns', type=int, default=2_000_000_000)
@@ -200,6 +299,7 @@ def main():
     vol = a.volume or tempfile.mkdtemp(prefix='macapl-vol-')
     s = Session(a.app, vol, a.input, a.idle, a.verbose)
     s.m.sf_queue = list(a.sf)
+    s.m.dialog_queue = [parse_dialog(d) for d in a.dialog]
     try:
         why = s.run(a.max_insns)
     finally:
@@ -208,7 +308,29 @@ def main():
     sys.stdout.write(decode(s.text(), a.raw))
     if not s.text().endswith(b'\r'):
         sys.stdout.write('\n')
-    if a.verbose or not why.startswith('done'):
+    m = s.m
+    if a.show_dialogs:
+        print('--- dialogs')
+        for line in getattr(m, 'dialog_log', []):
+            print(decode(line, raw=True))
+        if m.dialog_queue:
+            print('(answers left over: %r)' % (m.dialog_queue,))
+    if a.show_printed:
+        for k, page in enumerate(getattr(m, 'printed', []), 1):
+            print('--- printed page %d' % k)
+            blank = 0                               # three or more blank lines: counted
+            for l in m.page_lines(page):
+                if not l:
+                    blank += 1; continue
+                if blank:
+                    sys.stdout.write('\n' * blank if blank < 3 else '[%d blank lines]\n' % blank)
+                    blank = 0
+                sys.stdout.write(decode(l, a.raw) + '\n')
+    if a.show_dialogs:
+        print('--- windows: ' + (', '.join(window_desc(m, w) for w in m.windows if m.r8(w + 110)) or 'none'))
+        print('--- end: ' + why)
+    ok = why.startswith('done') or why == 'exited'
+    if a.verbose or not ok:
         print('--- stopped:', why, file=sys.stderr)
     if a.verbose:
         m = s.m
@@ -224,7 +346,7 @@ def main():
         print('--- %d traps:' % len(m.trace), file=sys.stderr)
         for n, k in sorted(c.items(), key=lambda x: -x[1]):
             print('  %7d %s' % (k, n), file=sys.stderr)
-    return 0 if why.startswith('done') else 1
+    return 0 if ok else 1
 
 
 if __name__ == '__main__':
