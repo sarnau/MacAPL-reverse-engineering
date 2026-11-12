@@ -51,8 +51,8 @@ _Static_assert(offsetof(struct TaskRecord, fileVersion) == 0xdc, "TaskRecord.fil
 _Static_assert(offsetof(struct TaskRecord, wsName) == 0xde, "TaskRecord.wsName");
 _Static_assert(offsetof(struct TaskRecord, zoomTop) == 0x11e, "TaskRecord.zoomTop");
 _Static_assert(offsetof(struct TaskRecord, zoomLeft) == 0x120, "TaskRecord.zoomLeft");
-_Static_assert(offsetof(struct TaskRecord, zoomHeight) == 0x122, "TaskRecord.zoomHeight");
-_Static_assert(offsetof(struct TaskRecord, zoomWidth) == 0x126, "TaskRecord.zoomWidth");
+_Static_assert(offsetof(struct TaskRecord, zoomWidth) == 0x122, "TaskRecord.zoomWidth");
+_Static_assert(offsetof(struct TaskRecord, zoomHeight) == 0x126, "TaskRecord.zoomHeight");
 _Static_assert(offsetof(struct TaskRecord, editWindowIndex) == 0x12a, "TaskRecord.editWindowIndex");
 _Static_assert(offsetof(struct TaskRecord, siWindow) == 0x12e, "TaskRecord.siWindow");
 _Static_assert(offsetof(struct TaskRecord, siSpeedControl) == 0x132, "TaskRecord.siSpeedControl");
@@ -120,8 +120,8 @@ _Static_assert(offsetof(struct EditRecord, windowRecord) == 0x18, "EditRecord.wi
 _Static_assert(offsetof(struct EditRecord, te) == 0xb4, "EditRecord.te");
 _Static_assert(offsetof(struct EditRecord, zoomTop) == 0xb8, "EditRecord.zoomTop");
 _Static_assert(offsetof(struct EditRecord, zoomLeft) == 0xba, "EditRecord.zoomLeft");
-_Static_assert(offsetof(struct EditRecord, zoomHeight) == 0xbc, "EditRecord.zoomHeight");
-_Static_assert(offsetof(struct EditRecord, zoomWidth) == 0xc0, "EditRecord.zoomWidth");
+_Static_assert(offsetof(struct EditRecord, zoomWidth) == 0xbc, "EditRecord.zoomWidth");
+_Static_assert(offsetof(struct EditRecord, zoomHeight) == 0xc0, "EditRecord.zoomHeight");
 _Static_assert(offsetof(struct EditRecord, ownerTask) == 0xc4, "EditRecord.ownerTask");
 _Static_assert(offsetof(struct EditRecord, hScroll) == 0xc8, "EditRecord.hScroll");
 _Static_assert(offsetof(struct EditRecord, vScroll) == 0xcc, "EditRecord.vScroll");

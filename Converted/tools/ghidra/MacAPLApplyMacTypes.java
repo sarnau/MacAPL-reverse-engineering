@@ -69,8 +69,8 @@ public class MacAPLApplyMacTypes extends GhidraScript {
         ed.replaceAtOffset(0xB4, mac("TEHandle"), 4, "te", null);
         ed.replaceAtOffset(0xB8, sh, 2, "zoomTop", "saved user state for zoom");
         ed.replaceAtOffset(0xBA, sh, 2, "zoomLeft", null);
-        ed.replaceAtOffset(0xBC, lg, 4, "zoomHeight", null);
-        ed.replaceAtOffset(0xC0, lg, 4, "zoomWidth", null);
+        ed.replaceAtOffset(0xBC, lg, 4, "zoomWidth", "SizeWindow's width (CODE 4 $40BA8)");
+        ed.replaceAtOffset(0xC0, lg, 4, "zoomHeight", null);
         ed.replaceAtOffset(0xC4, lg, 4, "ownerTask", "index into gTasks");
         ed.replaceAtOffset(0xC8, mac("ControlHandle"), 4, "hScroll", null);
         ed.replaceAtOffset(0xCC, mac("ControlHandle"), 4, "vScroll", null);

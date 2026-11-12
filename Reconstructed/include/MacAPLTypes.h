@@ -389,8 +389,8 @@ struct TaskRecord {  /* MacAPL open-workspace task; gTasks[4] at A5-$ED0, curren
     Str63 wsName;  /* +$DE workspace name (Pascal string) */
     short zoomTop;  /* +$11E saved user state for zoom */
     short zoomLeft;  /* +$120 */
-    long zoomHeight;  /* +$122 */
-    long zoomWidth;  /* +$126 */
+    long zoomWidth;  /* +$122 */
+    long zoomHeight;  /* +$126 */
     long editWindowIndex;  /* +$12A edit window owned by this workspace, -1 = none */
     WindowPtr siWindow;  /* +$12E State Indicator window, 0 = closed */
     ControlHandle siSpeedControl;  /* +$132 SI 'Speed' slider (CNTL 321) */
@@ -500,8 +500,8 @@ struct EditRecord {  /* MacAPL edit window (function or character-vector editor)
     TEHandle te;  /* +$B4 */
     short zoomTop;  /* +$B8 saved user state for zoom */
     short zoomLeft;  /* +$BA */
-    long zoomHeight;  /* +$BC */
-    long zoomWidth;  /* +$C0 */
+    long zoomWidth;  /* +$BC */
+    long zoomHeight;  /* +$C0 */
     long ownerTask;  /* +$C4 index into gTasks */
     ControlHandle hScroll;  /* +$C8 */
     ControlHandle vScroll;  /* +$CC */

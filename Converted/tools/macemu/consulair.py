@@ -131,6 +131,10 @@ def instructions(rel, start=None, refs=None):
             else:
                 pending.append(r); just_ref = True
             continue
+        if b == 0x12:                                         # label minus table: 12 offset(4) 83, then the field
+            if pending:
+                pending[-1] = [pending[-1][0], ('table', struct.unpack('>I', d[p + 1:p + 5])[0])]
+            p += 6; just_ref = False; continue
         if b == 0x16:                                         # the object's static data + addend
             pending.append(['static', struct.unpack('>i', d[p + 1:p + 5])[0]]); p += 5
             just_ref = True
@@ -180,6 +184,11 @@ def check_fills(refs, mac):
                 target = ('A5', field)
             else:
                 bad.append('$%X: unexpected opcode %04X for symbol %d' % (off, op, sym)); continue
+        elif kind == 'field16' and isinstance(add, tuple):   # a jump-table entry: label - table
+            field = struct.unpack('>h', mac[off:off + 2])[0]
+            if not 0 <= add[1] + field < len(mac):
+                bad.append('$%X: table entry for label %d points outside the code' % (off, sym))
+            continue
         elif kind == 'field16':
             field = struct.unpack('>h', mac[off:off + 2])[0]
             target = ('A5 or PC', field - add, off)    # A5 offset of the symbol (PC-relative needs the base)

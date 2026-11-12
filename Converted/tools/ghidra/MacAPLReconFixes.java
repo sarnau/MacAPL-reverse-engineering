@@ -44,6 +44,13 @@ public class MacAPLReconFixes extends GhidraScript {
             Function.FunctionUpdateType.DYNAMIC_STORAGE_ALL_PARAMS, true, SourceType.USER_DEFINED);
     }
 
+    void setFieldName(String struct, int offset, String name) throws Exception {
+        Structure s = (Structure) t(struct);
+        DataTypeComponent c = s.getComponentAt(offset);
+        if (c != null && c.getOffset() == offset && !name.equals(c.getFieldName()))
+            c.setFieldName(name);
+    }
+
     void renameField(String struct, String from, String to) {
         Structure s = (Structure) t(struct);
         for (DataTypeComponent c : s.getDefinedComponents())
@@ -103,11 +110,12 @@ public class MacAPLReconFixes extends GhidraScript {
             cps, Function.FunctionUpdateType.CUSTOM_STORAGE, true, SourceType.USER_DEFINED);
 
         renameField("ScalarKernelArgs", "unknown0C", "dstStep");
-        for (String s : new String[] {"TaskRecord", "EditRecord"}) {      // SizeWindow(w, zoomHeight, zoomWidth): swapped
-            renameField(s, "zoomHeight", "zoomTmp");
-            renameField(s, "zoomWidth", "zoomHeight");
-            renameField(s, "zoomTmp", "zoomWidth");
-        }
+        // The saved zoom size: SizeWindow(w, width, height) gets the first long as the width
+        // (CODE 4 $40914, $40BA8). Set by offset, so that running this script again changes nothing.
+        setFieldName("TaskRecord", 0x122, "zoomWidth");
+        setFieldName("TaskRecord", 0x126, "zoomHeight");
+        setFieldName("EditRecord", 0xBC, "zoomWidth");
+        setFieldName("EditRecord", 0xC0, "zoomHeight");
         // APLFunction.locals is the function's symbol table (DefineName/LookupName use it as one)
         Structure af = (Structure) t("APLFunction");
         for (DataTypeComponent c : af.getDefinedComponents())

@@ -60,6 +60,8 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE21.c` | CODE 21, indexing, assignment, branch (7440 bytes) | 13 | identical; 394 fields consistent |
 | `CODE14.c` | CODE 14, the object dialogs and editor windows (7756 bytes) | 12 | identical; 440 fields consistent |
 | `CODE18.c` | CODE 18, the dyadic math kernels (14770 bytes) | 4 | identical; 679 fields consistent |
+| `CODE04.c` | CODE 4, menu commands, error reports, zoom (6960 bytes) | 12 | identical; 582 fields consistent |
+| `CODE22.c` | CODE 22, the system functions and the function compiler (9870 bytes) | 5 | identical; 495 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -123,6 +125,8 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   ("Label used more than once"); later functions use other names (`out:`, `cleanup:`).
   A `goto` to a label in another function compiles without a word: CODE 17's jump into
   `PrimDyadicRotate`'s exit, which runs on the wrong frame, is such a `goto`.
+- **Branches:** a forward `goto` compiles to `jmp`, a backward one to `bra`; an `&&` whose last
+  term is `!=` is a chain of branches, one ending in `==` or a relation is computed into D0.b.
 - **0/1 values:** a bare comparison used as a value compiles to `seq`/`neg`; MacAPL's
   branch-and-move form comes from `cond ? 1 : 0`.
 - **Library code inside a segment:** CODE 45 `$00C2` is Consulair's `strncpy` (`StdStr.Asm`)
@@ -146,7 +150,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 5 segments (about 50
+work folder (`CONSULAIR_WORK`). The remaining work is the other 3 segments (about 40
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and
