@@ -256,7 +256,7 @@ would be in CODE 47.
 - **Tolerance:** `⎕CT` is an *absolute* tolerance. `=` tests `x+⎕CT > y ∧ x−⎕CT < y` (CODE 33 `$2101E6–$21024A`) ✔︎ rechecked. `∊`, `⍳`, residue, max/min and `!` ignore ⎕CT.
 - **Overflow:** integer `+` and `-` wrap silently; there is no overflow-to-float promotion anywhere.
 - **Random numbers:** `?` and `⎕RL` use SANE `RandomX`, the Park–Miller generator (16807 mod 2³¹−1), with an extended-precision seed at task+$154. The default seed is ⎕RL = 16807.
-- **Defaults** (set in CODE 43): ⎕IO 1, ⎕PP 10, ⎕PW 75, ⎕CT ≈ 1E¯13, ⎕TT 60, ⎕SF `'⎕:'`, ⎕NLT `'ENGLISH'`, ⎕PICT `22 256 0 0 0 2`.
+- **Defaults** (set in CODE 43): ⎕IO 1, ⎕PP 10, ⎕PW 75, ⎕CT 1.419697693E¯14 (the extended constant at CODE 43 `$19EE`, as the Consulair recompile spells it), ⎕TT 60, ⎕SF `'⎕:'`, ⎕NLT `'ENGLISH'`, ⎕PICT `22 256 0 0 0 2`.
 
 **Algorithms:**
 

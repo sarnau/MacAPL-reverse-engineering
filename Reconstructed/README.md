@@ -22,7 +22,7 @@ Each segment was rewritten from the typed Ghidra decompile and checked against t
 
 What has not been done:
 - **The objects haven't been linked or run.** `make check` proves the source is well-formed C and the layouts match, nothing more.
-- **Only part of the code has been recompiled with Consulair Mac C.** [`consulair/`](consulair/README.md) runs the original compiler headless and compares its output with MacAPL's bytes: CODE 2, 3, 6–8, 10, 11, 13, 15, 23–42, 44, 46 and `ValueCount` come out identical so far; the rest of `src/` has the right behaviour but not yet the exact source form.
+- **Only part of the code has been recompiled with Consulair Mac C.** [`consulair/`](consulair/README.md) runs the original compiler headless and compares its output with MacAPL's bytes: CODE 2, 3, 6–8, 10, 11, 13, 15, 19, 23–44, 46 and `ValueCount` come out identical so far; the rest of `src/` has the right behaviour but not yet the exact source form.
 - **The bugs the reconstruction found have all been traced a second time** in the asm alone (their status in ANALYSIS.md says so). One claim was refuted and replaced, and eleven were narrowed or extended.
 
 The reconstruction also showed that the original was written **without prototypes**. Two bugs only happen that way:
