@@ -26,6 +26,11 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE10.c` | CODE 10, start-up (976 bytes) | 5 | identical; 89 fields consistent |
 | `CODE15.c` | CODE 15, line input (272 bytes) | 3 | identical; 15 fields consistent |
 | `CODE30.c` | CODE 30, divide, with SANE arithmetic (1440 bytes) | 9 | identical; 58 fields consistent |
+| `CODE06.c` | CODE 6, closing windows and workspaces (1868 bytes) | 11 | identical; 144 fields consistent |
+| `CODE11.c` | CODE 11, file commands, page setup, quit (1274 bytes) | 6 | identical; 66 fields consistent |
+| `CODE24.c` | CODE 24, the APL Reference window (1520 bytes) | 6 | identical; 91 fields consistent |
+| `CODE37.c` | CODE 37, grade up and down (1728 bytes) | 6 | identical; 56 fields consistent |
+| `CODE46.c` | CODE 46, the network names (1366 bytes) | 8 | identical; 57 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -65,13 +70,25 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   (`p + i * 10`); typed pointer arithmetic compiles differently.
 - **Data:** string literals go after the segment's code, reached by `lea d16(pc)`; `static`
   data goes into the globals. A struct assignment between globals is `move.l d16(a5),d16(a5)`.
-- **Bit fields** exist and are laid out from the most significant bit (`gPrintFlags`).
+- **Bit fields** exist and are laid out from the most significant bit: `gPrintFlags`, and
+  the value and task flags (`vfTemporary`, `TF_MODIFIED`), which compile to `btst`/`bset`.
+  A flag flips as `flag = flag ? 0 : 1`.
+- **Results are tested in a second statement:** `err = f(); if (err) return err;`. Folding
+  the assignment into the condition tests D0 instead of reloading the variable.
+- **More of the "Toolbox" is library glue**, called like C functions with arguments in D0,
+  D1, …: the File Manager calls (Consulair's `PBDefs.h` macros around `pbCall`), the List
+  Manager, the Print Manager, Standard File (`SFGetFile` takes `&where`), `IUDateString`,
+  `GetIndString`, `NumToString`, `TEToScrap`. Spellings decide trap or call:
+  `DisposeDialog` and `ChangedResData` are traps, `DisposDialog` and `ChangedResource` aren't.
+- **Variables:** Leptonic reused one variable for several jobs, declared locals inside
+  blocks, and left some declared but unused (holes in the frame, kept as unused locals).
+  Identical string literals are stored once.
 
 ## Cost, measured on this trial
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 40 segments (about 290
+work folder (`CONSULAIR_WORK`). The remaining work is the other 34 segments (about 240
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and
