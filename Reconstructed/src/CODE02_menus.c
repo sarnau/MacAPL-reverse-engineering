@@ -10,10 +10,11 @@ enum { iNew = 1, iOpen = 2, iClose = 3, iSave = 4, iSaveAs = 5, iPrintText = 9, 
 enum { iUndo = 1, iCut = 3, iCopy = 4, iPaste = 5, iClear = 6, iSendToBack = 10 };
 enum { iEditObject = 4 };
 
-/* ReturnZeroPascalGlue ($20000): a Pascal-convention wrapper around
-   ReturnZero (saves D3-D7 and A2-A4, passes the stack argument in D0,
-   stores the result word over it and pops the argument). Nothing refers to
-   it: perhaps a callback stub. */
+/* ReturnZeroPascalGlue ($20000): a pascal function that returns ReturnZero's
+   value (Consulair compiles a pascal function with that entry: D3-D7 and A2-A4
+   saved, the stack argument passed on in D0, the result word stored over it,
+   the argument popped; see consulair/CODE02.c). Nothing refers to it: perhaps
+   a callback stub. It isn't written out here: gcc has no Consulair pascal entry. */
 
 /* A stub; its only caller is the unreferenced glue above. ($20020) */
 short ReturnZero(long unused)
