@@ -41,6 +41,8 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE32.c` | CODE 32, `-` (2326 bytes) | 2 | identical; 87 fields consistent |
 | `CODE36.c` | CODE 36, `<` (2074 bytes) | 10 | identical; 77 fields consistent |
 | `CODE42.c` | CODE 42, `⍴` (1336 bytes) | 9 | identical; 68 fields consistent |
+| `CODE26.c` | CODE 26, inner and outer product (2276 bytes) | 6 | identical; 95 fields consistent |
+| `CODE39.c` | CODE 39, compress and expand (2312 bytes) | 13 | identical; 101 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -95,6 +97,13 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   one `&&` chain and two nested `if`s. Comparisons are written left operand first: the
   compiler loads the left pointer before the right one and chooses which operand to widen
   (to `extended` through `_L2X`/`_C2X`, into its own temporary in the fixed frame area).
+- **Labels are file-scoped:** a second `done:` anywhere in the file is a compile error
+  ("Label used more than once"); later functions use other names (`out:`, `cleanup:`).
+- **Chained assignments** are common (`total *= s->dim[i] = ...`, `a = b = c = f()`) and
+  compile differently from separate statements (the stored address is reused).
+- **Signedness shows:** a counter that is `unsigned` multiplies through `LMULU`, a signed one
+  through `LMULS`; `ones += *mask++` sign-extends into a signed long only. Read it off the
+  runtime call and the `ext`/`and` before deciding a type.
 - **Returns:** many functions return nothing (`return;`, or fall off the end) where `src/`
   returns a value; the callers don't use it.
 - **Variables:** Leptonic reused one variable for several jobs, declared locals inside
@@ -105,7 +114,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 24 segments (about 170
+work folder (`CONSULAIR_WORK`). The remaining work is the other 22 segments (about 160
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and

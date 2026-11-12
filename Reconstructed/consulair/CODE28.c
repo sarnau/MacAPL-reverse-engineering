@@ -166,23 +166,23 @@ long PrimDyadicTake()
         i = counts[n];
         if (i >= 0)
             continue;
-        offset += stride * (((*right)->rank ? (*right)->shape[n] : 1) + i);
+        offset += stride * (i + ((*right)->rank ? (*right)->shape[n] : 1));
     }
     rowBytes = (*result)->shape[resultRank - 1];
     i = (*right)->rank ? (*right)->shape[resultRank - 1] : 1;
     gap = i - rowBytes;
     if (rowBytes > i)
         rowBytes = i;
-    rowBytes = elemSize * rowBytes;
-    gap = elemSize * gap;
+    rowBytes = rowBytes * elemSize;
+    gap = gap * elemSize;
     dst = VData(*result);
     src = VData(*right);
     if (!isBits) {
         if (offset < 0) {
-            dst += -offset * elemSize;
+            dst += elemSize * -offset;
             offset = 0;
         }
-        src += elemSize * offset;
+        src += offset * elemSize;
         while (rows--) {
             BlockMove(src, dst, rowBytes);
             src += rowBytes;
@@ -194,11 +194,11 @@ long PrimDyadicTake()
         }
     } else {
         if (offset < 0) {
-            dstBit = -offset * elemSize;
+            dstBit = elemSize * -offset;
             offset = 0;
         } else
             dstBit = 0;
-        srcBit = elemSize * offset;
+        srcBit = offset * elemSize;
         while (rows--) {
             stride = rowBytes;
             while (stride--)
@@ -258,7 +258,7 @@ long PrimDyadicDrop()
         return err;
     if ((*left)->rank > 1)
         return 8;
-    if ((*right)->rank != ValueCount(left))
+    if (ValueCount(left) != (*right)->rank)
         return 8;
     leftOrig = left;
     err = ObjToInteger(&left);
@@ -284,7 +284,7 @@ long PrimDyadicDrop()
         gScalarExtent = n;
     err = NewValue(&result, 0, (*right)->type, rank, resultCount);
     if (err)
-        goto done;
+        goto done2;
     HLock(right);
     HLock(result);
     counts = (long *)VData(*left);
@@ -298,7 +298,7 @@ long PrimDyadicDrop()
         (*result)->shape[j] = n;
     }
     if (resultCount == 0)
-        goto done;
+        goto done2;
     counts = (long *)VData(*left);
     offset = 0;
     for (n = 0; n < rank; n++) {
@@ -310,14 +310,14 @@ long PrimDyadicDrop()
     elemSize = gElemSize[(*result)->type];
     rowBytes = (*result)->shape[rank - 1];
     rows = resultCount / rowBytes;
-    rowBytes = elemSize * rowBytes;
+    rowBytes = rowBytes * elemSize;
     if (rank > 1)
-        skipBytes = (unsigned long)(*result)->shape[rank - 2] * elemSize;
+        skipBytes = elemSize * (unsigned long)(*result)->shape[rank - 2];
     src = VData(*right);
     dst = VData(*result);
     switch ((*result)->type) {
     default:
-        src += elemSize * offset;
+        src += offset * elemSize;
         while (rows--) {
             BlockMove(src, dst, rowBytes);
             src += rowBytes + skipBytes;
@@ -327,7 +327,7 @@ long PrimDyadicDrop()
     case 13:
     case 14:
         dstBit = 0;
-        srcBit = elemSize * offset;
+        srcBit = offset * elemSize;
         while (rows--) {
             stride = rowBytes;
             while (stride--)
@@ -335,7 +335,7 @@ long PrimDyadicDrop()
         }
         break;
     }
-done:
+done2:
     HUnlock(left);
     HUnlock(right);
     HUnlock(result);
