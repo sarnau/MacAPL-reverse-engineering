@@ -31,6 +31,11 @@ python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/Valu
 | `CODE24.c` | CODE 24, the APL Reference window (1520 bytes) | 6 | identical; 91 fields consistent |
 | `CODE37.c` | CODE 37, grade up and down (1728 bytes) | 6 | identical; 56 fields consistent |
 | `CODE46.c` | CODE 46, the network names (1366 bytes) | 8 | identical; 57 fields consistent |
+| `CODE13.c` | CODE 13, the Edit menu and the clipboard window (2008 bytes) | 5 | identical; 149 fields consistent |
+| `CODE34.c` | CODE 34, `≥` (2082 bytes) | 7 | identical; 77 fields consistent |
+| `CODE35.c` | CODE 35, `>` (2080 bytes) | 7 | identical; 77 fields consistent |
+| `CODE38.c` | CODE 38, `∊` (2096 bytes) | 5 | identical; 86 fields consistent |
+| `CODE41.c` | CODE 41, dyadic `⍳` (2108 bytes) | 10 | identical; 85 fields consistent |
 | `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
 
 Each file's header lists what its exact form showed about the original source.
@@ -80,6 +85,13 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   Manager, the Print Manager, Standard File (`SFGetFile` takes `&where`), `IUDateString`,
   `GetIndString`, `NumToString`, `TEToScrap`. Spellings decide trap or call:
   `DisposeDialog` and `ChangedResData` are traps, `DisposDialog` and `ChangedResource` aren't.
+- **Shifts and halving:** `>>` on a long compiles to `lsr`; MacAPL's `asr` comes from `n / 2`.
+- **Conditions:** `a != x && a != y` and `!(a == x || a == y)` compile differently, and so do
+  one `&&` chain and two nested `if`s. Comparisons are written left operand first: the
+  compiler loads the left pointer before the right one and chooses which operand to widen
+  (to `extended` through `_L2X`/`_C2X`, into its own temporary in the fixed frame area).
+- **Returns:** many functions return nothing (`return;`, or fall off the end) where `src/`
+  returns a value; the callers don't use it.
 - **Variables:** Leptonic reused one variable for several jobs, declared locals inside
   blocks, and left some declared but unused (holes in the frame, kept as unused locals).
   Identical string literals are stored once.
@@ -88,7 +100,7 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
 
 A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
 rounds per segment so far, with the segments done in parallel by agents, each with its own
-work folder (`CONSULAIR_WORK`). The remaining work is the other 34 segments (about 240
+work folder (`CONSULAIR_WORK`). The remaining work is the other 29 segments (about 200
 functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and
