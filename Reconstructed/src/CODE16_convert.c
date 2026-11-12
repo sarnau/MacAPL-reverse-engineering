@@ -25,9 +25,8 @@ APLError ObjDeepCopy(APLValueHandle *value)
     APLValue *obj;
     APLValueHandle *elems;
     long count;
-    APLError err = err;     /* left uninitialized, as in the binary (see the
-                               empty nested case); the self-initialization
-                               only keeps gcc's warning quiet */
+    APLError err;           /* left uninitialized, as in the binary (see the
+                               empty nested case) */
 
     h = *value;
     if ((*h)->flags & vfTemporary)
@@ -892,11 +891,12 @@ APLError ObjToPackedBool(APLValueHandle *value)
                 DisposeValue(bits);
                 return errDomain;
             }
-            /* BUG (new, $101FBC-$101FE2): r is an extended, so Consulair passes
-               all three arguments on the stack, but SetBit takes them in
-               D0-D2: it gets the bit index (left in D0) as the BitMap pointer
-               and stale D1/D2, and sets or clears a bit in low memory */
-            SetBit(bitmap, bitIndex++, r);
+            /* BUG (new, $101FBC-$101FE2): called without a prototype, as the original
+               was, with an extended argument. Consulair then passes all three
+               arguments on the stack, but SetBit takes them in D0-D2: it gets the
+               bit index (left in D0) as the BitMap pointer and stale D1/D2, and sets
+               or clears a bit in low memory. */
+            ((void (*)())SetBit)(bitmap, bitIndex++, r);
             srcData = (extended *)srcData + 1;
         }
         break;

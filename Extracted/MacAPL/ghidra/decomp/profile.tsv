@@ -98,7 +98,7 @@ CODE_1	000128a4	DoMouseDown	1608	DoOneEvent	AdjustMenus,CloseFrontWindow,DoMenuC
 CODE_1	00012f10	HScrollAction	330		UpdateClipboardWindow	_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue,_TEScroll
 CODE_1	00013070	VScrollAction	328		DrawFnLineNumbers,UpdateClipboardWindow	_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue,_TEScroll
 CODE_1	000131ce	ScrollStepAction	268	ScrollStepActionGlue		_GetControlMaximum,_GetControlMinimum,_GetControlValue,_SetControlValue
-CODE_1	000132dc	ScrollStepActionGlue	20		ScrollStepAction	
+CODE_1	000132da	ScrollStepActionGlue	22		ScrollStepAction	
 CODE_1	000132f0	IsDoubleClick	32	DoMouseDown		
 CODE_1	00013310	SetWatchCursor	26	CatenateAlongAxis,CloseWorkspace,CmdCopyObjects,CmdEditObject,CmdPrintObjects,CmdQuit,DyEqual,DyNotEqual,InitApplication,LoadWorkspaceFile,NewWorkspace,ObjToByteBool,ObjToInteger,ObjectListCommand,ScalarAnd,ScalarKernelGreater,ScalarKernelGreaterEq,ScalarKernelLess,ScalarKernelMultiply,ScalarLessEq,ScalarNand,ScalarNor,ScalarOr,SetWatchCursor		_GetCursor,_SetCursor
 CODE_1	0001332a	DoKeyDown	544	DoOneEvent	AdjustMenus,CharQueueAppend,DoMenuCommand,DrawFnLineNumbers,LMULS,ReferenceFindKey	_FrontWindow,_GetWRefCon,_HiWord,_MenuKey,_SysBeep,_TEKey,_UnloadSeg
@@ -263,10 +263,11 @@ CODE_14	000e08aa	EditObjectDlgFilterGlue	20		EditObjectDlgFilter
 CODE_14	000e08c2	EditObjectDlgFilter	550	EditObjectDlgFilterGlue	LClickGlue,LGetSelectGlue,LSetSelectGlue,ListHasSelection	_GetDialogItem,_GetDialogItemText,_GlobalToLocal,_HiliteControl,_PtInRect,_SetDialogItemText,_SysBeep
 CODE_14	000e0af0	OpenEditWindow	1226	CmdEditObject,OpenEditWindow,SysEDIT	DisplayValue,PeekExec,PopValue,PushExec,PushValue	_BlockMove,_GetHandleSize,_GetNewWindow,_HLock,_HUnlock,_LocalToGlobal,_MoveWindow,_NewControl,_SetPort,_SetWRefCon,_SetWTitle,_TECalText,_TENew,_TESetSelect,_TextFont,_TextSize
 CODE_14	000e0fba	CmdCopyObjects	1414	CmdCopyObjects,DoMenuCommand	LAddRowGlue,LAddToCellGlue,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LGetCellGlue,LGetSelectGlue,LNewGlue,LUpdateGlue,LookupName,SFGetFile,SetWatchCursor,ValueCount	_DisposeDialog,_DrawDialog,_DrawString,_FrameRect,_FrameRoundRect,_FrontWindow,_GetControlValue,_GetDialogItem,_GetHandleSize,_GetNewDialog,_GetString,_GetWTitle,_HLock,_HPurge,_HUnlock,_HiliteControl,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_MoveTo,_ParamText,_PenNormal,_PenSize,_SetControlValue,_SetPort,_SetRect,_SysBeep
-CODE_14	000e1564	CopyObjectsDlgFilter	282		LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
+CODE_14	000e154c	CopyObjectsDlgFilterGlue	20		CopyObjectsDlgFilter	
+CODE_14	000e1564	CopyObjectsDlgFilter	282	CopyObjectsDlgFilterGlue	LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
 CODE_14	000e1686	FillObjectList	764	CmdEditObject,CmdPrintObjects,FillObjectList,ObjectListCommand	LAddRowGlue,LAddToCellGlue,LDelRowGlue,ValueCount	_GetHandleSize,_HLock,_HUnlock
 CODE_14	000e1994	ObjectListCommand	882	CmdExpungeObjects,CmdHideObjects,CmdLockObjects	DisposeValue,FillObjectList,GetIndString,LDelRowGlue,LDisposeGlue,LDoDrawGlue,LDrawGlue,LFindGlue,LGetSelectGlue,LNewGlue,LNextCellGlue,LUpdateGlue,LookupName,RemoveName,SetWatchCursor	_DisposeDialog,_DrawString,_FrameRect,_FrameRoundRect,_FrontWindow,_GetDialogItem,_GetNewDialog,_GetString,_GetWTitle,_HLock,_HPurge,_HUnlock,_HiliteControl,_InitCursor,_InsetRect,_InvalRect,_ModalDialog,_MoveTo,_ParamText,_PenNormal,_PenSize,_SetPort,_SetRect,_SysBeep
-CODE_14	000e1d10	ObjectListDlgFilterGlue	14		ObjectListDlgFilter	
+CODE_14	000e1d0a	ObjectListDlgFilterGlue	20		ObjectListDlgFilter	
 CODE_14	000e1d22	ObjectListDlgFilter	282	ObjectListDlgFilterGlue	LClickGlue,ListHasSelection	_GetDialogItem,_GlobalToLocal,_HiliteControl,_PtInRect,_SysBeep
 CODE_15	000f0000	PrintInputPrompt	24	InterpStep,PrintInputPrompt	PutChars	
 CODE_15	000f0018	ReadLineChar	236	InterpStep,ReadLineChar	ElementPtr,GetInputChar,InputAvailable,PutChar,SetValueCount	_SysBeep
@@ -474,3 +475,89 @@ CODE_46	002e00fa	NetOpen	586	QuadPORTS_Get	ATP_OpenSocket,NBP_RegisterName,NetCl
 CODE_46	002e034c	NetClose	66	CmdQuit,NetClose,NetOpen	ATP_CloseSocket,NBP_RemoveName	
 CODE_46	002e038e	QuadPORTS_Get	414	jt_QuadPORTS_Get	AppendData,NetOpen,TextToCharMatrix,pbCall	_DisposePtr,_NewPtr,_SetHandleSize
 CODE_46	002e052c	QuadPORTS_Set	14	jt_QuadPORTS_Set		
+LDEF_0	00e0000c	TextListDef	134			
+PACK_0	00e1000c	Pack0_Dispatch	32			
+PACK_0	00e1002c	Pack0_RestoreState	10			
+PACK_0	00e1006a	EnterListFromLNew	4	Pack0_LNew		
+PACK_0	00e1006e	EnterList	20	HiliteCell,Pack0_LActivate,Pack0_LAddColumn,Pack0_LAddRow,Pack0_LAddToCell,Pack0_LAutoScroll,Pack0_LCellSize,Pack0_LClick,Pack0_LDelColumn,Pack0_LDelRow,Pack0_LDispose,Pack0_LDoDraw,Pack0_LDraw,Pack0_LFind,Pack0_LGetCell,Pack0_LGetSelect,Pack0_LNextCell,Pack0_LRect,Pack0_LScroll,Pack0_LSearch,Pack0_LSetCell,Pack0_LSetSelect,Pack0_LSize,Pack0_LUpdate,SetScrollBarValues,UpdateScrollBars		
+PACK_0	00e10082	LockList	22			
+PACK_0	00e100a0	LeaveList	26			
+PACK_0	00e100ba	GetScrollExtent	38	AdjustScrollBars,ClampVisible,Pack0_LClick		
+PACK_0	00e100e0	Pack0_LLastClick	16			
+PACK_0	00e100f0	UpdateScrollBars	18	Pack0_LCellSize,Pack0_LDoDraw,Pack0_LNew,Pack0_LUpdate,RedrawFrom	EnterList	
+PACK_0	00e100fa	SetScrollBarValues	8	Pack0_LScroll	EnterList	
+PACK_0	00e10102	AdjustScrollBars	34		AdjustOneBar,GetScrollExtent	
+PACK_0	00e10124	AdjustOneBar	44	AdjustScrollBars		
+PACK_0	00e10166	Pack0_LActivate	54		EnterList,ForEachSelected,HideScrollBars,RedrawBar	
+PACK_0	00e1019c	HideScrollBars	10	Pack0_LActivate,Pack0_LUpdate	DisposeBarIfAny	
+PACK_0	00e101a6	DisposeBarIfAny	10	HideScrollBars		
+PACK_0	00e101b0	RedrawBar	22	Pack0_LActivate		
+PACK_0	00e101c6	Pack0_LAutoScroll	68		EnterList,PtInVisible	
+PACK_0	00e1020a	PtInVisible	14	Pack0_LAutoScroll		
+PACK_0	00e10218	Pack0_LClick	638		CellIndex,EnterList,ForEachSelected,GetScrollExtent,SelectOnly,SelectRange	
+PACK_0	00e10496	ClickScrollBar	106			
+PACK_0	00e10500	SelectOnly	8	Pack0_LClick	CallLSetSelect	
+PACK_0	00e10508	CallLSetSelect	14	SelectOnly		
+PACK_0	00e10516	GrowSelBounds	30		IndexToCell	
+PACK_0	00e10534	SelectRange	148	Pack0_LClick		
+PACK_0	00e105c8	ScrollAction	108			
+PACK_0	00e10634	HiliteCell	18	HiliteCellAt	EnterList,SendHiliteMsg	
+PACK_0	00e10646	SendHiliteMsg	8	HiliteCell		
+PACK_0	00e1064e	Pack0_LDraw	12		EnterList,SendDrawMsg	
+PACK_0	00e1065a	SendDrawMsg	6	Pack0_LAddToCell,Pack0_LDraw,Pack0_LUpdate		
+PACK_0	00e10660	DrawCellMsg	124		GetCellInfo,LockDefProc,UnlockDefProc	
+PACK_0	00e106dc	LockDefProc	22	DisposeList,DrawCellMsg,Pack0_LNew		
+PACK_0	00e106f2	UnlockDefProc	10	DisposeList,DrawCellMsg,Pack0_LNew		
+PACK_0	00e106fc	Pack0_LCellSize	20		ComputeVisibleEnd,EnterList,UpdateScrollBars	
+PACK_0	00e10710	ComputeVisibleEnd	6	Pack0_LCellSize,Pack0_LSize	VisibleEnd	
+PACK_0	00e10716	VisibleEnd	48	ComputeVisibleEnd		
+PACK_0	00e10746	Pack0_LSize	110		ClampVisible,ComputeVisibleEnd,EnterList,EraseGrowAreas,PlaceScrollBar,ScrollDelta,ScrollVisible	
+PACK_0	00e107b4	EraseGrowAreas	16	Pack0_LSize	EraseBarArea	
+PACK_0	00e107c4	EraseBarArea	34	EraseGrowAreas	ScrollBarRect	
+PACK_0	00e107e6	PlaceScrollBar	72	Pack0_LSize	ScrollBarRect	
+PACK_0	00e1082e	Pack0_LDoDraw	32		EnterList,UpdateScrollBars	
+PACK_0	00e1084e	Pack0_LNew	324		EnterListFromLNew,LockDefProc,NewScrollBar,UnlockDefProc,UpdateScrollBars	
+PACK_0	00e10992	NewScrollBar	54	Pack0_LNew	ScrollBarRect	
+PACK_0	00e109c8	ScrollBarRect	30	EraseBarArea,NewScrollBar,PlaceScrollBar		
+PACK_0	00e109e6	Pack0_LDispose	14		DisposeList,EnterList	
+PACK_0	00e109f4	DisposeList	58	Pack0_LDispose	LockDefProc,UnlockDefProc	
+PACK_0	00e10a2e	Pack0_LAddRow	8		EnterList	
+PACK_0	00e10a36	Pack0_LAddColumn	6		EnterList	
+PACK_0	00e10a3c	AddCells	146		CellIndex,ResizeList	
+PACK_0	00e10ace	ResizeList	20	AddCells,DeleteCells		
+PACK_0	00e10ae2	HomeVisible	26	DeleteCells		
+PACK_0	00e10afc	Pack0_LDelRow	8		EnterList	
+PACK_0	00e10b04	Pack0_LDelColumn	6		EnterList	
+PACK_0	00e10b0a	DeleteCells	190		CellIndex,DeleteAllCells,HomeVisible,ResizeList	
+PACK_0	00e10bc8	RedrawFrom	104		ClampVisible,ScrollVisible,UpdateScrollBars	
+PACK_0	00e10c30	DeleteAllCells	28	DeleteCells		
+PACK_0	00e10c4c	Pack0_LRect	70		EnterList	
+PACK_0	00e10c92	PinPoint	52	ClampCorner		
+PACK_0	00e10cc6	Pack0_LScroll	42		ClampVisible,EnterList,ScrollVisible,SetScrollBarValues	
+PACK_0	00e10cf0	ClampVisible	36	Pack0_LScroll,Pack0_LSize,RedrawFrom	ClampCorner,GetScrollExtent	
+PACK_0	00e10d14	ClampCorner	44	ClampVisible	PinPoint	
+PACK_0	00e10d40	ScrollVisible	66	Pack0_LScroll,Pack0_LSize,RedrawFrom	ScrollDelta	
+PACK_0	00e10d82	ScrollDelta	36	Pack0_LSize,ScrollVisible		
+PACK_0	00e10da6	Pack0_LUpdate	110		EnterList,HideScrollBars,RectMeetsRgn,RedrawBarInRgn,SendDrawMsg,UpdateScrollBars	
+PACK_0	00e10e14	RectMeetsRgn	58	Pack0_LUpdate,RedrawBarInRgn		
+PACK_0	00e10e4e	RedrawBarInRgn	50	Pack0_LUpdate	RectMeetsRgn	
+PACK_0	00e10e80	ForEachSelected	32	Pack0_LActivate,Pack0_LClick		
+PACK_0	00e10ea0	RedrawSelected	48		CallLDraw	
+PACK_0	00e10ed0	CallLDraw	16	RedrawSelected	IndexToCell	
+PACK_0	00e10ee0	DeselectCell	10		IndexToCell	
+PACK_0	00e10eea	HiliteCellAt	10	Pack0_LSetSelect	HiliteCell	
+PACK_0	00e10ef4	Pack0_LSetSelect	66		CellIndex,EnterList,GetCellInfo,HiliteCellAt	
+PACK_0	00e10f36	Pack0_LGetSelect	70		EnterList,GetCellInfo,IndexToCell	
+PACK_0	00e10f7c	Pack0_LNextCell	72		EnterList,GetCellInfo	
+PACK_0	00e10fc4	Pack0_LFind	32		EnterList,LocateCell	
+PACK_0	00e10fe4	GetCellInfo	30	DrawCellMsg,Pack0_LAddToCell,Pack0_LGetCell,Pack0_LGetSelect,Pack0_LNextCell,Pack0_LSearch,Pack0_LSetCell,Pack0_LSetSelect	LocateCell	
+PACK_0	00e11002	LocateCell	20	GetCellInfo,Pack0_LFind	CellIndex	
+PACK_0	00e11016	EntryRange	20	Pack0_LSearch		
+PACK_0	00e1102a	CellIndex	20	AddCells,DeleteCells,LocateCell,Pack0_LClick,Pack0_LSearch,Pack0_LSetSelect		
+PACK_0	00e1103e	IndexToCell	26	CallLDraw,DeselectCell,GrowSelBounds,Pack0_LGetSelect,Pack0_LSearch		
+PACK_0	00e11058	Pack0_LClrCell	12			
+PACK_0	00e11064	Pack0_LSetCell	54		EnterList,GetCellInfo	
+PACK_0	00e1109a	Pack0_LAddToCell	64		EnterList,GetCellInfo,SendDrawMsg,ShiftOffsets	
+PACK_0	00e110dc	ShiftOffsets	28	Pack0_LAddToCell		
+PACK_0	00e110f8	Pack0_LGetCell	54		EnterList,GetCellInfo	
+PACK_0	00e1112e	Pack0_LSearch	144		CellIndex,EnterList,EntryRange,GetCellInfo,IndexToCell	

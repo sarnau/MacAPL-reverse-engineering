@@ -132,7 +132,7 @@ APLError NewValue(APLValueHandle *result, char *name, APLType type, unsigned cha
     struct Workspace *ws;
     BitMap *map;
     unsigned long size, i, nameLen;
-    short rowBytes = rowBytes;  /* deliberately uninitialized: unset when count is 0 (see below) */
+    short rowBytes;             /* deliberately uninitialized: unset when count is 0 (see below) */
     APLError err;
 
     if (type == tBits || type == tPictureBits) {

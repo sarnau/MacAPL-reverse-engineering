@@ -208,10 +208,7 @@ done:
 
 /* A↓B: one count per axis of B; the result keeps max(0, shape - |count|)
    elements along each axis. ($1C072C)
-   The pragmas quiet the modern compiler about n and skipBytes, which the
-   binary also leaves unset on paths where they aren't used. */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+   n and skipBytes are left unset, as in the binary, on paths that don't use them. */
 APLError PrimDyadicDrop(void)
 {
     unsigned long dstBit, srcBit;
@@ -332,4 +329,3 @@ done:
     }
     return err;
 }
-#pragma GCC diagnostic pop

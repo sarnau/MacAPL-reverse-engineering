@@ -226,15 +226,11 @@ done:
 /* Copy count elements from the left operand to the destination, converting
    the left type to the result type. A float becomes an integer or a boolean
    only when it is within ⎕CT (absolute) of one. ($19065C) */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
-#pragma GCC diagnostic ignored "-Wuninitialized"
 APLError CopyScalarConvert(struct ScalarKernelArgs *args)
 {
     extended tmp, ct, x;
     long n, dstIndex, srcIndex, count;
     void *dst, *src;
-    long staleD2;                   /* see the float-to-bits case */
 
     ct = CurTask.quadCT;
     count = args->count;
@@ -357,12 +353,11 @@ APLError CopyScalarConvert(struct ScalarKernelArgs *args)
                     if (x < (tmp -= ct))
                         return errDomain;
                 }
-                /* BUG (new): the bit index is missing from the call (most likely
-                   SetBit(dst, x > ct) in the source): the 0/1 value is passed as the
-                   index and whatever D2 holds as the value, so the float-to-bits
-                   conversion writes bit 0 or 1 of the result with a stale value
-                   ($190C04-$190C14) */
-                SetBit((BitMap *)args->dst, x > ct, staleD2);
+                /* BUG (new): the bit index is missing from the call, which only an
+                   unprototyped call allows: the 0/1 value is passed as the index and
+                   whatever D2 holds as the value, so the float-to-bits conversion
+                   writes bit 0 or 1 of the result with a stale value ($190C04-$190C14) */
+                ((void (*)())SetBit)((BitMap *)args->dst, x > ct);
                 break;
             case tBits:
             case tPictureBits:
@@ -384,4 +379,3 @@ APLError CopyScalarConvert(struct ScalarKernelArgs *args)
         dstIndex += args->dstStep;
     } while (1);
 }
-#pragma GCC diagnostic pop

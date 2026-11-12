@@ -113,6 +113,29 @@ public class MacAPLReconFixes extends GhidraScript {
         for (DataTypeComponent c : af.getDefinedComponents())
             if ("locals".equals(c.getFieldName()) && !c.getDataType().getName().equals("SymbolTableHandle"))
                 af.replaceAtOffset(c.getOffset(), STH, 4, "locals", c.getComment());
+        // Pascal glue stubs whose function starts were wrong or missing: each pops the return
+        // address, moves the stacked arguments into D0-D2 and calls the C routine
+        Object[][] glue = {
+            {0x132DCL, 0x132DAL, "ScrollStepActionGlue", "TrackControl action glue for the SI window's Speed slider (DoMouseDown): pops (control, part) into D0/D1 and calls ScrollStepAction"},
+            {0xE1D10L, 0xE1D0AL, "ObjectListDlgFilterGlue", "ModalDialog filter glue (ObjectListCommand): pops (dialog, event, itemHit) into D0-D2, calls ObjectListDlgFilter, stores its D0 as the Pascal result"},
+            {0L, 0xE154CL, "CopyObjectsDlgFilterGlue", "ModalDialog filter glue (CmdCopyObjects): pops (dialog, event, itemHit) into D0-D2, calls CopyObjectsDlgFilter, stores its D0 as the Pascal result"}};
+        for (Object[] g : glue) {
+            long wrong = (Long) g[0], right = (Long) g[1];
+            if (wrong != 0) {
+                Function w = getFunctionAt(toAddr(wrong));
+                if (w != null) removeFunction(w);
+            }
+            Function f = getFunctionAt(toAddr(right));
+            if (f == null) {
+                disassemble(toAddr(right));
+                f = createFunction(toAddr(right), (String) g[2]);
+            }
+            f.setName((String) g[2], SourceType.USER_DEFINED);
+            f.setComment((String) g[3]);
+        }
+        getFunctionAt(toAddr(0x131CEL)).setComment("TrackControl action: inUpButton -1, inDownButton +1, inPageUp -10, inPageDown +10, "
+            + "clamped to min/max. Reached through ScrollStepActionGlue ($132DA), the action procedure DoMouseDown passes "
+            + "to TrackControl for the SI window's Speed slider");
         println("reconstruction fixes applied");
     }
 }

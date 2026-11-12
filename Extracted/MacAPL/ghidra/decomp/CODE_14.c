@@ -869,7 +869,7 @@ LAB_000e139a:
       _HPurge((Handle)h);
       _InitCursor();
       do {
-        _ModalDialog((ModalFilterUPP)&LAB_000e154c,&itemHit);
+        _ModalDialog(CopyObjectsDlgFilterGlue,&itemHit);
         if (itemHit != 1) {
           if (itemHit == 2) {
             LDisposeGlue();
@@ -923,7 +923,20 @@ LAB_000e148c:
 }
 
 
-// ==== CopyObjectsDlgFilter @ 000e1564  size 282  callers: 
+// ==== CopyObjectsDlgFilterGlue @ 000e154c  size 20  callers: 
+
+/* ModalDialog filter glue (CmdCopyObjects): pops (dialog, event, itemHit) into D0-D2, calls
+   CopyObjectsDlgFilter, stores its D0 as the Pascal result */
+
+void CopyObjectsDlgFilterGlue(short *param_1,EventRecord *param_2,DialogPtr param_3)
+
+{
+  CopyObjectsDlgFilter(param_3,param_2,param_1);
+  return;
+}
+
+
+// ==== CopyObjectsDlgFilter @ 000e1564  size 282  callers: CopyObjectsDlgFilterGlue
 
 /*  [high; E_ui] */
 
@@ -1180,7 +1193,7 @@ void __consulair ObjectListCommand(int n0)
     }
     _InitCursor();
     do {
-      _ModalDialog((ModalFilterUPP)&LAB_000e1d0a,&itemHit_or_cellOffset);
+      _ModalDialog(ObjectListDlgFilterGlue,&itemHit_or_cellOffset);
       if ((itemHit_or_cellOffset != 1) && (itemHit_or_cellOffset == 2)) {
         LDisposeGlue();
         _DisposeDialog(dlg);
@@ -1223,19 +1236,15 @@ LAB_000e1cde:
 }
 
 
-// ==== ObjectListDlgFilterGlue @ 000e1d10  size 14  callers: 
+// ==== ObjectListDlgFilterGlue @ 000e1d0a  size 20  callers: 
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* Pascal ModalDialog filter glue -> ObjectListDlgFilter */
+/* ModalDialog filter glue (ObjectListCommand): pops (dialog, event, itemHit) into D0-D2, calls
+   ObjectListDlgFilter, stores its D0 as the Pascal result */
 
-void ObjectListDlgFilterGlue(void)
+void ObjectListDlgFilterGlue(short *param_1,EventRecord *param_2,DialogPtr param_3)
 
 {
-  EventRecord *in_D1;
-  short *in_D2;
-  DialogPtr in_stack_00000000;
-  
-  ObjectListDlgFilter(in_stack_00000000,in_D1,in_D2);
+  ObjectListDlgFilter(param_3,param_2,param_1);
   return;
 }
 

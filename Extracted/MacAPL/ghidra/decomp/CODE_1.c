@@ -4205,7 +4205,7 @@ APLError __consulair DoMouseDown(void)
               _TrackControl(gHitControl,gEvent.where,(ControlActionUPP)0x0);
             }
             else {
-              _TrackControl(gHitControl,gEvent.where,(ControlActionUPP)&LAB_000132da);
+              _TrackControl(gHitControl,gEvent.where,ScrollStepActionGlue);
             }
           }
           break;
@@ -4449,7 +4449,8 @@ void __consulair VScrollAction(ControlHandle control0,short w1)
 // ==== ScrollStepAction @ 000131ce  size 268  callers: ScrollStepActionGlue
 
 /* TrackControl action: inUpButton -1, inDownButton +1, inPageUp -10, inPageDown +10, clamped to
-   min/max. Reached only through ScrollStepActionGlue (no reference found) */
+   min/max. Reached through ScrollStepActionGlue ($132DA), the action procedure DoMouseDown passes
+   to TrackControl for the SI window's Speed slider */
 
 void __consulair ScrollStepAction(ControlHandle control0,short w1)
 
@@ -4500,18 +4501,15 @@ void __consulair ScrollStepAction(ControlHandle control0,short w1)
 }
 
 
-// ==== ScrollStepActionGlue @ 000132dc  size 20  callers: 
+// ==== ScrollStepActionGlue @ 000132da  size 22  callers: 
 
-/* WARNING: Unknown calling convention -- yet parameter storage is locked */
-/* Pascal actionProc glue (ControlHandle, part) -> ScrollStepAction; no reference found */
+/* TrackControl action glue for the SI window's Speed slider (DoMouseDown): pops (control, part)
+   into D0/D1 and calls ScrollStepAction */
 
-void ScrollStepActionGlue(void)
+void ScrollStepActionGlue(short param_1,ControlHandle param_2)
 
 {
-  short in_stack_00000000;
-  ControlHandle in_stack_00000002;
-  
-  ScrollStepAction(in_stack_00000002,in_stack_00000000);
+  ScrollStepAction(param_2,param_1);
   return;
 }
 

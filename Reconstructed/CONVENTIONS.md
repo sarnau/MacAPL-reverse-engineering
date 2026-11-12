@@ -5,6 +5,7 @@ The goal is the C source a Leptonic programmer could have written in 1986 for Co
 ## Faithfulness
 
 - **Behaviour must match the binary, instruction by instruction.** That covers every test, every order of calls, every error code and every early return, including the missing ones (leaks, unchecked errors, values left locked).
+- **Uninitialized locals stay uninitialized** when the binary reads a slot it never wrote. The Makefile turns those warnings off, so the source needs no `x = x` or pragmas.
 - **Keep the bugs.** Never fix one. Mark each with a `/* BUG: … */` comment that says what goes wrong, in the words of `Extracted/MacAPL/ANALYSIS.md` where it has a row. A bug you notice that is not in ANALYSIS.md gets `/* BUG (new): … */` and an address.
 - **Check against the asm when the decompile is unclear.** The decompile can be wrong about types, signedness, byte versus word versus long, or which stack slot is meant. `asm/CODE_n.s` lists each function's frame (A6 offsets) and its instructions.
 - **Width and signedness matter.** Keep `(unsigned char)` truncations, `short` loop counters, sign extensions and unsigned compares when the binary has them (`bcs`/`bhi` are unsigned; `blt`/`bgt` are signed).
@@ -35,6 +36,7 @@ The goal is the C source a Leptonic programmer could have written in 1986 for Co
 - **Shared headers in `include/` are generated or shared, so leave them alone.** If a prototype, a type or a global is wrong or missing, write it in `notes/CODEnn.md` (what, why, address) and work around it locally with a cast. Don't redefine it.
 - **Each file must compile with no errors and no warnings:**
   ```
-  m68k-apple-macos-gcc -c -O1 -fno-builtin -Wall -Wextra -Wno-unused-parameter -Iinclude -o /dev/null src/CODEnn_x.c
+  m68k-apple-macos-gcc -std=gnu17 -c -O1 -fno-builtin -Wall -Wextra -Wno-unused-parameter \
+      -Wno-uninitialized -Wno-maybe-uninitialized -Wno-main -Iinclude -o /dev/null src/CODEnn_x.c
   ```
   (`~/Retro68-build/toolchain/bin/`). `make check` builds them all.

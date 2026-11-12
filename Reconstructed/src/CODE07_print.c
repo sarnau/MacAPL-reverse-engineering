@@ -324,8 +324,8 @@ long CmdPrintObjects(void)
     Str255 objName;
     StringHandle emptyMsg;
     long objCount;
-    long savedOutputMode = savedOutputMode;    /* deliberately uninitialized: see the BUG below */
-    Handle savedCapture = savedCapture;
+    long savedOutputMode;               /* deliberately uninitialized: see the BUG below */
+    Handle savedCapture;
     APLValueHandle value;
     unsigned long dim;
     long err;

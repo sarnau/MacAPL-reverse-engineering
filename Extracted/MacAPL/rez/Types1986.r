@@ -144,5 +144,19 @@ type 'BNDL' {
 	};
 };
 
+type 'FOND' {                  /* font family (Inside Macintosh IV-36) */
+	unsigned hex integer;          /* ffFlags */
+	integer;                       /* ffFamID */
+	integer; integer;              /* ffFirstChar, ffLastChar */
+	integer; integer; integer;     /* ffAscent, ffDescent, ffLeading */
+	integer;                       /* ffWidMax */
+	longint; longint; longint;     /* ffWTabOff, ffKernOff, ffStylOff (0: no tables) */
+	array [9] { integer; };        /* ffProperty */
+	array [2] { integer; };        /* ffIntl */
+	integer;                       /* ffVersion */
+	integer = $$CountOf(assoc) - 1;
+	array assoc { integer; integer; integer; };   /* size, style, FONT id */
+};
+
 type 'ICON' { hex string[128]; };
 type 'ICN#' { array { hex string[128]; }; };

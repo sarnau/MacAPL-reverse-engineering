@@ -571,10 +571,7 @@ APLError SysRESET(APLValueHandle value)
     return errNone;
 }
 
-/* SysSTOP and SysTRACE read origLines uninitialized on purpose (the binary's
-   bug), so the compiler's warning is switched off for the two of them. */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+/* SysSTOP and SysTRACE read origLines uninitialized (the binary's bug). */
 
 /* LINES quad-STOP 'NAME': set the stop flag on those lines of the function,
    clear it on the others. The result has a 1 for each line number that hit. ($1612EC) */
@@ -736,7 +733,6 @@ APLError SysTRACE(APLValueHandle value)
     return err;
 }
 
-#pragma GCC diagnostic pop
 
 /* quad-LOCK 'NAME': lock the object; 1 if it exists. ($161944) */
 APLError SysLOCK(APLValueHandle value)

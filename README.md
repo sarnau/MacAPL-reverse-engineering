@@ -46,12 +46,13 @@ Extracted/MacAPL/
 
 ## The Ghidra project
 
-Open `MacAPL.gpr` in Ghidra. The program `MacAPL` holds all 46 CODE segments. Its layout:
+Open `MacAPL.gpr` in Ghidra. The program `MacAPL` holds all 46 CODE segments, plus LDEF 0 and PACK 0. Its layout:
 
 | Range | Contents |
 |---|---|
 | `$n0000` | CODE resource *n* |
 | `$7FED44`–`$800A97` | the A5 world (globals, jump table), with A5 fixed at `$800000` |
+| `$E00000`, `$E10000` | the code resources LDEF 0 and PACK 0 |
 | `$F00000` | synthetic stubs, one per A-line trap |
 | `$0`–`$2FFF` | low memory |
 

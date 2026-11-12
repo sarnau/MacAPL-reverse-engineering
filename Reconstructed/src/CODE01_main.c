@@ -32,9 +32,7 @@ void SetSwitcherBackground(long inBackground)
     *(long *)(*SwitcherGlobals->appInfo + 6) = inBackground;
 }
 
-/* Consulair's START calls main and then ExitToShell; main never returns.
-   (The pragma only quiets the modern compiler about the void return.) */
-#pragma GCC diagnostic ignored "-Wmain"
+/* Consulair's START calls main and then ExitToShell; main never returns. */
 
 /* ($10A66) */
 void main(void)

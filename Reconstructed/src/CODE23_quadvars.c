@@ -154,10 +154,7 @@ APLError QuadWA_Set(APLValueHandle value)
 /* read ⎕SI: one line per exec-stack item, top first: the APL-font quote-quad,
    execute or quad character for an input or execute item, and 'name [n]'
    (with ' *' when suspended) for each function call. ($170304)
-   The pragmas only quiet the modern compiler about the uninitialized
-   lineNo/linePos, which is the binary's bug. */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+   lineNo/linePos can be read uninitialized: the binary's bug. */
 APLError QuadSI_Get(APLValueHandle value)
 {
     Handle fnName;
@@ -216,7 +213,6 @@ APLError QuadSI_Get(APLValueHandle value)
         err = errNone;
     return err;
 }
-#pragma GCC diagnostic pop
 
 /* assign ⎕SI: ignored. ($1704DA) */
 APLError QuadSI_Set(APLValueHandle value)

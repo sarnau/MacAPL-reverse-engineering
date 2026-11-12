@@ -444,7 +444,7 @@ void RectMinusScrollBars(WindowPtr w, Rect *r)
    Unreferenced. ($40EDC) */
 void NewWindowTE(WindowPtr window)
 {
-    Rect viewRect = viewRect, destRect = destRect;     /* deliberately uninitialized */
+    Rect viewRect, destRect;           /* deliberately uninitialized */
 
     /* BUG: RectMinusScrollBars never writes the rectangles (see there), so
        TENew gets uninitialized ones; TENew's result is discarded */

@@ -7,7 +7,7 @@ usage: derez.py <resource fork file> <outdir> [--notes INDEX.md] [--verify]
 The templates are period ones (Inside Macintosh I-III, MPW Types.r of 1986),
 written to <outdir>/Types1986.r. They differ from Retro68's System 7 era Types.r, which
 adds an auto-position word to ALRT, DLOG and WIND. Types with no template here
-(FONT, FOND) are written as hex data; the code resources CODE, LDEF and PACK are left out (see SKIP). Strings keep their bytes:
+FONT is written as annotated data (header, strike rows, per-character tables); the code resources CODE, LDEF and PACK are left out (see SKIP). Strings keep their bytes:
 everything outside printable ASCII is a \\0xNN escape, and strings that use the
 APL font get a comment showing them in APL characters.
 
@@ -353,13 +353,85 @@ def raw_str(b):
         raw_line([('h', b[1 + n:])], '%d bytes after the string' % (len(b) - 1 - n))
 
 
-RAW = {b'DITL': raw_ditl, b'STR ': raw_str}
+FONT_HDR = ['fontType', 'firstChar', 'lastChar', 'widMax', 'kernMax', 'nDescent', 'fRectWidth',
+            'chHeight', 'owTLoc', 'ascent', 'descent', 'leading', 'rowWords']
+
+
+def raw_font(b, apl=False):
+    """A FONT record (Inside Macintosh I-227): the header field by field, the strike
+    one pixel row per line, then the location and offset/width tables per character."""
+    if len(b) < 26:
+        raise Bad('short font')
+    h = struct.unpack('>13h', b[:26])
+    f = dict(zip(FONT_HDR, h))
+    n = f['lastChar'] - f['firstChar'] + 3          # characters, the missing symbol, the end entry
+    rowBytes = f['rowWords'] * 2
+    strike = rowBytes * f['chHeight']
+    loc = 26 + strike
+    ow = loc + 2 * n
+    wid = ow + 2 * n                                # optional tables (Inside Macintosh IV-35)
+    hasWid, hasHt = bool(f['fontType'] & 2), bool(f['fontType'] & 1)
+    ht = wid + (2 * n if hasWid else 0)
+    if ht + (2 * n if hasHt else 0) != len(b) or 16 + 2 * f['owTLoc'] != ow:
+        raise Bad('font layout')
+    lines = [raw_line([('h', b[2 * i:2 * i + 2])], '%s %d' % (FONT_HDR[i], h[i]) if i else
+                      'fontType $%04X' % (h[0] & 0xFFFF)) for i in range(13)]
+    for r in range(f['chHeight']):
+        row = b[26 + r * rowBytes:26 + (r + 1) * rowBytes]
+        lines.append('\t/* strike row %d */\n%s' % (r, hexlines(row)))
+
+    def name(i):
+        c = f['firstChar'] + i
+        if i == n - 2:
+            return 'missing symbol'
+        if i == n - 1:
+            return 'end'
+        ch = APL.get(c) if apl and c in APL else (bytes([c]).decode('mac_roman') if c >= 0x20 else None)
+        return '$%02X%s' % (c, " '%s'" % ch if ch and ch not in "\x7f" else '')
+    for i in range(n):
+        v = struct.unpack('>h', b[loc + 2 * i:loc + 2 * i + 2])[0]
+        lines.append(raw_line([('h', b[loc + 2 * i:loc + 2 * i + 2])], 'locTable %s: bit %d' % (name(i), v)))
+    for i in range(n):
+        o, w = b[ow + 2 * i], b[ow + 2 * i + 1]
+        lines.append(raw_line([('h', b[ow + 2 * i:ow + 2 * i + 2])],
+                              'owTable %s: %s' % (name(i), 'none' if o == 0xFF and w == 0xFF else 'offset %d, width %d' % (o, w))))
+    if hasWid:
+        for i in range(n):
+            v = struct.unpack('>H', b[wid + 2 * i:wid + 2 * i + 2])[0]
+            lines.append(raw_line([('h', b[wid + 2 * i:wid + 2 * i + 2])], 'width table %s: %.4g' % (name(i), v / 256)))
+    if hasHt:
+        for i in range(n):
+            a, c = b[ht + 2 * i], b[ht + 2 * i + 1]
+            lines.append(raw_line([('h', b[ht + 2 * i:ht + 2 * i + 2])], 'height table %s: first row %d, %d rows' % (name(i), a, c)))
+    return '\n'.join(lines)
+
+
+RAW = {b'DITL': raw_ditl, b'STR ': raw_str, b'FONT': raw_font}
+
+
+def f_fond(b):
+    r = R(b)
+    v = [r.u16()] + [r.i16() for _ in range(7)] + [r.i32() for _ in range(3)]
+    prop = [r.i16() for _ in range(9)]; intl = [r.i16() for _ in range(2)]; vers = r.i16()
+    na = r.i16() + 1
+    assoc = ['\t\t%d, %d, %d' % (r.i16(), r.i16(), r.i16()) for _ in range(na)]
+    r.end()
+    if any(v[8:11]):
+        raise Bad('FOND with tables')
+    names = ['ffFlags', 'ffFamID', 'ffFirstChar', 'ffLastChar', 'ffAscent', 'ffDescent', 'ffLeading', 'ffWidMax']
+    out = ['\t$%04X,  /* ffFlags */' % v[0]] + ['\t%d,  /* %s */' % (v[i], names[i]) for i in range(1, 8)]
+    out.append('\t0, 0, 0,  /* no width, kerning or style tables */')
+    out.append('\t{ %s },  /* ffProperty */' % ', '.join(map(str, prop)))
+    out.append('\t{ %s },  /* ffIntl */' % ', '.join(map(str, intl)))
+    out.append('\t%d,  /* ffVersion */' % vers)
+    out.append('\t{\t/* size, style, FONT id */\n%s\n\t}' % ',\n'.join(assoc))
+    return '\n'.join(out)
 
 
 FORMATTERS = {
     b'STR ': f_str, b'STR#': f_strl, b'WIND': f_wind, b'DLOG': lambda b: f_wind(b, True),
     b'ALRT': f_alrt, b'DITL': f_ditl, b'MENU': f_menu, b'CNTL': f_cntl, b'SIZE': f_size,
-    b'FREF': f_fref, b'BNDL': f_bndl, b'ICON': f_icon, b'ICN#': f_icnl, b'APLi': f_apli,
+    b'FREF': f_fref, b'BNDL': f_bndl, b'ICON': f_icon, b'ICN#': f_icnl, b'APLi': f_apli, b'FOND': f_fond,
 }
 
 TYPES_R = r'''/* Types1986.r - resource templates as of 1986 (Inside Macintosh I-III, MPW Types.r).
@@ -508,6 +580,20 @@ type 'BNDL' {
 	};
 };
 
+type 'FOND' {                  /* font family (Inside Macintosh IV-36) */
+	unsigned hex integer;          /* ffFlags */
+	integer;                       /* ffFamID */
+	integer; integer;              /* ffFirstChar, ffLastChar */
+	integer; integer; integer;     /* ffAscent, ffDescent, ffLeading */
+	integer;                       /* ffWidMax */
+	longint; longint; longint;     /* ffWTabOff, ffKernOff, ffStylOff (0: no tables) */
+	array [9] { integer; };        /* ffProperty */
+	array [2] { integer; };        /* ffIntl */
+	integer;                       /* ffVersion */
+	integer = $$CountOf(assoc) - 1;
+	array assoc { integer; integer; integer; };   /* size, style, FONT id */
+};
+
 type 'ICON' { hex string[128]; };
 type 'ICN#' { array { hex string[128]; }; };
 '''
@@ -561,7 +647,7 @@ def write(res, outdir, base, notes, force_hex=frozenset()):
                        if body is not None else 'data %s %s {' % (ostype(t), header(t, rid, name, attrs))))
             if body is None and t in RAW:
                 try:
-                    body_raw = RAW[t](data)
+                    body_raw = RAW[t](data, rid // 128 == 242) if t == b'FONT' else RAW[t](data)
                 except Bad:
                     body_raw = None
                 out[-1] = out[-1]  # header already says data

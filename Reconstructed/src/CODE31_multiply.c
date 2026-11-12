@@ -18,8 +18,7 @@ APLError ScalarKernelMultiply(struct ScalarKernelArgs *args)
     void *leftP, *rightP;
     BitMap *leftBits, *rightBits;
     long bit, leftBit, rightBit;
-    long dstIndex = dstIndex;   /* BUG: never written, read once below (A6-$24); the
-                                   self-initialisation only says so to a modern compiler */
+    long dstIndex;   /* BUG: never written, read once below (A6-$24) */
 
     count = args->count;
     switch (args->resultType) {

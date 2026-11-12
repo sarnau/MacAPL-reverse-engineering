@@ -1,5 +1,5 @@
 // Export decompiled C for every function, one file per memory block
-// (CODE_n.c), plus a profile (calls, traps, strings) in profile.tsv.
+// (CODE_n.c, LDEF_0.c, PACK_0.c), plus a profile (calls, traps, strings) in profile.tsv.
 // @category MacAPL
 import ghidra.app.script.GhidraScript;
 import ghidra.app.decompiler.*;
@@ -22,7 +22,7 @@ public class MacAPLExport extends GhidraScript {
         int n = 0, fail = 0;
         for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
             MemoryBlock b = mem.getBlock(f.getEntryPoint());
-            if (b == null || !b.getName().startsWith("CODE_") || f.isThunk()) continue;
+            if (b == null || !(b.getName().startsWith("CODE_") || b.getName().equals("LDEF_0") || b.getName().equals("PACK_0")) || f.isThunk()) continue;
             PrintWriter w = files.computeIfAbsent(b.getName(), k -> {
                 try { return new PrintWriter(new FileWriter(OUT + k + ".c")); } catch (IOException e) { throw new RuntimeException(e); } });
             Set<String> callees = new TreeSet<>(), traps = new TreeSet<>();

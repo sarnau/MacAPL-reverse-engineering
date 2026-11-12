@@ -42,8 +42,8 @@ public class MacAPLLeftovers extends GhidraScript {
         // ---- functions
         fn(0x108BAL, "RemX", "SANE glue FOREM (opword $C): *A0 rem *A1 -> *A1, quotient word to *A2. Unreferenced");
         fn(0x131CEL, "ScrollStepAction", "TrackControl action: inUpButton -1, inDownButton +1, inPageUp -10, inPageDown +10, clamped to min/max. "
-            + "Reached only through ScrollStepActionGlue (no reference found)");
-        fn(0x132DCL, "ScrollStepActionGlue", "Pascal actionProc glue (ControlHandle, part) -> ScrollStepAction; no reference found");
+            + "Reached through ScrollStepActionGlue, the Speed slider's action procedure (DoMouseDown)");
+        fn(0x132DCL, "ScrollStepActionGlue", "Pascal actionProc glue (ControlHandle, part) -> ScrollStepAction; MacAPLReconFixes moves its start to $132DA");
         fn(0x20000L, "ReturnZeroPascalGlue", "Pascal-convention glue around ReturnZero (stack arg -> D0, word result). Unreferenced");
         fn(0x40EDCL, "NewWindowTE", "TENew with view/dest = the window minus scroll bars, dest.left + 4. Unreferenced");
         fn(0x70034L, "PrinterToPoints", "x * 72 / 120 (120-dpi units to points). Unreferenced");

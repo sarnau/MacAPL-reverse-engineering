@@ -17,7 +17,7 @@ It is not the original source, which is lost. Names, local variables, comments a
 Each segment was rewritten from the typed Ghidra decompile and checked against the disassembly function by function. Where the two disagreed, the asm won: on signedness, widths, which stack slot is meant, and code paths the decompile dropped. Floating point is written as Consulair's native `extended` arithmetic, so the compiler's `_L2X`/`Pack4` sequences become ordinary expressions. A few places the binary's behaviour can't be written in C, and they keep the binary's behaviour with a comment:
 - a jump into another function's exit code;
 - a register variable that is read but never set;
-- uninitialized locals, kept with `x = x`.
+- uninitialized locals, kept uninitialized (the Makefile turns those warnings off).
 
 What has not been done:
 - **The objects haven't been linked or run.** `make check` proves the source is well-formed C and the layouts match, nothing more.
@@ -28,7 +28,7 @@ The reconstruction also showed that the original was written **without prototype
 - `ObjToPackedBool` calls `SetBit` with an `extended` argument. Consulair then passes all the arguments on the stack while `SetBit` takes them in registers, so the bits land in low memory.
 - `CopyScalarConvert` calls `SetBit` with the bit index left out.
 
-The reconstruction uses ANSI prototypes so that it can be checked, so here both calls are written complete. Their comments say what the binary does instead.
+The reconstruction uses ANSI prototypes so that it can be checked, but it writes these two calls the way the original must have, through an unprototyped `void (*)()` cast. That is why it is compiled as `gnu17`: C23 has no unprototyped calls.
 
 ## Layout
 
