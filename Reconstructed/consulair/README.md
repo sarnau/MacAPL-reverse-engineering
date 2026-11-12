@@ -19,10 +19,16 @@ python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consul
 python3 Converted/tools/macemu/consulair.py compare Reconstructed/consulair/ValueCount.c 5 ECC FBE
 ```
 
-| File | MacAPL's code | Result |
-|---|---|---|
-| `CODE02.c` | all of CODE 2 (4 functions, 862 bytes) | identical: 679 compiler bytes, 183 linker-filled and consistent |
-| `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` | identical: 219 compiler bytes, 23 linker-filled and consistent |
+| File | MacAPL's code | Compiles | Result |
+|---|---|---|---|
+| `CODE02.c` | CODE 2, menus (4 functions, 862 bytes) | 6 | identical; 85 linker fields consistent |
+| `CODE03.c` | CODE 3, window updates (1480 bytes) | 5 | identical; 80 fields consistent |
+| `CODE10.c` | CODE 10, start-up (976 bytes) | 5 | identical; 89 fields consistent |
+| `CODE15.c` | CODE 15, line input (272 bytes) | 3 | identical; 15 fields consistent |
+| `CODE30.c` | CODE 30, divide, with SANE arithmetic (1440 bytes) | 9 | identical; 58 fields consistent |
+| `ValueCount.c` | CODE 5 `$0ECC`–`$0FBE` (242 bytes) | ~10 | identical; 8 fields consistent |
+
+Each file's header lists what its exact form showed about the original source.
 
 The source here has the same behaviour as `src/`; what changes is how it is written.
 
@@ -43,12 +49,30 @@ The source here has the same behaviour as `src/`; what changes is how it is writ
   - code shared between cases (labels, fall-through) shows where it sat in the source.
 - **`pascal` functions** get a compiled entry that saves D3–D7/A2–A4 and pops their
   arguments: what the analysis had taken for hand-written glue at CODE 2 `$0000`.
+- **Calls:** a C function's arguments go in D0, D1, … (so "D1 never loaded" in a call is a
+  missing argument); its entry saves them with `movem` into the frame. Each frame reserves a
+  fixed area below A6 (the A5 slot and 40 bytes) before the memory locals, which follow in
+  declaration order: the frame tells how many locals there were and their order.
+- **Toolbox names are the 1985 ones:** `GetCtlValue`, `SetCtlMax`, `SetItem`, `AddResMenu`.
+  With a later name (`GetControlValue`) the compiler makes an ordinary C call instead of a
+  trap. Toolbox results are cast to their type (`(Handle)NewHandle(...)`), or the compiler
+  stops on an "Incompatible Pointer Assignment"; a `StringHandle` is dereferenced as
+  `*(Ptr *)h` to pass the string.
+- **`extended`** is built in (the 10-byte SANE type). A long becomes extended through the
+  runtime routine `_L2X`; `/` on extended values is an `_FP68K` FODIV trap on a temporary.
+  Casts change the order operands are evaluated in.
+- **Pointers:** much of the code works on `char *` with the scaling written out
+  (`p + i * 10`); typed pointer arithmetic compiles differently.
+- **Data:** string literals go after the segment's code, reached by `lea d16(pc)`; `static`
+  data goes into the globals. A struct assignment between globals is `move.l d16(a5),d16(a5)`.
+- **Bit fields** exist and are laid out from the most significant bit (`gPrintFlags`).
 
 ## Cost, measured on this trial
 
-ValueCount took about ten compile rounds, CODE 2 six; a round is one compile (about 15
-seconds) and a look at the first difference. The remaining work is the other 44 segments
-(about 320 functions). Not covered yet: linking with Consulair's own linker (which would
+A round is one compile (about 15 seconds) and a look at the first difference: 3 to 10
+rounds per segment so far, with the segments done in parallel by agents, each with its own
+work folder (`CONSULAIR_WORK`). The remaining work is the other 40 segments (about 290
+functions). Not covered yet: linking with Consulair's own linker (which would
 check the linker-filled bytes exactly and the segment layout), the CODE 1 runtime and the
 library glue (which come from Consulair's libraries, not from MacAPL's source), and
 confirming that 5.02 is the exact compiler version (the trial gives no sign of a

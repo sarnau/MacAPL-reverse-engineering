@@ -76,56 +76,79 @@ def compile_c(path, work=WORK):
 
 
 def instructions(rel, start=None, refs=None):
-    """the code of a compiled object, from its first link: a list of instructions, each a
-    list of byte values with None for the bytes the linker fills in.
+    """the code of a compiled object: a list of instructions, each a list of byte values with
+    None for the bytes the linker fills in; refs, if given, collects (offset, symbol, addend,
+    kind) for every filled field.
 
-    Items: 41-4F n literal bytes; 40 len literal bytes; C2 end of instruction; C3 len name a
-    source-file marker; 03 id(2) a reference to symbol or label `id`, then either
-    00 op(2) C7 (a whole jmp/jsr/bsr: the linker writes the addressing mode and the field)
-    or 00 addend(2) 82 (an addend for the field that follows); the fields are 51 (16 bits,
-    A5- or PC-relative; one argument byte when it follows the reference directly) and 70
-    (a 16-bit branch displacement); 7F an 8-bit one (in d8(PC,Xn))."""
+    Items: 41-4F n literal bytes; 40 len literal bytes; C2 end of instruction; C0 end of
+    code; C3 len name a source-file marker. 03 id(2) refers to symbol or label `id`; it is
+    followed by 00 op(2) C7 (a whole jmp/jsr/bsr: the linker writes the addressing mode and
+    the field), or by 00 addend(2) 82 (an addend), or by the instruction's literal bytes
+    and fields. 16 addend(4) refers to the object's own static data. Fields: 51 (16 bits;
+    the latest reference; one argument byte right after the reference), 55 (16 bits; the
+    earlier of two references, as in move.l d16(a5),d16(a5)), 70 (a 16-bit branch
+    displacement), 7F (an 8-bit one, in d8(PC,Xn)), D3 op (a short branch to the label).
+    Records that start with 00 outside a reference are static-data initialisers (they go
+    to the globals image, not into the code) and are skipped."""
     d = rel
     p = d.find(b'\x42\x4e\x56') if start is None else start
     ins, cur = [], []
-    after_ref = False
-    ref, addend = None, 0
+    pending = []                 # references waiting for their fields: [symbol, addend]
+    just_ref = False
     def here():
         return sum(len(i) for i in ins) + len(cur)
+    def note(kind, r):
+        if refs is not None:
+            refs.append((here(), r[0], r[1], kind))
     while p < len(d):
         b = d[p]
         if b == 0xC2:
-            ins.append(cur); cur = []; p += 1; after_ref = False; continue
+            ins.append(cur); cur = []; pending = []; just_ref = False; p += 1; continue
         if b == 0xC0:
             break
         if b == 0xC3:
             p += 2 + d[p + 1]; continue
         if 0x41 <= b <= 0x4F:
-            k = b - 0x40; cur += list(d[p + 1:p + 1 + k]); p += 1 + k; after_ref = False; continue
+            k = b - 0x40; cur += list(d[p + 1:p + 1 + k]); p += 1 + k; just_ref = False; continue
         if b == 0x40:
-            k = d[p + 1]; cur += list(d[p + 2:p + 2 + k]); p += 2 + k; after_ref = False; continue
+            k = d[p + 1]; cur += list(d[p + 2:p + 2 + k]); p += 2 + k; just_ref = False; continue
+        if b == 0x00 and not cur and not pending:              # a static-data initialiser
+            q = d.find(b'\xc2', p)
+            p = q + 1; continue
         if b == 0x03:
-            ref, addend = struct.unpack('>H', d[p + 1:p + 3])[0], 0
+            r = [struct.unpack('>H', d[p + 1:p + 3])[0], 0]
             p += 3
             if d[p] == 0x00 and d[p + 3] == 0xC7:             # a whole jmp/jsr/bsr
-                if refs is not None: refs.append((here(), ref, 0, 'insn'))
+                note('insn', r)
                 cur += [d[p + 1], None, None, None]; p += 4
-            elif d[p] == 0x00 and d[p + 3] == 0x82:           # an addend for the next field
-                addend = struct.unpack('>h', d[p + 1:p + 3])[0]; p += 4
+                just_ref = False
+            elif d[p] == 0x00 and d[p + 3] == 0x82:           # an addend for its field
+                r[1] = struct.unpack('>h', d[p + 1:p + 3])[0]; p += 4
+                pending.append(r); just_ref = False
             else:
-                after_ref = True
+                pending.append(r); just_ref = True
+            continue
+        if b == 0x16:                                         # the object's static data + addend
+            pending.append(['static', struct.unpack('>i', d[p + 1:p + 5])[0]]); p += 5
+            just_ref = True
             continue
         if b == 0x51:
-            if refs is not None: refs.append((here(), ref, addend, 'field16'))
+            note('field16', pending[-1] if pending else [None, 0])
             cur += [None, None]
-            p += 2 if after_ref else 1
-            after_ref = False; continue
+            p += 2 if just_ref else 1
+            just_ref = False; continue
+        if b == 0x55:
+            note('field16', pending[0] if pending else [None, 0])
+            cur += [None, None]; p += 1; just_ref = False; continue
         if b == 0x70:
-            if refs is not None: refs.append((here(), ref, 0, 'disp16'))
-            cur += [None, None]; p += 1; after_ref = False; continue
-        if b == 0x7F:                                         # an 8-bit displacement (d8(pc,Xn))
-            if refs is not None: refs.append((here(), ref, 0, 'disp8'))
-            cur += [None]; p += 1; after_ref = False; continue
+            note('disp16', pending[-1] if pending else [None, 0])
+            cur += [None, None]; p += 1; just_ref = False; continue
+        if b == 0x7F:
+            note('disp8', pending[-1] if pending else [None, 0])
+            cur += [None]; p += 1; just_ref = False; continue
+        if b == 0xD3:
+            note('disp8', pending[-1] if pending else [None, 0])
+            cur += [d[p + 1], None]; p += 2; just_ref = False; continue
         raise ValueError('unknown .Rel tag %02X at %d' % (b, p))
     if cur:
         ins.append(cur)
@@ -148,8 +171,10 @@ def check_fills(refs, mac):
         if kind == 'insn':
             op = struct.unpack('>H', mac[off:off + 2])[0]
             field = struct.unpack('>h', mac[off + 2:off + 4])[0]
-            if op in (0x4EAD, 0x4EBA, 0x4EFA, 0x6100):   # jsr d16(a5) / jsr, jmp d16(pc) / bsr
-                target = ('A5', field) if op == 0x4EAD else ('PC', off + 2 + field)
+            if op == 0x6100 or op & 0x3F == 0x3A:      # bsr, or any d16(PC) form (jsr, jmp, lea, pea ...)
+                target = ('PC', off + 2 + field)
+            elif op & 0x3F == 0x2D:                    # d16(A5): a jump-table entry or a global
+                target = ('A5', field)
             else:
                 bad.append('$%X: unexpected opcode %04X for symbol %d' % (off, op, sym)); continue
         elif kind == 'field16':
@@ -161,7 +186,9 @@ def check_fills(refs, mac):
         else:
             target = ('d8', None)
             continue
-        key = sym
+        key = (sym, add) if kind == 'field16' else sym
+        if sym == 'static':
+            continue                                   # static data: no symbol to agree with
         if key in seen and seen[key][0] != target and target[0] != 'PC':
             bad.append('$%X: symbol %d is %r here, %r at $%X' % (off, sym, target, seen[key][0], seen[key][1]))
         seen.setdefault(key, (target, off))
