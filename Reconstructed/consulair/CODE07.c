@@ -425,7 +425,7 @@ long CmdPrintObjects()
     }
     gCurTask = GetWRefCon(FrontWindow());
     GetWTitle(CurTask.window, objName);
-    ParamText(objName, "\p", "\p", "\p");
+    ParamText(objName, "", "", "");
     SetWatchCursor();
     dlg = (DialogPtr)GetNewDialog(339, 0L, -1L);
     GetDItem(dlg, 1, &itemType, &okButton, &itemRect);
@@ -592,10 +592,10 @@ short *itemHit;
         where = event->where;
         GlobalToLocal(&where);
         GetDItem(dialog, 3, &itemType, &item, &itemRect);
-        if (PtInRect(where, &itemRect)) {
+        if (PtInRect(&where, &itemRect)) {
             LClick(where, event->modifiers, gDlgList);
             GetDItem(dialog, 1, &itemType, &item, &itemRect);
-            HiliteControl(item, ListHasSelection(gDlgList) ? 0 : -1);
+            HiliteControl(item, ListHasSelection(gDlgList) ? (char)0 : (char)255);
         }
         break;
     }
