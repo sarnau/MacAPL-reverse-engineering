@@ -1,4 +1,37 @@
-/* CODE 36 draft */
+/* CODE 36 (ScalarKernelLess, the dyadic < kernel) in the form Consulair Mac C 5.02
+ * compiles into MacAPL's exact bytes: all 2074 bytes of the segment, 1868 decided by
+ * the compiler and identical, 206 filled in by the linker (A5 offsets of gTasks/
+ * gCurTask and of the calls LMULS/_L2X/GetBit/SetBit/SetWatchCursor, label and
+ * branch displacements), consistent with MacAPL's.
+ *
+ *   python3 Converted/tools/macemu/consulair.py compare-segment Reconstructed/consulair/CODE36.c 36
+ *
+ * Same behaviour as src/CODE36_less.c, bugs included. What the exact form showed:
+ *  - the same template as CODE 30: nested switches, each ending in
+ *    'default: return 12', 'break' after each inner switch, byte pointers with the
+ *    scaling written out (+ index * 4, * 10); the first 'return 12' (char with a
+ *    non-char right operand) holds the one epilogue, the others branch back to it;
+ *  - the comparisons with extended arithmetic are one expression each, with quad-CT
+ *    added inside it (x + ct < y, x < y + ct): the sum goes to a compiler temporary
+ *    at A6-$5E, the converted long to A6-$54 (the 40-byte temporary area below the
+ *    locals); the compiler puts the extended operand on the FOCPX destination side
+ *    and flips the condition (sgt for <). Those three results are assigned to a long
+ *    local first and passed to SetBit in a second statement; the GetBit and integer
+ *    comparisons are written straight into the SetBit call;
+ *  - the one long local (A6-$2C) is both that comparison result and the word count
+ *    of the bitmap fast path;
+ *  - the fast-path test is two nested ifs: the size test, then an '&&' chain of the
+ *    six index/step tests (Consulair's '&&' gives short branches from test to test,
+ *    an outer '&&' would have made the first branch short as well);
+ *  - the word count is n = rowBytes; n = n / 2; n = n * bottom; ('/ 2' is asr, '>>'
+ *    would be lsr; 'n * bottom' puts bottom in D0 for LMULS); the fast path walks the
+ *    three pointer locals themselves (+= 14, then += 2) and ends with 'break', not
+ *    'return 0' (same result);
+ *  - locals in declaration order from A6-$10: leftP, rightP, dst, leftIndex,
+ *    rightIndex, dstIndex, count, n, ct (extended); none is register.
+ * The declarations below are only what CODE 36 needs, with the binary's offsets
+ * (tChar 1, tInt 2, tFloat 3, tBits 13, tPictureBits 14, errDomain 12).
+ */
 typedef struct Rect {
     short top, left, bottom, right;
 } Rect;
